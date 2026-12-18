@@ -1,0 +1,25 @@
+# Secrets et clés : jamais dans ce dépôt
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*secret*
+*token*
+secrets_vault.json
+client_secret_*.json
+# Poids inutile
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+*.zip
+*.7z
+*.bundle
+*.sqlite
+*.db

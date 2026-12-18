@@ -1,0 +1,83 @@
+"""Outils d'import et de vérification : provenance, filtres, secrets, chemins, immuabilité."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import import_source as imp  # noqa: E402
+import verify_sources as ver  # noqa: E402
+
+FAKE = "github_pat_" + "A1b2C3d4E5f6G7h8I9j0K1l2"
+
+
+def _src(tmp_path):
+    s = tmp_path / "depot"
+    (s / "pkg").mkdir(parents=True)
+    (s / "node_modules" / "x").mkdir(parents=True)
+    (s / ".venv").mkdir()
+    (s / "pkg" / "a.py").write_text("def a():\n    return 1\n", encoding="utf-8")
+    (s / "README.md").write_text("# Titre\nDoc d'essai.", encoding="utf-8")
+    (s / "pkg" / "leak.py").write_text(f"TOKEN = '{FAKE}'\n", encoding="utf-8")
+    (s / "node_modules" / "x" / "lib.js").write_text("x", encoding="utf-8")
+    (s / ".venv" / "v.py").write_text("v", encoding="utf-8")
+    (s / "secrets.json").write_text("{}", encoding="utf-8")
+    (s / "image.png").write_bytes(b"\x89PNG")
+    (s / "gros.py").write_bytes(b"x" * (imp.MAX_BYTES + 1))
+    return s
+
+
+def test_import_local_keeps_only_code_and_docs_and_records_provenance(tmp_path):
+    root = tmp_path / "sources"
+    m = imp.import_local(_src(tmp_path), "essai", root)
+    assert sorted(f["path"] for f in m["files"]) == ["README.md", "pkg/a.py"]
+    assert m["skipped"]["secret"] == 1 and m["origin"]["kind"] == "local" and len(m["snapshot_sha256"]) == 64
+    assert not (root / "essai" / "pkg" / "leak.py").exists() and (root / "essai" / "MANIFEST.json").is_file()
+
+
+def test_snapshot_is_never_overwritten_without_force_and_label_is_checked(tmp_path):
+    root = tmp_path / "sources"
+    src = _src(tmp_path)
+    imp.import_local(src, "essai", root)
+    with pytest.raises(FileExistsError):
+        imp.import_local(src, "essai", root)
+    for bad in ("../evasion", "a/b", "", "x" * 200):
+        with pytest.raises(ValueError):
+            imp.write_snapshot(bad, [], {}, root)
+    assert imp.import_local(src, "essai", root, force=True)["file_count"] == 2
+
+
+def test_path_traversal_in_items_is_rejected(tmp_path):
+    root = tmp_path / "sources"
+    m = imp.write_snapshot("x", [("../../dehors.txt", b"x"), ("ok.md", b"# ok")], {}, root)
+    assert [f["path"] for f in m["files"]] == ["ok.md"] and m["skipped"]["chemin"] == 1
+    assert not (tmp_path / "dehors.txt").exists()
+
+
+def test_verify_detects_modified_missing_and_extra_files(tmp_path):
+    root = tmp_path / "sources"
+    imp.import_local(_src(tmp_path), "essai", root)
+    assert all(r["ok"] for r in ver.verify_all(root))
+    (root / "essai" / "pkg" / "a.py").write_text("def a():\n    return 2\n", encoding="utf-8")
+    (root / "essai" / "README.md").unlink()
+    (root / "essai" / "nouveau.md").write_text("# ajout manuel", encoding="utf-8")
+    r = ver.verify_all(root)[0]
+    assert not r["ok"] and r["modified"] == ["pkg/a.py"] and r["missing"] == ["README.md"] and r["extra"] == ["nouveau.md"]
+
+
+def test_snapshot_id_depends_on_content_not_on_order():
+    a = [{"path": "a", "sha256": "1"}, {"path": "b", "sha256": "2"}]
+    assert imp.snapshot_id(a) == imp.snapshot_id(list(reversed(a)))
+    assert imp.snapshot_id(a) != imp.snapshot_id([{"path": "a", "sha256": "1"}, {"path": "b", "sha256": "3"}])
+
+
+def test_registry_has_78_capabilities_with_scope_split():
+    import csv
+    rows = list(csv.DictReader(open(Path(__file__).resolve().parents[1] / "registry" / "CAPABILITIES.csv", encoding="utf-8", newline="")))
+    assert len(rows) == 78 and len({r["capability_id"] for r in rows}) == 78
+    status = {r["capability_id"]: r["unified_status"] for r in rows}
+    assert {k for k, v in status.items() if v == "X138_SCOPE"} == {"CAP-BRD-01", "CAP-BRD-02", "CAP-BRD-03", "CAP-BRD-07"}
+    assert status["CAP-BRD-04"] == "TO_DECIDE" and status["CAP-OBS-01"] == "NOT_IMPORTED"
