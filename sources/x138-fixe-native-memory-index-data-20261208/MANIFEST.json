@@ -1,0 +1,66 @@
+{
+ "schema": "OBSIDIA_UNIFIED_SOURCE_MANIFEST_V1",
+ "label": "x138-fixe-native-memory-index-data-20261208",
+ "origin": {
+  "kind": "zip",
+  "archive": "OBSIDIA_BRODY_X138_UNIFIED_RUNTIME_20261208_111346.zip",
+  "archive_sha256": "daac10c7e28a5c6101c6546e2f6b4d898961f2b3f1fb4833f4452863ea1ba817",
+  "exclude": [],
+  "match": "OBSIDIA_NATIVE_MEMORY_INDEX_V1"
+ },
+ "imported_at": "2026-12-18T19:11:22+00:00",
+ "filters": {
+  "extensions": [
+   ".cjs",
+   ".csv",
+   ".html",
+   ".js",
+   ".json",
+   ".jsonl",
+   ".jsx",
+   ".lean",
+   ".md",
+   ".mjs",
+   ".ps1",
+   ".py",
+   ".rst",
+   ".sh",
+   ".toml",
+   ".ts",
+   ".tsx",
+   ".txt",
+   ".yaml",
+   ".yml"
+  ],
+  "max_bytes": 30000000
+ },
+ "snapshot_sha256": "acabe02523b5f0e216e44192c7f5698f68abed84154658cfdee8aa5b25d4eeb4",
+ "file_count": 4,
+ "skipped": {
+  "secret": 0,
+  "chemin": 0
+ },
+ "skipped_secret_paths": [],
+ "files": [
+  {
+   "path": "_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/OBSIDIA_NATIVE_MEMORY_INDEX_V1_MANIFEST.json",
+   "bytes": 1462,
+   "sha256": "040a65ec33b8835f4cd455cf168f9f62b6b54ee74a9d794895641f4ca6c82708"
+  },
+  {
+   "path": "_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/OBSIDIA_NATIVE_MEMORY_INDEX_V1_MIGRATION_REPORT.json",
+   "bytes": 704,
+   "sha256": "63e2731383c073c0c5de9af1dd99beb69f1badc4b55238480c74dc046225f413"
+  },
+  {
+   "path": "_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/obsidia_native_memory_records_v1.jsonl",
+   "bytes": 11167470,
+   "sha256": "1f25b8c3942b13c242692b69f23d56968ed522d255023f0e6e6f76fc23cf116e"
+  },
+  {
+   "path": "data/native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/obsidia_native_memory_records_v1.jsonl",
+   "bytes": 11164203,
+   "sha256": "dbed6240a86ce71f1c6f144194acb8c03718a9f82d449b31a221e5369d154540"
+  }
+ ]
+}

@@ -34,7 +34,9 @@ EXT = {".py", ".ts", ".tsx", ".js", ".jsx", ".cjs", ".mjs", ".ps1", ".sh", ".htm
 MAX_BYTES = 300_000
 SKIP_DIRS = {"node_modules", "dist", "build", "__pycache__", ".git", "artifacts", "vendor", ".venv", "venv", "site-packages", "coverage"}
 SKIP_NAMES = re.compile(r"(^\.env|\.pem$|\.key$|\.p12$|\.pfx$|id_rsa|credentials|secret|token)", re.I)
-SECRET = re.compile(r"github_pat_|ghp_[A-Za-z0-9]{20}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|sk-[A-Za-z0-9]{20}|AIza[0-9A-Za-z_-]{30}")
+# Une vraie clé privée : marqueur avec tirets, puis un long corps codé. Une simple liste de motifs de détection
+# (« PATTERN: BEGIN RSA PRIVATE KEY ») n'en est pas une.
+SECRET = re.compile(r"github_pat_|ghp_[A-Za-z0-9]{20}|-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED |DSA )?PRIVATE KEY-----\s*[A-Za-z0-9+/=\r\n]{40,}|sk-[A-Za-z0-9]{20}|AIza[0-9A-Za-z_-]{30}")
 LABEL = re.compile(r"^[A-Za-z0-9._-]{1,120}$")
 
 
@@ -248,10 +250,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ref", help="branche (avec --github ou --git)")
     parser.add_argument("--exclude", action="append", default=[], metavar="PREFIXE", help="dossier à ne pas importer (répétable)")
     parser.add_argument("--match", default="", metavar="REGEX", help="ne garder que les chemins qui correspondent (insensible à la casse)")
+    parser.add_argument("--ext", action="append", default=[], metavar=".EXT", help="extension de données en plus (ex. .jsonl), à utiliser avec --match et --max-bytes")
+    parser.add_argument("--max-bytes", type=int, default=0, help="taille maximale par fichier (défaut 300 000)")
     parser.add_argument("--readonly", action="store_true", help="verrouiller les fichiers en lecture seule")
     parser.add_argument("--label", help="nom du dossier dans sources/")
     parser.add_argument("--force", action="store_true", help="remplacer un instantané existant (sources/ seulement)")
     args = parser.parse_args(argv)
+    if args.ext:
+        globals()["EXT"] = EXT | {e if e.startswith(".") else "." + e for e in args.ext}
+    if args.max_bytes:
+        globals()["MAX_BYTES"] = args.max_bytes
     try:
         if args.local:
             if not args.label:

@@ -201,3 +201,22 @@ def test_import_fixe_sync_verifies_manifest_imports_zip_and_mirrors_bundle(tmp_p
     assert (tmp_path / "work" / "mirrors" / "depot.git").is_dir()
     (export / "x138" / "paquet.zip").write_bytes(b"corrompu")           # une altération doit tout arrêter
     assert sync.verify_manifest(export)["bad"] == ["x138/paquet.zip"] and sync.main([str(export), "--no-x138"]) == 1
+
+
+def test_extra_extension_and_size_limit_are_explicit_opt_in(tmp_path, monkeypatch):
+    src = tmp_path / "d"
+    src.mkdir()
+    (src / "index.jsonl").write_text('{"a": 1}\n' * 100, encoding="utf-8")
+    assert imp.import_local(src, "sans", tmp_path / "s1")["file_count"] == 0           # par défaut : refusé
+    monkeypatch.setattr(imp, "EXT", imp.EXT | {".jsonl"})
+    assert imp.import_local(src, "avec", tmp_path / "s2")["file_count"] == 1           # accepté si demandé
+    monkeypatch.setattr(imp, "MAX_BYTES", 10)
+    assert imp.import_local(src, "petit", tmp_path / "s3")["file_count"] == 0          # plafond respecté
+
+
+def test_secret_filter_catches_real_private_keys_but_not_lists_of_detection_patterns():
+    body = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC7VJTUt9Us8cKj" * 2
+    real = f"-----BEGIN RSA PRIVATE KEY-----\n{body}\n-----END RSA PRIVATE KEY-----"
+    assert imp.SECRET.search(real) and imp.SECRET.search("x " + FAKE)
+    assert not imp.SECRET.search("=== PATTERN: BEGIN RSA PRIVATE KEY ===\n=== PATTERN: BEGIN OPENSSH PRIVATE KEY ===")
+    assert not imp.SECRET.search("la clé commence par -----BEGIN PRIVATE KEY----- puis un retour")   # marqueur seul, sans corps
