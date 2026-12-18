@@ -1,0 +1,40 @@
+{
+  "pass": "T09C_C04_6C",
+  "historical_adverbial_sha256": "e21b40ff913453779beae5d4d906e9af9996f938dd32f2b4c374b89c1db1d6d7",
+  "fix1_dependency_installed": true,
+  "targeted_merges": [
+    {
+      "function": "_parse_english_single",
+      "status": "NO_NEW_CHANGE",
+      "adverbial_calls_modified": 0
+    },
+    {
+      "function": "_build_drafts",
+      "status": "TARGETED_CHANGE_APPLIED",
+      "adverbial_calls_modified": 0
+    },
+    {
+      "function": "_objects_for",
+      "status": "NO_NEW_CHANGE",
+      "adverbial_calls_modified": 0
+    },
+    {
+      "function": "_disambiguate_nominal_context",
+      "status": "X79_NOMINAL_EVIDENCE_INSERTED",
+      "finite_slot_guard": "INSERTED"
+    }
+  ],
+  "remaining_structural_residuals": [],
+  "dependency_compatibility": "UNVERIFIED",
+  "producer_full_convergence": "HOLD",
+  "declared_operation_count_reference": 117,
+  "consumer_mutation": false,
+  "historical_campaigns_executed": 0,
+  "functional_validation": "DEFERRED",
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\french_grammar.py": "f2d7119f493747fa23bf391ea73edd54a067e95dea36b6d9b3c96e1e510a770d"
+  }
+}

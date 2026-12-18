@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "R25-RED-PASS-01",
+    "phase": "DISCOVERY",
+    "surface": "La porte est ouverte par le garde.",
+    "expected": "AGENT"
+  },
+  {
+    "case_id": "R25-RED-PASS-02",
+    "phase": "CALIBRATION",
+    "surface": "La lettre a été écrite par Marie.",
+    "expected": "AGENT"
+  },
+  {
+    "case_id": "R25-CERT-PASS-01",
+    "phase": "CERTIFICATION",
+    "surface": "La maison avait été construite par le maire.",
+    "expected": "AGENT"
+  },
+  {
+    "case_id": "R25-CERT-NEG-01",
+    "phase": "CERTIFICATION",
+    "surface": "Le garde ouvre la porte.",
+    "expected": "NO_AGENT"
+  },
+  {
+    "case_id": "R25-CERT-REL-01",
+    "phase": "CERTIFICATION",
+    "surface": "Le chat que voit Marie dort.",
+    "expected": "NO_AGENT"
+  }
+]

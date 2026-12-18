@@ -1,0 +1,44 @@
+{
+  "run_id": "20260712_125625_semantic_phase2",
+  "timestamp": "2026-07-12T12:56:25.506446+00:00",
+  "git_commit": "d4265d87aa98b5b897554cc8f754284fdfbb83f4",
+  "worktree": "dirty (phases 1+2, uncommitted by rule)",
+  "python": "3.13.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "seed": 108,
+  "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+  "cases": {
+    "missing_input": {
+      "exit": 2,
+      "stale_results": false,
+      "bounded_error": true,
+      "verdict": "PASS"
+    },
+    "invalid_json": {
+      "exit": 2,
+      "stale_results": false,
+      "bounded_error": true,
+      "verdict": "PASS"
+    },
+    "root_object": {
+      "exit": 0,
+      "behavior": "treated as 0 tasks",
+      "verdict": "LENIENT \u2014 documented finding"
+    },
+    "empty_list": {
+      "exit": 0,
+      "behavior": "0 answers written",
+      "verdict": "LENIENT \u2014 validator catches downstream"
+    },
+    "missing_task_id": {
+      "exit": 0,
+      "behavior": "id becomes 'unknown'",
+      "verdict": "LENIENT \u2014 documented finding"
+    },
+    "duplicate_ids": {
+      "exit": 0,
+      "behavior": "both rows answered",
+      "verdict": "LENIENT \u2014 documented finding"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "sources": [
+    {
+      "name": "compile_x47_oracles.py",
+      "sha256": "c6657c3da2ff43eece93c2421b2ea3a956d646697449f691bb0446bd817d8681",
+      "functions": [
+        "sha",
+        "read_jsonl",
+        "write_csv",
+        "token_spans",
+        "tree_clauses",
+        "forms",
+        "determiner_target",
+        "compile_nominal",
+        "compile_arguments"
+      ]
+    },
+    {
+      "name": "evaluate_x47_v2.py",
+      "sha256": "a0ca455a5aceb1f99d8e61bc90a45cdbff750ae47e6320802f47d1edd63c6cb5",
+      "functions": [
+        "sha",
+        "read_csv",
+        "read_jsonl",
+        "write_csv",
+        "load_oracle",
+        "spans",
+        "idx",
+        "node_span",
+        "matching_analyses",
+        "eval_np",
+        "eval_args",
+        "write",
+        "metrics"
+      ]
+    },
+    {
+      "name": "evaluate_x48.py",
+      "sha256": "ad62954bfd7342655b8fa9b1c6074ada479cb8d272ebde85e6effe3d8c0683ae",
+      "functions": [
+        "sha",
+        "read_csv",
+        "read_jsonl",
+        "write_csv",
+        "load_oracle",
+        "spans",
+        "idx",
+        "node_span",
+        "matching_analyses",
+        "eval_np",
+        "eval_args",
+        "write",
+        "metrics"
+      ]
+    },
+    {
+      "name": "x48_relation_candidates.py",
+      "sha256": "a99dfadd01ae0843771445e0b99360479377279ece1dce4f90763665d87462bc",
+      "functions": [
+        "predicate_anchor_candidates",
+        "passive_patient_candidate"
+      ]
+    },
+    {
+      "name": "x48_source_provenance.py",
+      "sha256": "2ea7b6911bf7f755152f7fb788243fd55f1737883226e3767c87fa99a800b705",
+      "functions": [
+        "validate_source_bound_clause",
+        "construction_rule_state",
+        "classify_adjective_evidence"
+      ]
+    }
+  ],
+  "historical_functions_top_level": 40,
+  "family_language_contracts": 36,
+  "functional_validation": "DEFERRED",
+  "runtime_consumer_binding": "PENDING"
+}

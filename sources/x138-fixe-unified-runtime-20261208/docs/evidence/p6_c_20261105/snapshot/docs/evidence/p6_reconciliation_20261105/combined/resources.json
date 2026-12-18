@@ -1,0 +1,160 @@
+{
+  "database_sha256": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+  "schema": [
+    [
+      "sqlite_sequence",
+      "CREATE TABLE sqlite_sequence(name,seq)"
+    ],
+    [
+      "metadata",
+      "CREATE TABLE metadata (\n        key TEXT PRIMARY KEY,\n        value TEXT\n    )"
+    ],
+    [
+      "sources",
+      "CREATE TABLE sources (\n        id TEXT PRIMARY KEY,\n        name TEXT NOT NULL,\n        version TEXT NOT NULL,\n        license TEXT NOT NULL,\n        source TEXT NOT NULL,\n        checksum TEXT NOT NULL,\n        bytes INTEGER NOT NULL,\n        lemmas_count INTEGER DEFAULT 0,\n        forms_count INTEGER DEFAULT 0,\n        senses_count INTEGER DEFAULT 0,\n        exceptions_count INTEGER DEFAULT 0,\n        rejected_count INTEGER DEFAULT 0\n    )"
+    ],
+    [
+      "lemmas",
+      "CREATE TABLE lemmas (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        lemma TEXT NOT NULL,\n        lang TEXT NOT NULL,\n        pos TEXT NOT NULL,\n        features TEXT,\n        source_id TEXT NOT NULL\n    )"
+    ],
+    [
+      "inflections",
+      "CREATE TABLE inflections (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        surface_form TEXT NOT NULL,\n        lemma TEXT NOT NULL,\n        lang TEXT NOT NULL,\n        pos TEXT NOT NULL,\n        mood TEXT,\n        tense TEXT,\n        person TEXT,\n        number TEXT,\n        gender TEXT,\n        morpho_tag TEXT,\n        source_id TEXT NOT NULL,\n        UNIQUE(surface_form, lemma, lang, pos, mood, tense, person, number, gender)\n    )"
+    ],
+    [
+      "senses",
+      "CREATE TABLE senses (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        lemma TEXT NOT NULL,\n        lang TEXT NOT NULL,\n        pos TEXT NOT NULL,\n        sense_id TEXT,\n        definition TEXT,\n        synonyms TEXT,\n        antonyms TEXT,\n        source_id TEXT NOT NULL\n    )"
+    ]
+  ],
+  "nonempty_antonym_rows": 0,
+  "french_multiword_sense_rows": 3590,
+  "phonetic_columns_available": false,
+  "phonetic_analysis": "PHONETIC_UNRESOLVED",
+  "raw_resource_directory_present": false,
+  "labeled_figurative_rows": 3575,
+  "source_registry": [
+    [
+      "morphalou_3_1",
+      "3.1 (06/2016)",
+      "LGPL-LR",
+      "4fc815cbf17aecdf1b47f6bbc263489a460fd8d11ae17e6b522336c72bd0e333",
+      159182,
+      976570,
+      0
+    ],
+    [
+      "unimorph_fra",
+      "UniMorph 4.0 / Master",
+      "CC-BY-SA 4.0",
+      "4760fc36435a9ffba9b4de6f0787d8eca5b15022e6b141e3b242b129f0d88dcb",
+      0,
+      367732,
+      0
+    ],
+    [
+      "unimorph_eng",
+      "UniMorph 4.0 / Master",
+      "CC-BY-SA 4.0",
+      "20a191cefdc7cad6fa74b00f49d6f658684f17b14541aae372e5a3d5a8c15c67",
+      427464,
+      652477,
+      0
+    ],
+    [
+      "wordnet_exc",
+      "WordNet 3.0 Exceptions",
+      "WordNet 3.0 License (BSD-style)",
+      "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+      0,
+      5945,
+      0
+    ],
+    [
+      "oewn_2025",
+      "2025-edition",
+      "CC-BY 4.0",
+      "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+      135909,
+      0,
+      185129
+    ],
+    [
+      "thes_fr",
+      "7.0 (LibreOffice / Dicollecte)",
+      "MPL 2.0 / LGPL 3.0 / GPL 3.0",
+      "52efa736c37f98d7f0abfe5dd4345b6f712880ca0ca664c15a8168d9475a0b46",
+      36452,
+      0,
+      37205
+    ],
+    [
+      "xmlittre_fr",
+      "XMLittré (Gannaz / Littre.org)",
+      "CC-BY-SA 3.0 / Public Domain",
+      "7d2f4205b70b49d0d6503cb0f9b70b16ee428350be8f8c3260ad1d5876274448",
+      76488,
+      0,
+      77053
+    ],
+    [
+      "freedict_fra_eng",
+      "FreeDict fra-eng TEI",
+      "GPL v2+",
+      "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      8474,
+      0,
+      8505
+    ]
+  ],
+  "declared_raw_files": [
+    {
+      "id": "morphalou_3_1",
+      "filename": "Morphalou3.1_formatCSV_toutEnUn.zip",
+      "declared_sha256": "4fc815cbf17aecdf1b47f6bbc263489a460fd8d11ae17e6b522336c72bd0e333",
+      "local_present": false
+    },
+    {
+      "id": "unimorph_fra",
+      "filename": "unimorph_fra.tsv",
+      "declared_sha256": "4760fc36435a9ffba9b4de6f0787d8eca5b15022e6b141e3b242b129f0d88dcb",
+      "local_present": false
+    },
+    {
+      "id": "unimorph_eng",
+      "filename": "unimorph_eng.tsv",
+      "declared_sha256": "20a191cefdc7cad6fa74b00f49d6f658684f17b14541aae372e5a3d5a8c15c67",
+      "local_present": false
+    },
+    {
+      "id": "oewn_2025",
+      "filename": "english-wordnet-2025-json.zip",
+      "declared_sha256": "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+      "local_present": false
+    },
+    {
+      "id": "thes_fr",
+      "filename": "thes_fr.dat",
+      "declared_sha256": "52efa736c37f98d7f0abfe5dd4345b6f712880ca0ca664c15a8168d9475a0b46",
+      "local_present": false
+    },
+    {
+      "id": "wordnet_exc",
+      "filename": "wordnet_exceptions.zip",
+      "declared_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+      "local_present": false
+    },
+    {
+      "id": "xmlittre_fr",
+      "filename": "xmlittre_data.zip",
+      "declared_sha256": "7d2f4205b70b49d0d6503cb0f9b70b16ee428350be8f8c3260ad1d5876274448",
+      "local_present": false
+    },
+    {
+      "id": "freedict_fra_eng",
+      "filename": "freedict_fra_eng.tei",
+      "declared_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      "local_present": false
+    }
+  ],
+  "ingestion_script_sha256": "05accb0fca4a9dcef0cad35a977fa952d819b18c8fed44ea3b4fddd36405371b"
+}

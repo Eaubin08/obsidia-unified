@@ -1,0 +1,50 @@
+{
+  "pass": "T09C_C03_4C_2E",
+  "resolution": "EXACT_HISTORICAL_BLOCK_REMOVAL",
+  "producer": "brody\\linguistic\\english_grammar.py",
+  "function": "_parse_english_single",
+  "previous_sha256": "98c2fd1003c14f14584548817921bf02e29827ebebe5d397036818d1ad0d2e6f",
+  "updated_sha256": "73306ca201a27c50811cd712c079aa09634f65ab6c5dfc0291f6ee5427b07e19",
+  "serialization_removed_only_in_deleted_block": true,
+  "other_ast_nodes_preserved": true,
+  "return_extent_preserved": true,
+  "producer_conflict_resolution": "STRUCTURAL",
+  "x59_advisory_diffs": {
+    "_english_proposals": {
+      "identical": false
+    },
+    "_french_proposals": {
+      "identical": false
+    }
+  },
+  "x60_module_locations": {
+    "brody\\linguistic\\native_realization.py": {
+      "sha256": "cb9bf7ccba0250ef3ffa05a087a5edbeb58a8969e1e790a3a2293de140ec2cec",
+      "functions": [
+        "realize_semantic_relation(subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr')"
+      ]
+    },
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x60_native\\native_realization.py": {
+      "sha256": "8afde9135e93a3ae9c82101696496a6c47243911af894848929fd94ee87d0a9c",
+      "functions": [
+        "realize_semantic_relation(subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr')"
+      ]
+    },
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x60_native\\native_clause_realization.py": {
+      "sha256": "ed1d101550d8a8090d6d8c3f4e158070c39d59a04e48205b6f64bac8258babd1",
+      "functions": [
+        "realize_clause_tree(tree: dict, *, language: str)"
+      ]
+    },
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x60_native\\native_lexical_text.py": {
+      "sha256": "83368b57bffd92d5514aae45088d7752a61cc207319f5504d502727fac1e48eb",
+      "functions": [
+        "analyze_lexical_text(text: str, *, language: str, include_senses: bool)"
+      ]
+    }
+  },
+  "routing_convergence": "PENDING",
+  "functional_validation": "DEFERRED",
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD"
+}

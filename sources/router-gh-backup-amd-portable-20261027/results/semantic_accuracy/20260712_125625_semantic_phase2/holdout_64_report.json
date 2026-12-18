@@ -1,0 +1,33 @@
+{
+  "run_id": "20260712_125625_semantic_phase2",
+  "timestamp": "2026-07-12T12:56:25.506446+00:00",
+  "git_commit": "d4265d87aa98b5b897554cc8f754284fdfbb83f4",
+  "worktree": "dirty (phases 1+2, uncommitted by rule)",
+  "python": "3.13.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "seed": 108,
+  "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+  "fixed_holdout": {
+    "total": 24,
+    "local_resolved": 13,
+    "local_correct": "13/13",
+    "instruction": "21/24",
+    "false_local_closures": 0,
+    "safe_outcomes": "24/24"
+  },
+  "metamorphic_generated": {
+    "math": 12,
+    "logic": 12,
+    "sentiment_pairs": 6,
+    "ner": 8,
+    "seed": 108,
+    "all_passed": true
+  },
+  "expected_abstention_cases": [
+    "math passive-ambiguous",
+    "logic underconstrained",
+    "fact unknown country",
+    "needs multi/out-of-domain"
+  ],
+  "total_executed_unseen_variants": 62
+}

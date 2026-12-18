@@ -1,0 +1,54 @@
+{
+  "pass": "T10_4C3A",
+  "native_dependencies": {
+    "fractal_exploration_workers.py": {
+      "sha256": "f4e4a470c14a6e0f3f1158efbdada0fe10abdcf83c7a5fd1d4bb1a1fc4a0c87e",
+      "functions": {
+        "project_node_memory_dimensions": "activation_context, swarm_result, point_cloud",
+        "run_local_fractal_swarm": "activation_context, active_session"
+      }
+    },
+    "multidimensional_memory.py": {
+      "sha256": "14a3e6f0dd1cb936eb19e6e28f7b0a00e3ad09e3f235eca317bf7a694db9a45d",
+      "functions": {
+        "project_stigmergic_observations": "live_graph, observations=None",
+        "relation_identity": "link"
+      }
+    },
+    "persistent_fractal_memory.py": {
+      "sha256": "4ecb4fad78b4d4fd84844d08e287f38d4697a292493baeb013d8adb0478d011a",
+      "functions": {
+        "build_fractal_checkpoint": "active_session",
+        "reload_fractal_checkpoint": "checkpoint_id"
+      }
+    }
+  },
+  "storage_engine": "SQLITE_STANDARD_LIBRARY",
+  "transactional_persistence": "IMPLEMENTED",
+  "observation_trace_hash_binding": "IMPLEMENTED",
+  "cycle_event_deduplication": "IMPLEMENTED",
+  "distinct_actor_deduplication": "IMPLEMENTED",
+  "current_proof_reference_filter": "IMPLEMENTED",
+  "persistent_observation_reload": "IMPLEMENTED",
+  "normal_turn_persistence_context": "CONNECTED_IN_CODE",
+  "technical_save_default_enabled": false,
+  "technical_save_switch": "OBSIDIA_F10_STIGMERGIC_TECHNICAL_SAVE",
+  "automatic_knowledge_admission": false,
+  "proof_authenticity_verified": false,
+  "independent_consensus_claimed": false,
+  "historical_observations_as_new_votes": false,
+  "persistent_pheromone_dynamics": "PENDING",
+  "individual_native_21d_vectors": "PENDING",
+  "persistent_observations_influencing_exploration": "PENDING",
+  "database_created_by_installer": false,
+  "functional_execution_verified": false,
+  "declared_operations": 244,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\live_memory\\persistent_stigmergic_memory.py": "5907ee01ad04859f91456068f360d314d33e67fc1be443b13bde417228924b8b",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\x137_normal_turn_memory_bridge.py": "b3d24c5c795afa1e7757633f1b3e69afeadfdab526bd59a04da9265ce8c14bda"
+  }
+}

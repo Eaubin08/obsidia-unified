@@ -1,0 +1,45 @@
+{
+  "pass": "T10_2B",
+  "portable_sources": {
+    "native_memory_index": {
+      "path": "data/native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/obsidia_native_memory_records_v1.jsonl",
+      "sha256": "dbed6240a86ce71f1c6f144194acb8c03718a9f82d449b31a221e5369d154540",
+      "role": "NATIVE_READONLY_RETRIEVAL",
+      "bytes": 11164203
+    },
+    "freedict_corpus": {
+      "path": "data/linguistic_corpus/freedict/freedict_fra_eng.tei",
+      "sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      "role": "NATIVE_PHONETIC_SOURCE",
+      "bytes": 2691924
+    },
+    "historical_graphiti_source": {
+      "path": "data/native_memory/historical_sources/graphiti_readonly_records_v2.jsonl",
+      "sha256": "19cbe49198599f1f94faff28ee92bc634592bfd4e6bd5294391674db2d368693",
+      "role": "HISTORICAL_MIGRATION_REFERENCE_ONLY",
+      "bytes": 22110590
+    }
+  },
+  "shared_data_resolver": "IMPLEMENTED",
+  "x137_native_index_binding": "IMPLEMENTED",
+  "x144_freedict_binding": "IMPLEMENTED",
+  "native_reader_source_sha256": "06276aa6cef88b050f502bf56891c3caa8b507f2965b85c816fa4e6564dcc9fc",
+  "native_reader_mutated": false,
+  "environment_variable_required_by_new_bindings": false,
+  "historical_graphiti_runtime_dependency": false,
+  "memory_index_as_live_fractal_graph": false,
+  "freedict_default_recursive_search": false,
+  "native_data_sources_verified": 3,
+  "native_data_sources_active_in_code": 2,
+  "runtime_execution_verified": false,
+  "new_memory_admission": false,
+  "declared_operations": 244,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\PORTABLE_NATIVE_DATA_CONTRACT.json": "a6fe84eb332d07a14a0ee258288aef041dc0a56276dd1ff04ec3bf5dc875f3e7",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\portable_native_data.py": "2a134088cd92c6b4510bd8e252cae71229b28ab04e17d245f555468a09db8383",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\x137_memory_continuity_runtime.py": "3e52a3112ebe3ed02888978e4aa78d2194c0ede74c58a068a52b642181107b70",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\x144_semantic_phonetic_chain.py": "8cb9a392bbb669c53b79a00572acb312286d4c4f234ebb16791215257e7ef934"
+  }
+}

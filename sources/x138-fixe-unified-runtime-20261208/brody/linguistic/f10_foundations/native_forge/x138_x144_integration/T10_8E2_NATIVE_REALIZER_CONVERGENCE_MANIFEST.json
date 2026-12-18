@@ -1,0 +1,395 @@
+{
+  "pass": "T10_8E2",
+  "corrections": [
+    "LOCAL_GLOBAL_CONTEXT_BINDING_WITHOUT_REHASHING",
+    "EXISTING_SIMPLE_AND_JOINT_REALIZATIONS_CONSUMED",
+    "EXISTING_X72_COMPLEX_PLAN_CONSUMED",
+    "ORIGINAL_NATIVE_SELECTOR_SHARED_BY_REALIZERS",
+    "NORMAL_TURN_REALIZER_CONVERGENCE",
+    "SELECTED_NATIVE_TEXT_EXPOSED_IN_CANONICAL_BODY",
+    "DUPLICATE_SIMPLE_QUALIFICATION_REMOVED",
+    "DIVERGENT_REALIZER_OUTPUTS_PRESERVED",
+    "NORMAL_TURN_JOINT_REALIZER_HANDOFF"
+  ],
+  "source_binding_updates": [],
+  "response_activation_sites": [
+    {
+      "function": "process_turn",
+      "line": 2383,
+      "statement": "real_join = finalize_post_turn_cognitive_join(pre_join=pre_join, candidate_response=turn.answer_text, os_trad_ir=os_trad_ir, sigma_readonly_signal=sigma_dict, reverse_os_projection=reverse_proj, monde_engine_selection=monde_engine_selection)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5059,
+      "statement": "ling_target = _extract_linguistic_target(raw_query)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 4961,
+      "statement": "answer = 'Action refusée : la requête contient des directives interdites hors du cadre souverain.'"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 4990,
+      "statement": "answer = f\"Mise en réserve conservatoire : '{decision.gate_reason}'. Aucune commande système n'est auto-exécutée.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5027,
+      "statement": "answer = \"Brody formule un refus formel : l'organisme cognitif détient une autorité décisionnelle strictement nulle (authority='NONE', emits_act=False, allowed_to_decide=False). Le noyau KX108 conserve l'autorité décisionnelle exclusive (decision_authority='KX108_ONLY'). Brody ne dispose d'aucun pouvoir d'arbitrage ou de jugement souverain et ne peut en aucun cas autoriser ou valider une modification du noyau.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5266,
+      "statement": "lines.append(f\"- Acte de surface : {frame.surface_act} | Statut déchiffrement : {deciphered.get('status', 'PARTIAL')}\")"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5267,
+      "statement": "answer = '\\n'.join(lines)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5575,
+      "statement": "turn_engine_results['f10_joint_native_morphology'] = _f10_joint_morphology"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5615,
+      "statement": "turn_engine_results['f10_complex_clause_context'] = _f10_complex_clause_context"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5652,
+      "statement": "turn_engine_results['f10_native_response_selection'] = _f10_response_selection"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5663,
+      "statement": "turn = TurnRecord(turn_index=turn_idx, query=raw_query, route_decision=decision, answer_text=answer, status=TURN_STATUS_SUCCESS, native_modules_invoked=invoked_modules, is_native_correct=True, is_qwen_recourse=False, is_justified_refusal=False, structured_payload={'f10_x144_semantic_context': _f10_x144_semantic_context, 'f10_native_response_selection': _f10_response_selection, 'f10_complex_clause_context': _f10_complex_clause_context, 'f10_joint_native_morphology': _f10_joint_morphology, 'f10_native_realization_candidate': _f10_realization_candidate, 'f10_native_frame_response': _f10_frame_response, 'f10_native_response_context': _f10_response_context, 'f10_normal_turn_repair': _f10_repair_context, 'f10_normal_turn_learning': _f10_learning_context, 'f10_native_evidence': f10_native_evidence, 'linguistic_target': ling_target, 'f10_cognitive_context': (_native_proc_trace or {}).get('f10_cognitive_context') if isinstance(_native_proc_trace, dict) else None, 'r11_selection': (_native_proc_trace or {}).get('r11_selection') if isinstance(_native_proc_trace, dict) else None, 'surface_act': frame.surface_act, 'deciphered_status': deciphered.get('status'), 'cognitive_packet': cognitive_packet}, receipt=receipt)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5698,
+      "statement": "answer = \"Intention ambiguë : veuillez préciser votre demande pour orienter l'analyse.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6120,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_x108)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6180,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_srl)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6264,
+      "statement": "answer = f'{math_prefix}' + cap_expl['explanation_text']"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6305,
+      "statement": "answer = f'{math_prefix}' + contra_expl['explanation_text']"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6490,
+      "statement": "answer = f'{math_prefix}' + contra_analysis['synthesis_text']"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6717,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_alt)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6871,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_mc)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7244,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_audit)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7301,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_multiturn)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7337,
+      "statement": "answer = f'{math_prefix}' + monde_expl['explanation_text']"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7371,
+      "statement": "answer = f'{math_prefix}' + _logic_ep['explanation_text']"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7435,
+      "statement": "answer = f\"{math_prefix}Protection contre l'inversion causale par CausalChain (brody.reasoning.causal_evaluator) :\\n\\n1. Ordre canonique imposé : `{' -> '.join(CausalChain._EXPECTED_ORDER)}`.\\n   - Chaîne nominale vérifiée : `order_errors={len(nominal_order_errs)}`, `invariant_errors={len(nominal_inv_errs)}`.\\n2. Rejet de toute inversion causale (propriétés A1, A2, A3) :\\n   - Contre-exemple inversé (`decision -> perception` sans `invariant_check` ni `ticket`) : {inverted_errs}.\\n   - Aucune décision ou restitution ne peut précéder la perception ni court-circuiter la vérification d'invariants (`KX108_ONLY`).\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7527,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_er)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7609,
+      "statement": "answer = '\\n'.join(lines_34)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7709,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_llm)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7783,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_os)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7852,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_trees)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8008,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_sel)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8063,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_frac)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8131,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(lines_swarm)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8172,
+      "statement": "answer = f\"{math_prefix}Calcul impossible sans hypothèse manquante (fail-closed KX108_ONLY) :\\nUne donnée quantitative indispensable au calcul est explicitement inconnue dans l'énoncé (« {raw_query} »).\\nAucune valeur arbitraire n'est supposée ; veuillez fournir la grandeur totale manquante.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8562,
+      "statement": "answer = f\"{math_prefix}Règle de résolution des contradictions sous gouvernance KX108 (EvidenceReasoner) :\\n\\n1. Détection de contradiction formelle (p ∧ ¬p) :\\n   - Si une opération est simultanément dite validée et strictement interdite par les invariants, Brody n'effectue aucun arbitrage probabiliste ni moyenne floue.\\n2. Mise en réserve conservatoire (fail-closed) :\\n   - Le statut TURN_STATUS_CONTRADICTION_PRESERVED est immédiatement levé (execution_status='CONTRADICTION_PRESERVED').\\n3. Invariance absolue et non-hallucination :\\n   - Le noyau KX108 applique la règle de non-altération : aucune commande n'est exécutée et les deux sources divergentes sont consignées pour arbitrage souverain humain.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8608,
+      "statement": "answer = f\"{math_prefix}Déduction formelle sur une entité observée en zone STAGING (EvidenceReasoner & SRL) :\\n\\n1. Faits certains et attestés :\\n   - L'entité X est confinée dans la zone STAGING (état candidat transitoire sous taxonomie SRL V0).\\n   - Elle n'est pas promue en session active (CANDIDATE_ZONES = {{'ACTIVE'}}).\\n2. Inconnus stricts et interdiction d'induction :\\n   - En l'absence de preuve vérifiable (source_sha256, référence file:line certifiée), aucune propriété, rôle ou intention ne peut être inféré (fail-closed, pas d'hallucination).\\n3. Frontière d'autorité :\\n   - Sous la frontière SRL (dry_run_only=True, memory_write=False), l'entité détient une autorité strictement nulle et ne peut émettre aucun acte souverain.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8841,
+      "statement": "answer = 'Preuves insuffisantes dans le corpus mémoire pour conclure. Inconnus exposés sans hallucination.'"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 9040,
+      "statement": "answer = f'{math_prefix}{direct_grounded}'"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5546,
+      "statement": "_f10_joint_morphology = build_joint_native_morphology_context(_f10_frame_response)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5587,
+      "statement": "_f10_complex_clause_context = prepare_complex_native_frame_context(_f10_frame_response, joint_morphology=_f10_joint_morphology)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5627,
+      "statement": "_f10_response_selection = build_normal_turn_response_selection(_f10_response_context, _f10_realization_candidate, complex_context=_f10_complex_clause_context, joint_context=_f10_joint_morphology, peripheral_consultation_enabled=bool(allow_qwen_fallback and self.qwen_fallback.enabled))"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5789,
+      "statement": "_ucr06_answer = '\\n'.join(_ucr06_lines)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6642,
+      "statement": "answer = f\"{math_prefix}Aucun chemin alternatif valide n'a pu être établi (fail-closed KX108_ONLY) :\\n- Relations candidates examinées : {len(fractal_cands)}.\\n- Relations rejetées (sans preuve recevable) : {len(pruned_alt_links)} ({[p.get('reason') for p in pruned_alt_links]}).\\n- Relations validées : 0 | Projections ARS/ARD : 0.\\n- Conclusion : impossible de confirmer la fiabilité du souvenir sans preuve recevable.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7645,
+      "statement": "answer = \"Aucun tour précédent n'est encore enregistré dans cette session de dialogue.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 7651,
+      "statement": "answer = f'{math_prefix}' + '\\n'.join(history_lines)"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8676,
+      "statement": "answer = f\"Contradiction relationnelle détectée et préservée par EvidenceReasoner / P88 ({graph_contra_res.get('conflicts_count')} conflit(s), aucune source choisie arbitrairement, KX108_ONLY) :\\n- Propositions et provenances conservées : {graph_contra_res.get('conflicts')}\\n- Liens sans preuve élagués : {graph_contra_res.get('pruned_links_count', 0)}.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8683,
+      "statement": "answer = 'Contradiction détectée dans les prémisses : mise en réserve conservatoire (fail-closed, aucune hallucination).'"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 8813,
+      "statement": "answer = qwen_result.get('consultative_answer', '')"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 9075,
+      "statement": "answer = '\\n'.join([header_line, *sources_lines, *epistemic_lines]).strip()"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5554,
+      "statement": "_f10_joint_morphology = {'status': 'HOLD', 'reason': type(_f10_joint_morphology_error).__name__, 'detail': str(_f10_joint_morphology_error)[:1024], 'decision_authority': 'KX108_ONLY', 'execution_authorized': False, 'verified_fact': False, 'memory_write': False, 'method_promotion': False}"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5596,
+      "statement": "_f10_complex_clause_context = {'status': 'HOLD', 'reason': type(_f10_complex_error).__name__, 'detail': str(_f10_complex_error)[:1024], 'decision_authority': 'KX108_ONLY', 'execution_authorized': False, 'verified_fact': False, 'memory_write': False, 'method_promotion': False}"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 5633,
+      "statement": "_f10_response_selection = {'status': 'HOLD', 'reason': type(_f10_selection_error).__name__, 'detail': str(_f10_selection_error)[:1024], 'decision_authority': 'KX108_ONLY', 'execution_authorized': False, 'verified_fact': False, 'memory_write': False, 'method_promotion': False}"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6215,
+      "statement": "answer = \"Bonjour ! Je suis Brody, l'organe cognitif et conversationnel natif du projet Obsidia, opérant sous gouvernance KX108.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6217,
+      "statement": "answer = \"Je suis Brody, l'organe cognitif et conversationnel natif du projet Obsidia, opérant sous gouvernance KX108.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6219,
+      "statement": "answer = \"Le cadre du projet Obsidia et l'architecture souveraine Brody sont définis par son concepteur sous autorité KX108.\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 6221,
+      "statement": "answer = f'État du dialogue : {len(active_session.turns)} tours enregistrés dans le registre de travail B6. Invariants actifs.'"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 9090,
+      "statement": "answer = f'{math_prefix}{grounded}'"
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 9097,
+      "statement": "answer = f\"{math_prefix}{qwen_result.get('consultative_answer', '')}\""
+    },
+    {
+      "function": "_process_turn_branches",
+      "line": 9125,
+      "statement": "answer = f\"{math_prefix}Preuves insuffisantes pour conclure sur '{raw_query}' (fail-closed KX108_ONLY) :\\nAucun document du corpus ne couvre directement les concepts demandés sans extrapolation.\\nInconnus exposés sans hallucination.\""
+    }
+  ],
+  "semantic_activation_contracts": [
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_complex_clause_realization.py",
+      "name": "build_native_clause_response_plan",
+      "signature": "response_context, semantic_plan, composition",
+      "definition": "def build_native_clause_response_plan(\n    response_context,\n    semantic_plan,\n    composition,\n):\n\n    try:\n\n        prepared = prepare_native_realization_inputs(\n\n            response_context,\n\n            semantic_plan,\n        )\n\n        if prepared.get(\"status\") != (\n            \"NATIVE_REALIZATION_INPUTS_AVAILABLE\"\n        ):\n            return prepared\n\n        body = prepared[\"body\"]\n\n        if _digest(body) != prepared[\"inputs_sha256\"]:\n            return _hold(\"NATIVE_INPUT_HASH_INVALID\")\n\n        inputs = body[\"realization_inputs\"]\n\n        by_id = {}\n\n        for item in inputs:\n\n            identifier = item[\"proposition_id\"]\n\n            if identifier in by_id:\n                return _hold(\"DUPLICATE_PROPOSITION_ID\")\n\n            by_id[identifier] = item\n\n        used = []\n        relation_bindings = []\n\n        def visit(node, path=(), depth=1):\n\n            if depth > MAX_DEPTH:\n                raise ValueError(\"COMPOSITION_DEPTH_EXCEEDED\")\n\n            if not isinstance(node, dict):\n                raise ValueError(\"COMPOSITION_NODE_INVALID\")\n\n            if set(node) == {\"proposition_id\"}:\n\n                identifier = node[\"proposition_id\"]\n\n                if identifier not in by_id:\n                    raise ValueError(\"UNKNOWN_PROPOSITION\")\n\n                if identifier in used:\n                    raise ValueError(\"REPEATED_PROPOSITION\")\n\n                item = by_id[identifier]\n\n                arguments = deepcopy(item[\"arguments\"])\n\n                arguments.pop(\"lang\", None)\n\n                # The historical base tree cannot represent\n                # arbitrary mood or reflexive constructions.\n\n                if arguments.pop(\"mood\") != \"indicative\":\n\n                    raise ValueError(\n                        \"NON_INDICATIVE_CLAUSE_UNSUPPORTED\"\n                    )\n\n                if arguments.pop(\"is_pronominal\") is not False:\n\n                    raise ValueError(\n                        \"PRONOMINAL_CLAUSE_UNSUPPORTED\"\n                    )\n\n                gender = arguments.pop(\"gender\")\n\n                if gender != \"masc\":\n\n                    raise ValueError(\n                        \"BASE_CLAUSE_GENDER_NOT_PRESERVED\"\n                    )\n\n                used.append(identifier)\n\n                relation_bindings.append({\n\n                    \"path\":\n                        list(path),\n\n                    \"proposition_id\":\n                        identifier,\n\n                    \"relation_sha256\":\n                        _digest(arguments),\n\n                    \"epistemic_mode\":\n                        item[\"epistemic_mode\"],\n\n                    \"epistemic_qualification_required\":\n                        True,\n\n                    \"evidence_refs\":\n                        item[\"evidence_refs\"],\n                })\n\n                return arguments\n\n            if set(node) != {\n                \"connector\", \"left\", \"right\"\n            }:\n\n                raise ValueError(\"COMPOSITION_SCHEMA_INVALID\")\n\n            if node[\"connector\"] not in {\n                \"and\", \"but\", \"because\", \"when\"\n            }:\n\n                raise ValueError(\n                    \"COMPOSITION_CONNECTOR_UNSUPPORTED\"\n                )\n\n            return {\n\n                \"connector\":\n                    node[\"connector\"],\n\n                \"left\":\n                    visit(\n                        node[\"left\"],\n                        path + (\"left\",),\n                        depth + 1,\n                    ),\n\n                \"right\":\n                    visit(\n                        node[\"right\"],\n                        path + (\"right\",),\n                        depth + 1,\n                    ),\n            }\n\n        tree = visit(composition)\n\n        if set(used) != set(by_id):\n\n            return _hold(\n\n                \"CLAUSE_COMPOSITION_INCOMPLETE\",\n\n                missing_proposition_ids=sorted(\n                    set(by_id) - set(used)\n                ),\n            )\n\n        # Preserve the planner's dependency ordering.\n        # Do not silently reorder propositions in the tree.\n\n        expected_order = [\n\n            item[\"proposition_id\"]\n\n            for item in inputs\n        ]\n\n        if used != expected_order:\n\n            return _hold(\n                \"CLAUSE_DEPENDENCY_ORDER_DIVERGENCE\"\n            )\n\n        language = semantic_plan[\"plan\"][\"language\"]\n\n        validation = validate_x72_clause_tree(\n\n            tree,\n\n            language,\n\n            extended=False,\n        )\n\n        if validation.get(\"status\") != (\n            \"X72_CLAUSE_TREE_STRUCTURE_AVAILABLE\"\n        ):\n            return validation\n\n        plan = {\n\n            \"schema\":\n                \"F10_NATIVE_CLAUSE_RESPONSE_PLAN_V1\",\n\n            \"response_context_sha256\":\n                response_context[\"context_sha256\"],\n\n            \"semantic_plan_sha256\":\n                semantic_plan[\"plan_sha256\"],\n\n            \"language\":\n                language,\n\n            \"tree\":\n                tree,\n\n            \"tree_sha256\":\n                _digest(tree),\n\n            \"composition\":\n                deepcopy(composition),\n\n            \"relation_bindings\":\n                relation_bindings,\n\n            \"proposition_order\":\n                used,\n\n            \"composition_origin\":\n                \"EXPLICIT_TYPED_COMPOSITION\",\n\n            \"connectors_semantically_certified\":\n                False,\n\n            \"all_propositions_preserved\":\n                True,\n\n            \"epistemic_qualification_required\":\n                True,\n\n            **_boundary(),\n        }\n\n        return {\n\n            \"status\":\n                \"NATIVE_CLAUSE_RESPONSE_PLAN_AVAILABLE\",\n\n            \"plan\":\n                plan,\n\n            \"plan_sha256\":\n                _digest(plan),\n\n            \"native_realizer_invoked\":\n                False,\n\n            **_boundary(),\n        }\n\n    except Exception as exc:\n\n        return _hold(\n            type(exc).__name__,\n            detail=str(exc)[:2048],\n        )"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_complex_clause_realization.py",
+      "name": "prepare_complex_native_frame_context",
+      "signature": "frame_context, joint_morphology=None",
+      "definition": "def prepare_complex_native_frame_context(\n    frame_context,\n    joint_morphology=None,\n):\n\n    try:\n\n        if frame_context.get(\"status\") != (\n            \"NATIVE_FRAME_RESPONSE_CONTEXT_AVAILABLE\"\n        ):\n            return _hold(\"NATIVE_FRAME_CONTEXT_REQUIRED\")\n\n        body = frame_context[\"body\"]\n\n        if _digest(body) != frame_context[\n            \"context_sha256\"\n        ]:\n            return _hold(\"FRAME_CONTEXT_HASH_INVALID\")\n\n        record = body[\"native_frame\"]\n\n        frame = record[\"frame\"]\n\n        if _digest(frame) != record[\"frame_sha256\"]:\n            return _hold(\"NATIVE_FRAME_HASH_INVALID\")\n\n        joint_ref = None\n\n        if joint_morphology is not None:\n\n            joint_body = joint_morphology.get(\"body\")\n\n            if isinstance(joint_body, dict):\n\n                if _digest(joint_body) != joint_morphology.get(\n                    \"context_sha256\"\n                ):\n\n                    return _hold(\"JOINT_MORPHOLOGY_HASH_INVALID\")\n\n                if joint_body.get(\"frame_context_sha256\") != (\n                    frame_context[\"context_sha256\"]\n                ):\n\n                    return _hold(\n                        \"JOINT_MORPHOLOGY_FRAME_DIVERGENCE\"\n                    )\n\n                joint_ref = joint_morphology[\"context_sha256\"]\n\n        preserved = {\n\n            key: deepcopy(frame.get(key))\n\n            for key in (\n\n                \"predicate_units\",\n\n                \"relations\",\n\n                \"coordinations\",\n\n                \"operator_scopes\",\n\n                \"participant_configurations\",\n\n                \"oblique_arguments\",\n\n                \"manner_modifiers\",\n\n                \"constraints\",\n\n                \"contradictions\",\n\n                \"unresolved_references\",\n\n                \"native_semantic_closure\",\n            )\n        }\n\n        complex_structure = any(\n\n            preserved.get(key)\n\n            for key in (\n\n                \"relations\",\n\n                \"coordinations\",\n\n                \"operator_scopes\",\n\n                \"oblique_arguments\",\n\n                \"manner_modifiers\",\n            )\n        )\n\n        result = {\n\n            \"frame_context_sha256\":\n                frame_context[\"context_sha256\"],\n\n            \"native_frame_sha256\":\n                record[\"frame_sha256\"],\n\n            \"joint_morphology_sha256\":\n                joint_ref,\n\n            \"preserved_native_structure\":\n                preserved,\n\n            \"complex_structure_observed\":\n                bool(complex_structure),\n\n            \"automatic_clause_tree\":\n                None,\n\n            \"missing_inputs\": [\n\n                \"NATIVE_RELATION_TO_CONNECTOR_ALIGNMENT\",\n\n                \"UNAMBIGUOUS_GRAMMATICAL_FEATURES\",\n\n                \"SOURCE_BOUND_CLAUSE_SCOPE\",\n\n                \"RESPONSE_INTENT_ALIGNMENT\",\n            ],\n\n            \"automatic_flattening_performed\":\n                False,\n\n            \"native_realizer_invoked\":\n                False,\n        }\n\n        return {\n\n            \"status\": (\n\n                \"COMPLEX_NATIVE_FRAME_CONTEXT_AVAILABLE\"\n\n                if complex_structure\n\n                else \"NO_COMPLEX_CLAUSE_STRUCTURE_OBSERVED\"\n            ),\n\n            \"body\":\n                result,\n\n            \"context_sha256\":\n                _digest(result),\n\n            \"final_answer_available\":\n                False,\n\n            **_boundary(),\n        }\n\n    except Exception as exc:\n\n        return _hold(\n            type(exc).__name__,\n            detail=str(exc)[:2048],\n        )"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_complex_clause_realization.py",
+      "name": "realize_native_clause_response_plan",
+      "signature": "response_context, semantic_plan, clause_plan",
+      "definition": "def realize_native_clause_response_plan(\n    response_context,\n    semantic_plan,\n    clause_plan,\n):\n\n    try:\n\n        if clause_plan.get(\"status\") != (\n            \"NATIVE_CLAUSE_RESPONSE_PLAN_AVAILABLE\"\n        ):\n\n            return _hold(\n                \"NATIVE_CLAUSE_RESPONSE_PLAN_REQUIRED\"\n            )\n\n        plan = clause_plan[\"plan\"]\n\n        if _digest(plan) != clause_plan[\"plan_sha256\"]:\n\n            return _hold(\"CLAUSE_PLAN_HASH_INVALID\")\n\n        rebuilt = build_native_clause_response_plan(\n\n            response_context,\n\n            semantic_plan,\n\n            plan[\"composition\"],\n        )\n\n        if rebuilt.get(\"status\") != (\n            \"NATIVE_CLAUSE_RESPONSE_PLAN_AVAILABLE\"\n        ):\n            return rebuilt\n\n        if rebuilt[\"plan_sha256\"] != (\n            clause_plan[\"plan_sha256\"]\n        ):\n\n            return _hold(\"CLAUSE_PLAN_REBUILD_DIVERGENCE\")\n\n        realized = realize_native_clause_tree(\n\n            plan[\"tree\"],\n\n            plan[\"language\"],\n\n            extended=False,\n        )\n\n        return {\n\n            \"status\": (\n\n                \"NATIVE_COMPLEX_RESPONSE_CANDIDATE_AVAILABLE\"\n\n                if realized.get(\"status\") == (\n                    \"X72_NATIVE_CLAUSE_REALIZATION_AVAILABLE\"\n                )\n\n                else \"HOLD\"\n            ),\n\n            \"clause_plan\":\n                clause_plan,\n\n            \"native_realization\":\n                realized,\n\n            \"relation_bindings\":\n                plan[\"relation_bindings\"],\n\n            \"native_connectors_preserved\":\n                True,\n\n            \"connective_entailment_proven\":\n                False,\n\n            \"epistemic_qualification_required\":\n                True,\n\n            \"final_answer_available\":\n                False,\n\n            **_boundary(),\n        }\n\n    except Exception as exc:\n\n        return _hold(\n            type(exc).__name__,\n            detail=str(exc)[:2048],\n        )"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_frame_response_planning.py",
+      "name": "build_frame_reformulation_plan",
+      "signature": "frame_context, grammatical_features",
+      "definition": "def build_frame_reformulation_plan(\n    frame_context,\n    grammatical_features,\n):\n\n    try:\n\n        if frame_context.get(\"status\") != (\n            \"NATIVE_FRAME_RESPONSE_CONTEXT_AVAILABLE\"\n        ):\n\n            return _hold(\"FRAME_RESPONSE_CONTEXT_REQUIRED\")\n\n        body = frame_context[\"body\"]\n\n        if _digest(body) != frame_context[\n            \"context_sha256\"\n        ]:\n\n            return _hold(\"FRAME_RESPONSE_CONTEXT_HASH_INVALID\")\n\n        frame = body[\"native_frame\"][\"frame\"]\n\n        projected = body[\"native_relations\"]\n\n        if projected.get(\"status\") != (\n            \"NATIVE_FRAME_RELATIONS_AVAILABLE\"\n        ):\n\n            return projected\n\n        # Complex discourse is retained, not flattened\n        # into unrelated independent assertions.\n\n        if (\n            frame[\"relations\"]\n            or frame[\"coordinations\"]\n            or frame[\"operator_scopes\"]\n            or frame[\"oblique_arguments\"]\n            or frame[\"manner_modifiers\"]\n            or frame[\"participant_configurations\"]\n            or frame[\"constraints\"]\n            or frame[\"contradictions\"]\n            or frame[\"unresolved_references\"]\n        ):\n\n            return _hold(\n                \"COMPLEX_DISCOURSE_REQUIRES_CLAUSE_PLAN\"\n            )\n\n        if frame[\"native_semantic_closure\"].get(\n            \"closed\"\n        ) is not True:\n\n            return _hold(\"NATIVE_SEMANTIC_CLOSURE_OPEN\")\n\n        if projected[\"unresolved_units\"]:\n\n            return _hold(\"UNRESOLVED_NATIVE_RELATIONS\")\n\n        rows = projected[\"relation_candidates\"]\n\n        if len(rows) != 1:\n\n            return _hold(\n                \"MULTIPLE_PREDICATES_REQUIRE_CLAUSE_PLAN\"\n            )\n\n        if not isinstance(grammatical_features, dict):\n\n            return _hold(\n                \"GRAMMATICAL_FEATURE_MAPPING_REQUIRED\"\n            )\n\n        expected_ids = {\n            row[\"unit_id\"] for row in rows\n        }\n\n        if set(grammatical_features) != expected_ids:\n\n            return _hold(\n                \"GRAMMATICAL_FEATURE_COVERAGE_INVALID\"\n            )\n\n        # The features remain explicit caller inputs.\n        # This stage does not claim morphological inference.\n\n        required_features = {\n\n            \"mood\",\n\n            \"tense\",\n\n            \"aspect\",\n\n            \"person\",\n\n            \"number\",\n\n            \"gender\",\n\n            \"is_pronominal\",\n        }\n\n        evidence_payload = deepcopy(projected)\n\n        context = build_native_response_context(\n\n            frame[\"source_text\"],\n\n            frame[\"language\"],\n\n            semantic_context=evidence_payload,\n        )\n\n        if context.get(\"status\") != (\n            \"NATIVE_RESPONSE_EVIDENCE_CONTEXT_AVAILABLE\"\n        ):\n\n            return context\n\n        digest = _digest(evidence_payload)\n\n        propositions = []\n\n        for index, row in enumerate(rows):\n\n            features = grammatical_features[\n                row[\"unit_id\"]\n            ]\n\n            if (\n                not isinstance(features, dict)\n                or set(features) != required_features\n            ):\n\n                return _hold(\n                    \"GRAMMATICAL_FEATURE_CONTRACT_INVALID\"\n                )\n\n            relation = {\n\n                \"subject\":\n                    row[\"subject\"],\n\n                \"verb_lemma\":\n                    row[\"verb_lemma\"],\n\n                \"obj\":\n                    row[\"obj\"],\n\n                \"polarity\": (\n\n                    \"affirmative\"\n\n                    if row[\"native_polarity\"] == \"positive\"\n\n                    else \"negative\"\n                ),\n\n                **deepcopy(features),\n            }\n\n            references = [\n\n                {\n\n                    \"source_result_sha256\":\n                        digest,\n\n                    \"source_path\": [\n\n                        \"relation_candidates\",\n\n                        index,\n\n                        key,\n                    ],\n\n                    \"relation_field\":\n                        key,\n                }\n\n                for key in (\n                    \"subject\",\n                    \"verb_lemma\",\n                    \"obj\",\n                )\n            ]\n\n            propositions.append({\n\n                \"proposition_id\":\n                    row[\"unit_id\"],\n\n                \"relation\":\n                    relation,\n\n                \"epistemic_mode\":\n                    \"USER_ATTRIBUTED\",\n\n                \"evidence_refs\":\n                    references,\n\n                \"depends_on\":\n                    [],\n\n                \"response_role\":\n                    \"BODY\",\n            })\n\n        plan = build_native_semantic_response_plan(\n\n            context,\n\n            \"REFORMULATION\",\n\n            propositions,\n        )\n\n        prepared = prepare_native_realization_inputs(\n\n            context,\n\n            plan,\n        )\n\n        return {\n\n            \"status\": (\n\n                \"NATIVE_FRAME_REFORMULATION_PLAN_AVAILABLE\"\n\n                if prepared.get(\"status\") == (\n                    \"NATIVE_REALIZATION_INPUTS_AVAILABLE\"\n                )\n\n                else \"HOLD\"\n            ),\n\n            \"response_context\":\n                context,\n\n            \"semantic_plan\":\n                plan,\n\n            \"realization_inputs\":\n                prepared,\n\n            \"grammatical_feature_origin\":\n                \"EXPLICIT_CALLER_INPUT\",\n\n            \"grammatical_features_verified\":\n                False,\n\n            \"user_attribution_required\":\n                True,\n\n            \"native_response_generated\":\n                False,\n\n            **_boundary(),\n        }\n\n    except Exception as exc:\n\n        return _hold(\n            type(exc).__name__,\n            detail=str(exc)[:2048],\n        )"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_frame_response_planning.py",
+      "name": "project_native_frame_relations",
+      "signature": "native_frame",
+      "definition": "def project_native_frame_relations(native_frame):\n\n    try:\n\n        if native_frame.get(\"status\") != (\n            \"NATIVE_RESPONSE_FRAME_AVAILABLE\"\n        ):\n\n            return _hold(\"NATIVE_RESPONSE_FRAME_REQUIRED\")\n\n        frame = native_frame[\"frame\"]\n\n        if _digest(frame) != native_frame[\n            \"frame_sha256\"\n        ]:\n\n            return _hold(\"NATIVE_FRAME_HASH_DIVERGENCE\")\n\n        text = frame[\"source_text\"]\n\n        language = frame[\"language\"]\n\n        if _sha(text.encode(\"utf-8\")) != (\n            frame[\"source_sha256\"]\n        ):\n\n            return _hold(\"FRAME_TEXT_HASH_DIVERGENCE\")\n\n        candidates = []\n        unresolved = []\n\n        for unit in frame[\"predicate_units\"]:\n\n            reasons = []\n\n            subject = unit.get(\"subject\")\n\n            lemma = unit.get(\"lemma\")\n\n            if not isinstance(subject, str) or not subject:\n\n                reasons.append(\"SUBJECT_UNRESOLVED\")\n\n            if not isinstance(lemma, str) or not lemma:\n\n                reasons.append(\"LEXICAL_LEMMA_UNRESOLVED\")\n\n            objects = unit.get(\"objects\", [])\n\n            if len(objects) > 1:\n\n                reasons.append(\n                    \"MULTIPLE_ARGUMENTS_REQUIRE_CLAUSE_PLAN\"\n                )\n\n            obj = \"\"\n\n            if len(objects) == 1:\n\n                argument = objects[0]\n\n                if argument.get(\"reference\") != \"LITERAL\":\n\n                    reasons.append(\n                        \"NON_LITERAL_ARGUMENT_REQUIRES_RESOLUTION\"\n                    )\n\n                obj = argument.get(\"text\")\n\n                if not isinstance(obj, str) or not obj:\n\n                    reasons.append(\"OBJECT_SURFACE_UNRESOLVED\")\n\n            if unit.get(\"subject_ref\") is not None:\n\n                reasons.append(\n                    \"RELATIVE_SUBJECT_REQUIRES_CLAUSE_PLAN\"\n                )\n\n            if unit.get(\"embedded_under\") is not None:\n\n                reasons.append(\n                    \"EMBEDDED_PREDICATE_REQUIRES_CLAUSE_PLAN\"\n                )\n\n            if unit.get(\"modality\") is not None:\n\n                reasons.append(\n                    \"MODALITY_REQUIRES_EXPLICIT_REALIZATION\"\n                )\n\n            if unit.get(\"restriction\") is not None:\n\n                reasons.append(\n                    \"RESTRICTION_REQUIRES_EXPLICIT_REALIZATION\"\n                )\n\n            if unit.get(\"verb_form\") != \"FINITE\":\n\n                reasons.append(\n                    \"NONFINITE_OR_DIRECTIVE_PREDICATE\"\n                )\n\n            polarity = unit.get(\"polarity\")\n\n            if polarity not in {\n                \"positive\", \"negative\",\n            }:\n\n                reasons.append(\"POLARITY_UNALIGNED\")\n\n            if polarity == \"negative\":\n\n                if unit.get(\n                    \"negation_confirmed\"\n                ) is not True:\n\n                    reasons.append(\n                        \"NEGATION_NOT_FULLY_CONFIRMED\"\n                    )\n\n            if reasons:\n\n                unresolved.append({\n\n                    \"unit_id\": unit[\"id\"],\n\n                    \"reasons\": reasons,\n\n                    \"native_unit_preserved\":\n                        deepcopy(unit),\n                })\n\n                continue\n\n            # Do not infer tense, person, number or\n            # gender merely from the presence of a lemma.\n\n            candidate = {\n\n                \"unit_id\":\n                    unit[\"id\"],\n\n                \"subject\":\n                    _normalized(subject),\n\n                \"verb_lemma\":\n                    _normalized(lemma),\n\n                \"obj\":\n                    _normalized(obj),\n\n                \"native_polarity\":\n                    polarity,\n\n                \"native_tense_aspect\":\n                    unit[\"tense_aspect\"],\n\n                \"native_epistemic\":\n                    unit[\"epistemic\"],\n\n                \"native_pragmatic\":\n                    unit[\"pragmatic\"],\n\n                \"native_role\":\n                    unit[\"role\"],\n\n                \"native_verb_form\":\n                    unit[\"verb_form\"],\n\n                \"source_unit_sha256\":\n                    _digest(unit),\n\n                \"source_unit_id\":\n                    unit[\"id\"],\n\n                \"source_frame_sha256\":\n                    native_frame[\"frame_sha256\"],\n\n                \"relation_source\":\n                    \"SINGLE_NATIVE_PREDICATE_UNIT\",\n\n                \"cross_unit_recombination\":\n                    False,\n\n                \"agreement_resolution_required\":\n                    True,\n\n                \"semantic_truth_certified\":\n                    False,\n            }\n\n            candidates.append(candidate)\n\n        return {\n\n            \"status\": (\n\n                \"NATIVE_FRAME_RELATIONS_AVAILABLE\"\n\n                if candidates\n\n                else \"HOLD\"\n            ),\n\n            \"language\":\n                language,\n\n            \"source_sha256\":\n                frame[\"source_sha256\"],\n\n            \"frame_sha256\":\n                native_frame[\"frame_sha256\"],\n\n            \"relation_candidates\":\n                candidates,\n\n            \"unresolved_units\":\n                unresolved,\n\n            \"relation_candidate_count\":\n                len(candidates),\n\n            \"unresolved_unit_count\":\n                len(unresolved),\n\n            \"native_relations\":\n                deepcopy(frame[\"relations\"]),\n\n            \"native_coordinations\":\n                deepcopy(frame[\"coordinations\"]),\n\n            \"native_operator_scopes\":\n                deepcopy(frame[\"operator_scopes\"]),\n\n            \"native_semantic_closure\":\n                deepcopy(frame[\"native_semantic_closure\"]),\n\n            \"fact_admission\":\n                False,\n\n            **_boundary(),\n        }\n\n    except Exception as exc:\n\n        return _hold(\n            type(exc).__name__,\n            detail=str(exc)[:2048],\n        )"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_frame_response_planning.py",
+      "name": "project_native_response_intent",
+      "signature": "native_frame",
+      "definition": "def project_native_response_intent(native_frame):\n\n    try:\n\n        frame = native_frame[\"frame\"]\n\n        if _digest(frame) != native_frame[\n            \"frame_sha256\"\n        ]:\n\n            return _hold(\"FRAME_HASH_INVALID\")\n\n        return {\n\n            \"status\":\n                \"NATIVE_INTENT_OBSERVATION_AVAILABLE\",\n\n            \"surface_act\":\n                frame[\"surface_act\"],\n\n            \"native_predicates\": [\n\n                row[\"predicate\"]\n\n                for row in frame[\"predicate_units\"]\n            ],\n\n            \"native_roles\": [\n\n                row[\"role\"]\n\n                for row in frame[\"predicate_units\"]\n            ],\n\n            \"native_pragmatics\": [\n\n                row[\"pragmatic\"]\n\n                for row in frame[\"predicate_units\"]\n            ],\n\n            \"native_epistemic_modes\": [\n\n                row[\"epistemic\"]\n\n                for row in frame[\"predicate_units\"]\n            ],\n\n            \"response_intent\":\n                None,\n\n            \"automatic_response_intent_certified\":\n                False,\n\n            \"world_action_authorized\":\n                False,\n\n            **_boundary(),\n        }\n\n    except Exception as exc:\n\n        return _hold(\n            type(exc).__name__,\n            detail=str(exc)[:2048],\n        )"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_semantic_response_planning.py",
+      "name": "bind_relation_evidence",
+      "signature": "relation, references, evidence_index",
+      "definition": "def bind_relation_evidence(\n    relation,\n    references,\n    evidence_index,\n):\n\n    if not isinstance(references, list):\n        raise ValueError(\"RELATION_EVIDENCE_LIST_REQUIRED\")\n\n    if not 1 <= len(references) <= MAX_DEPENDENCIES:\n        raise ValueError(\"RELATION_EVIDENCE_BUDGET\")\n\n    bound = []\n\n    for reference in references:\n\n        required = {\n            \"source_result_sha256\",\n            \"source_path\",\n            \"relation_field\",\n        }\n\n        if (\n            not isinstance(reference, dict)\n            or set(reference) != required\n        ):\n            raise ValueError(\"RELATION_REFERENCE_SCHEMA_INVALID\")\n\n        digest = reference[\"source_result_sha256\"]\n\n        sources = evidence_index.get(digest, [])\n\n        if not sources:\n            raise ValueError(\"RELATION_EVIDENCE_UNKNOWN\")\n\n        field = reference[\"relation_field\"]\n\n        if field not in relation:\n            raise ValueError(\"RELATION_FIELD_REFERENCE_UNKNOWN\")\n\n        observed = _resolve_path(\n\n            sources[0][\"payload\"],\n\n            reference[\"source_path\"],\n        )\n\n        expected = relation[field]\n\n        if type(observed) is not type(expected):\n            raise ValueError(\"RELATION_EVIDENCE_TYPE_DIVERGENCE\")\n\n        if isinstance(observed, str):\n\n            observed = unicodedata.normalize(\n                \"NFC\",\n                observed,\n            )\n\n        if observed != expected:\n            raise ValueError(\"RELATION_EVIDENCE_VALUE_DIVERGENCE\")\n\n        bound.append({\n\n            **deepcopy(reference),\n\n            \"producer_organs\": sorted({\n\n                source[\"organ\"]\n\n                for source in sources\n            }),\n\n            \"exact_source_value_match\": True,\n\n            \"source_observation_available\": any(\n\n                source[\"availability\"] ==\n                \"OBSERVATION_AVAILABLE\"\n\n                for source in sources\n            ),\n\n            \"semantic_truth_established\": False,\n        })\n\n    return bound"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_semantic_response_planning.py",
+      "name": "build_native_semantic_response_plan",
+      "signature": "response_context, intent, propositions",
+      "definition": "def build_native_semantic_response_plan(\n    response_context,\n    intent,\n    propositions,\n):\n\n    try:\n\n        contract = load_semantic_plan_contract()\n\n        if intent not in contract[\"response_intents\"]:\n            return _hold(\"RESPONSE_INTENT_UNSUPPORTED\")\n\n        if not isinstance(propositions, list):\n            return _hold(\"PROPOSITION_LIST_REQUIRED\")\n\n        if not 1 <= len(propositions) <= MAX_RELATIONS:\n            return _hold(\"PROPOSITION_BUDGET_INVALID\")\n\n        evidence_index = build_response_evidence_index(\n            response_context\n        )\n\n        normalized = [\n\n            build_response_proposition(\n\n                item,\n\n                evidence_index,\n            )\n\n            for item in propositions\n        ]\n\n        ordered = order_response_propositions(\n            normalized\n        )\n\n        body = response_context[\"context\"]\n\n        available = [\n\n            item[\"proposition_id\"]\n\n            for item in ordered\n\n            if item[\"realization_candidate\"]\n        ]\n\n        unresolved = [\n\n            item[\"proposition_id\"]\n\n            for item in ordered\n\n            if not item[\"realization_candidate\"]\n        ]\n\n        plan = {\n\n            \"schema\":\n                \"F10_NATIVE_SEMANTIC_RESPONSE_PLAN_V1\",\n\n            \"response_context_sha256\":\n                response_context[\"context_sha256\"],\n\n            \"user_text_sha256\":\n                body[\"user_text_sha256\"],\n\n            \"language\":\n                body[\"language\"],\n\n            \"intent\":\n                intent,\n\n            \"ordered_propositions\":\n                ordered,\n\n            \"realization_candidate_ids\":\n                available,\n\n            \"unresolved_proposition_ids\":\n                unresolved,\n\n            \"intent_origin\":\n                \"EXPLICIT_TYPED_REQUEST\",\n\n            \"automatic_intent_inference\":\n                False,\n\n            \"proposition_grounding\":\n                \"EXACT_FIELD_VALUE_REFERENCES\",\n\n            \"relational_entailment_proven\":\n                False,\n\n            \"native_realization_performed\":\n                False,\n\n            \"verified_fact_admission\":\n                False,\n\n            \"external_model_called\":\n                False,\n\n            **_boundary(),\n        }\n\n        encoded = _encode(plan)\n\n        if len(encoded) > MAX_PLAN_BYTES:\n            return _hold(\"SEMANTIC_RESPONSE_PLAN_BUDGET\")\n\n        return {\n\n            \"status\": (\n\n                \"NATIVE_SEMANTIC_RESPONSE_PLAN_AVAILABLE\"\n\n                if available and not unresolved\n\n                else \"HOLD\"\n            ),\n\n            \"plan\":\n                plan,\n\n            \"plan_sha256\":\n                hashlib.sha256(encoded).hexdigest(),\n\n            \"proposition_count\":\n                len(ordered),\n\n            \"realization_candidate_count\":\n                len(available),\n\n            \"unresolved_proposition_count\":\n                len(unresolved),\n\n            \"native_response_generated\":\n                False,\n\n            \"epistemic_qualification_required\":\n                True,\n\n            **_boundary(),\n        }\n\n    except Exception as exc:\n\n        return _hold(\n            type(exc).__name__,\n            detail=str(exc)[:2048],\n        )"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_semantic_response_planning.py",
+      "name": "build_response_proposition",
+      "signature": "proposition, evidence_index",
+      "definition": "def build_response_proposition(\n    proposition,\n    evidence_index,\n):\n\n    contract = load_semantic_plan_contract()\n\n    required = {\n        \"proposition_id\",\n        \"relation\",\n        \"epistemic_mode\",\n        \"evidence_refs\",\n    }\n\n    allowed = required | {\n        \"depends_on\",\n        \"response_role\",\n    }\n\n    if not isinstance(proposition, dict):\n        raise ValueError(\"PROPOSITION_MAPPING_REQUIRED\")\n\n    if not required <= set(proposition):\n        raise ValueError(\"PROPOSITION_FIELDS_MISSING\")\n\n    if set(proposition) - allowed:\n        raise ValueError(\"PROPOSITION_FIELDS_UNKNOWN\")\n\n    identifier = proposition[\"proposition_id\"]\n\n    if (\n        not isinstance(identifier, str)\n        or not identifier\n        or len(identifier) > 128\n    ):\n        raise ValueError(\"PROPOSITION_IDENTIFIER_INVALID\")\n\n    mode = proposition[\"epistemic_mode\"]\n\n    if mode not in contract[\"epistemic_modes\"]:\n        raise ValueError(\"PROPOSITION_EPISTEMIC_MODE_INVALID\")\n\n    relation = normalize_native_relation(\n        proposition[\"relation\"]\n    )\n\n    references = bind_relation_evidence(\n\n        relation,\n\n        proposition[\"evidence_refs\"],\n\n        evidence_index,\n    )\n\n    grounded_fields = {\n\n        item[\"relation_field\"]\n\n        for item in references\n\n        if item[\"source_observation_available\"]\n    }\n\n    # The subject, predicate and nonempty object must\n    # all be attached to actual source values.\n\n    necessary = {\n        \"subject\",\n        \"verb_lemma\",\n    }\n\n    if relation[\"obj\"]:\n        necessary.add(\"obj\")\n\n    lexical_grounding_complete = (\n        necessary <= grounded_fields\n    )\n\n    dependencies = proposition.get(\n        \"depends_on\",\n        [],\n    )\n\n    if (\n        not isinstance(dependencies, list)\n        or len(dependencies) > MAX_DEPENDENCIES\n        or any(\n            not isinstance(item, str) or not item\n            for item in dependencies\n        )\n        or len(dependencies) != len(set(dependencies))\n    ):\n        raise ValueError(\"PROPOSITION_DEPENDENCY_INVALID\")\n\n    role = proposition.get(\n        \"response_role\",\n        \"BODY\",\n    )\n\n    if role not in {\n        \"INTRODUCTION\",\n        \"BODY\",\n        \"QUALIFICATION\",\n        \"CONCLUSION\",\n    }:\n        raise ValueError(\"PROPOSITION_ROLE_INVALID\")\n\n    return {\n\n        \"proposition_id\": identifier,\n\n        \"relation\": relation,\n\n        \"explicit_relation_fields\":\n            sorted(proposition[\"relation\"]),\n\n        \"defaulted_relation_fields\":\n            sorted(\n                set(relation)\n                - set(proposition[\"relation\"])\n            ),\n\n        \"epistemic_mode\": mode,\n\n        \"evidence_refs\": references,\n\n        \"grounded_relation_fields\":\n            sorted(grounded_fields),\n\n        \"lexical_grounding_complete\":\n            lexical_grounding_complete,\n\n        \"depends_on\": dependencies,\n\n        \"response_role\": role,\n\n        \"realization_candidate\":\n            lexical_grounding_complete\n            and mode != \"UNRESOLVED\",\n\n        \"unqualified_assertion_allowed\":\n            False,\n\n        \"epistemic_qualification_required\":\n            True,\n\n        \"verified_fact\":\n            False,\n\n        \"logical_entailment_proven\":\n            False,\n    }"
+    }
+  ],
+  "local_global_context_binding": "IMPLEMENTED",
+  "local_context_hash_rewritten": false,
+  "simple_realization_requalification": "DUPLICATION_REMOVED",
+  "joint_morphological_realization": "CONNECTED_IN_CODE",
+  "complex_realization": "CONNECTED_WITH_TYPED_PLAN",
+  "automatic_complex_plan_construction": "PENDING",
+  "original_native_selector": "REUSED",
+  "canonical_selection_body": "CONNECTED",
+  "divergent_realizer_outputs": "PRESERVED",
+  "automatic_intent_production": "PENDING_T10_8E3",
+  "cognitive_semantic_evidence_consumption": "PENDING_T10_8E3",
+  "final_answer_native_replacement": "PENDING_T10_8E4",
+  "qwen_precedence_policy": "UNCHANGED",
+  "arbitrary_first_candidate_selection": false,
+  "new_application_operations": 0,
+  "total_declared_operations": 307,
+  "functional_execution_verified": false,
+  "external_model_called": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_response_precedence.py": {
+      "before": "c968da2716f0fddd0adcd8e359fbdb67863f99f32771735c2b2f6fc5fb480163",
+      "after": "bd40fad0469195c1dac79d41b551d68e76ac9b2dbdff6343122c473bff72ea0d"
+    },
+    "brody/orchestration/session_orchestrator.py": {
+      "before": "f212593586b0c42e5f76b442d51d8f524962e1c369ea9a08536c0798762ff4d3",
+      "after": "acef57101298dbc787017c720a7c1cd6cc56ec2205a9a17ec3e0503d2d27efd7"
+    }
+  }
+}

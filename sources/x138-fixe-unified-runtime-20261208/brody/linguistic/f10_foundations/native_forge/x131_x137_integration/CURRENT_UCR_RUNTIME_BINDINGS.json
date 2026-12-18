@@ -1,0 +1,122 @@
+{
+  "schema": "F10_CURRENT_UCR_RUNTIME_BINDINGS_V1",
+  "orchestrator_path": "brody\\orchestration\\session_orchestrator.py",
+  "orchestrator_sha256": "3b6bb9cc7f28d4574d13cc0150c1766bbbaaf026cf274f068803fbde67f0cccb",
+  "owner": "BrodyConversationalPipeline",
+  "adapters": {
+    "brody.adapters.x120_procedural_adapter": {
+      "module": "brody.adapters.x120_procedural_adapter",
+      "symbol": "ProceduralMethodAdapter",
+      "path": "brody\\adapters\\x120_procedural_adapter.py",
+      "sha256": "00c034a41c12a5186dbb22128075de9e04161f4f715eafdeff37742a2845085b",
+      "definitions": [
+        {
+          "kind": "ClassDef",
+          "name": "ProceduralMethodAdapter",
+          "line": 318
+        }
+      ]
+    },
+    "brody.adapters.x120_multimodal_context": {
+      "module": "brody.adapters.x120_multimodal_context",
+      "symbol": "MultimodalContextFusion",
+      "path": "brody\\adapters\\x120_multimodal_context.py",
+      "sha256": "2df4a64475d2cc978b6c6d724f461db8a66f7de3445da11c6bc42c7c92dd3282",
+      "definitions": [
+        {
+          "kind": "ClassDef",
+          "name": "MultimodalContextFusion",
+          "line": 78
+        }
+      ]
+    },
+    "brody.adapters.g8_world_image_bridge": {
+      "module": "brody.adapters.g8_world_image_bridge",
+      "symbol": "parse_and_evaluate_spatial_query",
+      "path": "brody\\adapters\\g8_world_image_bridge.py",
+      "sha256": "e8e0848662b678be70694a71b4840e5147f950c8d628875bfc0c9e919f9346db",
+      "definitions": [
+        {
+          "kind": "FunctionDef",
+          "name": "parse_and_evaluate_spatial_query",
+          "line": 198
+        }
+      ]
+    }
+  },
+  "callsites": [
+    {
+      "owner": "BrodyConversationalPipeline",
+      "method": "process_turn",
+      "module": "brody.adapters.x120_multimodal_context",
+      "symbol": "MultimodalContextFusion",
+      "local_alias": "_MCF",
+      "import_line": 2342,
+      "direct_call_lines": [
+        2343
+      ]
+    },
+    {
+      "owner": "BrodyConversationalPipeline",
+      "method": "process_turn",
+      "module": "brody.adapters.x120_procedural_adapter",
+      "symbol": "ProceduralMethodAdapter",
+      "local_alias": "_PMA",
+      "import_line": 3127,
+      "direct_call_lines": []
+    },
+    {
+      "owner": "BrodyConversationalPipeline",
+      "method": "process_turn",
+      "module": "brody.adapters.g8_world_image_bridge",
+      "symbol": "parse_and_evaluate_spatial_query",
+      "local_alias": "_parse_spatial",
+      "import_line": 910,
+      "direct_call_lines": [
+        911
+      ]
+    },
+    {
+      "owner": "BrodyConversationalPipeline",
+      "method": "_process_turn_branches",
+      "module": "brody.adapters.x120_procedural_adapter",
+      "symbol": "ProceduralMethodAdapter",
+      "local_alias": "_NativePMA",
+      "import_line": 4707,
+      "direct_call_lines": [
+        4795
+      ]
+    },
+    {
+      "owner": "BrodyConversationalPipeline",
+      "method": "_process_turn_branches",
+      "module": "brody.adapters.x120_multimodal_context",
+      "symbol": "MultimodalContextFusion",
+      "local_alias": "_UCR06MCF",
+      "import_line": 4989,
+      "direct_call_lines": [
+        4990
+      ]
+    }
+  ],
+  "procedural_registry_path": "brody\\memory\\G18_PROCEDURAL_MEMORY_ADAPTER.jsonl",
+  "procedural_registry_sha256": "cf2dda91eb8fbf108a7bd65890955fddef6fd6404bd9b21a110e6b13084e54d4",
+  "historical_sources": {
+    "UCR18_FINAL_REPORT.md": "1b40d96dfc4a5ef6f9417cffd1a2a761c8e4b324f3b0c0e9bff83a5979b8c0ca",
+    "UCR19_FINAL_REPORT.md": "0d8a61175eaef2593086364bbc6247686bd63255f7160e9cb3c57f5829feef50",
+    "UCR20_FINAL_REPORT.md": "5eeb244f14475ceff481d18bba01a76e526958851fa79e83319496e2aaa3b369",
+    "UCR21_FINAL_REPORT.md": "35ca0df34861d5d3d30637d9091a91ee5760b288935e01fd69f2d3514e8c09a1",
+    "UCR22_FINAL_LEVEL_1_2_3_VERDICT.md": "3b2f17af263625aea66fee9982e64fd5c024af20ba4c8e271f3612b91998795b",
+    "UCR23_ACCEPTANCE_REPORT.md": "50b21c8decefacc73907293f0ecae38d9cfe40b17e93e695c4f2481a652e0905",
+    "UCR24_FINAL_SCOREBOARD.md": "2a2b678f9753a812540a9c2a286d07f8565f5814dea38bb040e7932c149b8a6e",
+    "x137_session_orchestrator.py": "c65b0033e8bf518356e1505292ac9e939c560a9c5bb62f67e92a2d48bb147a64",
+    "x138_session_orchestrator.py": "0a5fc010eb313e36606e09b3be82da3268c65727e73fd35d02c4f897e1bbc01c",
+    "x138_world_image_bridge.py": "003276fb272911b54b24bc3287b35bb610137f4ee46adf92a9e0fa918d0da821",
+    "x138_procedural_adapter.py": "4ae08fc95fbfec735c3fa8c26229de7f59eafc8872f95392bd529fd56efb174d",
+    "x138_multimodal_context.py": "64d22f64c9f40b6b31e96a10ad84da16337297a72ce957a0b5eecc185ce2c1f4",
+    "x137_memory_store.json": "4fd0d2bb3a269760fb84d72ca397e2f13fe387447b2e4e56b921d937f339d686",
+    "x136_memory_store.json": "2808a13c31ca2010486cf5ab439e65ab56fc66235550457e8d61bab89c009932",
+    "x138_adapter_world_image.py": "6bba253d0d4ab495b548514d30555b018a96850f8ad44eade89a621167a87938"
+  },
+  "decision_authority": "KX108_ONLY"
+}

@@ -1,0 +1,47 @@
+{
+  "mission": "P6-I",
+  "branch": "codex/brody-p6-i-lexical-grounding-20261106",
+  "base_head": "52cc519cc99c88cec5bae85508216af48a4f0cf5",
+  "validation": {
+    "focused_p6_i": "14 PASS / 0 FAIL",
+    "targeted_compatibility": "176 PASS / 0 FAIL; overlapping suite",
+    "consolidated": "228 PASS / 0 FAIL",
+    "consolidated_command": "python tools/validate_brody_p6_c_offline.py --p6-i",
+    "consolidated_results_sha256": "ab50264f7da04f775d3ea4a878cbf47f161ebad34f03764125e7f86fe05e22a8",
+    "summary_sha256": "07d856bac2ba5a4893f6ee099dbd04c20a5baa467daa0fc99e354a1553c498cb",
+    "independent_review": "APPROVE"
+  },
+  "p6_i_files": [
+    {"path": "app/semantic/lattice/lexical_grounding.py", "sha256": "5307a4245f58846c1d7ae7f46f1446d8bb0f5b476867b6da5694bb4ab0679274"},
+    {"path": "app/semantic/lattice/freedict_phonetics.py", "sha256": "cb65d2c1e032fe6dcd7a311734caa758e234a4e8d9eb1a5e239e3b9022b485f5"},
+    {"path": "app/semantic/lattice/french_versification.py", "sha256": "f72a94d9aeb5f71576c8e681e3c3161951fea317b7f64f7fb83465870bb5be86"},
+    {"path": "tools/validate_brody_p6_c_offline.py", "sha256": "89d556f35e8c17446c4cd672713abae1824bb70edd7aa871068e35f59ec42609"},
+    {"path": "tests/test_p6_i_lexical_grounding.py", "sha256": "716f0376bd52a7a056783bdd67f88a7a2aece9103e0eac783dc225a33ab8af27"},
+    {"path": "docs/BRODY_P6_I_AUTOMATIC_LEXICAL_GROUNDING_20261106.md", "sha256": "9af1e002f25df297cf77951913191d6ffca45d7954fd4a4e7f97b36be2c6d90b"}
+  ],
+  "source": {
+    "source_id": "freedict_fra_eng",
+    "source_version": "0.4.1",
+    "sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+    "forms": 8505,
+    "pronunciation_records": 8293,
+    "forms_without_usable_pronunciation": 212
+  },
+  "protected_sha256": {
+    "data/linguistic_corpus/lexicon.db": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+    "data/linguistic_corpus/DOWNLOAD_MANIFEST.json": "ccb7fc894d5fbb35fbd96ccfab73202081530cd74b610a35e112458e96cfd6cd",
+    "data/linguistic_corpus/MANIFEST.json": "acf8d833e20e74f10476a47836e6517e26d3cc5db25ab57a0f7e49e229988bc1",
+    "data/linguistic_corpus/PRE_REASONING_CORPUS_PIN_V1.json": "6469f8f7dc042e18370234f1408b74db71232d967558bf566acab07b36d2dc76"
+  },
+  "p6_h_integrity": {
+    "p6h_evidence_integrity": "unchanged",
+    "p6f_evidence_integrity": "unchanged",
+    "p6h_results_sha256": "7a7829735cbe422818437c09c1d7e350ac37035c70daa47bda98faf0bc634fab"
+  },
+  "prebuild_checkpoint_sha256": "68816c128f57517c01c8fed6c6479bb20523e61ba08c5c613488fdf3361a94da",
+  "notes": [
+    "Three tracked manifest WIP files and existing untracked evidence remain preserved and unstaged.",
+    "Raw TEI, corpus database, full JUnit, validator artifacts with local paths, and manifests are excluded from publication.",
+    "No commit or push is performed by checkpoint creation; P7 remains unstarted."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "20260712_120746_semantic",
+  "timestamp": "2026-07-12T12:07:46.440390+00:00",
+  "git_commit": "d4265d87aa98b5b897554cc8f754284fdfbb83f4",
+  "worktree_state": "dirty (accuracy-hardening + semantic-extension lots, uncommitted by rule)",
+  "python_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+  "repairs": [
+    {
+      "problem": "logic solver hardwired to verb 'own'",
+      "root_cause": "single-verb regexes (_C_POS/_C_NEG/_Q_WHO)",
+      "fix": "parametric bounded verb class + optional article + derivation in answer",
+      "regression_test": "tests/test_semantic_generalisation.py (5 logic tests)",
+      "result": "4/4 supported variants close; underconstrained puzzles abstain"
+    },
+    {
+      "problem": "math solver noun/verb fingerprints (items/sells only)",
+      "root_cause": "_WP_STOCK/_WP_PCT restricted lexical classes",
+      "fix": "generic container noun, bounded removal-verb class, explicit additions, passive-ambiguity + non-integer guards",
+      "regression_test": "tests/test_semantic_generalisation.py (6 math tests)",
+      "result": "3 new closures (360/290/144); ambiguous ticket case abstains"
+    },
+    {
+      "problem": "factual corpus limited to 4 countries",
+      "root_cause": "curated pack never extended",
+      "fix": "6 additional verifiable canonical entries (Canada, Egypt, UK, Italy, Spain + water bodies)",
+      "regression_test": "tests/test_semantic_generalisation.py (4 factual tests)",
+      "result": "multi-component answers close; unknown countries still abstain"
+    }
+  ]
+}

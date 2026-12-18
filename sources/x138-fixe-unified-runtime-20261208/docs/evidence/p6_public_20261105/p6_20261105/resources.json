@@ -1,0 +1,33 @@
+{
+  "database_sha256": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+  "schema": [
+    [
+      "sqlite_sequence",
+      "CREATE TABLE sqlite_sequence(name,seq)"
+    ],
+    [
+      "metadata",
+      "CREATE TABLE metadata (\n        key TEXT PRIMARY KEY,\n        value TEXT\n    )"
+    ],
+    [
+      "sources",
+      "CREATE TABLE sources (\n        id TEXT PRIMARY KEY,\n        name TEXT NOT NULL,\n        version TEXT NOT NULL,\n        license TEXT NOT NULL,\n        source TEXT NOT NULL,\n        checksum TEXT NOT NULL,\n        bytes INTEGER NOT NULL,\n        lemmas_count INTEGER DEFAULT 0,\n        forms_count INTEGER DEFAULT 0,\n        senses_count INTEGER DEFAULT 0,\n        exceptions_count INTEGER DEFAULT 0,\n        rejected_count INTEGER DEFAULT 0\n    )"
+    ],
+    [
+      "lemmas",
+      "CREATE TABLE lemmas (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        lemma TEXT NOT NULL,\n        lang TEXT NOT NULL,\n        pos TEXT NOT NULL,\n        features TEXT,\n        source_id TEXT NOT NULL\n    )"
+    ],
+    [
+      "inflections",
+      "CREATE TABLE inflections (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        surface_form TEXT NOT NULL,\n        lemma TEXT NOT NULL,\n        lang TEXT NOT NULL,\n        pos TEXT NOT NULL,\n        mood TEXT,\n        tense TEXT,\n        person TEXT,\n        number TEXT,\n        gender TEXT,\n        morpho_tag TEXT,\n        source_id TEXT NOT NULL,\n        UNIQUE(surface_form, lemma, lang, pos, mood, tense, person, number, gender)\n    )"
+    ],
+    [
+      "senses",
+      "CREATE TABLE senses (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        lemma TEXT NOT NULL,\n        lang TEXT NOT NULL,\n        pos TEXT NOT NULL,\n        sense_id TEXT,\n        definition TEXT,\n        synonyms TEXT,\n        antonyms TEXT,\n        source_id TEXT NOT NULL\n    )"
+    ]
+  ],
+  "nonempty_antonym_rows": 0,
+  "french_multiword_sense_rows": 3590,
+  "phonetic_columns_available": false,
+  "phonetic_analysis": "UNRESOLVED"
+}

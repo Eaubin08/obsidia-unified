@@ -1,0 +1,73 @@
+{
+  "pass": "T10_8E4",
+  "corrections": [
+    "EFFECTIVE_NATIVE_RESPONSE_CONSUMER",
+    "ACTUAL_NATIVE_ANSWER_ASSIGNMENT_CONNECTED",
+    "EFFECTIVE_NATIVE_SURFACE_TURN_PROVENANCE",
+    "FINAL_EFFECTIVE_RESPONSE_PROVENANCE_CONNECTED",
+    "FINAL_SURFACE_NATIVE_ORIGIN_ACCOUNTING"
+  ],
+  "source_binding_updates": [],
+  "effective_native_answer_assignment": "CONNECTED_IN_CODE",
+  "direct_native_response_scope": "EXPLICIT_REFORMULATION_SIMPLE_OR_JOINT",
+  "existing_native_success_route": "PRESERVED",
+  "historical_qwen_fallback_sites": [
+    {
+      "line": 3888,
+      "condition": "allow_qwen_fallback and self.qwen_fallback.enabled",
+      "definition": "if allow_qwen_fallback and self.qwen_fallback.enabled:\n                invoked_modules.append('brody.orchestration.qwen_fallback')\n                qwen_result = _f10_observed_qwen(self.qwen_fallback.consult, turn_engine_results, 'NATIVE_INSUFFICIENCY', raw_query, preselected_context={'query': raw_query, 'session_id': active_session.session_id, 'sufficiency': sufficiency})\n                answer = qwen_result.get('consultative_answer', '')\n                receipt = RouteReceipt(receipt_id=f'rcpt_{hashlib.md5(raw_query.encode()).hexdigest()[:8]}', route_decision=decision, timestamp=str(time.time()), execution_status='FALLBACK_CONSULTATIVE', native_modules_invoked=invoked_modules, qwen_fallback_used=True, qwen_fallback_reason='Preuves natives insuffisantes : consultation consultative de repli.', execution_time_ms=round((time.perf_counter() - t_start) * 1000, 2))\n                turn = TurnRecord(turn_index=turn_idx, query=raw_query, route_decision=decision, answer_text=answer, status=TURN_STATUS_FALLBACK_CONSULTATIVE, native_modules_invoked=invoked_modules, is_native_correct=False, is_qwen_recourse=True, is_justified_refusal=False, structured_payload=qwen_result, receipt=receipt)\n                active_session.add_turn(turn)\n                return turn"
+    },
+    {
+      "line": 3987,
+      "condition": "allow_qwen_fallback and self.qwen_fallback.enabled",
+      "definition": "elif allow_qwen_fallback and self.qwen_fallback.enabled:\n                invoked_modules.append('brody.orchestration.qwen_fallback')\n                qwen_result = _f10_observed_qwen(self.qwen_fallback.consult, turn_engine_results, 'DOCUMENTARY_CONSULTATION', raw_query, preselected_context={'query': raw_query, 'session_id': active_session.session_id, 'candidate_doc': selected_item.get('title')})\n                answer = f\"{math_prefix}{qwen_result.get('consultative_answer', '')}\"\n                receipt = RouteReceipt(receipt_id=f'rcpt_{hashlib.md5(raw_query.encode()).hexdigest()[:8]}', route_decision=decision, timestamp=str(time.time()), execution_status='FALLBACK_CONSULTATIVE', native_modules_invoked=invoked_modules, qwen_fallback_used=True, qwen_fallback_reason='Aucun document pertinent certifié : consultation consultative Qwen.', execution_time_ms=round((time.perf_counter() - t_start) * 1000, 2))\n                turn = TurnRecord(turn_index=turn_idx, query=raw_query, route_decision=decision, answer_text=answer, status=TURN_STATUS_FALLBACK_CONSULTATIVE, native_modules_invoked=invoked_modules, is_native_correct=False, is_qwen_recourse=True, is_justified_refusal=False, structured_payload=qwen_result, receipt=receipt)\n                active_session.add_turn(turn)\n                return turn\n            else:\n                answer = f\"{math_prefix}Preuves insuffisantes pour conclure sur '{raw_query}' (fail-closed KX108_ONLY) :\\nAucun document du corpus ne couvre directement les concepts demandés sans extrapolation.\\nInconnus exposés sans hallucination.\"\n                final_status = TURN_STATUS_INSUFFICIENT_EVIDENCE\n                exec_status = 'INSUFFICIENT_EVIDENCE'\n                is_refusal = True"
+    }
+  ],
+  "historical_qwen_conditions_modified": false,
+  "native_success_route_qwen_called": false,
+  "general_pre_qwen_native_generation": "PENDING",
+  "governance_hold_and_refusal_routes": "PRESERVED",
+  "native_surface_final_closure_provenance": "CONNECTED",
+  "general_factual_answer_sufficiency": "UNRESOLVED",
+  "complex_semantic_equivalence": "UNRESOLVED",
+  "automatic_relation_selection": "UNRESOLVED",
+  "session_contracts": [
+    {
+      "class": "BrodyDialogueSession",
+      "function": "add_turn",
+      "signature": "self, turn: TurnRecord"
+    },
+    {
+      "class": "BrodyConversationalPipeline",
+      "function": "process_turn",
+      "signature": "self, query: str, *, session: Optional[BrodyDialogueSession]=None, language: str='fr', allow_qwen_fallback: bool=False, editorial_version: str='V2', forced_contradictions: Optional[list[str]]=None, cognitive_graph_links: Optional[list[dict[str, Any]]]=None, native_response_request=None"
+    },
+    {
+      "class": "BrodyConversationalPipeline",
+      "function": "_process_turn_branches",
+      "signature": "self, *, raw_query: str, active_session: BrodyDialogueSession, turn_idx: int, t_start: float, invoked_modules: list[str], turn_engine_results: dict[str, Any], cognitive_packet: dict[str, Any], srl_check: Any, session_zone: Any, ars_ard_snap: Any, language: str, allow_qwen_fallback: bool, editorial_version: str, forced_contradictions: Optional[list[str]], runtime_signals: Optional[dict[str, Any]]=None, native_response_request=None"
+    }
+  ],
+  "new_application_operations": 0,
+  "total_declared_operations": 307,
+  "functional_execution_verified": false,
+  "external_model_called": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_response_precedence.py": {
+      "before": "4c94e8a53290a2e0856d5cc97071794e849ba196bb4e924f17f8cac51c909f42",
+      "after": "f14886c0fa15467a0825f19952328fd630f64a5bf1d78592b93bd4d224f90338"
+    },
+    "brody/orchestration/session_orchestrator.py": {
+      "before": "c4a322dae6d5f60f717191f0a0a0bb7fcfdd1e83242374c949bcd4ab99331dfa",
+      "after": "d2876e4a9f7c11866ecba903cbbba59b806d5e22ac7d033e9a0483f892d9cc84"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_final_response_closure.py": {
+      "before": "91dbd8c31d57e670d9ad4208cef93bcbb9927e591be8a0e56c1cf38e10acb325",
+      "after": "c1108a3d5b0e3ff32a8e3e4367aa8c6ba8f689f0f66fe37b7320821bed577839"
+    }
+  }
+}

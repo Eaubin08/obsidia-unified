@@ -1,0 +1,33 @@
+{
+  "pass": "T10_1A",
+  "native_operation_count": 244,
+  "http_admitted_operations": [
+    "X144_NATIVE_EVENT_SEMANTIC_CHAIN",
+    "X144_NATIVE_SEMANTIC_CLOSURE",
+    "X144_NATIVE_SEMANTIC_IR",
+    "X60_ANALYZE_LEXICAL_TEXT"
+  ],
+  "http_admitted_operation_count": 4,
+  "arbitrary_operation_dispatch": false,
+  "existing_router": "router",
+  "existing_router_constructor": "APIRouter(prefix='/api/brody', tags=['brody'])",
+  "relative_route": "/f10/consult",
+  "existing_router_mounts": [],
+  "existing_api_functions_preserved": true,
+  "new_server_created": false,
+  "transport_enabled_by_default": false,
+  "explicit_transport_token_required": true,
+  "request_size_limit": 16384,
+  "concurrent_operation_limit_per_process": 1,
+  "http_execution_verified": false,
+  "native_consumer_execution_verified": false,
+  "full_runtime_completion": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "apps\\obsidia_api\\brody_f10_application_adapter.py": "00531f1582e46902f79870e9cfdcdb5f1eed01c1f57bda3e361d092d259902e1",
+    "apps\\obsidia_api\\routes\\brody.py": "c78f63f3f24bf7d57dd166fbd02d85c691caebbea10f71d3be734b20a43e79ae"
+  }
+}

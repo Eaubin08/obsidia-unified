@@ -1,0 +1,432 @@
+{
+  "publication": {
+    "branch": "codex/brody-p6-evidence-20261105",
+    "commit": "17b85f8c1a386542f2b0f9e79d4b6c027c23819a",
+    "url": "https://github.com/Eaubin08/obsidia-x108-proofs/commit/17b85f8c1a386542f2b0f9e79d4b6c027c23819a",
+    "github_commit_read_confirmed": true
+  },
+  "obsidia_releases": [
+    {
+      "tag": "brody-p5-corpus-20261105",
+      "url": "https://github.com/Eaubin08/obsidia-x108-proofs/releases/tag/brody-p5-corpus-20261105",
+      "assets": [
+        {
+          "id": 714049057,
+          "name": "brody-lexical-corpus-a9583d24.zip",
+          "size": 135836265,
+          "digest": "sha256:4f82144ef2c6a9c1444667344366b135dc085219cee1ba7cc0c5e51a1d4ecda8"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.0-stable-kernel",
+      "url": "https://github.com/Eaubin08/obsidia-x108-proofs/releases/tag/v1.0.0-stable-kernel",
+      "assets": []
+    }
+  ],
+  "oewn": {
+    "classification": "FOUND_UNVERIFIED",
+    "archive_content_inspected": false,
+    "metadata_digest_matches_manifest": true,
+    "tag": "2025-edition",
+    "tag_commit": "dc343f2683279ecbb13fab4e2fd778d7b162d287",
+    "asset": {
+      "id": 350542445,
+      "name": "english-wordnet-2025-json.zip",
+      "size": 9986555,
+      "digest": "sha256:7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+      "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-json.zip"
+    },
+    "excluded_variant": [
+      {
+        "name": "english-wordnet-2025-plus-json.zip",
+        "digest": "sha256:8832b8fa26a14c0ba8c99bb1ef8db6f9e122a6d9193b65ca9e0ef572580fee7e",
+        "classification": "VERSION_MISMATCH"
+      }
+    ],
+    "samples": [
+      {
+        "sample": "tops",
+        "url": "https://github.com/globalwordnet/english-wordnet/blob/dc343f2683279ecbb13fab4e2fd778d7b162d287/src/yaml/noun.Tops.yaml",
+        "git_blob_sha": "f7a6401b64d21ecff1812a157066fff8d1e0f5a4",
+        "observed_field_lines": {
+          "hypernym": [
+            12,
+            21,
+            31,
+            42,
+            55,
+            71,
+            80,
+            90,
+            107,
+            116,
+            125,
+            134,
+            145,
+            154,
+            167,
+            183,
+            197,
+            214,
+            235,
+            249,
+            258,
+            269,
+            281,
+            292,
+            301,
+            312,
+            321,
+            333,
+            342,
+            351,
+            366,
+            377,
+            390,
+            403,
+            412,
+            423,
+            438,
+            450,
+            463,
+            477,
+            486,
+            498,
+            508,
+            520,
+            530,
+            539,
+            548,
+            557,
+            569,
+            580
+          ],
+          "mero_part": [
+            61,
+            97,
+            172,
+            207,
+            224,
+            242,
+            456
+          ],
+          "mero_substance": [
+            100,
+            227
+          ]
+        },
+        "scope": "FILE_TEXT_INSPECTED"
+      },
+      {
+        "sample": "body",
+        "url": "https://github.com/globalwordnet/english-wordnet/blob/dc343f2683279ecbb13fab4e2fd778d7b162d287/src/yaml/noun.body.yaml",
+        "git_blob_sha": "5a93d0724701cf24db5e7ea6cdb9bcde5149cf1b",
+        "observed_field_lines": {
+          "hypernym": [
+            9,
+            39,
+            52,
+            77,
+            88,
+            103,
+            116,
+            125,
+            134,
+            147,
+            159,
+            168,
+            177,
+            189,
+            200,
+            214,
+            228
+          ],
+          "mero_part": [
+            15,
+            182,
+            194,
+            205,
+            219
+          ]
+        },
+        "scope": "FIRST_230_LINES"
+      },
+      {
+        "sample": "entries_y",
+        "url": "https://github.com/globalwordnet/english-wordnet/blob/dc343f2683279ecbb13fab4e2fd778d7b162d287/src/yaml/entries-y.yaml",
+        "git_blob_sha": "eb422e716a0fc6a705c81d19736414c818649006",
+        "observed_field_lines": {
+          "antonym": [
+            787,
+            1217,
+            1277,
+            2508,
+            2663,
+            2778,
+            3041,
+            3181,
+            3204,
+            3300
+          ],
+          "pronunciation": [
+            64,
+            88,
+            107,
+            116,
+            124,
+            328,
+            365,
+            454,
+            512,
+            524,
+            587,
+            598,
+            657,
+            665,
+            695,
+            763,
+            784,
+            793,
+            807,
+            821,
+            830,
+            931,
+            960,
+            998,
+            1008,
+            1021,
+            1064,
+            1121,
+            1137,
+            1149,
+            1214,
+            1222,
+            1234,
+            1304,
+            1315,
+            1324,
+            1382,
+            1392,
+            1404,
+            1437,
+            1511,
+            1534,
+            1546,
+            2299,
+            2415,
+            2453,
+            2470,
+            2480,
+            2505,
+            2527,
+            2540,
+            2551,
+            2563,
+            2588,
+            2595,
+            2604,
+            2784,
+            2790,
+            2809,
+            2816,
+            2826,
+            2834,
+            2856,
+            2870,
+            2906,
+            2913,
+            2934,
+            2947,
+            2974,
+            3056,
+            3071,
+            3079,
+            3098,
+            3107,
+            3117,
+            3124,
+            3132,
+            3178,
+            3199,
+            3284,
+            3309,
+            3324,
+            3376,
+            3439,
+            3449,
+            3456,
+            3466,
+            3476,
+            3494,
+            3501,
+            3511
+          ]
+        },
+        "scope": "FILE_TEXT_INSPECTED"
+      }
+    ],
+    "license_url": "https://github.com/globalwordnet/english-wordnet/blob/dc343f2683279ecbb13fab4e2fd778d7b162d287/LICENSE.md"
+  },
+  "obsidia_discovery": {
+    "code_search_scope": [
+      "obsidia-x108-proofs",
+      "brody-world-physique-obsidien-",
+      "Jarvis-iron-obsidia-",
+      "one_related_proof_repository"
+    ],
+    "queries": [
+      "xmlittre",
+      "linguistic_corpus"
+    ],
+    "indexed_results": 0,
+    "not_universal_absence": true,
+    "other_release_assets_lexical": 0,
+    "raw_directory_not_found_refs": [
+      "d4e93f994155a9bec26cc53c6ea5dc9a781bd71a",
+      "backup/portable-20261014/old-clone/stash-local-brody-mods-pre-pull",
+      "feat/jarvis-advanced-obsidia-integration-v0"
+    ]
+  },
+  "downloads_performed": false,
+  "ingestion_performed": false,
+  "source_inventory": [
+    {
+      "id": "morphalou_3_1",
+      "version_declared": "3.1 (06/2016)",
+      "url": "https://huggingface.co/datasets/datasets-CNRS/Morphalou/resolve/main/Morphalou3.1_formatCSV_toutEnUn.zip",
+      "license_declared": "LGPL-LR",
+      "expected_sha256": "4fc815cbf17aecdf1b47f6bbc263489a460fd8d11ae17e6b522336c72bd0e333",
+      "computed_original_sha256": null,
+      "status": "FOUND_UNVERIFIED"
+    },
+    {
+      "id": "unimorph_fra",
+      "version_declared": "UniMorph 4.0 / Master",
+      "url": "https://raw.githubusercontent.com/unimorph/fra/master/fra",
+      "license_declared": "CC-BY-SA 4.0",
+      "expected_sha256": "4760fc36435a9ffba9b4de6f0787d8eca5b15022e6b141e3b242b129f0d88dcb",
+      "computed_original_sha256": null,
+      "status": "REFERENCED_NOT_RECOVERED"
+    },
+    {
+      "id": "unimorph_eng",
+      "version_declared": "UniMorph 4.0 / Master",
+      "url": "https://raw.githubusercontent.com/unimorph/eng/master/eng",
+      "license_declared": "CC-BY-SA 4.0",
+      "expected_sha256": "20a191cefdc7cad6fa74b00f49d6f658684f17b14541aae372e5a3d5a8c15c67",
+      "computed_original_sha256": null,
+      "status": "REFERENCED_NOT_RECOVERED"
+    },
+    {
+      "id": "oewn_2025",
+      "version_declared": "2025-edition",
+      "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-json.zip",
+      "license_declared": "CC-BY 4.0",
+      "expected_sha256": "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+      "computed_original_sha256": null,
+      "status": "FOUND_UNVERIFIED"
+    },
+    {
+      "id": "thes_fr",
+      "version_declared": "7.0",
+      "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/fr_FR/dictionaries/thes_fr.dat",
+      "license_declared": "MPL 2.0 / LGPL 3.0 / GPL 3.0",
+      "expected_sha256": "52efa736c37f98d7f0abfe5dd4345b6f712880ca0ca664c15a8168d9475a0b46",
+      "computed_original_sha256": null,
+      "status": "REFERENCED_NOT_RECOVERED"
+    },
+    {
+      "id": "wordnet_exc",
+      "version_declared": "WordNet 3.0 Exceptions",
+      "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+      "license_declared": "WordNet 3.0 License (BSD-style)",
+      "expected_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+      "computed_original_sha256": null,
+      "status": "REFERENCED_NOT_RECOVERED"
+    },
+    {
+      "id": "xmlittre_fr",
+      "version_declared": "XMLittré (Gannaz / Littre.org)",
+      "url": "https://bitbucket.org/Mytskine/xmlittre-data/get/master.zip",
+      "license_declared": "CC-BY-SA 3.0 / Public Domain",
+      "expected_sha256": "7d2f4205b70b49d0d6503cb0f9b70b16ee428350be8f8c3260ad1d5876274448",
+      "computed_original_sha256": null,
+      "status": "REFERENCED_NOT_RECOVERED"
+    },
+    {
+      "id": "freedict_fra_eng",
+      "version_declared": "FreeDict fra-eng TEI",
+      "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/fra-eng/fra-eng.tei",
+      "license_declared": "GPL v2+",
+      "expected_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      "computed_original_sha256": null,
+      "status": "FOUND_UNVERIFIED"
+    }
+  ],
+  "morphalou": {
+    "metadata_url": "https://huggingface.co/datasets/datasets-CNRS/Morphalou/blob/main/Morphalou3.1_formatCSV_toutEnUn.zip",
+    "metadata_sha256": "4fc815cbf17aecdf1b47f6bbc263489a460fd8d11ae17e6b522336c72bd0e333",
+    "metadata_matches_manifest": true,
+    "archive_content_inspected": false,
+    "phonetic_coverage_declared": {
+      "lemmas": 93695,
+      "inflections": 522662
+    },
+    "capability": "UNVERIFIED_IN_EXPECTED_CSV",
+    "classification": "FOUND_UNVERIFIED"
+  },
+  "freedict": {
+    "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/fra-eng/fra-eng.tei",
+    "edition_observed": "0.4.1",
+    "date_observed": "2018-08-11",
+    "headwords_declared": 8505,
+    "license_observed": "GPL-2.0-or-later",
+    "repository_ref_resolved": "5bdceeac8d0dba3298c1bebe734f60d54dad30f7",
+    "file_blob_sha": "655b0732cff5066aca428104720739f640b02dea",
+    "file_size_metadata": 2691924,
+    "computed_sha256": null,
+    "immutable_text_read_succeeded": false,
+    "observed_on_master": [
+      {
+        "orth": "lion",
+        "pron": "ljɔ̃"
+      },
+      {
+        "orth": "liquide",
+        "pron": "likid"
+      },
+      {
+        "orth": "Abyssin",
+        "pron": "abisɛ̃"
+      }
+    ],
+    "quality": "HISTORICALLY_MACHINE_GENERATED_FROM_MBRODICT_NOT_VALIDATED",
+    "phonetic_capability": "PARTIAL",
+    "metric_capability": "MISSING",
+    "classification": "FOUND_UNVERIFIED"
+  },
+  "xmlittre": {
+    "repository_url": "https://bitbucket.org/Mytskine/xmlittre-data",
+    "faq_url": "https://www.littre.org/faq",
+    "source_commit": null,
+    "computed_sha256": null,
+    "archive_content_inspected": false,
+    "licenses_documented": {
+      "dictionary_text": "PUBLIC_DOMAIN",
+      "xml_distribution": "CC-BY-SA-3.0"
+    },
+    "classification": "REFERENCED_NOT_RECOVERED"
+  },
+  "observed_upstream_relations": [
+    {
+      "source": "OEWN YAML entries-y",
+      "source_ref": "dc343f2683279ecbb13fab4e2fd778d7b162d287",
+      "kind": "antonym",
+      "origin": "yang%1:09:00::",
+      "target": "yin%1:09:00::",
+      "current_db_antonyms": "[]",
+      "expected_json_archive_content_inspected": false
+    }
+  ]
+}

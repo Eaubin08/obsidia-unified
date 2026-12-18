@@ -1,0 +1,72 @@
+{
+  "pass": "T10_8F2D",
+  "corrections": [
+    "TYPED_NATIVE_PWS_RECONSTRUCTION",
+    "PWS_ORIGINAL_OBSERVATION_PROVENANCE_PRESERVED",
+    "NATIVE_B6_HISTORY_REGISTRATION",
+    "ACTIVE_CONTINUITY_RESTORATION",
+    "LEGACY_CONTINUITY_IDENTITY_ISOLATION",
+    "DUPLICATE_RESTORATION_GUARD",
+    "EXPLICIT_RELOAD_TO_NATIVE_B6_AND_CONTINUITY",
+    "ACTIVE_RESTORATION_RECEIPT_CONNECTED_TO_TURN",
+    "FINAL_ACTIVE_RESTORATION_PROVENANCE"
+  ],
+  "native_memory_join_contracts": [
+    {
+      "line": 993,
+      "function": "build_normal_turn_memory_context",
+      "call": "build_normal_turn_memory_context(query=raw_query, session_id=active_session.session_id, engine_results=turn_engine_results, cognitive_packet=cognitive_packet, runtime_signals=runtime_signals_pkt, active_session=active_session, ars_ard_snapshot=ars_ard_snap, language=language)"
+    },
+    {
+      "line": 1004,
+      "function": "build_memory_influenced_native_join",
+      "call": "build_memory_influenced_native_join(user_message=raw_query, language=language, os_trad_ir=os_trad_ir, cognitive_packet=cognitive_packet, canonical_pre_join=pre_join, memory_context=turn_engine_results.get('f10_memory_continuity'))"
+    },
+    {
+      "line": 3716,
+      "function": "resolve_session_followup",
+      "call": "resolve_session_followup(raw_query, active_session.turns)"
+    },
+    {
+      "line": 3635,
+      "function": "resolve_session_followup",
+      "call": "resolve_session_followup(raw_query, active_session.turns)"
+    }
+  ],
+  "source_binding_updates": [],
+  "active_b6_history_registration": "CONNECTED_IN_CODE",
+  "active_continuity_restoration": "CONNECTED_FOR_MATCHING_SESSION_ID",
+  "typed_historical_pws_restoration": "CONNECTED_IN_CODE",
+  "active_pws_fresh_state_replacement": false,
+  "canonical_turn_record_restoration": "PENDING",
+  "general_b6_snapshot_restoration": "PENDING_TYPED_ENTRY_ALIGNMENT",
+  "eligible_fractal_link_projection": "CONNECTED",
+  "restored_fractal_links_to_native_join": "PENDING_EFFECTIVE_CONSUMPTION",
+  "native_cognitive_join_effect_verified": false,
+  "new_memory_engines": 0,
+  "new_memory_databases": 0,
+  "new_application_operations": 0,
+  "total_declared_operations": 307,
+  "functional_execution_verified": false,
+  "technical_memory_save_executed": false,
+  "external_model_called": false,
+  "native_memory_write": false,
+  "knowledge_admission": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py": {
+      "before": "cff4f27327c1855709edd12772929e2d59716ff613619bcdff6c45acdf36b1b8",
+      "after": "a6ecfc0bbae2bd3ffe3a45ece04b198af0c8bfa7fdc5c309c88bdaf5c3c726af"
+    },
+    "brody/orchestration/session_orchestrator.py": {
+      "before": "618237c565a29238a6c419b0d8767eafdff415d0017155cea50664f37d160301",
+      "after": "5b505bd7553c4a590d636506a278a4b69f439dc84ec020d096cbd70f788046a8"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_final_response_closure.py": {
+      "before": "7e7ae4281bda8285a04d54a2ce96b84b1058077af72d1aca26ebb016c0483824",
+      "after": "1263eab4ebb3e8c767c398552c2a23d1a3d35e8c6b4a6c391c020039b44d38c0"
+    }
+  }
+}

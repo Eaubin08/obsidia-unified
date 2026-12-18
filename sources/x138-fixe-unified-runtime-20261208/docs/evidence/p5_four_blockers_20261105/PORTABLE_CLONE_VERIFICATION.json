@@ -1,0 +1,48 @@
+{
+  "tests": {
+    "PASS": 54,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "invocation": "python -I -B tools/validate_brody_p5_offline.py",
+  "root_resolution": "relative_to_script_clone_not_original_worktree",
+  "corpus_restored_from_verified_archive": true,
+  "guard": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "write_outside_artifacts_attempts": 0,
+    "private_session_read_attempts": 0,
+    "sqlite_readonly_connections": 1
+  },
+  "project_imports": {
+    "tests": "tests\\__init__.py",
+    "app": "app\\__init__.py",
+    "app.semantic.frame": "app\\semantic\\frame.py",
+    "app.semantic.constraints": "app\\semantic\\constraints.py",
+    "app.semantic.closure": "app\\semantic\\closure.py",
+    "app.semantic": "app\\semantic\\__init__.py",
+    "app.semantic.lattice.primitives": "app\\semantic\\lattice\\primitives.py",
+    "app.semantic.lattice.lexicon": "app\\semantic\\lattice\\lexicon.py",
+    "app.semantic.lattice.french_grammar": "app\\semantic\\lattice\\french_grammar.py",
+    "app.semantic.lattice.projections": "app\\semantic\\lattice\\projections.py",
+    "app.semantic.lattice": "app\\semantic\\lattice\\__init__.py",
+    "tests.test_language_meaning_modifiers": "tests\\test_language_meaning_modifiers.py",
+    "app.semantic.lattice.communication": "app\\semantic\\lattice\\communication.py",
+    "app.semantic.lattice.structural_deciphering": "app\\semantic\\lattice\\structural_deciphering.py",
+    "app.semantic.lattice.meaning_modifiers": "app\\semantic\\lattice\\meaning_modifiers.py",
+    "tests.test_p5_required_capabilities": "tests\\test_p5_required_capabilities.py",
+    "tests.test_p5_four_blockers_diff": "tests\\test_p5_four_blockers_diff.py",
+    "app.semantic.lattice.lexical_corpus": "app\\semantic\\lattice\\lexical_corpus.py",
+    "periphery": "periphery\\__init__.py",
+    "periphery.language": "periphery\\language\\__init__.py",
+    "periphery.language.lexical_corpus": "periphery\\language\\lexical_corpus.py",
+    "app.semantic.lattice.complement_commitment": "app\\semantic\\lattice\\complement_commitment.py",
+    "app.semantic.lattice.occurrence_derivation": "app\\semantic\\lattice\\occurrence_derivation.py",
+    "app.semantic.lattice.occurrence_projection": "app\\semantic\\lattice\\occurrence_projection.py"
+  },
+  "limitations": [
+    "OS version metadata prefetched before test guards; no app import at that stage",
+    "Initial runner launch stopped before collection on optional readline/platform subprocess; runner preflight corrected; original log retained locally",
+    "Only P5 gate replayed; no runtime or broad-suite claim"
+  ]
+}

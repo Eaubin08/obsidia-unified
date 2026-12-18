@@ -1,0 +1,37 @@
+{
+  "schema": "F10_ACTIVE_PROCEDURAL_EXPERIENCE_BINDINGS_V1",
+  "producers": {
+    "x106_executable_experience_memory": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x126_x130_integration/x130_experience_memory_runtime.py",
+      "sha256": "8ea8df0fffcef00bda43c332e6c1bc7d870d27faf4b46d96defbf132fc8469b1",
+      "signature": "include_teacher=True"
+    },
+    "x130_experience_driven_selection": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x126_x130_integration/x130_experience_memory_runtime.py",
+      "sha256": "8ea8df0fffcef00bda43c332e6c1bc7d870d27faf4b46d96defbf132fc8469b1",
+      "signature": "request, source=None, include_teacher=True"
+    },
+    "x130_experience_driven_construction": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x126_x130_integration/x130_experience_memory_runtime.py",
+      "sha256": "8ea8df0fffcef00bda43c332e6c1bc7d870d27faf4b46d96defbf132fc8469b1",
+      "signature": "request, source=None, include_teacher=True"
+    },
+    "x102_negative_memory_filter": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x102_x104_learning_runtime.py",
+      "sha256": "e118008c69c37b85f4cd06cd8e32d26f54423dadede4476b0060ecc5e25670d2",
+      "signature": "records, mechanism_id, language, target, source_sha256, reference_sha256, symptom"
+    },
+    "x104_continuous_learning_step": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x102_x104_learning_runtime.py",
+      "sha256": "e118008c69c37b85f4cd06cd8e32d26f54423dadede4476b0060ecc5e25670d2",
+      "signature": "source, target, language, symptom, reference_sha256, experiences, negative_experiences, budget=8"
+    },
+    "x117_governed_learning_cycle": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py",
+      "sha256": "52ed79a09fcdd9742d4c2b0ca065a70506989c70a18798cff74120b723440a9b",
+      "signature": "state, case, source, use_thermo=False, candidate_budget=4, negative_experiences=None"
+    }
+  },
+  "decision_authority": "KX108_ONLY",
+  "automatic_method_promotion": false
+}

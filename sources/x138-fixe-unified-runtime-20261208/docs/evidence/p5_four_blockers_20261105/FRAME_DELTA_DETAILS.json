@@ -1,0 +1,2166 @@
+[
+  {
+    "raw": "Si Paul arrive, Marie partira.",
+    "diff": [
+      [
+        "/orthography_flags",
+        [],
+        [
+          "corpus_bare_nominal_subject:marie"
+        ]
+      ],
+      [
+        "/structural_analysis/agreements",
+        [
+          {
+            "kind": "SUBJECT_VERB",
+            "head": "g5",
+            "dependent": "g4",
+            "status": "UNKNOWN",
+            "verified_fact": false,
+            "evidence": "written_subject_or_determiner_and_corpus_alternatives"
+          }
+        ],
+        [
+          {
+            "kind": "SUBJECT_VERB",
+            "head": "g5",
+            "dependent": "g4",
+            "status": "UNKNOWN",
+            "verified_fact": false,
+            "evidence": "written_subject_or_determiner_and_corpus_alternatives"
+          },
+          {
+            "kind": "SUBJECT_VERB",
+            "head": "g7",
+            "dependent": "g6",
+            "status": "COMPATIBLE",
+            "verified_fact": false,
+            "evidence": "written_subject_or_determiner_and_corpus_alternatives"
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/alternatives/1/syntactic_selection",
+        "VERB",
+        "NOUN"
+      ],
+      [
+        "/structural_analysis/communication/contexts/0/roles/mentioned/refs",
+        [
+          "mention:3:7"
+        ],
+        [
+          "mention:3:7",
+          "mention:16:21"
+        ]
+      ],
+      [
+        "/structural_analysis/communication/contexts/0/unit_refs",
+        [
+          "u1",
+          "u2",
+          "u3"
+        ],
+        [
+          "u1",
+          "u2"
+        ]
+      ],
+      [
+        "/structural_analysis/communication/mentions",
+        [
+          {
+            "id": "mention:3:7",
+            "text": "Paul",
+            "span": [
+              3,
+              7
+            ],
+            "scope_ref": "actual",
+            "group_ref": "g5",
+            "token_refs": [
+              "t2"
+            ],
+            "predicate_ref": "u1",
+            "function": "SUBJECT",
+            "head": "paul",
+            "entity_status": "MENTION_NOT_VERIFIED_IDENTITY"
+          }
+        ],
+        [
+          {
+            "id": "mention:3:7",
+            "text": "Paul",
+            "span": [
+              3,
+              7
+            ],
+            "scope_ref": "actual",
+            "group_ref": "g5",
+            "token_refs": [
+              "t2"
+            ],
+            "predicate_ref": "u1",
+            "function": "SUBJECT",
+            "head": "paul",
+            "entity_status": "MENTION_NOT_VERIFIED_IDENTITY"
+          },
+          {
+            "id": "mention:16:21",
+            "text": "Marie",
+            "span": [
+              16,
+              21
+            ],
+            "scope_ref": "actual",
+            "group_ref": "g7",
+            "token_refs": [
+              "t5"
+            ],
+            "predicate_ref": "u2",
+            "function": "SUBJECT",
+            "head": "marie",
+            "entity_status": "MENTION_NOT_VERIFIED_IDENTITY"
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/communication/surface_act",
+        "imperative",
+        "declarative"
+      ],
+      [
+        "/structural_analysis/dependencies",
+        [
+          {
+            "relation": "SUBJECT",
+            "head": "g4",
+            "dependent": "g5",
+            "predicate_ref": "u1",
+            "source_rule": "existing_predicate_subject"
+          }
+        ],
+        [
+          {
+            "relation": "SUBJECT",
+            "head": "g4",
+            "dependent": "g5",
+            "predicate_ref": "u1",
+            "source_rule": "existing_predicate_subject"
+          },
+          {
+            "relation": "SUBJECT",
+            "head": "g6",
+            "dependent": "g7",
+            "predicate_ref": "u2",
+            "source_rule": "existing_predicate_subject"
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/groups/5/head",
+        "marier",
+        "partir"
+      ],
+      [
+        "/structural_analysis/groups/5/head_token_ref",
+        "t5",
+        "t6"
+      ],
+      [
+        "/structural_analysis/groups/5/raw",
+        "Marie",
+        "partira"
+      ],
+      [
+        "/structural_analysis/groups/5/span/0",
+        16,
+        22
+      ],
+      [
+        "/structural_analysis/groups/5/span/1",
+        21,
+        29
+      ],
+      [
+        "/structural_analysis/groups/5/token_refs/0",
+        "t5",
+        "t6"
+      ],
+      [
+        "/structural_analysis/groups/6/construction_candidates",
+        null,
+        []
+      ],
+      [
+        "/structural_analysis/groups/6/function",
+        "VERBAL_PREDICATE",
+        "SUBJECT"
+      ],
+      [
+        "/structural_analysis/groups/6/head",
+        "partir",
+        "marie"
+      ],
+      [
+        "/structural_analysis/groups/6/head_candidates",
+        null,
+        [
+          {
+            "token_ref": "t5",
+            "head": "marie",
+            "modifier_token_refs": [],
+            "status": "MORPHOLOGICAL_ALTERNATIVE",
+            "semantic_resolution": false
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/groups/6/head_token_ref",
+        "t6",
+        "t5"
+      ],
+      [
+        "/structural_analysis/groups/6/kind",
+        "VP",
+        "NP"
+      ],
+      [
+        "/structural_analysis/groups/6/native_subject",
+        null,
+        "marie"
+      ],
+      [
+        "/structural_analysis/groups/6/predicate_ref",
+        "u3",
+        "u2"
+      ],
+      [
+        "/structural_analysis/groups/6/raw",
+        "partira",
+        "Marie"
+      ],
+      [
+        "/structural_analysis/groups/6/source_argument_head",
+        null,
+        "marie"
+      ],
+      [
+        "/structural_analysis/groups/6/source_rule",
+        "existing_predicate_span",
+        "existing_argument_span"
+      ],
+      [
+        "/structural_analysis/groups/6/span/0",
+        22,
+        16
+      ],
+      [
+        "/structural_analysis/groups/6/span/1",
+        29,
+        21
+      ],
+      [
+        "/structural_analysis/groups/6/token_refs/0",
+        "t6",
+        "t5"
+      ],
+      [
+        "/structural_analysis/rule_definitions",
+        [
+          {
+            "id": "existing_argument_span",
+            "input": "Argument span/head/reference",
+            "output": "NP or pronoun group",
+            "conditions": "original argument head, no noun by linear last position",
+            "implementation": "app/semantic/lattice/french_grammar.py::_np_from/_objects_for",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_parser_span_projection",
+            "input": "existing token/clause/modifier spans",
+            "output": "source-aligned group",
+            "conditions": "no invented source span",
+            "implementation": "app/semantic/lattice/french_grammar.py::_tokenize/_segment",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_span",
+            "input": "PredicateUnit.span and object spans",
+            "output": "VP group",
+            "conditions": "existing predicate only",
+            "implementation": "app/semantic/lattice/french_grammar.py::PredicateUnit",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_subject",
+            "input": "PredicateUnit.subject and matching source span",
+            "output": "SUBJECT dependency",
+            "conditions": "unique written match or subject_ref; no implicit subject token",
+            "implementation": "app/semantic/lattice/french_grammar.py::_subject_before",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "written_subject_or_determiner_and_corpus_alternatives",
+            "input": "written pronoun or noun number and verb analyses",
+            "output": "SUBJECT_VERB assessment",
+            "conditions": "unknown nominal head cannot be certified from determiner alone",
+            "implementation": "app/semantic/lattice/french_grammar.py::lookup_surface_form",
+            "authority_created": false,
+            "semantic_truth_created": false
+          }
+        ],
+        [
+          {
+            "id": "BARE_CAPITALIZED_NOMINAL_BEFORE_FINITE",
+            "input": "source case, pinned noun and agreeing finite alternatives",
+            "output": "local syntactic selection or open nominal/verbal constructions",
+            "conditions": "no punctuation crossing, no identity or truth; competing nominal successor remains open",
+            "implementation": "app/semantic/lattice/french_grammar.py::_bare_nominal_subject_evidence",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_argument_span",
+            "input": "Argument span/head/reference",
+            "output": "NP or pronoun group",
+            "conditions": "original argument head, no noun by linear last position",
+            "implementation": "app/semantic/lattice/french_grammar.py::_np_from/_objects_for",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_parser_span_projection",
+            "input": "existing token/clause/modifier spans",
+            "output": "source-aligned group",
+            "conditions": "no invented source span",
+            "implementation": "app/semantic/lattice/french_grammar.py::_tokenize/_segment",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_span",
+            "input": "PredicateUnit.span and object spans",
+            "output": "VP group",
+            "conditions": "existing predicate only",
+            "implementation": "app/semantic/lattice/french_grammar.py::PredicateUnit",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_subject",
+            "input": "PredicateUnit.subject and matching source span",
+            "output": "SUBJECT dependency",
+            "conditions": "unique written match or subject_ref; no implicit subject token",
+            "implementation": "app/semantic/lattice/french_grammar.py::_subject_before",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "written_subject_or_determiner_and_corpus_alternatives",
+            "input": "written pronoun or noun number and verb analyses",
+            "output": "SUBJECT_VERB assessment",
+            "conditions": "unknown nominal head cannot be certified from determiner alone",
+            "implementation": "app/semantic/lattice/french_grammar.py::lookup_surface_form",
+            "authority_created": false,
+            "semantic_truth_created": false
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/scopes",
+        [
+          {
+            "unit": "u1",
+            "clause": 0,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          },
+          {
+            "unit": "u2",
+            "clause": 1,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          },
+          {
+            "unit": "u3",
+            "clause": 1,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          }
+        ],
+        [
+          {
+            "unit": "u1",
+            "clause": 0,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          },
+          {
+            "unit": "u2",
+            "clause": 1,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/tokens/4/functions/0",
+        "VERBAL_PREDICATE",
+        "SUBJECT"
+      ],
+      [
+        "/structural_analysis/tokens/4/nominal_subject_evidence",
+        null,
+        {
+          "rule": "BARE_CAPITALIZED_NOMINAL_BEFORE_FINITE",
+          "status": "SYNTAX_SELECTED",
+          "span": [
+            16,
+            21
+          ],
+          "following_finite_span": [
+            22,
+            29
+          ],
+          "noun_evidence": [
+            {
+              "surface_form": "marie",
+              "lemma": "marie",
+              "lang": "fr",
+              "pos": "noun",
+              "mood": "",
+              "tense": "",
+              "person": "",
+              "number": "sg",
+              "gender": "fem",
+              "morpho_tag": "noun;;;;sg",
+              "source_id": "morphalou_3_1"
+            }
+          ],
+          "finite_evidence": [
+            {
+              "surface_form": "partira",
+              "lemma": "partir",
+              "lang": "fr",
+              "pos": "verb",
+              "mood": "indicative",
+              "tense": "future",
+              "person": "3",
+              "number": "sg",
+              "gender": "",
+              "morpho_tag": "verb;indicative;future;3;sg",
+              "source_id": "morphalou_3_1"
+            }
+          ],
+          "following_nominal_or_adjective_alternative": false,
+          "native_auxiliary_chain": false,
+          "corpus": {
+            "status": "READY",
+            "database_sha256": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+            "pin_sha256": "6469f8f7dc042e18370234f1408b74db71232d967558bf566acab07b36d2dc76",
+            "verified_fact": false
+          },
+          "verbal_alternatives": [
+            {
+              "lemma": "marier",
+              "features": [
+                "IMP",
+                "P1S",
+                "P2S",
+                "P3S",
+                "PRES",
+                "SUBJ"
+              ]
+            }
+          ],
+          "semantic_resolution": false,
+          "verified_fact": false,
+          "entity_identity_verified": false
+        }
+      ],
+      [
+        "/structural_analysis/tokens/4/selected_nature",
+        "VERB",
+        "NOUN"
+      ],
+      [
+        "/structural_analysis/unresolved",
+        [
+          {
+            "kind": "UNKNOWN_NOMINAL",
+            "token_ref": "t2",
+            "group_ref": "g5"
+          },
+          {
+            "kind": "IMPLICIT_SUBJECT",
+            "predicate_ref": "u2",
+            "written_subject_invented": false
+          }
+        ],
+        [
+          {
+            "kind": "UNKNOWN_NOMINAL",
+            "token_ref": "t2",
+            "group_ref": "g5"
+          }
+        ]
+      ],
+      [
+        "/surface_act",
+        "imperative",
+        "declarative"
+      ],
+      [
+        "/units",
+        [
+          {
+            "id": "u1",
+            "predicate": "ARRIVER",
+            "lemma": "arriver",
+            "surface": "arrive",
+            "span": [
+              8,
+              14
+            ],
+            "clause": 0,
+            "predicate_class": "other",
+            "verb_form": "FINITE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "HYPOTHETICAL",
+            "tense_aspect": "PRESENT",
+            "realized": null,
+            "epistemic": "HYPOTHETICAL",
+            "subject": "paul",
+            "subject_ref": null,
+            "action_agent": "THIRD_PARTY",
+            "request_target": "NONE",
+            "role": "HYPOTHETICAL",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          },
+          {
+            "id": "u2",
+            "predicate": "MARIER",
+            "lemma": "marier",
+            "surface": "marie",
+            "span": [
+              16,
+              21
+            ],
+            "clause": 1,
+            "predicate_class": "other",
+            "verb_form": "IMPERATIVE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "REQUESTED",
+            "tense_aspect": "NONE",
+            "realized": null,
+            "epistemic": "NOT_APPLICABLE",
+            "subject": null,
+            "subject_ref": null,
+            "action_agent": "ADDRESSEE",
+            "request_target": "NONE",
+            "role": "REQUEST",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          },
+          {
+            "id": "u3",
+            "predicate": "PARTIR",
+            "lemma": "partir",
+            "surface": "partira",
+            "span": [
+              22,
+              29
+            ],
+            "clause": 1,
+            "predicate_class": "other",
+            "verb_form": "FINITE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "ASSERTED",
+            "tense_aspect": "FUTURE",
+            "realized": null,
+            "epistemic": "ASSERTED",
+            "subject": null,
+            "subject_ref": null,
+            "action_agent": "UNKNOWN",
+            "request_target": "NONE",
+            "role": "OTHER",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          }
+        ],
+        [
+          {
+            "id": "u1",
+            "predicate": "ARRIVER",
+            "lemma": "arriver",
+            "surface": "arrive",
+            "span": [
+              8,
+              14
+            ],
+            "clause": 0,
+            "predicate_class": "other",
+            "verb_form": "FINITE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "HYPOTHETICAL",
+            "tense_aspect": "PRESENT",
+            "realized": null,
+            "epistemic": "HYPOTHETICAL",
+            "subject": "paul",
+            "subject_ref": null,
+            "action_agent": "THIRD_PARTY",
+            "request_target": "NONE",
+            "role": "HYPOTHETICAL",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          },
+          {
+            "id": "u2",
+            "predicate": "PARTIR",
+            "lemma": "partir",
+            "surface": "partira",
+            "span": [
+              22,
+              29
+            ],
+            "clause": 1,
+            "predicate_class": "other",
+            "verb_form": "FINITE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "ASSERTED",
+            "tense_aspect": "FUTURE",
+            "realized": null,
+            "epistemic": "ASSERTED",
+            "subject": "marie",
+            "subject_ref": null,
+            "action_agent": "THIRD_PARTY",
+            "request_target": "NONE",
+            "role": "OTHER",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "raw": "Si Paul arrivait, Marie partirait.",
+    "diff": [
+      [
+        "/orthography_flags",
+        [],
+        [
+          "corpus_bare_nominal_subject:marie"
+        ]
+      ],
+      [
+        "/structural_analysis/agreements",
+        [
+          {
+            "kind": "SUBJECT_VERB",
+            "head": "g5",
+            "dependent": "g4",
+            "status": "UNKNOWN",
+            "verified_fact": false,
+            "evidence": "written_subject_or_determiner_and_corpus_alternatives"
+          }
+        ],
+        [
+          {
+            "kind": "SUBJECT_VERB",
+            "head": "g5",
+            "dependent": "g4",
+            "status": "UNKNOWN",
+            "verified_fact": false,
+            "evidence": "written_subject_or_determiner_and_corpus_alternatives"
+          },
+          {
+            "kind": "SUBJECT_VERB",
+            "head": "g7",
+            "dependent": "g6",
+            "status": "COMPATIBLE",
+            "verified_fact": false,
+            "evidence": "written_subject_or_determiner_and_corpus_alternatives"
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/alternatives/1/syntactic_selection",
+        "VERB",
+        "NOUN"
+      ],
+      [
+        "/structural_analysis/communication/contexts/0/roles/mentioned/refs",
+        [
+          "mention:3:7"
+        ],
+        [
+          "mention:3:7",
+          "mention:18:23"
+        ]
+      ],
+      [
+        "/structural_analysis/communication/contexts/0/unit_refs",
+        [
+          "u1",
+          "u2",
+          "u3"
+        ],
+        [
+          "u1",
+          "u2"
+        ]
+      ],
+      [
+        "/structural_analysis/communication/mentions",
+        [
+          {
+            "id": "mention:3:7",
+            "text": "Paul",
+            "span": [
+              3,
+              7
+            ],
+            "scope_ref": "actual",
+            "group_ref": "g5",
+            "token_refs": [
+              "t2"
+            ],
+            "predicate_ref": "u1",
+            "function": "SUBJECT",
+            "head": "paul",
+            "entity_status": "MENTION_NOT_VERIFIED_IDENTITY"
+          }
+        ],
+        [
+          {
+            "id": "mention:3:7",
+            "text": "Paul",
+            "span": [
+              3,
+              7
+            ],
+            "scope_ref": "actual",
+            "group_ref": "g5",
+            "token_refs": [
+              "t2"
+            ],
+            "predicate_ref": "u1",
+            "function": "SUBJECT",
+            "head": "paul",
+            "entity_status": "MENTION_NOT_VERIFIED_IDENTITY"
+          },
+          {
+            "id": "mention:18:23",
+            "text": "Marie",
+            "span": [
+              18,
+              23
+            ],
+            "scope_ref": "actual",
+            "group_ref": "g7",
+            "token_refs": [
+              "t5"
+            ],
+            "predicate_ref": "u2",
+            "function": "SUBJECT",
+            "head": "marie",
+            "entity_status": "MENTION_NOT_VERIFIED_IDENTITY"
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/communication/surface_act",
+        "imperative",
+        "declarative"
+      ],
+      [
+        "/structural_analysis/dependencies",
+        [
+          {
+            "relation": "SUBJECT",
+            "head": "g4",
+            "dependent": "g5",
+            "predicate_ref": "u1",
+            "source_rule": "existing_predicate_subject"
+          }
+        ],
+        [
+          {
+            "relation": "SUBJECT",
+            "head": "g4",
+            "dependent": "g5",
+            "predicate_ref": "u1",
+            "source_rule": "existing_predicate_subject"
+          },
+          {
+            "relation": "SUBJECT",
+            "head": "g6",
+            "dependent": "g7",
+            "predicate_ref": "u2",
+            "source_rule": "existing_predicate_subject"
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/groups/5/head",
+        "marier",
+        "partir"
+      ],
+      [
+        "/structural_analysis/groups/5/head_token_ref",
+        "t5",
+        "t6"
+      ],
+      [
+        "/structural_analysis/groups/5/raw",
+        "Marie",
+        "partirait"
+      ],
+      [
+        "/structural_analysis/groups/5/span/0",
+        18,
+        24
+      ],
+      [
+        "/structural_analysis/groups/5/span/1",
+        23,
+        33
+      ],
+      [
+        "/structural_analysis/groups/5/token_refs/0",
+        "t5",
+        "t6"
+      ],
+      [
+        "/structural_analysis/groups/6/construction_candidates",
+        null,
+        []
+      ],
+      [
+        "/structural_analysis/groups/6/function",
+        "VERBAL_PREDICATE",
+        "SUBJECT"
+      ],
+      [
+        "/structural_analysis/groups/6/head",
+        "partir",
+        "marie"
+      ],
+      [
+        "/structural_analysis/groups/6/head_candidates",
+        null,
+        [
+          {
+            "token_ref": "t5",
+            "head": "marie",
+            "modifier_token_refs": [],
+            "status": "MORPHOLOGICAL_ALTERNATIVE",
+            "semantic_resolution": false
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/groups/6/head_token_ref",
+        "t6",
+        "t5"
+      ],
+      [
+        "/structural_analysis/groups/6/kind",
+        "VP",
+        "NP"
+      ],
+      [
+        "/structural_analysis/groups/6/native_subject",
+        null,
+        "marie"
+      ],
+      [
+        "/structural_analysis/groups/6/predicate_ref",
+        "u3",
+        "u2"
+      ],
+      [
+        "/structural_analysis/groups/6/raw",
+        "partirait",
+        "Marie"
+      ],
+      [
+        "/structural_analysis/groups/6/source_argument_head",
+        null,
+        "marie"
+      ],
+      [
+        "/structural_analysis/groups/6/source_rule",
+        "existing_predicate_span",
+        "existing_argument_span"
+      ],
+      [
+        "/structural_analysis/groups/6/span/0",
+        24,
+        18
+      ],
+      [
+        "/structural_analysis/groups/6/span/1",
+        33,
+        23
+      ],
+      [
+        "/structural_analysis/groups/6/token_refs/0",
+        "t6",
+        "t5"
+      ],
+      [
+        "/structural_analysis/rule_definitions",
+        [
+          {
+            "id": "existing_argument_span",
+            "input": "Argument span/head/reference",
+            "output": "NP or pronoun group",
+            "conditions": "original argument head, no noun by linear last position",
+            "implementation": "app/semantic/lattice/french_grammar.py::_np_from/_objects_for",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_parser_span_projection",
+            "input": "existing token/clause/modifier spans",
+            "output": "source-aligned group",
+            "conditions": "no invented source span",
+            "implementation": "app/semantic/lattice/french_grammar.py::_tokenize/_segment",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_span",
+            "input": "PredicateUnit.span and object spans",
+            "output": "VP group",
+            "conditions": "existing predicate only",
+            "implementation": "app/semantic/lattice/french_grammar.py::PredicateUnit",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_subject",
+            "input": "PredicateUnit.subject and matching source span",
+            "output": "SUBJECT dependency",
+            "conditions": "unique written match or subject_ref; no implicit subject token",
+            "implementation": "app/semantic/lattice/french_grammar.py::_subject_before",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "written_subject_or_determiner_and_corpus_alternatives",
+            "input": "written pronoun or noun number and verb analyses",
+            "output": "SUBJECT_VERB assessment",
+            "conditions": "unknown nominal head cannot be certified from determiner alone",
+            "implementation": "app/semantic/lattice/french_grammar.py::lookup_surface_form",
+            "authority_created": false,
+            "semantic_truth_created": false
+          }
+        ],
+        [
+          {
+            "id": "BARE_CAPITALIZED_NOMINAL_BEFORE_FINITE",
+            "input": "source case, pinned noun and agreeing finite alternatives",
+            "output": "local syntactic selection or open nominal/verbal constructions",
+            "conditions": "no punctuation crossing, no identity or truth; competing nominal successor remains open",
+            "implementation": "app/semantic/lattice/french_grammar.py::_bare_nominal_subject_evidence",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_argument_span",
+            "input": "Argument span/head/reference",
+            "output": "NP or pronoun group",
+            "conditions": "original argument head, no noun by linear last position",
+            "implementation": "app/semantic/lattice/french_grammar.py::_np_from/_objects_for",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_parser_span_projection",
+            "input": "existing token/clause/modifier spans",
+            "output": "source-aligned group",
+            "conditions": "no invented source span",
+            "implementation": "app/semantic/lattice/french_grammar.py::_tokenize/_segment",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_span",
+            "input": "PredicateUnit.span and object spans",
+            "output": "VP group",
+            "conditions": "existing predicate only",
+            "implementation": "app/semantic/lattice/french_grammar.py::PredicateUnit",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_subject",
+            "input": "PredicateUnit.subject and matching source span",
+            "output": "SUBJECT dependency",
+            "conditions": "unique written match or subject_ref; no implicit subject token",
+            "implementation": "app/semantic/lattice/french_grammar.py::_subject_before",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "written_subject_or_determiner_and_corpus_alternatives",
+            "input": "written pronoun or noun number and verb analyses",
+            "output": "SUBJECT_VERB assessment",
+            "conditions": "unknown nominal head cannot be certified from determiner alone",
+            "implementation": "app/semantic/lattice/french_grammar.py::lookup_surface_form",
+            "authority_created": false,
+            "semantic_truth_created": false
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/scopes",
+        [
+          {
+            "unit": "u1",
+            "clause": 0,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          },
+          {
+            "unit": "u2",
+            "clause": 1,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          },
+          {
+            "unit": "u3",
+            "clause": 1,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          }
+        ],
+        [
+          {
+            "unit": "u1",
+            "clause": 0,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          },
+          {
+            "unit": "u2",
+            "clause": 1,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/tokens/4/functions/0",
+        "VERBAL_PREDICATE",
+        "SUBJECT"
+      ],
+      [
+        "/structural_analysis/tokens/4/nominal_subject_evidence",
+        null,
+        {
+          "rule": "BARE_CAPITALIZED_NOMINAL_BEFORE_FINITE",
+          "status": "SYNTAX_SELECTED",
+          "span": [
+            18,
+            23
+          ],
+          "following_finite_span": [
+            24,
+            33
+          ],
+          "noun_evidence": [
+            {
+              "surface_form": "marie",
+              "lemma": "marie",
+              "lang": "fr",
+              "pos": "noun",
+              "mood": "",
+              "tense": "",
+              "person": "",
+              "number": "sg",
+              "gender": "fem",
+              "morpho_tag": "noun;;;;sg",
+              "source_id": "morphalou_3_1"
+            }
+          ],
+          "finite_evidence": [
+            {
+              "surface_form": "partirait",
+              "lemma": "partir",
+              "lang": "fr",
+              "pos": "verb",
+              "mood": "conditional",
+              "tense": "present",
+              "person": "3",
+              "number": "sg",
+              "gender": "",
+              "morpho_tag": "verb;conditional;present;3;sg",
+              "source_id": "morphalou_3_1"
+            },
+            {
+              "surface_form": "partirait",
+              "lemma": "partir",
+              "lang": "fr",
+              "pos": "verb",
+              "mood": "conditional",
+              "tense": "",
+              "person": "3",
+              "number": "sg",
+              "gender": "",
+              "morpho_tag": "V;COND;3;SG",
+              "source_id": "unimorph_fra"
+            }
+          ],
+          "following_nominal_or_adjective_alternative": false,
+          "native_auxiliary_chain": false,
+          "corpus": {
+            "status": "READY",
+            "database_sha256": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+            "pin_sha256": "6469f8f7dc042e18370234f1408b74db71232d967558bf566acab07b36d2dc76",
+            "verified_fact": false
+          },
+          "verbal_alternatives": [
+            {
+              "lemma": "marier",
+              "features": [
+                "IMP",
+                "P1S",
+                "P2S",
+                "P3S",
+                "PRES",
+                "SUBJ"
+              ]
+            }
+          ],
+          "semantic_resolution": false,
+          "verified_fact": false,
+          "entity_identity_verified": false
+        }
+      ],
+      [
+        "/structural_analysis/tokens/4/selected_nature",
+        "VERB",
+        "NOUN"
+      ],
+      [
+        "/structural_analysis/unresolved",
+        [
+          {
+            "kind": "UNKNOWN_NOMINAL",
+            "token_ref": "t2",
+            "group_ref": "g5"
+          },
+          {
+            "kind": "IMPLICIT_SUBJECT",
+            "predicate_ref": "u2",
+            "written_subject_invented": false
+          }
+        ],
+        [
+          {
+            "kind": "UNKNOWN_NOMINAL",
+            "token_ref": "t2",
+            "group_ref": "g5"
+          }
+        ]
+      ],
+      [
+        "/surface_act",
+        "imperative",
+        "declarative"
+      ],
+      [
+        "/units",
+        [
+          {
+            "id": "u1",
+            "predicate": "ARRIVER",
+            "lemma": "arriver",
+            "surface": "arrivait",
+            "span": [
+              8,
+              16
+            ],
+            "clause": 0,
+            "predicate_class": "other",
+            "verb_form": "FINITE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "HYPOTHETICAL",
+            "tense_aspect": "NONE",
+            "realized": null,
+            "epistemic": "HYPOTHETICAL",
+            "subject": "paul",
+            "subject_ref": null,
+            "action_agent": "THIRD_PARTY",
+            "request_target": "NONE",
+            "role": "HYPOTHETICAL",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          },
+          {
+            "id": "u2",
+            "predicate": "MARIER",
+            "lemma": "marier",
+            "surface": "marie",
+            "span": [
+              18,
+              23
+            ],
+            "clause": 1,
+            "predicate_class": "other",
+            "verb_form": "IMPERATIVE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "REQUESTED",
+            "tense_aspect": "NONE",
+            "realized": null,
+            "epistemic": "NOT_APPLICABLE",
+            "subject": null,
+            "subject_ref": null,
+            "action_agent": "ADDRESSEE",
+            "request_target": "NONE",
+            "role": "REQUEST",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          },
+          {
+            "id": "u3",
+            "predicate": "PARTIR",
+            "lemma": "partir",
+            "surface": "partirait",
+            "span": [
+              24,
+              33
+            ],
+            "clause": 1,
+            "predicate_class": "other",
+            "verb_form": "FINITE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "ASSERTED",
+            "tense_aspect": "CONDITIONAL",
+            "realized": null,
+            "epistemic": "ASSERTED",
+            "subject": null,
+            "subject_ref": null,
+            "action_agent": "UNKNOWN",
+            "request_target": "NONE",
+            "role": "OTHER",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          }
+        ],
+        [
+          {
+            "id": "u1",
+            "predicate": "ARRIVER",
+            "lemma": "arriver",
+            "surface": "arrivait",
+            "span": [
+              8,
+              16
+            ],
+            "clause": 0,
+            "predicate_class": "other",
+            "verb_form": "FINITE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "HYPOTHETICAL",
+            "tense_aspect": "NONE",
+            "realized": null,
+            "epistemic": "HYPOTHETICAL",
+            "subject": "paul",
+            "subject_ref": null,
+            "action_agent": "THIRD_PARTY",
+            "request_target": "NONE",
+            "role": "HYPOTHETICAL",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          },
+          {
+            "id": "u2",
+            "predicate": "PARTIR",
+            "lemma": "partir",
+            "surface": "partirait",
+            "span": [
+              24,
+              33
+            ],
+            "clause": 1,
+            "predicate_class": "other",
+            "verb_form": "FINITE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "ASSERTED",
+            "tense_aspect": "CONDITIONAL",
+            "realized": null,
+            "epistemic": "ASSERTED",
+            "subject": "marie",
+            "subject_ref": null,
+            "action_agent": "THIRD_PARTY",
+            "request_target": "NONE",
+            "role": "OTHER",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "raw": "Si Paul Ã©tait arrivÃ©, Marie serait partie.",
+    "diff": [
+      [
+        "/orthography_flags",
+        [],
+        [
+          "corpus_bare_nominal_subject:marie"
+        ]
+      ],
+      [
+        "/structural_analysis/agreements",
+        [
+          {
+            "kind": "SUBJECT_VERB",
+            "head": "g5",
+            "dependent": "g4",
+            "status": "UNKNOWN",
+            "verified_fact": false,
+            "evidence": "written_subject_or_determiner_and_corpus_alternatives"
+          }
+        ],
+        [
+          {
+            "kind": "SUBJECT_VERB",
+            "head": "g5",
+            "dependent": "g4",
+            "status": "UNKNOWN",
+            "verified_fact": false,
+            "evidence": "written_subject_or_determiner_and_corpus_alternatives"
+          },
+          {
+            "kind": "SUBJECT_VERB",
+            "head": "g7",
+            "dependent": "g6",
+            "status": "COMPATIBLE",
+            "verified_fact": false,
+            "evidence": "written_subject_or_determiner_and_corpus_alternatives"
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/alternatives/1/evidence_refs/native_predicate_ref",
+        "u3",
+        "u2"
+      ],
+      [
+        "/structural_analysis/alternatives/1/interpretations/0/predicate_ref",
+        "u3",
+        "u2"
+      ],
+      [
+        "/structural_analysis/alternatives/1/predicate_refs/0",
+        "u3",
+        "u2"
+      ],
+      [
+        "/structural_analysis/alternatives/4/syntactic_selection",
+        "VERB",
+        "NOUN"
+      ],
+      [
+        "/structural_analysis/communication/contexts/0/roles/mentioned/refs",
+        [
+          "mention:3:7"
+        ],
+        [
+          "mention:3:7",
+          "mention:22:27"
+        ]
+      ],
+      [
+        "/structural_analysis/communication/contexts/0/unit_refs",
+        [
+          "u1",
+          "u2",
+          "u3"
+        ],
+        [
+          "u1",
+          "u2"
+        ]
+      ],
+      [
+        "/structural_analysis/communication/mentions",
+        [
+          {
+            "id": "mention:3:7",
+            "text": "Paul",
+            "span": [
+              3,
+              7
+            ],
+            "scope_ref": "actual",
+            "group_ref": "g5",
+            "token_refs": [
+              "t2"
+            ],
+            "predicate_ref": "u1",
+            "function": "SUBJECT",
+            "head": "paul",
+            "entity_status": "MENTION_NOT_VERIFIED_IDENTITY"
+          }
+        ],
+        [
+          {
+            "id": "mention:3:7",
+            "text": "Paul",
+            "span": [
+              3,
+              7
+            ],
+            "scope_ref": "actual",
+            "group_ref": "g5",
+            "token_refs": [
+              "t2"
+            ],
+            "predicate_ref": "u1",
+            "function": "SUBJECT",
+            "head": "paul",
+            "entity_status": "MENTION_NOT_VERIFIED_IDENTITY"
+          },
+          {
+            "id": "mention:22:27",
+            "text": "Marie",
+            "span": [
+              22,
+              27
+            ],
+            "scope_ref": "actual",
+            "group_ref": "g7",
+            "token_refs": [
+              "t6"
+            ],
+            "predicate_ref": "u2",
+            "function": "SUBJECT",
+            "head": "marie",
+            "entity_status": "MENTION_NOT_VERIFIED_IDENTITY"
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/communication/surface_act",
+        "imperative",
+        "declarative"
+      ],
+      [
+        "/structural_analysis/dependencies",
+        [
+          {
+            "relation": "SUBJECT",
+            "head": "g4",
+            "dependent": "g5",
+            "predicate_ref": "u1",
+            "source_rule": "existing_predicate_subject"
+          }
+        ],
+        [
+          {
+            "relation": "SUBJECT",
+            "head": "g4",
+            "dependent": "g5",
+            "predicate_ref": "u1",
+            "source_rule": "existing_predicate_subject"
+          },
+          {
+            "relation": "SUBJECT",
+            "head": "g6",
+            "dependent": "g7",
+            "predicate_ref": "u2",
+            "source_rule": "existing_predicate_subject"
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/groups/5/head",
+        "marier",
+        "partir"
+      ],
+      [
+        "/structural_analysis/groups/5/head_token_ref",
+        "t6",
+        "t8"
+      ],
+      [
+        "/structural_analysis/groups/5/raw",
+        "Marie",
+        "partie"
+      ],
+      [
+        "/structural_analysis/groups/5/span/0",
+        22,
+        35
+      ],
+      [
+        "/structural_analysis/groups/5/span/1",
+        27,
+        41
+      ],
+      [
+        "/structural_analysis/groups/5/token_refs/0",
+        "t6",
+        "t8"
+      ],
+      [
+        "/structural_analysis/groups/6/construction_candidates",
+        null,
+        []
+      ],
+      [
+        "/structural_analysis/groups/6/function",
+        "VERBAL_PREDICATE",
+        "SUBJECT"
+      ],
+      [
+        "/structural_analysis/groups/6/head",
+        "partir",
+        "marie"
+      ],
+      [
+        "/structural_analysis/groups/6/head_candidates",
+        null,
+        [
+          {
+            "token_ref": "t6",
+            "head": "marie",
+            "modifier_token_refs": [],
+            "status": "MORPHOLOGICAL_ALTERNATIVE",
+            "semantic_resolution": false
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/groups/6/head_token_ref",
+        "t8",
+        "t6"
+      ],
+      [
+        "/structural_analysis/groups/6/kind",
+        "VP",
+        "NP"
+      ],
+      [
+        "/structural_analysis/groups/6/native_subject",
+        null,
+        "marie"
+      ],
+      [
+        "/structural_analysis/groups/6/predicate_ref",
+        "u3",
+        "u2"
+      ],
+      [
+        "/structural_analysis/groups/6/raw",
+        "partie",
+        "Marie"
+      ],
+      [
+        "/structural_analysis/groups/6/source_argument_head",
+        null,
+        "marie"
+      ],
+      [
+        "/structural_analysis/groups/6/source_rule",
+        "existing_predicate_span",
+        "existing_argument_span"
+      ],
+      [
+        "/structural_analysis/groups/6/span/0",
+        35,
+        22
+      ],
+      [
+        "/structural_analysis/groups/6/span/1",
+        41,
+        27
+      ],
+      [
+        "/structural_analysis/groups/6/token_refs/0",
+        "t8",
+        "t6"
+      ],
+      [
+        "/structural_analysis/rule_definitions",
+        [
+          {
+            "id": "existing_argument_span",
+            "input": "Argument span/head/reference",
+            "output": "NP or pronoun group",
+            "conditions": "original argument head, no noun by linear last position",
+            "implementation": "app/semantic/lattice/french_grammar.py::_np_from/_objects_for",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_parser_span_projection",
+            "input": "existing token/clause/modifier spans",
+            "output": "source-aligned group",
+            "conditions": "no invented source span",
+            "implementation": "app/semantic/lattice/french_grammar.py::_tokenize/_segment",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_participle_attribute_alternative",
+            "input": "native participial chain with unique BE and attested adjective",
+            "output": "two unselected construction readings",
+            "conditions": "HAVE-only is not BE; no semantic unit or closure replaced",
+            "implementation": "app/semantic/lattice/french_grammar.py::_Clause/_Draft/lookup_surface_form",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_span",
+            "input": "PredicateUnit.span and object spans",
+            "output": "VP group",
+            "conditions": "existing predicate only",
+            "implementation": "app/semantic/lattice/french_grammar.py::PredicateUnit",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_subject",
+            "input": "PredicateUnit.subject and matching source span",
+            "output": "SUBJECT dependency",
+            "conditions": "unique written match or subject_ref; no implicit subject token",
+            "implementation": "app/semantic/lattice/french_grammar.py::_subject_before",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "written_subject_or_determiner_and_corpus_alternatives",
+            "input": "written pronoun or noun number and verb analyses",
+            "output": "SUBJECT_VERB assessment",
+            "conditions": "unknown nominal head cannot be certified from determiner alone",
+            "implementation": "app/semantic/lattice/french_grammar.py::lookup_surface_form",
+            "authority_created": false,
+            "semantic_truth_created": false
+          }
+        ],
+        [
+          {
+            "id": "BARE_CAPITALIZED_NOMINAL_BEFORE_FINITE",
+            "input": "source case, pinned noun and agreeing finite alternatives",
+            "output": "local syntactic selection or open nominal/verbal constructions",
+            "conditions": "no punctuation crossing, no identity or truth; competing nominal successor remains open",
+            "implementation": "app/semantic/lattice/french_grammar.py::_bare_nominal_subject_evidence",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_argument_span",
+            "input": "Argument span/head/reference",
+            "output": "NP or pronoun group",
+            "conditions": "original argument head, no noun by linear last position",
+            "implementation": "app/semantic/lattice/french_grammar.py::_np_from/_objects_for",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_parser_span_projection",
+            "input": "existing token/clause/modifier spans",
+            "output": "source-aligned group",
+            "conditions": "no invented source span",
+            "implementation": "app/semantic/lattice/french_grammar.py::_tokenize/_segment",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_participle_attribute_alternative",
+            "input": "native participial chain with unique BE and attested adjective",
+            "output": "two unselected construction readings",
+            "conditions": "HAVE-only is not BE; no semantic unit or closure replaced",
+            "implementation": "app/semantic/lattice/french_grammar.py::_Clause/_Draft/lookup_surface_form",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_span",
+            "input": "PredicateUnit.span and object spans",
+            "output": "VP group",
+            "conditions": "existing predicate only",
+            "implementation": "app/semantic/lattice/french_grammar.py::PredicateUnit",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "existing_predicate_subject",
+            "input": "PredicateUnit.subject and matching source span",
+            "output": "SUBJECT dependency",
+            "conditions": "unique written match or subject_ref; no implicit subject token",
+            "implementation": "app/semantic/lattice/french_grammar.py::_subject_before",
+            "authority_created": false,
+            "semantic_truth_created": false
+          },
+          {
+            "id": "written_subject_or_determiner_and_corpus_alternatives",
+            "input": "written pronoun or noun number and verb analyses",
+            "output": "SUBJECT_VERB assessment",
+            "conditions": "unknown nominal head cannot be certified from determiner alone",
+            "implementation": "app/semantic/lattice/french_grammar.py::lookup_surface_form",
+            "authority_created": false,
+            "semantic_truth_created": false
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/scopes",
+        [
+          {
+            "unit": "u1",
+            "clause": 0,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          },
+          {
+            "unit": "u2",
+            "clause": 1,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          },
+          {
+            "unit": "u3",
+            "clause": 1,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          }
+        ],
+        [
+          {
+            "unit": "u1",
+            "clause": 0,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          },
+          {
+            "unit": "u2",
+            "clause": 1,
+            "embedded_under": null,
+            "polarity": "positive",
+            "modality": null,
+            "negator": null
+          }
+        ]
+      ],
+      [
+        "/structural_analysis/tokens/5/functions/0",
+        "VERBAL_PREDICATE",
+        "SUBJECT"
+      ],
+      [
+        "/structural_analysis/tokens/5/nominal_subject_evidence",
+        null,
+        {
+          "rule": "BARE_CAPITALIZED_NOMINAL_BEFORE_FINITE",
+          "status": "SYNTAX_SELECTED",
+          "span": [
+            22,
+            27
+          ],
+          "following_finite_span": [
+            28,
+            34
+          ],
+          "noun_evidence": [
+            {
+              "surface_form": "marie",
+              "lemma": "marie",
+              "lang": "fr",
+              "pos": "noun",
+              "mood": "",
+              "tense": "",
+              "person": "",
+              "number": "sg",
+              "gender": "fem",
+              "morpho_tag": "noun;;;;sg",
+              "source_id": "morphalou_3_1"
+            }
+          ],
+          "finite_evidence": [
+            {
+              "surface_form": "serait",
+              "lemma": "Ãªtre",
+              "lang": "fr",
+              "pos": "verb",
+              "mood": "conditional",
+              "tense": "present",
+              "person": "3",
+              "number": "sg",
+              "gender": "",
+              "morpho_tag": "verb;conditional;present;3;sg",
+              "source_id": "morphalou_3_1"
+            }
+          ],
+          "following_nominal_or_adjective_alternative": false,
+          "native_auxiliary_chain": true,
+          "corpus": {
+            "status": "READY",
+            "database_sha256": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+            "pin_sha256": "6469f8f7dc042e18370234f1408b74db71232d967558bf566acab07b36d2dc76",
+            "verified_fact": false
+          },
+          "verbal_alternatives": [
+            {
+              "lemma": "marier",
+              "features": [
+                "IMP",
+                "P1S",
+                "P2S",
+                "P3S",
+                "PRES",
+                "SUBJ"
+              ]
+            }
+          ],
+          "semantic_resolution": false,
+          "verified_fact": false,
+          "entity_identity_verified": false
+        }
+      ],
+      [
+        "/structural_analysis/tokens/5/selected_nature",
+        "VERB",
+        "NOUN"
+      ],
+      [
+        "/structural_analysis/unresolved",
+        [
+          {
+            "kind": "UNKNOWN_NOMINAL",
+            "token_ref": "t2",
+            "group_ref": "g5"
+          },
+          {
+            "kind": "IMPLICIT_SUBJECT",
+            "predicate_ref": "u2",
+            "written_subject_invented": false
+          }
+        ],
+        [
+          {
+            "kind": "UNKNOWN_NOMINAL",
+            "token_ref": "t2",
+            "group_ref": "g5"
+          }
+        ]
+      ],
+      [
+        "/surface_act",
+        "imperative",
+        "declarative"
+      ],
+      [
+        "/units",
+        [
+          {
+            "id": "u1",
+            "predicate": "ARRIVER",
+            "lemma": "arriver",
+            "surface": "arrivÃ©",
+            "span": [
+              14,
+              20
+            ],
+            "clause": 0,
+            "predicate_class": "other",
+            "verb_form": "PARTICIPLE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "HYPOTHETICAL",
+            "tense_aspect": "PLUPERFECT",
+            "realized": null,
+            "epistemic": "HYPOTHETICAL",
+            "subject": "paul",
+            "subject_ref": null,
+            "action_agent": "THIRD_PARTY",
+            "request_target": "NONE",
+            "role": "HYPOTHETICAL",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          },
+          {
+            "id": "u2",
+            "predicate": "MARIER",
+            "lemma": "marier",
+            "surface": "marie",
+            "span": [
+              22,
+              27
+            ],
+            "clause": 1,
+            "predicate_class": "other",
+            "verb_form": "IMPERATIVE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "REQUESTED",
+            "tense_aspect": "NONE",
+            "realized": null,
+            "epistemic": "NOT_APPLICABLE",
+            "subject": null,
+            "subject_ref": null,
+            "action_agent": "ADDRESSEE",
+            "request_target": "NONE",
+            "role": "REQUEST",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          },
+          {
+            "id": "u3",
+            "predicate": "PARTIR",
+            "lemma": "partir",
+            "surface": "partie",
+            "span": [
+              35,
+              41
+            ],
+            "clause": 1,
+            "predicate_class": "other",
+            "verb_form": "PARTICIPLE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "ASSERTED",
+            "tense_aspect": "CONDITIONAL",
+            "realized": null,
+            "epistemic": "ASSERTED",
+            "subject": null,
+            "subject_ref": null,
+            "action_agent": "UNKNOWN",
+            "request_target": "NONE",
+            "role": "OTHER",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          }
+        ],
+        [
+          {
+            "id": "u1",
+            "predicate": "ARRIVER",
+            "lemma": "arriver",
+            "surface": "arrivÃ©",
+            "span": [
+              14,
+              20
+            ],
+            "clause": 0,
+            "predicate_class": "other",
+            "verb_form": "PARTICIPLE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "HYPOTHETICAL",
+            "tense_aspect": "PLUPERFECT",
+            "realized": null,
+            "epistemic": "HYPOTHETICAL",
+            "subject": "paul",
+            "subject_ref": null,
+            "action_agent": "THIRD_PARTY",
+            "request_target": "NONE",
+            "role": "HYPOTHETICAL",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          },
+          {
+            "id": "u2",
+            "predicate": "PARTIR",
+            "lemma": "partir",
+            "surface": "partie",
+            "span": [
+              35,
+              41
+            ],
+            "clause": 1,
+            "predicate_class": "other",
+            "verb_form": "PARTICIPLE",
+            "polarity": "positive",
+            "negator": null,
+            "negation_confirmed": false,
+            "ne_omitted": false,
+            "ne_expletive": false,
+            "restriction": null,
+            "modality": null,
+            "politeness": false,
+            "pragmatic": "ASSERTED",
+            "tense_aspect": "CONDITIONAL",
+            "realized": null,
+            "epistemic": "ASSERTED",
+            "subject": "marie",
+            "subject_ref": null,
+            "action_agent": "THIRD_PARTY",
+            "request_target": "NONE",
+            "role": "OTHER",
+            "objects": [],
+            "embedded_under": null,
+            "confidence": 1.0,
+            "provenance": "builtin_french_grammar_v0"
+          }
+        ]
+      ]
+    ]
+  }
+]

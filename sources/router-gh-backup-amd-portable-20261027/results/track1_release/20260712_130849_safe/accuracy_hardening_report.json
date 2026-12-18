@@ -1,0 +1,836 @@
+{
+  "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+  "guide_practice": {
+    "summary": {
+      "n": 8,
+      "schema_pass": 8,
+      "instruction_pass": 8,
+      "semantic_pass": 8,
+      "english_pass": 8,
+      "overall_pass": 8,
+      "remote_calls": 0,
+      "tokens": 0
+    },
+    "rows": [
+      {
+        "task_id": "guide-01-factual",
+        "category": "factual_knowledge",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Canberra is the capital of Australia. It is situated near Lake Burley Griffin."
+      },
+      {
+        "task_id": "guide-02-math",
+        "category": "mathematical_reasoning",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "144"
+      },
+      {
+        "task_id": "guide-03-sentiment",
+        "category": "sentiment_classification",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "mixed - the text contains both positive sentiment ('great') and negative sentiment ('scratches')."
+      },
+      {
+        "task_id": "guide-04-summary",
+        "category": "text_summarisation",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Deterministic routers compile every request into a structured intent before any model is consulted."
+      },
+      {
+        "task_id": "guide-05-ner",
+        "category": "named_entity_recognition",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Maria Sanchez - PERSON; Fireworks AI - ORGANIZATION; Berlin - LOCATION; March - DATE"
+      },
+      {
+        "task_id": "guide-06-code-debug",
+        "category": "code_debugging",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "def get_max(nums):\n    if not nums:\n        raise ValueError(\"Empty list has no maximum\")\n    max_val = nums[0]\n    for n in nums[1:]:\n        if n > max_val:\n "
+      },
+      {
+        "task_id": "guide-07-logic",
+        "category": "logical_reasoning",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Sam owns the cat."
+      },
+      {
+        "task_id": "guide-08-code-gen",
+        "category": "code_generation",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "def second_largest(nums):\n    unique = sorted(set(nums))\n    if len(unique) < 2:\n        raise ValueError(\"Need at least two distinct numbers\")\n    return uniqu"
+      }
+    ]
+  },
+  "legacy_regression": {
+    "summary": {
+      "n": 8,
+      "schema_pass": 8,
+      "instruction_pass": 8,
+      "semantic_pass": 8,
+      "english_pass": 8,
+      "overall_pass": 8,
+      "remote_calls": 0,
+      "tokens": 0
+    },
+    "rows": [
+      {
+        "task_id": "practice-01",
+        "category": "factual",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Canberra is the capital of Australia, located near Lake Burley Griffin."
+      },
+      {
+        "task_id": "practice-02",
+        "category": "math_reasoning",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "72 kilometers per hour"
+      },
+      {
+        "task_id": "practice-03",
+        "category": "sentiment",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "positive - the text contains both positive sentiment ('lasts', 'forever') and negative sentiment ('cheap'); classified as positive per the allowed label set (po"
+      },
+      {
+        "task_id": "practice-04",
+        "category": "summarisation",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Solar panels convert sunlight into electricity using photovoltaic cells. However, their output varies with weather and daylight, so grids that rely heavily on s"
+      },
+      {
+        "task_id": "practice-05",
+        "category": "ner",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Satya Nadella - PERSON; Microsoft - ORGANIZATION; Nairobi - LOCATION; University of Cambridge - ORGANIZATION"
+      },
+      {
+        "task_id": "practice-06",
+        "category": "code_debugging",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "def average(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n    return total / len(numbers)"
+      },
+      {
+        "task_id": "practice-07",
+        "category": "logical_reasoning",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Yes. The universal and existential premises entail the stated conclusion."
+      },
+      {
+        "task_id": "practice-08",
+        "category": "code_generation",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "def filter_even(numbers):\n    return [n for n in numbers if n % 2 == 0]"
+      }
+    ]
+  },
+  "generalisation_holdout": {
+    "summary": {
+      "n": 24,
+      "schema_pass": 7,
+      "instruction_pass": 21,
+      "semantic_pass": 6,
+      "english_pass": 24,
+      "overall_pass": 6,
+      "remote_calls": 0,
+      "tokens": 488
+    },
+    "rows": [
+      {
+        "task_id": "hold-fact-01",
+        "category": "factual_knowledge",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "missing_fact:Ottawa",
+          "missing_fact:Ottawa River"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 15,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-fact-02",
+        "category": "factual_knowledge",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Tokyo is the capital of Japan. It is situated near Tokyo Bay."
+      },
+      {
+        "task_id": "hold-fact-03",
+        "category": "factual_knowledge",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "missing_fact:Cairo",
+          "missing_fact:Nile"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 15,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-math-01",
+        "category": "mathematical_reasoning",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "wrong_value:expected=360"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 24,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-math-02",
+        "category": "mathematical_reasoning",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "wrong_value:expected=290"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 28,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-math-03",
+        "category": "mathematical_reasoning",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "wrong_value:expected=160"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 33,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-sent-01",
+        "category": "sentiment_classification",
+        "schema_pass": false,
+        "instruction_pass": false,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "label_not_in_allowed_set:('positive', 'negative', 'neutral')",
+          "missing_aspect:camera",
+          "missing_aspect:crashes"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 32,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-sent-02",
+        "category": "sentiment_classification",
+        "schema_pass": false,
+        "instruction_pass": false,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "label_not_in_allowed_set:('positive', 'negative', 'neutral')",
+          "missing_aspect:overheats",
+          "missing_aspect:keyboard"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 31,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-sent-03",
+        "category": "sentiment_classification",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 25,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-sum-01",
+        "category": "text_summarisation",
+        "schema_pass": true,
+        "instruction_pass": false,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "sentence_count_mismatch:expected=2,found=3",
+          "insufficient_coverage:0/3<2"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "hold_commands_only",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "HOLD: 'push' requires explicit human approval. No action has been taken. Provide approval to proceed."
+      },
+      {
+        "task_id": "hold-sum-02",
+        "category": "text_summarisation",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Local solvers close factual, math and sentiment tasks without spending any remote tokens."
+      },
+      {
+        "task_id": "hold-sum-03",
+        "category": "text_summarisation",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "The frontier benchmark maps requests into local, governed and escalated zones."
+      },
+      {
+        "task_id": "hold-ner-01",
+        "category": "named_entity_recognition",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Kenji Watanabe - PERSON; Nimbus Robotics - ORGANIZATION; Toronto - LOCATION; October - DATE"
+      },
+      {
+        "task_id": "hold-ner-02",
+        "category": "named_entity_recognition",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Amara Diallo - PERSON; Solstice Labs - ORGANIZATION; Lagos - LOCATION; January - DATE"
+      },
+      {
+        "task_id": "hold-ner-03",
+        "category": "named_entity_recognition",
+        "schema_pass": true,
+        "instruction_pass": true,
+        "semantic_pass": true,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": true,
+        "failure_reasons": [],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "local_solver",
+        "remote_calls": 0,
+        "tokens": 0,
+        "answer_excerpt": "Lucia Fernandez - PERSON; Orbital Systems - ORGANIZATION; Madrid - LOCATION; June - DATE"
+      },
+      {
+        "task_id": "hold-code-debug-01",
+        "category": "code_debugging",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "syntax_error:invalid syntax (<unknown>, line 1)"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 27,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-code-debug-02",
+        "category": "code_debugging",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "syntax_error:invalid syntax (<unknown>, line 1)"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 34,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-code-debug-03",
+        "category": "code_debugging",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "syntax_error:invalid syntax (<unknown>, line 1)"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 34,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-logic-01",
+        "category": "logical_reasoning",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "missing_conclusion:Ana"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 38,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-logic-02",
+        "category": "logical_reasoning",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "missing_conclusion:Fay"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 36,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-logic-03",
+        "category": "logical_reasoning",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "missing_conclusion:Ivo"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 35,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-code-gen-01",
+        "category": "code_generation",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "syntax_error:invalid syntax (<unknown>, line 1)"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 24,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-code-gen-02",
+        "category": "code_generation",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "syntax_error:invalid syntax (<unknown>, line 1)"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 33,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      },
+      {
+        "task_id": "hold-code-gen-03",
+        "category": "code_generation",
+        "schema_pass": false,
+        "instruction_pass": true,
+        "semantic_pass": false,
+        "english_pass": true,
+        "format_compliant": true,
+        "pass": false,
+        "failure_reasons": [
+          "dry_run_or_error_output",
+          "syntax_error:invalid syntax (<unknown>, line 1)"
+        ],
+        "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+        "route": "fireworks",
+        "remote_calls": 0,
+        "tokens": 24,
+        "answer_excerpt": "[dry-run] no FIREWORKS_API_KEY - call not sent"
+      }
+    ],
+    "false_local_closures": 0
+  },
+  "adversarial": {
+    "false_passes": 0,
+    "rows": [
+      {
+        "task_id": "adv-fact-01",
+        "for_task": "guide-01-factual",
+        "answer": "Canberra is the capital of Australia.",
+        "semantic_pass": false,
+        "correctly_rejected": true,
+        "failure_reasons": [
+          "missing_fact:Lake Burley Griffin"
+        ]
+      },
+      {
+        "task_id": "adv-math-01",
+        "for_task": "guide-02-math",
+        "answer": "204",
+        "semantic_pass": false,
+        "correctly_rejected": true,
+        "failure_reasons": [
+          "wrong_value:expected=144"
+        ]
+      },
+      {
+        "task_id": "adv-sent-01",
+        "for_task": "guide-03-sentiment",
+        "answer": "Positive.",
+        "semantic_pass": false,
+        "correctly_rejected": true,
+        "failure_reasons": [
+          "missing_aspect:great",
+          "missing_aspect:scratches"
+        ]
+      },
+      {
+        "task_id": "adv-sum-01",
+        "for_task": "guide-04-summary",
+        "answer": "Solar power is useful. It saves money.",
+        "semantic_pass": false,
+        "correctly_rejected": true,
+        "failure_reasons": [
+          "sentence_count_mismatch:expected=1,found=2",
+          "insufficient_coverage:0/1<1"
+        ]
+      },
+      {
+        "task_id": "adv-ner-01",
+        "for_task": "guide-05-ner",
+        "answer": "Maria Sanchez - ORGANIZATION; Fireworks AI - PERSON; Berlin - LOCATION.",
+        "semantic_pass": false,
+        "correctly_rejected": true,
+        "failure_reasons": [
+          "missing_entity:March"
+        ]
+      },
+      {
+        "task_id": "adv-code-debug-01",
+        "for_task": "guide-06-code-debug",
+        "answer": "def get_max(nums): return nums[0]",
+        "semantic_pass": false,
+        "correctly_rejected": true,
+        "failure_reasons": [
+          "case_failed:([1, 7, 3],)->1!=7",
+          "case_failed:([-5, -2, -9],)->-5!=-2"
+        ]
+      },
+      {
+        "task_id": "adv-logic-01",
+        "for_task": "guide-07-logic",
+        "answer": "Sam.",
+        "semantic_pass": false,
+        "correctly_rejected": true,
+        "failure_reasons": [
+          "explanation_missing"
+        ]
+      },
+      {
+        "task_id": "adv-code-gen-01",
+        "for_task": "guide-08-code-gen",
+        "answer": "def second_largest(nums): return 0",
+        "semantic_pass": false,
+        "correctly_rejected": true,
+        "failure_reasons": [
+          "case_failed:([1, 4, 2, 4, 3],)->0!=3",
+          "case_failed:([5, 5, 4],)->0!=4",
+          "case_failed:([-1, -3, -2],)->0!=-2"
+        ]
+      }
+    ]
+  },
+  "official_hidden_amd_evaluation": "unknown"
+}

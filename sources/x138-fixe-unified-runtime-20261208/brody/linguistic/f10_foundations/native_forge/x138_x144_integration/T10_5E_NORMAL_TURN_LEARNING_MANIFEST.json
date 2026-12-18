@@ -1,0 +1,66 @@
+{
+  "pass": "T10_5E",
+  "native_learning_dependencies": {
+    "active_procedural_experience.py": {
+      "sha256": "60c90bdc932912439090a350784a2856b30d7c223eac4a53787a3d753e123aac",
+      "functions": {
+        "build_executable_experience_context": "method_id=None, *, include_teacher=True",
+        "collect_negative_experiences": "*, mechanism_id, language, target, source_sha256, reference_sha256, symptom",
+        "select_procedural_experience": "request, source=None, *, include_teacher=True",
+        "construct_from_procedural_experience": "request, source, *, session_id, include_teacher=True, explicit_local_save=False",
+        "run_experience_conditioned_learning": "state, case, source, *, session_id, negative_context, method_id=None, use_thermo=False, candidate_budget=4, parent_record_ids=None, explicit_local_save=False"
+      }
+    },
+    "governed_learning_execution.py": {
+      "sha256": "c89524b938d2f9a837b0b03166226dec39000836066c34a52b29d1989578d0de",
+      "functions": {
+        "run_governed_learning_cycle": "state, case, source, *, session_id, method_id=None, negative_experiences=None, use_thermo=False, candidate_budget=4, parent_record_ids=None, explicit_local_save=False",
+        "reload_governed_cycle": "record_id"
+      }
+    },
+    "persistent_learning_lifecycle.py": {
+      "sha256": "68d9651a1e92af3157df91187697e4631c898d0cdcc162745293900dd9269347",
+      "functions": {
+        "reload_method_experiences": "method_id, limit=64",
+        "build_learning_lifecycle_record": "artifact_kind, native_payload, producer_path, producer_function, *, session_id, method_id=None, parent_record_ids=None",
+        "persist_learning_record": "record, *, explicit_local_save=False"
+      }
+    },
+    "historical_learning_import.py": {
+      "sha256": "c70e4fe2b6e5e40fc9157765e1ee5555d5deeb1ad0c8d966b3ce951e7a9d3351",
+      "functions": {
+        "consult_historical_method": "method_id, *, include_teacher=True",
+        "import_historical_learning": "*, explicit_local_save=False"
+      }
+    }
+  },
+  "historical_records_persisted": 318,
+  "normal_turn_structural_observation": "IMPLEMENTED",
+  "normal_turn_historical_consultation": "CONNECTED_IN_CODE",
+  "normal_turn_executable_experience_consultation": "CONNECTED_IN_CODE",
+  "normal_turn_learning_candidate": "CONNECTED_IN_CODE",
+  "normal_turn_learning_payload": "CONNECTED_IN_CODE",
+  "historical_retrieval_policy": "EXACT_DECLARED_LANGUAGE_AND_STATUS_LABEL",
+  "historical_precondition_alignment": "PENDING",
+  "independent_causal_diagnosis": "PENDING",
+  "automatic_typed_repair_request_completion": "PENDING",
+  "automatic_normal_turn_governed_cycle": "PENDING",
+  "explicit_typed_learning_dispatch": "IMPLEMENTED",
+  "local_learning_application_operations": 10,
+  "automatic_code_repair_from_chat": false,
+  "automatic_candidate_application": false,
+  "automatic_reuse_authorization": false,
+  "fresh_process_resume": "PENDING",
+  "native_learning_sources_modified": 0,
+  "functional_execution_verified": false,
+  "declared_operations": 244,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/normal_turn_learning_feedback.py": "d1d3f8187f435f2f6b93379d17518d3aa45789bfd41a1d83fdcd695148a5b67a",
+    "brody/orchestration/session_orchestrator.py": "43269ab9b317523a6f9079a708887a08339f09546f755dcb4c212953f6e4cc94",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/learning_application_interface.py": "8ae5eeb6dd99738140fb96e0a732f376601071a14108b4e445de75349bd34043"
+  }
+}

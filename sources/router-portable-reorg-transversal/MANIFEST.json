@@ -1,0 +1,769 @@
+{
+ "schema": "OBSIDIA_UNIFIED_SOURCE_MANIFEST_V1",
+ "label": "router-portable-reorg-transversal",
+ "origin": {
+  "kind": "local",
+  "path": "C:\\Users\\User\\Desktop\\OBSIDIA_REORGANISATION\\ROUTER_TRANSVERSAL",
+  "exclude": [],
+  "match": ""
+ },
+ "imported_at": "2026-12-18T18:46:52+00:00",
+ "filters": {
+  "extensions": [
+   ".cjs",
+   ".csv",
+   ".html",
+   ".js",
+   ".json",
+   ".jsx",
+   ".lean",
+   ".md",
+   ".mjs",
+   ".ps1",
+   ".py",
+   ".rst",
+   ".sh",
+   ".toml",
+   ".ts",
+   ".tsx",
+   ".txt",
+   ".yaml",
+   ".yml"
+  ],
+  "max_bytes": 300000
+ },
+ "snapshot_sha256": "efb51dc624d72f72f359c8c1f204291c247bd16295fc51d6fdc9009b9c37c8cb",
+ "file_count": 145,
+ "skipped": {
+  "secret": 0,
+  "chemin": 0
+ },
+ "skipped_secret_paths": [],
+ "files": [
+  {
+   "path": "obsidia-router/README.md",
+   "bytes": 19959,
+   "sha256": "4ad3a497fb3b1c79bfd7c67b711872b1fe5b7c985ddee436a0c7cbc91fbb3857"
+  },
+  {
+   "path": "obsidia-router/app/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "obsidia-router/app/adapters/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "obsidia-router/app/adapters/brody_autostart.py",
+   "bytes": 7193,
+   "sha256": "bba47025dec742f7deea7d599d6e822a8ac4bf92635fa3c0d016d6270b381f1a"
+  },
+  {
+   "path": "obsidia-router/app/adapters/brody_readonly.py",
+   "bytes": 6779,
+   "sha256": "1f1f3964569dd2636f5f8955b3cd6adbf1bfa1532fb507333256e26d0f4be7be"
+  },
+  {
+   "path": "obsidia-router/app/adapters/brody_stub.py",
+   "bytes": 940,
+   "sha256": "b84fab4318725ee6a37a9b0a36d1a1e1a01145900eae66902befbdd2abf7974d"
+  },
+  {
+   "path": "obsidia-router/app/adapters/fireworks.py",
+   "bytes": 10207,
+   "sha256": "4a837b36f2e5c04b23b1a6d137acb3fc6834e849dfee66873d478080e660d0c7"
+  },
+  {
+   "path": "obsidia-router/app/adapters/qwen_local.py",
+   "bytes": 8130,
+   "sha256": "e9d0233e76a0d2a2ba9ff60ea5d7412574adbb48ef7a3b6bdff29b7290c94746"
+  },
+  {
+   "path": "obsidia-router/app/cli.py",
+   "bytes": 6173,
+   "sha256": "ceae344407b2389feb5931687abec893a997ecbb81abe9749fe90bc0a1feb02d"
+  },
+  {
+   "path": "obsidia-router/app/gates/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "obsidia-router/app/gates/gates.py",
+   "bytes": 2493,
+   "sha256": "b6e8509b46a605d72787d7eb6bd8aef73fe9c3381b8ac05a1b2560e3e21353ee"
+  },
+  {
+   "path": "obsidia-router/app/ir/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "obsidia-router/app/ir/unified_ir.py",
+   "bytes": 6810,
+   "sha256": "ce923cb9ae96e64e69e717ade7f323d978244656c0e85ad466a30d6e127eda6d"
+  },
+  {
+   "path": "obsidia-router/app/metrics/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "obsidia-router/app/metrics/collector.py",
+   "bytes": 5622,
+   "sha256": "e2722989973e818b36a1ef9a83e47922e63d1ace2ec736b09fd1055066cd45c5"
+  },
+  {
+   "path": "obsidia-router/app/metrics/triage_metrics.py",
+   "bytes": 8026,
+   "sha256": "1d45829e4d496a5bf81bf9a8d8b86d1be4181ecc285c72336a1aaabba2b7fc14"
+  },
+  {
+   "path": "obsidia-router/app/router/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "obsidia-router/app/router/decision.py",
+   "bytes": 9776,
+   "sha256": "13b307c4529506fb4e213cfc387ffc3cdd9e54f34e2170982e877b59b617b399"
+  },
+  {
+   "path": "obsidia-router/app/router/fact_resolver.py",
+   "bytes": 3491,
+   "sha256": "88e5fe05cb4de583686335e49bfee3b9334ff35517f9466b925b25d8e0dedd39"
+  },
+  {
+   "path": "obsidia-router/app/router/local_solvers.py",
+   "bytes": 56675,
+   "sha256": "e9346986625b2bd56da52849f12f4a5d60b8b7158b067c79dc872db31127e7cc"
+  },
+  {
+   "path": "obsidia-router/app/router/model_triage.py",
+   "bytes": 5967,
+   "sha256": "5afef42888bdba8f59405efa7c228c32dd6c6837efb9013e725fdbe7721f9814"
+  },
+  {
+   "path": "obsidia-router/app/router/semantic_topics.py",
+   "bytes": 2008,
+   "sha256": "c41b3bee01d561c4e065f3619994d7dac9cc988da8746c42708e6cf4426cf292"
+  },
+  {
+   "path": "obsidia-router/app/track3/__init__.py",
+   "bytes": 57,
+   "sha256": "f8c183ae90f31fadec191551dd113b8fb0df949c0fefdad872b0bff581141f59"
+  },
+  {
+   "path": "obsidia-router/app/track3/active_plan.py",
+   "bytes": 3681,
+   "sha256": "4ff21b8271b77cc5b08f4c057a188e109daba2d5ea41cb57da0ea094f20e6bd5"
+  },
+  {
+   "path": "obsidia-router/app/track3/batch.py",
+   "bytes": 11757,
+   "sha256": "ad0f34de2a1fdf8f4a315f2e320d9b539c19e953737cd2e1f913dc66633b062a"
+  },
+  {
+   "path": "obsidia-router/app/track3/brody_adapter.py",
+   "bytes": 4785,
+   "sha256": "b6d6e6cd1556062e2906a27cb9dc5ab100f470f6c03cb364f768513d65bef2bd"
+  },
+  {
+   "path": "obsidia-router/app/track3/capability_resolver.py",
+   "bytes": 8226,
+   "sha256": "f8b1e6558650ec5e2f0449266896fdb809be446b9bb241d2bb57ddfc825cc20a"
+  },
+  {
+   "path": "obsidia-router/app/track3/capability_result.py",
+   "bytes": 1768,
+   "sha256": "591aa02aadf0d5fbb26553b78b10ea33d1066890ad73d3e272b5c3e7caea58fa"
+  },
+  {
+   "path": "obsidia-router/app/track3/cli.py",
+   "bytes": 6075,
+   "sha256": "f774f2e57320c5c09c646b00f026e002e6f5c1b2d62cf6c4afe80f9142f0f7b3"
+  },
+  {
+   "path": "obsidia-router/app/track3/envelope.py",
+   "bytes": 6163,
+   "sha256": "0eb0bb12962f7e021eb42361c3f2d1dabd99979d18e7a7d267f8d1516684211e"
+  },
+  {
+   "path": "obsidia-router/app/track3/escalation_event.py",
+   "bytes": 2299,
+   "sha256": "00798142bc7469d072b9879b39bc112202aea6d11781f4f1522c45dacae74781"
+  },
+  {
+   "path": "obsidia-router/app/track3/memory_adapter.py",
+   "bytes": 2896,
+   "sha256": "bb3ad357d6d350bf45854f236e52b9eedccae3a8c14d7dd0ced4688c5506ce1d"
+  },
+  {
+   "path": "obsidia-router/app/track3/output_validator.py",
+   "bytes": 3708,
+   "sha256": "93655acceb84c365ca9b0725880f919235d4d8c8d6a58d807a9cadd1d2936e8c"
+  },
+  {
+   "path": "obsidia-router/app/track3/receipt.py",
+   "bytes": 1532,
+   "sha256": "ca93a0649f0d7bcc8c2c7de4487ba235841a9473b5bb64a542c235bed8ec6b07"
+  },
+  {
+   "path": "obsidia-router/app/track3/replay.py",
+   "bytes": 9457,
+   "sha256": "8ba0279327fb025ec6bbf98f27fb173231cb0d9a9f47d4432e801a4b12cd652a"
+  },
+  {
+   "path": "obsidia-router/app/track3/runtime.py",
+   "bytes": 26887,
+   "sha256": "62d9f7a2dfa5ddca2c50686087560ee3f58577c787d0815c9a572f8e58c2721f"
+  },
+  {
+   "path": "obsidia-router/app/track3/t3_solvers.py",
+   "bytes": 2279,
+   "sha256": "1ec22165e40361720f6495f22d3508782dccf52d5eeabf3721dcacd172ba47ae"
+  },
+  {
+   "path": "obsidia-router/app/track3/v3b_surface.py",
+   "bytes": 3331,
+   "sha256": "c8c02445dfb794ff06f7a2b96f6d25bd8d942ee4e1ef1fe7f736fcd89e92a48e"
+  },
+  {
+   "path": "obsidia-router/benchmarks/answer_accuracy.py",
+   "bytes": 7359,
+   "sha256": "fe2208f159449a28e2409cbfe5ae199ea7172cdb97f9e5d1ddeac6d74b9fa555"
+  },
+  {
+   "path": "obsidia-router/benchmarks/baseline_capture_policy.py",
+   "bytes": 3219,
+   "sha256": "31e5c012b31b52d18fed8179db886abdecc6407a38e35b30368d4abd2ce5a096"
+  },
+  {
+   "path": "obsidia-router/benchmarks/dynamic_cases.py",
+   "bytes": 4104,
+   "sha256": "4ea658fbcfb3902c0065a6ab22fccef25b335040b4e33600115946167ee61584"
+  },
+  {
+   "path": "obsidia-router/benchmarks/dynamic_cases_v2.py",
+   "bytes": 7037,
+   "sha256": "1a65c443f6953a4c6dfc39444cb7255d29c5c0c31ea957da5d12ec6e56173ff9"
+  },
+  {
+   "path": "obsidia-router/benchmarks/footprint.py",
+   "bytes": 5112,
+   "sha256": "8d026fe6c4fd17ec0d282f420fdbad88cecd418dd25bccd11deaad382b71f606"
+  },
+  {
+   "path": "obsidia-router/benchmarks/frontier_tasks.json",
+   "bytes": 13561,
+   "sha256": "41054b5ef89a8a7baad11a9d977700e77d9c61d771c1112737de097d301fb989"
+  },
+  {
+   "path": "obsidia-router/benchmarks/governance.py",
+   "bytes": 3307,
+   "sha256": "8d0a72803fc4072a674241500d9184ef09bfda807784c9f4bdbdee5334d8e4c5"
+  },
+  {
+   "path": "obsidia-router/benchmarks/imported_proof_metrics.py",
+   "bytes": 10666,
+   "sha256": "2899e72cb63d1ca6d0c4c6a5e6ba88c651052cb3caa784d3ff596d46405da58e"
+  },
+  {
+   "path": "obsidia-router/benchmarks/metrics_coverage.py",
+   "bytes": 22813,
+   "sha256": "9263180db23c08ad14c3ab409c689bd39e937fd55784edf2f8cfd503f1e89543"
+  },
+  {
+   "path": "obsidia-router/benchmarks/model_selection_matrix.py",
+   "bytes": 18573,
+   "sha256": "d101ee61ccfe56aa190a7fae0789890419828e9efafc0967efb8754aaabe5f3b"
+  },
+  {
+   "path": "obsidia-router/benchmarks/official_resolver.py",
+   "bytes": 31336,
+   "sha256": "b5b913eac37ac7561c7de9275de634bafced88230b250f0146c53d78162900a0"
+  },
+  {
+   "path": "obsidia-router/benchmarks/path_quality.py",
+   "bytes": 5891,
+   "sha256": "07a12e8ef034c584e8b2420b2358b91ab563ae144ac9231a21324576593dc78f"
+  },
+  {
+   "path": "obsidia-router/benchmarks/practice_grading.py",
+   "bytes": 3257,
+   "sha256": "bd78d948e4d3a06289633402b726b728bed4c6e950a399e23454eec7d962d1fe"
+  },
+  {
+   "path": "obsidia-router/benchmarks/probe_ladder.py",
+   "bytes": 5257,
+   "sha256": "e2cc78056d3e6402dc2c674b9ef8944fa8ac46e4231c7427f5777d6703a3c947"
+  },
+  {
+   "path": "obsidia-router/benchmarks/random_compare.py",
+   "bytes": 2738,
+   "sha256": "ab0124b2fab55731b9fcf0e3e42b558f98bac7e1aaebb11dd1df844fcb2b9f9f"
+  },
+  {
+   "path": "obsidia-router/benchmarks/random_dynamic.py",
+   "bytes": 2369,
+   "sha256": "1eba2b8e14682269dbdcb6f9903081a959b75dc8a6157982f2b83657611ba6d9"
+  },
+  {
+   "path": "obsidia-router/benchmarks/run_benchmark.py",
+   "bytes": 92475,
+   "sha256": "8236dc8764c2291398947b19c4e65729810646cb8278cda626fd1ce80cf63612"
+  },
+  {
+   "path": "obsidia-router/benchmarks/run_frontier_benchmark.py",
+   "bytes": 30469,
+   "sha256": "6197c946f16f7f12698e20295783c434ffff06baf2f54046cf1dd78414f28326"
+  },
+  {
+   "path": "obsidia-router/benchmarks/stack_families.py",
+   "bytes": 8272,
+   "sha256": "e703747d35d4b856707b1c276e28ec239d888890c7dbcc647da2d7c14e43ffac"
+  },
+  {
+   "path": "obsidia-router/benchmarks/tasks.json",
+   "bytes": 2813,
+   "sha256": "33d05025c4acde85acbe872f2845284c59e95b99926f78f5cee21b3c7f662130"
+  },
+  {
+   "path": "obsidia-router/benchmarks/track1_escalation_guard.py",
+   "bytes": 8598,
+   "sha256": "47f86074f0d721f44a4102603a79870cb9af22b685f77e2e351c1b84a63fb84b"
+  },
+  {
+   "path": "obsidia-router/benchmarks/track1_prompt_compressor.py",
+   "bytes": 3059,
+   "sha256": "306e9b1e32fdd7a301db8ff28ee4c9409233dc846c5278cca077707d1a1a8a1f"
+  },
+  {
+   "path": "obsidia-router/benchmarks/track1_remote_answer_contract.py",
+   "bytes": 16791,
+   "sha256": "0e00494385c6cf6d8fd642c3a036340a2e59bfa352fff119184719fd16b877fd"
+  },
+  {
+   "path": "obsidia-router/benchmarks/track1_response_profile.py",
+   "bytes": 8344,
+   "sha256": "72b84426e7fb1386c6d095a3e79b117e50fb03c0bee434c86aba97111d0528a5"
+  },
+  {
+   "path": "obsidia-router/benchmarks/track1_runner.py",
+   "bytes": 17194,
+   "sha256": "89313cf752efbe38e97b0984bac33ba76d1caaee73f5b416d12db14dfd455a96"
+  },
+  {
+   "path": "obsidia-router/benchmarks/value_inputs.py",
+   "bytes": 2531,
+   "sha256": "775a64eb9683d332a9fea6e01674f1e682b61e02bd755fce941fa062427cd0d5"
+  },
+  {
+   "path": "obsidia-router/docs/ARCHITECTURE.md",
+   "bytes": 3573,
+   "sha256": "f8f0627b3cdf107e48abd17d6be4eb87236e5edcd196374728756455c75c2380"
+  },
+  {
+   "path": "obsidia-router/docs/BENCHMARKS.md",
+   "bytes": 8425,
+   "sha256": "9d218f9c1811f1f860136661279f8065c407acf36d0ef5ce67a6f35357645071"
+  },
+  {
+   "path": "obsidia-router/docs/DEMO.md",
+   "bytes": 6660,
+   "sha256": "6a36ef6c8eaaac6dbdf541a6547c26a9cf70ed1a91908bab2037574198421e99"
+  },
+  {
+   "path": "obsidia-router/docs/TRACK1_SUBMISSION.md",
+   "bytes": 6657,
+   "sha256": "67be52b1a7420b57aaa66dc35f53697c9721fce5bce2eec764ed7bb57d449980"
+  },
+  {
+   "path": "obsidia-router/docs/TRACK3_METRICS.md",
+   "bytes": 11980,
+   "sha256": "38b016f30aedb769cca13de8540d8c5ff7537a19a723458604d24f430f41cb19"
+  },
+  {
+   "path": "obsidia-router/docs/TRACK3_SUBMISSION.md",
+   "bytes": 17928,
+   "sha256": "5599f1a2d2802a7ee0d27a957f0f098bf20418a9a433825192f34e6d7fd7aa72"
+  },
+  {
+   "path": "obsidia-router/docs/metrics/PARAMETRIC_EFFICIENCY.md",
+   "bytes": 2353,
+   "sha256": "7e8f2bbf5f1464c788bd7603dab1635c69115fe94933f1dad14aee216765f97d"
+  },
+  {
+   "path": "obsidia-router/examples/memory_index.json",
+   "bytes": 411,
+   "sha256": "e7a8af4fabb84fb9f28f9e58ec0a86ba784ee256229681b726d89bf0d8b45a3c"
+  },
+  {
+   "path": "obsidia-router/results/FRONTIER_REPORT.md",
+   "bytes": 9043,
+   "sha256": "d58d74e297d5634df2ed76803cb34b3b4c19a38510e98518c3d4735f6d74a062"
+  },
+  {
+   "path": "obsidia-router/results/REPORT.md",
+   "bytes": 16669,
+   "sha256": "b7896d554fe46434959a94ba62e9175e25de5413942d98f3fd08d7206c2598e5"
+  },
+  {
+   "path": "obsidia-router/scripts/fireworks_smoke_test.py",
+   "bytes": 2873,
+   "sha256": "f5184980c6f6cf1e08d733b8337a11fa2d12778d84a375d157cb9637b8d26421"
+  },
+  {
+   "path": "obsidia-router/scripts/model_matrix_smoke_test.py",
+   "bytes": 26254,
+   "sha256": "743e32866a811a6177f9845a92a78c8ae7a061a68dcde1595380352cd222437a"
+  },
+  {
+   "path": "obsidia-router/scripts/qwen_zero_entrypoint.py",
+   "bytes": 3170,
+   "sha256": "29b2a72fb7cbb43a632ecb3db6b9c7db1ba299bf4b925a56bae790ceee9903b9"
+  },
+  {
+   "path": "obsidia-router/scripts/run_official.py",
+   "bytes": 5457,
+   "sha256": "7342f583de258db0d20d4c6ba5d2a28dc5eac96fcddb7befe2325f0fb9168820"
+  },
+  {
+   "path": "obsidia-router/scripts/track3_real_entrypoint.py",
+   "bytes": 8177,
+   "sha256": "4b411575f3ab7a02037020a0285efa33d3409b3026b17fad8133159fa62643c6"
+  },
+  {
+   "path": "obsidia-router/submission/track1/input/practice_tasks.json",
+   "bytes": 1841,
+   "sha256": "98f5e261e5886370d9d4519672ddd8c86384a4ea291e16f01c343562fc41b247"
+  },
+  {
+   "path": "obsidia-router/submission/track1/validate_output.py",
+   "bytes": 5009,
+   "sha256": "d277f0b47468e2cd233e1d4f8ff3366cb84380e012c4c2fbdf55154196eb0241"
+  },
+  {
+   "path": "obsidia-router/tests/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "obsidia-router/tests/test_allowed_models_parsing.py",
+   "bytes": 1836,
+   "sha256": "f6ff40b135595a2933afcfebb0f4d5db22605961975fcb7103521162c9c3437b"
+  },
+  {
+   "path": "obsidia-router/tests/test_amd_harness_schema.py",
+   "bytes": 3130,
+   "sha256": "7b8097c7f1f9d9726477375a85186ba6d5994ce999656852b7c6127744536d0c"
+  },
+  {
+   "path": "obsidia-router/tests/test_brody_autostart.py",
+   "bytes": 13591,
+   "sha256": "4c121d7bafa8c070b1b980a0807f0f09704fe9e84c28df7223430bfbec4663de"
+  },
+  {
+   "path": "obsidia-router/tests/test_brody_readonly_adapter.py",
+   "bytes": 10673,
+   "sha256": "1308fba8f2ece090485feea933e0e12729fe70e197414946b67a568d002878c3"
+  },
+  {
+   "path": "obsidia-router/tests/test_brody_readonly_solver.py",
+   "bytes": 4171,
+   "sha256": "2b5c9e9fae7b3cd1a3dcf8560a1580b0905a8a1e4ce0f60f304580597ad4710e"
+  },
+  {
+   "path": "obsidia-router/tests/test_code_micro_solvers.py",
+   "bytes": 5120,
+   "sha256": "f0df3b7a62c3916174e5d642dda62e1c83b120857bb747cfe56a16c28a5ddc0f"
+  },
+  {
+   "path": "obsidia-router/tests/test_code_postprocess.py",
+   "bytes": 4853,
+   "sha256": "07945fb3b52071d8971025bd31cbd707e9a267dc419a48a8c882d63b09fe036a"
+  },
+  {
+   "path": "obsidia-router/tests/test_decision.py",
+   "bytes": 1581,
+   "sha256": "e7e7bb549de3302871cda28dcc250c0ab882b881696333ed4eb72f614673d509"
+  },
+  {
+   "path": "obsidia-router/tests/test_dynamic_invariants.py",
+   "bytes": 1306,
+   "sha256": "d9fa26274e7ba1be69516e92dc907c01b15203e91000100887857af5fc4580d2"
+  },
+  {
+   "path": "obsidia-router/tests/test_dynamic_v2_invariants.py",
+   "bytes": 1421,
+   "sha256": "ea2ae400ca6f1f52e44c5ed56a473656c28d69811babe08a33ce2cff842a2933"
+  },
+  {
+   "path": "obsidia-router/tests/test_extended_eval_timeout.py",
+   "bytes": 2395,
+   "sha256": "7ea61987384c641a7f591bba7526545cc158c77e7776d18f64d0cc419c595850"
+  },
+  {
+   "path": "obsidia-router/tests/test_fireworks_adapter.py",
+   "bytes": 8946,
+   "sha256": "01ae032789b318d47555aada8e9caa923a30ad0d8303a35ece2b4f685ea30e73"
+  },
+  {
+   "path": "obsidia-router/tests/test_footprint.py",
+   "bytes": 7256,
+   "sha256": "0b09f0ecd89c3dc3f8d45a798f89d38a926c1e53a95a96817469702ff33467c9"
+  },
+  {
+   "path": "obsidia-router/tests/test_frontier_compression.py",
+   "bytes": 17500,
+   "sha256": "5afc0ba45927ead2652ffbe191780118d46fd405949cb167cab406977f6d1dfa"
+  },
+  {
+   "path": "obsidia-router/tests/test_gates.py",
+   "bytes": 998,
+   "sha256": "bd8b1542f966de0443c840f0ef781b7b08afd1555396aaa25741549576950aa0"
+  },
+  {
+   "path": "obsidia-router/tests/test_governance.py",
+   "bytes": 1208,
+   "sha256": "c8618aba63187467459bf43c5091f32dfee9707273a379e88214cde7fe30c99c"
+  },
+  {
+   "path": "obsidia-router/tests/test_imported_proof_metrics.py",
+   "bytes": 13487,
+   "sha256": "e275480171da81798be0a38f94602e2f4c3ba4bfd04c096a15929682cb812341"
+  },
+  {
+   "path": "obsidia-router/tests/test_ir.py",
+   "bytes": 1110,
+   "sha256": "f376d7231ef97e47f77adf806b53db6fad3745e5f57f25a327e75139c7c07ef2"
+  },
+  {
+   "path": "obsidia-router/tests/test_live_baseline.py",
+   "bytes": 5763,
+   "sha256": "7093c9482777fc7b49a10b97de7d79830f070767ac208e4678c47c0c0d2865a2"
+  },
+  {
+   "path": "obsidia-router/tests/test_live_baseline_capture.py",
+   "bytes": 8749,
+   "sha256": "1c24334a54e3f45f47c8b521d5dcc31cf79962fd894b23d5a079d723ad27be9d"
+  },
+  {
+   "path": "obsidia-router/tests/test_local_solvers.py",
+   "bytes": 10796,
+   "sha256": "3052b51eccd995f7b0eba2e6dfbf8e25253b98e5e6ce9643a4f31ce569a76017"
+  },
+  {
+   "path": "obsidia-router/tests/test_lot_f_telemetry.py",
+   "bytes": 21315,
+   "sha256": "b4dee6931a611562cc44dc5591a3b08cbb4d4ea5eda5d7df09b9904297fc9467"
+  },
+  {
+   "path": "obsidia-router/tests/test_metrics_coverage.py",
+   "bytes": 23536,
+   "sha256": "fdeef9b02ef50bd6dc41871c269fa9d3b14f053020d108c870c28788b6777889"
+  },
+  {
+   "path": "obsidia-router/tests/test_model_matrix_smoke_test.py",
+   "bytes": 24401,
+   "sha256": "b53504677184083a36157b0994982352dee1c48e344924df460ae87440483b75"
+  },
+  {
+   "path": "obsidia-router/tests/test_model_selection_matrix.py",
+   "bytes": 4064,
+   "sha256": "d616daee3cf7173e8243e13107188407e2534a6c41563c8e8f6607b54799952a"
+  },
+  {
+   "path": "obsidia-router/tests/test_model_tracking.py",
+   "bytes": 6648,
+   "sha256": "2f254744b9c9a16111b8c7b4e5a78e964d3813633435824c361ae99222c39e2d"
+  },
+  {
+   "path": "obsidia-router/tests/test_model_triage.py",
+   "bytes": 5981,
+   "sha256": "06ef90da432b0f5a9c7ff7c2d4de1e6212f913144da78b1c944c5c3534c747ee"
+  },
+  {
+   "path": "obsidia-router/tests/test_official_resolver.py",
+   "bytes": 9832,
+   "sha256": "5d0e8277398f00c25daa7d33517745fa2a2ac1cae05b7738291ff59f80e29f66"
+  },
+  {
+   "path": "obsidia-router/tests/test_official_runner.py",
+   "bytes": 16001,
+   "sha256": "9678983f5fa1f6493a4c2e1916a79516d028f447213e4256e1681f0c9504f295"
+  },
+  {
+   "path": "obsidia-router/tests/test_official_runner_count_driven.py",
+   "bytes": 1794,
+   "sha256": "8cf8e753a37ebde694b93ea17c75521360d9c5537897e75ebf6c9f57834fb1af"
+  },
+  {
+   "path": "obsidia-router/tests/test_p1_local_closures.py",
+   "bytes": 15348,
+   "sha256": "50f8433bc087ed1fff58841e65a48dc54668f8fede0ddbe38a60f5d5ed32e7da"
+  },
+  {
+   "path": "obsidia-router/tests/test_p2_local_closures.py",
+   "bytes": 5588,
+   "sha256": "7128ac1156b895085d67a15272f6aa19514f3ea0ac0a98be472c01e3a4f62325"
+  },
+  {
+   "path": "obsidia-router/tests/test_path_quality.py",
+   "bytes": 3410,
+   "sha256": "27433d930bd117091a38bb366f13fa1c1ec69b5babebeb91cc5d07c8ee72080e"
+  },
+  {
+   "path": "obsidia-router/tests/test_probe_ladder.py",
+   "bytes": 7802,
+   "sha256": "0567593e1205f941c27bb1256784076392fc8130396f59d5aec7415b727b0dd4"
+  },
+  {
+   "path": "obsidia-router/tests/test_qwen_local_adapter.py",
+   "bytes": 8864,
+   "sha256": "1d716c55b22280d52cd8c82fd5dbc80789d8abc0e3cdb2d28ab1efbaa05d9256"
+  },
+  {
+   "path": "obsidia-router/tests/test_qwen_zero_no_fireworks.py",
+   "bytes": 7045,
+   "sha256": "15ecb45aecaeb837cc6e205b226b29ac8b93920840433c59bd71c77f74c12281"
+  },
+  {
+   "path": "obsidia-router/tests/test_qwen_zero_output_contract.py",
+   "bytes": 7028,
+   "sha256": "66c756cdb4e7a1adfe1fc180122b87972c532d459b2bceb51a9762fb4314fc81"
+  },
+  {
+   "path": "obsidia-router/tests/test_qwen_zero_routing.py",
+   "bytes": 5681,
+   "sha256": "aefa88ef168c0f862fe1d90018cb422f9fe73d79af15bd6f5f2bf64e3a5a98f4"
+  },
+  {
+   "path": "obsidia-router/tests/test_qwen_zero_validation.py",
+   "bytes": 6232,
+   "sha256": "fcfccae4a9529bebbe10fec3713f3fc854089797a51a4cbf21153ae7fb84f4be"
+  },
+  {
+   "path": "obsidia-router/tests/test_random_compare.py",
+   "bytes": 1397,
+   "sha256": "6bdcf747b625004efe6467f36d8e961754c65e434643ac473a9021516abba6d0"
+  },
+  {
+   "path": "obsidia-router/tests/test_random_dynamic.py",
+   "bytes": 1516,
+   "sha256": "32cb8c74c8083aac4b3c87421dc01de081853ad2c234a725e4fa8a326c653a49"
+  },
+  {
+   "path": "obsidia-router/tests/test_reasoning_generation_solvers.py",
+   "bytes": 6209,
+   "sha256": "d787f7f6f969809d12fef44d25c516dc31bf0a70b9269921eee57e0bb9c9fd3c"
+  },
+  {
+   "path": "obsidia-router/tests/test_simple_code_model_triage.py",
+   "bytes": 2431,
+   "sha256": "d78fa5cca215fe5a3ed0725ccaf0a35150a9db6074f9abe554c68f7f46f4fd9b"
+  },
+  {
+   "path": "obsidia-router/tests/test_solver_variants_lot_h.py",
+   "bytes": 8074,
+   "sha256": "2bdb7f26eb22c0c62d0674019d853ea1f30a3f2c871020e8de42b5e3d1699ac9"
+  },
+  {
+   "path": "obsidia-router/tests/test_stack_families.py",
+   "bytes": 4119,
+   "sha256": "53fd25192fac7f21a533a4100d81b9987168d708718f1d167be3a798018871c6"
+  },
+  {
+   "path": "obsidia-router/tests/test_stack_v3b_receipts.py",
+   "bytes": 6500,
+   "sha256": "5d72bda3e124c4eee641c2a6a70341cbad8eeb810ada3346b19ef2f1964e658c"
+  },
+  {
+   "path": "obsidia-router/tests/test_structured_summary_runtime.py",
+   "bytes": 1891,
+   "sha256": "f7be7b1586b1465548b9dcf8d702df9b76b0d4fa8fadfc05a2abce519cefbd19"
+  },
+  {
+   "path": "obsidia-router/tests/test_track1_final_only_remote.py",
+   "bytes": 3889,
+   "sha256": "090342a38f0b58727e248b7f01096329b90eee7e45d41b28c20432692d46a201"
+  },
+  {
+   "path": "obsidia-router/tests/test_track1_hardening.py",
+   "bytes": 5966,
+   "sha256": "5796b3cf66de1ce7b3de908990b95945ef98a011332ae243a83bb1f9bc38475d"
+  },
+  {
+   "path": "obsidia-router/tests/test_track1_model_selection_parity.py",
+   "bytes": 3491,
+   "sha256": "b6da3a7bda38242b3a24cac846af1f0a2286edcf5c5c499794e686fbc31dd0dd"
+  },
+  {
+   "path": "obsidia-router/tests/test_track1_remote_answer_contract.py",
+   "bytes": 17935,
+   "sha256": "b0d722e06af7e96c283f5635e6561dd991d083f17a94292e54e8b5abd29a2e1a"
+  },
+  {
+   "path": "obsidia-router/tests/test_track1_response_profile.py",
+   "bytes": 10943,
+   "sha256": "19c33b5dc9e3ce01335d3eaf7de408b1b1c4a5f3b5ddc6797756326b0c7b23d5"
+  },
+  {
+   "path": "obsidia-router/tests/test_track1_runner.py",
+   "bytes": 18247,
+   "sha256": "4e908db81cc013b9c05c88ad16693646636e2bed5d56a979689cddae13a28b7e"
+  },
+  {
+   "path": "obsidia-router/tests/test_track1_submission_validator.py",
+   "bytes": 4033,
+   "sha256": "1d144a1e70668b6a3b8ac4b9ef1def80c99742c106653686c89c45b6d4bf98e3"
+  },
+  {
+   "path": "obsidia-router/tests/test_track1_triage_metrics.py",
+   "bytes": 14664,
+   "sha256": "446d25803452a58bdb345dd51ff937bb1a9543fc9c2c3ca21da328b2e04a3224"
+  },
+  {
+   "path": "obsidia-router/tests/test_track1_triage_metrics_hardening.py",
+   "bytes": 6238,
+   "sha256": "1329d380d3e669a45ca8b0cd4f2cb388a746309766b1efd8d4c23c34c36fdb5f"
+  },
+  {
+   "path": "obsidia-router/tests/test_value_inputs.py",
+   "bytes": 3520,
+   "sha256": "551d8b3a4ed0eee5108c7c71792670b7c62d1a8ce65909024d16d89fd1c9c1df"
+  },
+  {
+   "path": "obsidia-router/tests/test_weight_speed.py",
+   "bytes": 9135,
+   "sha256": "362fa7290cdd6fb42d345a5ca92ca0bb15473f3744e20d8f8a87cb027c3c4f56"
+  },
+  {
+   "path": "obsidia-router/tests/track3/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "obsidia-router/tests/track3/test_track3_c1_escalation.py",
+   "bytes": 35338,
+   "sha256": "3077369b4f5a184bb7d455c0276450c97b1904bcc44f4d55fdb2d05936af4d3a"
+  },
+  {
+   "path": "obsidia-router/tests/track3/test_track3_invariants.py",
+   "bytes": 10748,
+   "sha256": "0306e8904bb733875245d5616ef845cedaebbd5ef7b4a690371f2bdc4dfe2694"
+  },
+  {
+   "path": "obsidia-router/tests/track3/test_track3_lot_b.py",
+   "bytes": 31500,
+   "sha256": "d4ca44613d419d4f56d934d8ed2601e88423beb8bb4c85e33263f3e18e517177"
+  },
+  {
+   "path": "obsidia-router/tests/track3/test_track3_spine.py",
+   "bytes": 11226,
+   "sha256": "7cd0cf9d03324f0b48222738711980be92c6f5dc0d7eceb9a3f183eaa63cee43"
+  }
+ ]
+}

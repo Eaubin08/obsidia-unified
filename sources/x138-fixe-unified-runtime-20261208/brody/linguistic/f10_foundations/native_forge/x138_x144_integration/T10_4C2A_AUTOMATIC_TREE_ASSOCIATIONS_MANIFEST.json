@@ -1,0 +1,52 @@
+{
+  "pass": "T10_4C2A",
+  "canonical_tree_count": 34,
+  "canonical_registry_sha256": "26aab27459e0554817d08aaabe2d377f8e8d07696b7b5833d602d9e65f8a9097",
+  "automatic_tree_association_producer": "IMPLEMENTED",
+  "association_basis": "EXACT_CANONICAL_REGISTRY_NAME",
+  "active_relation_reference_required": true,
+  "full_semantic_tree_mapping": "PENDING",
+  "automatic_associations_to_existing_consumer": "CONNECTED_IN_CODE",
+  "native_tree_signal_chain": "EXISTING_PRODUCER_REUSED",
+  "native_joint_sites": [
+    {
+      "line": 597,
+      "callable": "build_pre_turn_cognitive_join",
+      "arguments": [],
+      "keywords": {
+        "user_message": "raw_query",
+        "language": "language",
+        "os_trad_ir": "os_trad_ir",
+        "cognitive_packet": "cognitive_packet"
+      }
+    },
+    {
+      "line": 2077,
+      "callable": "finalize_post_turn_cognitive_join",
+      "arguments": [],
+      "keywords": {
+        "pre_join": "pre_join",
+        "candidate_response": "turn.answer_text",
+        "os_trad_ir": "os_trad_ir",
+        "sigma_readonly_signal": "sigma_dict",
+        "reverse_os_projection": "reverse_proj",
+        "monde_engine_selection": "monde_engine_selection"
+      }
+    }
+  ],
+  "native_joint_consumption": "PENDING",
+  "node_individual_21d_vectors": "PENDING",
+  "canonical_orchestrator_mutated": false,
+  "canonical_registry_mutated": false,
+  "functional_execution_verified": false,
+  "declared_operations": 244,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\live_memory\\NATIVE_TREE_ASSOCIATION_CONTRACT.json": "b9047d3060b3d39df5a262c25b566110ccbba922134b212876e8dc1be827f587",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\live_memory\\automatic_tree_bindings.py": "fc8ceaa18426c0b91e393707ad8f497ca7726af808fd952bb2f81b2b2a5d6dcd",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\x137_normal_turn_memory_bridge.py": "7e8cb29c1dd5721023fa64a4ab8bdd91c4f88fbb54aaa5175b3322f20e098dbf"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "source": {
+    "id": "freedict_fra_eng",
+    "lang": "fr",
+    "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/fra-eng/fra-eng.tei",
+    "filename": "freedict_fra_eng.tei",
+    "bytes": 2691924,
+    "sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+    "license": "GPL v2+",
+    "source": "FreeDict Project",
+    "sha256_observed": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+    "version": "0.4.1",
+    "date": "2018-08-11",
+    "format": "TEI_P5",
+    "notation_policy": "SOURCE_UNSPECIFIED_PRESERVED"
+  },
+  "coverage": {
+    "duplicate_pronunciation_records_beyond_unique_lemma_value": 87,
+    "entries_total": 8505,
+    "entries_with_multiple_senses": 1122,
+    "entries_without_pronunciation": 212,
+    "forms_without_pronunciation": 212,
+    "french_entries": 8505,
+    "lemmas_with_multiple_distinct_pronunciations": 1,
+    "notation_unspecified": 8293,
+    "pronunciation_records": 8293,
+    "unbound_pronunciation_records": 0,
+    "unique_lemmas_with_pronunciation": 8205
+  },
+  "independent_parse": {
+    "status": "PASS",
+    "entry_count": 8505,
+    "pronunciation_count": 8293,
+    "entries_without_pronunciation": 212,
+    "entries_with_multiple_senses": 1122,
+    "record_lemma_pronunciation_pairs_match": true
+  },
+  "source_format_observations": {
+    "tei_namespace": "http://www.tei-c.org/ns/1.0",
+    "explicit_xml_lang_values": [],
+    "pron_attribute_variants": {
+      "{}": 8293
+    },
+    "pron_attributes_all_empty": true
+  },
+  "distinct_same_lemma_pronunciation_candidates": [
+    {
+      "lemma": "s'occuper",
+      "records": [
+        {
+          "pronunciation": "sɔkype",
+          "entry_ref": "entry:007159",
+          "variant_ref": "entry:007159/form:1/pron:1",
+          "sense_refs": [
+            "entry:007159/sense:1"
+          ]
+        },
+        {
+          "pronunciation": "sokype",
+          "entry_ref": "entry:007160",
+          "variant_ref": "entry:007160/form:1/pron:1",
+          "sense_refs": [
+            "entry:007160/sense:1"
+          ]
+        }
+      ]
+    }
+  ],
+  "real_entry_examples": [
+    {
+      "lemma": "lion",
+      "language": "fr",
+      "pronunciation": "ljɔ̃",
+      "notation": null,
+      "notation_status": "NOT_DECLARED_IN_SOURCE",
+      "source_id": "freedict_fra_eng",
+      "source_version": "0.4.1",
+      "source_date": "2018-08-11",
+      "source_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      "license": "GPL v2+",
+      "entry_ref": "entry:004960",
+      "variant_ref": "entry:004960/form:1/pron:1"
+    },
+    {
+      "lemma": "liquide",
+      "language": "fr",
+      "pronunciation": "likid",
+      "notation": null,
+      "notation_status": "NOT_DECLARED_IN_SOURCE",
+      "source_id": "freedict_fra_eng",
+      "source_version": "0.4.1",
+      "source_date": "2018-08-11",
+      "source_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      "license": "GPL v2+",
+      "entry_ref": "entry:004961",
+      "variant_ref": "entry:004961/form:1/pron:1"
+    },
+    {
+      "lemma": "Abyssin",
+      "language": "fr",
+      "pronunciation": "abisɛ̃",
+      "notation": null,
+      "notation_status": "NOT_DECLARED_IN_SOURCE",
+      "source_id": "freedict_fra_eng",
+      "source_version": "0.4.1",
+      "source_date": "2018-08-11",
+      "source_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      "license": "GPL v2+",
+      "entry_ref": "entry:000011",
+      "variant_ref": "entry:000011/form:1/pron:1"
+    }
+  ],
+  "critical_integrity": {
+    "before": {
+      "data\\linguistic_corpus\\lexicon.db": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+      "data\\linguistic_corpus\\PRE_REASONING_CORPUS_PIN_V1.json": "6469f8f7dc042e18370234f1408b74db71232d967558bf566acab07b36d2dc76",
+      "data\\linguistic_corpus\\MANIFEST.json": "acf8d833e20e74f10476a47836e6517e26d3cc5db25ab57a0f7e49e229988bc1",
+      "data\\linguistic_corpus\\DOWNLOAD_MANIFEST.json": "ccb7fc894d5fbb35fbd96ccfab73202081530cd74b610a35e112458e96cfd6cd",
+      "data\\linguistic_corpus\\INGESTION_REPORT.json": "98972d3ba350937b2647e05b4717f6a08d505b4e857f3a936acab7b984acb38d"
+    },
+    "after": {
+      "data\\linguistic_corpus\\lexicon.db": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+      "data\\linguistic_corpus\\PRE_REASONING_CORPUS_PIN_V1.json": "6469f8f7dc042e18370234f1408b74db71232d967558bf566acab07b36d2dc76",
+      "data\\linguistic_corpus\\MANIFEST.json": "acf8d833e20e74f10476a47836e6517e26d3cc5db25ab57a0f7e49e229988bc1",
+      "data\\linguistic_corpus\\DOWNLOAD_MANIFEST.json": "ccb7fc894d5fbb35fbd96ccfab73202081530cd74b610a35e112458e96cfd6cd",
+      "data\\linguistic_corpus\\INGESTION_REPORT.json": "98972d3ba350937b2647e05b4717f6a08d505b4e857f3a936acab7b984acb38d"
+    },
+    "unchanged": true
+  },
+  "extraction_storage": "IN_MEMORY_ONLY_FULL_RECORD_SET_NOT_WRITTEN"
+}

@@ -18,6 +18,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import zipfile
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -173,6 +174,30 @@ def import_git(repo: Path, ref: str, label: str, root: Path = SOURCES, force: bo
     return write_snapshot(label, git_items(repo, commit, exclude, match), {"kind": "git", "path": str(repo), "origin_url": remote, "ref": ref, "commit": commit, "exclude": list(exclude), "match": match}, root, force)
 
 
+def zip_items(archive: Path, exclude: tuple[str, ...] = (), match: str = "", strip_root: bool = True) -> Iterable[tuple[str, bytes]]:
+    """Fichiers d'une archive .zip lus en mémoire : rien n'est extrait sur le disque, seuls les fichiers retenus sont écrits."""
+    with zipfile.ZipFile(archive) as z:
+        names = [i for i in z.infolist() if not i.is_dir()]
+        roots = {i.filename.replace("\\", "/").split("/")[0] for i in names}
+        prefix = (roots.pop() + "/") if strip_root and len(roots) == 1 and all("/" in i.filename.replace("\\", "/") for i in names) else ""
+        for info in names:
+            rel = info.filename.replace("\\", "/")
+            if prefix and rel.startswith(prefix):
+                rel = rel[len(prefix):]
+            if (info.external_attr >> 16) & 0o170000 == 0o120000:  # lien symbolique : ignoré
+                continue
+            if _skipped(rel, exclude, match) or not wanted(rel, info.file_size):
+                continue
+            yield rel, z.read(info)
+
+
+def import_zip(archive: Path, label: str, root: Path = SOURCES, force: bool = False, exclude: tuple[str, ...] = (), match: str = "") -> dict:
+    if not archive.is_file():
+        raise FileNotFoundError(f"Archive introuvable : {archive}")
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest() if archive.stat().st_size < 600_000_000 else ""
+    return write_snapshot(label, zip_items(archive, exclude, match), {"kind": "zip", "archive": archive.name, "archive_sha256": digest, "exclude": list(exclude), "match": match}, root, force)
+
+
 def _call(endpoint: str, **query):
     query["environment"] = "FOUNDER"
     request = urllib.request.Request(f"{BASE}{endpoint}?{urllib.parse.urlencode(query)}", headers={"X-Obsidia-Environment": "FOUNDER"})
@@ -203,7 +228,7 @@ def import_github(repo: str, ref: str, label: str | None = None, root: Path = SO
                     yield path, data
 
     label = label or f"{repo}@{re.sub(r'[^A-Za-z0-9._-]+', '-', ref)}"
-    return write_snapshot(label, gen(), {"kind": "github", "repository": f"{OWNER}/{repo}", "ref": ref, "tree_sha": tree.get("tree_sha", "")}, root, force)
+    return write_snapshot(label, gen(), {"kind": "github", "repository": f"{OWNER}/{repo}", "ref": ref, "ref_sha": tree.get("ref_sha") or tree.get("tree_sha", "")}, root, force)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -216,6 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--local", metavar="DOSSIER")
     source.add_argument("--github", metavar="DEPOT")
+    source.add_argument("--zip", metavar="ARCHIVE", help="archive .zip lue sans extraction")
     source.add_argument("--git", metavar="DEPOT_LOCAL", help="dépôt Git local : lit la branche --ref sans rien modifier")
     parser.add_argument("--ref", help="branche (avec --github ou --git)")
     parser.add_argument("--exclude", action="append", default=[], metavar="PREFIXE", help="dossier à ne pas importer (répétable)")
@@ -229,6 +255,10 @@ def main(argv: list[str] | None = None) -> int:
             if not args.label:
                 parser.error("--label est requis avec --local")
             manifest = import_local(Path(args.local), args.label, force=args.force, exclude=tuple(args.exclude), match=args.match)
+        elif args.zip:
+            if not args.label:
+                parser.error("--label est requis avec --zip")
+            manifest = import_zip(Path(args.zip), args.label, force=args.force, exclude=tuple(args.exclude), match=args.match)
         elif args.git:
             if not args.label or not args.ref:
                 parser.error("--label et --ref sont requis avec --git")
@@ -237,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
             if not args.ref:
                 parser.error("--ref est requis avec --github")
             manifest = import_github(args.github, args.ref, args.label, force=args.force)
-    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
         sys.stderr.write(f"Erreur : {exc}\n")
         return 1
     if args.readonly:

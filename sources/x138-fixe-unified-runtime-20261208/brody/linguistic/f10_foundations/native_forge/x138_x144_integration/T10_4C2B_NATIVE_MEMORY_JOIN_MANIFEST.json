@@ -1,0 +1,40 @@
+{
+  "pass": "T10_4C2B",
+  "native_join_module": {
+    "schema": "F10_NATIVE_MEMORY_JOIN_BINDING_V1",
+    "module": "brody.cognition.real_cognitive_join",
+    "path": "brody\\cognition\\real_cognitive_join.py",
+    "sha256": "a5a4ea27419c1e4ee048c4bc1a3cb94351efedd200f9c99bab812874e8717887",
+    "functions": {
+      "build_pre_turn_cognitive_join": "*, user_message: str, language: str, os_trad_ir: dict[str, Any], cognitive_packet: dict[str, Any]",
+      "finalize_post_turn_cognitive_join": "*, pre_join: dict[str, Any], candidate_response: str, os_trad_ir: dict[str, Any], sigma_readonly_signal: dict[str, Any], reverse_os_projection: dict[str, Any], monde_engine_selection: dict[str, Any]"
+    },
+    "dominant_tree_input": "cognitive_packet.dominant_trees",
+    "decision_authority": "KX108_ONLY"
+  },
+  "native_join_source_modified": false,
+  "memory_influenced_advisory_packet": "IMPLEMENTED",
+  "native_off_baseline_alignment": "REQUIRED",
+  "native_pre_join_recomputation": "IMPLEMENTED",
+  "native_pre_join_memory_consumption": "CONNECTED_IN_CODE",
+  "native_branch_pre_join_consumption": "CONNECTED_IN_CODE",
+  "native_post_join_consumption": "CONNECTED_IN_CODE",
+  "canonical_cognitive_packet_preserved": true,
+  "canonical_pre_join_preserved": true,
+  "canonical_router_packet_replaced": false,
+  "balance_and_layer_guard": "IMPLEMENTED",
+  "effective_memzum_routing_rechecked_after_branch": false,
+  "memory_influenced_final_answer_certified": false,
+  "full_semantic_tree_mapping": "PENDING",
+  "native_join_execution_verified": false,
+  "declared_operations": 244,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\live_memory\\NATIVE_MEMORY_JOIN_BINDING.json": "595720d6749fad91f03f7421a232acf030e86236edd2d622b9636fa0f2fe738f",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\live_memory\\memory_native_cognitive_join.py": "1fb01ab9edf97698729bc900a7c5281f1fd140b07dedf9e29df576a09d566fc7",
+    "brody\\orchestration\\session_orchestrator.py": "960d09bab9ffad5f5f2afd6a7546bf4645408f172c004728905a2ef53f3253c9"
+  }
+}

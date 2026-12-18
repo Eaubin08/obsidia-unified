@@ -1,0 +1,48 @@
+{
+  "pass": "T09C_C04_3B",
+  "producer_bindings": [
+    {
+      "producer": "brody\\linguistic\\french_grammar.py",
+      "entry": "parse_utterance",
+      "internal_entry": "_f10_x68_original_parse_utterance",
+      "signature": "raw: str, *, language: str='fr'",
+      "original_body_preserved": true,
+      "projection_binding": "INSTALLED"
+    },
+    {
+      "producer": "brody\\linguistic\\english_grammar.py",
+      "entry": "parse_english_utterance",
+      "internal_entry": "_f10_x68_original_parse_english_utterance",
+      "signature": "raw: str",
+      "original_body_preserved": true,
+      "projection_binding": "INSTALLED"
+    }
+  ],
+  "native_projections": [
+    "coordination_groupings",
+    "antecedent_candidates",
+    "anchor_voice_alternatives"
+  ],
+  "public_signature_preservation": "STATIC_AST_VERIFIED",
+  "original_producer_body_preservation": "STATIC_AST_VERIFIED",
+  "core_p1_preservation": "ENFORCED_AT_CALL",
+  "projection_reuse": "INSTALLED",
+  "declared_operation_count": 92,
+  "consumer_sha256": "ad05ed101ca4a585cffac5a5ebb18da7d878baf140a78cc00e3a6f6cfa3e9e45",
+  "consumer_mutation": false,
+  "x67_independent_passive_oracle_extension": "PENDING",
+  "contextual_inventory": "EXPLICIT_ONLY",
+  "semantic_resolution": false,
+  "memory_write": false,
+  "verified_fact": false,
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x66_x68_producer_projection.py": "1896f40c140972e4fbac1768182e10771cffe64a48dc91b3a9784ed040808ce8",
+    "brody\\linguistic\\french_grammar.py": "220857476e5c9b06d858033e66b7386216fb0dbc21e5312478fc4ec7eb6c52f0",
+    "brody\\linguistic\\english_grammar.py": "9a335c623aed5293529e608166ff20401b6e70cdc2eb8ae503a3ef79fabcf3df",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x66_x68_native_bridge.py": "30275bd1bae16f557bc931bfd5c27b9d4ce255aa932c30e20b5b4eb4ffaf56f3"
+  },
+  "historical_campaigns_executed": 0,
+  "functional_validation": "DEFERRED",
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD"
+}

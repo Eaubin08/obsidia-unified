@@ -1,0 +1,127 @@
+{
+  "audit_scope": "License and redistribution classification from local manifests and official resource documentation; not legal advice",
+  "resources": [
+    {
+      "resource_id": "freedict_fra_eng",
+      "license": "GPL-2.0-or-later as stated in pinned TEI header",
+      "license_status": "LICENSE_VERIFIED",
+      "redistribution_status": "REDISTRIBUTION_CONDITIONAL",
+      "conditions": [
+        "Preserve the dictionary-specific license notice and source attribution.",
+        "Link source and disclose modifications when redistributing modified/bundled dictionary data, subject to license review."
+      ],
+      "evidence": "Local TEI publicationStmt; FreeDict says each dictionary has separate terms in its TEI header",
+      "official_urls": [
+        "https://freedict.org/documentation/",
+        "https://freedict.org/de/downloads/"
+      ]
+    },
+    {
+      "resource_id": "morphalou_3_1",
+      "license": "LGPL-LR in local manifest",
+      "license_status": "LICENSE_PARTIAL",
+      "redistribution_status": "REDISTRIBUTION_CONDITIONAL",
+      "conditions": [
+        "The exact archive is absent locally; exact package-level notices and applicable derivative terms were not inspected in this pass.",
+        "Recheck the license file and attribution/derivative obligations against the exact pinned archive before copying or publishing extracted data."
+      ],
+      "evidence": "DOWNLOAD_MANIFEST pins source URL, filename, byte count, digest and license; archive itself not recovered",
+      "official_urls": [
+        "https://hdl.handle.net/11403/morphalou/v3.1",
+        "https://www.ortolang.fr/fr/aide/licences/"
+      ]
+    },
+    {
+      "resource_id": "unimorph_fra",
+      "license": "CC BY-SA 4.0 in local manifest",
+      "license_status": "LICENSE_PARTIAL",
+      "redistribution_status": "REDISTRIBUTION_CONDITIONAL",
+      "conditions": [
+        "Manifest pin identifies a mutable master URL and the exact raw file is absent; verify the license at the pinned revision before redistribution.",
+        "Attribution and share-alike requirements apply to redistributed adaptations."
+      ],
+      "evidence": "Local DOWNLOAD_MANIFEST only; no raw archive revalidated",
+      "official_urls": [
+        "https://unimorph.github.io/",
+        "https://github.com/unimorph/fra"
+      ]
+    },
+    {
+      "resource_id": "lexik_1_0_eval",
+      "license": "CC BY-SA 4.0 for LeXiK compilation; contributing sources have distinct licenses/attribution conditions",
+      "license_status": "LICENSE_VERIFIED",
+      "redistribution_status": "REDISTRIBUTION_CONDITIONAL",
+      "conditions": [
+        "Cite the LeXiK 1.0 ORTOLANG release and distribute adaptations under CC BY-SA 4.0.",
+        "Observe upstream source notices; do not assume the compilation license replaces source-specific obligations.",
+        "R1 excludes the local evaluation data from publication."
+      ],
+      "evidence": "Official LeXiK release, license and source documentation",
+      "official_urls": [
+        "https://lexique.lectura.world/lexik",
+        "https://lexique.lectura.world/licences",
+        "https://lexique.lectura.world/documentation"
+      ]
+    },
+    {
+      "resource_id": "lexique_3_83",
+      "license": "CC BY-SA 4.0 in version-specific README",
+      "license_status": "LICENSE_VERIFIED",
+      "redistribution_status": "REDISTRIBUTION_CONDITIONAL",
+      "conditions": [
+        "Provide attribution and share-alike for adaptations.",
+        "No archive was downloaded; verify archive license file matches README before R2 extraction."
+      ],
+      "evidence": "Official version-specific README at Lexique domain",
+      "official_urls": [
+        "https://www.lexique.org/databases/Lexique383/README-Lexique.txt",
+        "https://www.lexique.org/databases/Lexique383/"
+      ]
+    },
+    {
+      "resource_id": "lexique_4_00",
+      "license": "CC BY-SA 4.0 in version-specific README",
+      "license_status": "LICENSE_VERIFIED",
+      "redistribution_status": "REDISTRIBUTION_CONDITIONAL",
+      "conditions": [
+        "Provide attribution and share-alike for adaptations.",
+        "No archive was downloaded; verify license file and exact version identity before extraction in R2."
+      ],
+      "evidence": "Official Lexique400 README and directory",
+      "official_urls": [
+        "https://www.lexique.org/databases/Lexique400/README-Lexique.txt",
+        "https://www.lexique.org/databases/Lexique400/"
+      ]
+    },
+    {
+      "resource_id": "dicollecte_thes_fr",
+      "license": "MPL 2.0 / LGPL 3.0 / GPL 3.0 in local manifest",
+      "license_status": "LICENSE_PARTIAL",
+      "redistribution_status": "REDISTRIBUTION_CONDITIONAL",
+      "conditions": [
+        "Multiple licenses are listed; the exact source-file applicability and notices must be checked before redistributing extracted data.",
+        "Not considered for phonetic integration."
+      ],
+      "evidence": "Local manifest and ingestion source registry; no source-file reinspection in R1",
+      "official_urls": [
+        "https://github.com/LibreOffice/dictionaries/tree/master/fr_FR"
+      ]
+    },
+    {
+      "resource_id": "xmlittre_fr",
+      "license": "Public domain text / CC BY-SA 3.0 XML enrichment in local manifest",
+      "license_status": "LICENSE_PARTIAL",
+      "redistribution_status": "REDISTRIBUTION_CONDITIONAL",
+      "conditions": [
+        "Distinguish underlying historical text from the XML enrichment and annotations.",
+        "Exact archive absent, so field-specific rights and notices remain unverified."
+      ],
+      "evidence": "Local manifest; source archive not recovered",
+      "official_urls": [
+        "https://bitbucket.org/Mytskine/xmlittre-data/"
+      ]
+    }
+  ],
+  "publication_rule": "R1 publishes metadata/aggregate evidence only; no raw lexical rows, pronunciations, or evaluation data.",
+  "license_unknown_candidates": []
+}

@@ -1,0 +1,194 @@
+{
+  "pass": "T10_8F1B",
+  "corrections": [
+    "REQUEST_MODEL_EXTENDED:BrodyChatRequest",
+    "REQUEST_MODEL_EXTENDED:ChatRequest",
+    "REQUEST_MODEL_EXTENDED:StudioComposeRequest",
+    "TURN_REQUEST_FORWARDED:_brody_chat_ucr25",
+    "TURN_REQUEST_FORWARDED:brody_chat",
+    "TURN_REQUEST_FORWARDED:studio_e11_compose",
+    "LEGACY_TYPED_REQUEST_NOT_SILENTLY_DISCARDED",
+    "CLI_OPTIONAL_ARGUMENT:unified_cognition",
+    "TURN_REQUEST_FORWARDED:unified_cognition",
+    "CLI_OPTIONAL_ARGUMENT:run_text_repl",
+    "REPL_QUERY_BOUND_REQUEST_FORWARDING",
+    "BOUNDED_LOCAL_JSON_REQUEST_LOADER",
+    "CLI_ONCE_TYPED_REQUEST_CONNECTED",
+    "EXISTING_API_F10_RESPONSE_PROVENANCE"
+  ],
+  "request_models": [
+    {
+      "model": "BrodyChatRequest",
+      "file": "apps/obsidia_api/routes/brody.py",
+      "field": "native_response_request",
+      "optional": true,
+      "default": null
+    },
+    {
+      "model": "ChatRequest",
+      "file": "brody/api_server.py",
+      "field": "native_response_request",
+      "optional": true,
+      "default": null
+    },
+    {
+      "model": "StudioComposeRequest",
+      "file": "brody/api_server.py",
+      "field": "native_response_request",
+      "optional": true,
+      "default": null
+    }
+  ],
+  "forwarded_consumers": [
+    {
+      "file": "apps/obsidia_api/routes/brody.py",
+      "function": "_brody_chat_ucr25",
+      "argument": "req.native_response_request"
+    },
+    {
+      "file": "brody/api_server.py",
+      "function": "brody_chat",
+      "argument": "req.native_response_request"
+    },
+    {
+      "file": "brody/api_server.py",
+      "function": "studio_e11_compose",
+      "argument": "req.native_response_request"
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "unified_cognition",
+      "argument": "native_response_request"
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "run_text_repl",
+      "argument": "QUERY_BOUND_OPTIONAL_REQUEST"
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "main",
+      "argument": "_f10_cli_request"
+    }
+  ],
+  "forwarded_consumer_count": 6,
+  "session_lifecycle_entries": [
+    {
+      "file": "apps/obsidia_api/routes/brody.py",
+      "function": "_ucr25_session",
+      "signature": "session_id: str",
+      "session_sites": [
+        "s = _UCR25_SESSIONS.get(session_id)",
+        "_UCR25_SESSIONS.get(session_id)",
+        "s = BrodyDialogueSession(session_id=session_id)",
+        "_UCR25_SESSIONS[session_id] = s",
+        "BrodyDialogueSession(session_id=session_id)",
+        "_UCR25_SESSIONS.move_to_end(session_id)",
+        "len(_UCR25_SESSIONS)",
+        "_UCR25_SESSIONS.popitem(last=False)"
+      ]
+    },
+    {
+      "file": "apps/obsidia_api/routes/brody.py",
+      "function": "brody_chat",
+      "signature": "req: BrodyChatRequest, request: Request=None, _: None=Depends(require_api_key)",
+      "session_sites": [
+        "result = {'status': status, 'response': native.get('response', ''), 'answer': native.get('response', ''), 'answer_text': native.get('response', ''), 'structured_payload': payload, 'gate_verdict': gate, 'hold_or_refusal': gate != 'ALLOW', 'language_effective': native.get('language_effective'), 'session_id': req.session_id, 'ucr25_runtime_status': 'EXECUTED', 'ucr25_runtime': native, 'response_origin': 'NATIVE_BRODY_PIPELINE', 'legacy_pipeline_executed': False, 'native_pipeline_executed': True, 'native_route_gate_is_sovereign': False, 'decision_authority': 'KX108_ONLY', 'execution_authorized': False, 'allowed_to_act': False, 'emits_act': False, 'kernel_mutation': False}"
+      ]
+    },
+    {
+      "file": "brody/api_server.py",
+      "function": "brody_chat",
+      "signature": "req: ChatRequest",
+      "session_sites": [
+        "session = _SESSIONS.get(req.session_id)",
+        "brody_full_context = build_brody_full_context(req.message, language=req.language, session_id=session.session_id, turn_index=turn.turn_index, prior_turns_count=max(0, len(session.turns) - 1), followup_resolved=bool(followup_res.get('is_followup') or payload.get('multiturn_followup_resolved')), followup_requested=bool(followup_res.get('is_followup')), prior_topic=str(followup_res.get('prior_topic') or ''), native_memory_active=native_mem_active, selected_items_count=memory_response_chain_snapshot['selected_items_count'], memory_response_chain_snapshot=memory_response_chain_snapshot, authority_snapshot=authority_snapshot, final_sense_halo=c277, action_meaning_validator=c278)",
+        "_SESSIONS.get(req.session_id)",
+        "session = BrodyDialogueSession(session_id=req.session_id)",
+        "_SESSIONS[req.session_id] = session",
+        "build_brody_full_context(req.message, language=req.language, session_id=session.session_id, turn_index=turn.turn_index, prior_turns_count=max(0, len(session.turns) - 1), followup_resolved=bool(followup_res.get('is_followup') or payload.get('multiturn_followup_resolved')), followup_requested=bool(followup_res.get('is_followup')), prior_topic=str(followup_res.get('prior_topic') or ''), native_memory_active=native_mem_active, selected_items_count=memory_response_chain_snapshot['selected_items_count'], memory_response_chain_snapshot=memory_response_chain_snapshot, authority_snapshot=authority_snapshot, final_sense_halo=c277, action_meaning_validator=c278)",
+        "BrodyDialogueSession(session_id=req.session_id)",
+        "build_ltcu_plus_signal(signal_id=f'ltcu_{session.session_id}_t{turn.turn_index}', turn_index=turn.turn_index, prior_topic=str(followup_res.get('prior_topic') or ''), current_topic=str(turn.route_decision.canonical_topic or ''), followup_resolved=bool(followup_res.get('is_followup') or payload.get('multiturn_followup_resolved'))).to_dict()",
+        "build_ltcu_plus_signal(signal_id=f'ltcu_{session.session_id}_t{turn.turn_index}', turn_index=turn.turn_index, prior_topic=str(followup_res.get('prior_topic') or ''), current_topic=str(turn.route_decision.canonical_topic or ''), followup_resolved=bool(followup_res.get('is_followup') or payload.get('multiturn_followup_resolved')))"
+      ]
+    },
+    {
+      "file": "brody/api_server.py",
+      "function": "get_session",
+      "signature": "session_id: str",
+      "session_sites": [
+        "session = _SESSIONS.get(session_id)",
+        "snap = session.get_snapshot()",
+        "app.get('/api/brody/session/{session_id}')",
+        "_SESSIONS.get(session_id)",
+        "session.get_snapshot()"
+      ]
+    },
+    {
+      "file": "brody/api_server.py",
+      "function": "studio_e11_compose",
+      "signature": "req: StudioComposeRequest",
+      "session_sites": [
+        "session = _SESSIONS.get(req.session_id)",
+        "_SESSIONS.get(req.session_id)",
+        "session = BrodyDialogueSession(session_id=req.session_id)",
+        "_SESSIONS[req.session_id] = session",
+        "BrodyDialogueSession(session_id=req.session_id)"
+      ]
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "run_text_repl",
+      "signature": "pipeline: BrodyConversationalPipeline, session: BrodyDialogueSession, *, language: str='fr', allow_qwen: bool=False, show_trace: bool=False, native_response_request=None",
+      "session_sites": [
+        "snapshot = session.get_snapshot()",
+        "snap = session.get_snapshot()",
+        "session.get_snapshot()",
+        "print(f'Au revoir ! Session {snapshot.session_id} terminée ({snapshot.total_turns} tour(s), {snapshot.qwen_recourse_count} appel(s) Qwen).')",
+        "session.get_snapshot()",
+        "print(f\"Session: {snap.session_id} | Tours: {snap.total_turns} | Natifs réussis: {snap.native_correct_count} | Appels Qwen: {snap.qwen_recourse_count} | Index mémoire: {('PRÊT' if mem_path and mem_path.exists() else 'INDISPONIBLE')}\")"
+      ]
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "main",
+      "signature": "argv: Optional[Sequence[str]]=None",
+      "session_sites": [
+        "session = BrodyDialogueSession(session_id=args.session_id)",
+        "BrodyDialogueSession(session_id=args.session_id)"
+      ]
+    }
+  ],
+  "legacy_typed_request_discarded": false,
+  "historical_ordinary_request_contract_preserved": true,
+  "repl_request_query_bound": true,
+  "cli_typed_request_requires_once": true,
+  "cli_json_max_bytes": 262144,
+  "new_http_routes": 0,
+  "new_servers": 0,
+  "new_memory_databases": 0,
+  "new_application_operations": 0,
+  "total_declared_operations": 307,
+  "f10_http_consultation_scope_modified": false,
+  "fresh_process_rehydration": "PENDING_T10_8F2",
+  "functional_execution_verified": false,
+  "external_model_called": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "apps/obsidia_api/routes/brody.py": {
+      "before": "c78f63f3f24bf7d57dd166fbd02d85c691caebbea10f71d3be734b20a43e79ae",
+      "after": "b457235fc3f17d5fe19cdece93573474ac84733a2ddd9c48a6359137ae4029a9"
+    },
+    "brody/api_server.py": {
+      "before": "dfd8dee1506b6b15ef617968cab63c969406e634f69dd4867ec0b754bdc9bcd8",
+      "after": "dd57b0834e466730a9e30327dfe90d3dc55d9863d8c317a36e7b86dc02af68c8"
+    },
+    "brody/runtime_cli.py": {
+      "before": "98be7a8eab4cf37583c51a83806902c56b0031b976973bb97617b703030db3d4",
+      "after": "7551f419a5e574cf9321ca9e044c57d9ea74fb249a7725c56c60a8b87f691277"
+    }
+  }
+}

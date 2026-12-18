@@ -1,0 +1,78 @@
+{
+  "pass": "T09C_C07_4B",
+  "historical_states": {
+    "X136": "2808a13c31ca2010486cf5ab439e65ab56fc66235550457e8d61bab89c009932",
+    "X137": "4fd0d2bb3a269760fb84d72ca397e2f13fe387447b2e4e56b921d937f339d686"
+  },
+  "historical_sources": {
+    "UCR24_MEMORY_PERSISTENCE_TRANSFER.csv": "f679d2bd4807c46a509a772c27484468d0c2865947634a8fb9912373081734dc",
+    "native_reader_historical.py": "d917c9a3da7926377d6074e4ee085c770c89dd74516a0a7a84f0a3540d529510",
+    "brody_project_memory_runtime.py": "68d7378cb13200100d21e708e833bce9b694446187b252ba6b8e011a3cac5d1a",
+    "brody_session_memory_runtime.py": "baae4d6df5632b875a0016d633d330cba3a89afc9be06053ad6eca3585056226"
+  },
+  "native_memory_modules": {
+    "brody.memory.native_reader": {
+      "path": "brody\\memory\\native_reader.py",
+      "sha256": "06276aa6cef88b050f502bf56891c3caa8b507f2965b85c816fa4e6564dcc9fc",
+      "definitions": {
+        "get_native_memory_index_path": "",
+        "build_native_memory_retrieval_snapshot": "query: str, *, memory_required: bool, limit: int=8, index_path: str | Path | None=None"
+      }
+    },
+    "apps.obsidia_api.brody_project_memory_runtime": {
+      "path": "apps\\obsidia_api\\brody_project_memory_runtime.py",
+      "sha256": "68d7378cb13200100d21e708e833bce9b694446187b252ba6b8e011a3cac5d1a",
+      "definitions": {
+        "build_project_memory_snapshot": "workspace_root: Path | None=None, freeze_metrics: dict[str, Any] | None=None"
+      }
+    },
+    "apps.obsidia_api.brody_session_memory_runtime": {
+      "path": "apps\\obsidia_api\\brody_session_memory_runtime.py",
+      "sha256": "baae4d6df5632b875a0016d633d330cba3a89afc9be06053ad6eca3585056226",
+      "definitions": {
+        "build_session_memory_snapshot": "workspace_root: Path | None=None, session_id: str='local', current_user_message: str=''",
+        "resolve_session_followup": "session_id: str='local', current_message: str='', workspace_root: Path | None=None"
+      }
+    }
+  },
+  "operations": [
+    "X137_MEMORY_CONTINUITY_CONTEXT",
+    "X137_NATIVE_MEMORY_CONTEXT",
+    "X137_PERSISTED_MEMORY_RELOAD",
+    "X137_PERSISTED_PROCEDURAL_DISPATCH"
+  ],
+  "declared_operation_count": 238,
+  "x136_x137_persisted_reload": "IMPLEMENTED",
+  "historical_anchors_to_procedural_chain": "BOUND",
+  "procedural_memory_off_baseline": "IMPLEMENTED",
+  "full_normal_turn_ablation": "PENDING",
+  "native_project_memory": "CALL_ADAPTER_IMPLEMENTED",
+  "native_session_memory": "CALL_ADAPTER_IMPLEMENTED",
+  "native_followup_resolver": "CALL_ADAPTER_IMPLEMENTED",
+  "native_documentary_retrieval": "CALL_ADAPTER_IMPLEMENTED",
+  "historical_x106_memory": "BOUND",
+  "memory_planes_preserved_separately": true,
+  "historical_states_substituted_for_live_memory": false,
+  "live_fractal_store_connected": false,
+  "normal_turn_memory_consumption": "PENDING",
+  "new_experience_admission": "PENDING",
+  "current_fresh_process_transfer_verified": false,
+  "historical_proofs_as_current_proofs": false,
+  "canonical_engines_overwritten": 0,
+  "native_engine_execution": "NOT_YET_INVOKED",
+  "functional_validation": "DEFERRED",
+  "historical_campaigns_executed": 0,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\historical_sources\\UCR24_MEMORY_PERSISTENCE_TRANSFER.csv.original": "f679d2bd4807c46a509a772c27484468d0c2865947634a8fb9912373081734dc",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\historical_sources\\native_reader_historical.py.original": "d917c9a3da7926377d6074e4ee085c770c89dd74516a0a7a84f0a3540d529510",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\historical_sources\\brody_project_memory_runtime.py.original": "68d7378cb13200100d21e708e833bce9b694446187b252ba6b8e011a3cac5d1a",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\historical_sources\\brody_session_memory_runtime.py.original": "baae4d6df5632b875a0016d633d330cba3a89afc9be06053ad6eca3585056226",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\C07_4B_NATIVE_MEMORY_BINDINGS.json": "26d8e5df0d8f0ee1d1e508b97ec9cf76b9ab3afb6a289284a8722d79946d276f",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\x137_memory_continuity_runtime.py": "5614bf4fabc008ee63e88f6b6134b9dd0dd176296077d375491041f5551f9ae4",
+    "brody\\learning\\native_grammar_construction.py": "f698ef713d2ce15f18b4890e2e3e7ba55916fec16bacb2633a8ba6a7af4e329c"
+  }
+}

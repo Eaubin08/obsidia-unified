@@ -1,0 +1,57 @@
+{
+  "pass": "T10_8D2",
+  "corrections": [
+    "X117_OBSIDURE_COMPLETE_FEEDBACK_BATCH",
+    "GOVERNED_LEARNING_CYCLE_OBSIDURE_DISPATCH",
+    "EXPERIENCE_CONDITIONED_OBSIDURE_EXECUTION_HANDOFF",
+    "FEEDBACK_USES_CANONICAL_RECONCILIATION_MATRIX"
+  ],
+  "source_binding_updates": [],
+  "existing_learning_interface_contracts": [
+    {
+      "name": "consume_native_learning_request",
+      "signature": "request",
+      "definition": "def consume_native_learning_request(request):\n\n    if not isinstance(request, dict):\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"REQUEST_MAPPING_REQUIRED\",\n        }\n\n    operation = request.get(\"operation\")\n\n    arguments = request.get(\"arguments\", {})\n\n    if not isinstance(arguments, dict):\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"ARGUMENT_MAPPING_REQUIRED\",\n        }\n\n    operations = {\n\n        \"RUN_GOVERNED_LEARNING_CYCLE\":\n            run_governed_learning_cycle,\n\n        \"INVOKE_NATIVE_LEARNING_PRODUCER\":\n            invoke_native_learning,\n\n        \"RELOAD_GOVERNED_LEARNING_CYCLE\":\n            reload_governed_cycle,\n\n        \"BUILD_EXECUTABLE_EXPERIENCE_CONTEXT\":\n            build_executable_experience_context,\n\n        \"COLLECT_CONTEXTUAL_NEGATIVE_EXPERIENCES\":\n            collect_negative_experiences,\n\n        \"SELECT_PROCEDURAL_EXPERIENCE\":\n            select_procedural_experience,\n\n        \"CONSTRUCT_FROM_PROCEDURAL_EXPERIENCE\":\n            construct_from_procedural_experience,\n\n        \"RUN_EXPERIENCE_CONDITIONED_LEARNING\":\n            run_experience_conditioned_learning,\n\n        \"BUILD_NORMAL_TURN_LEARNING_CONTEXT\":\n            build_normal_turn_learning_context,\n\n        \"CONSUME_TYPED_TURN_LEARNING_REQUEST\":\n            consume_typed_turn_learning_request,\n\n\n    }\n\n    if operation not in operations:\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"UNKNOWN_LEARNING_OPERATION\",\n            \"decision_authority\": \"KX108_ONLY\",\n        }\n\n    try:\n\n        return operations[operation](**arguments)\n\n    except Exception as exc:\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": type(exc).__name__,\n            \"detail\": str(exc)[:2048],\n            \"decision_authority\": \"KX108_ONLY\",\n            \"execution_authorized\": False,\n            \"memory_write\": False,\n            \"method_promotion\": False,\n        }"
+    }
+  ],
+  "governed_learning_obsidure_dispatch": "CONNECTED_IN_CODE",
+  "experience_conditioned_repair_dispatch": "CONNECTED_IN_CODE",
+  "full_module_ast_reconstruction_check": "IMPLEMENTED",
+  "existing_native_feedback_cycle": "CONSUMED",
+  "existing_static_verifier": "CONNECTED_IN_CODE",
+  "existing_isolated_behavioral_verifier": "CONNECTED_WITH_EXPLICIT_CONTRACT",
+  "behavioral_execution_enabled_by_default": false,
+  "feedback_case_matrix": "CANONICAL_RECONCILIATION_CONSUMED",
+  "technical_parent_lineage": "CONNECTED_WITH_EXPLICIT_SAVE",
+  "feedback_to_x117_router_revision": "PENDING_T10_8D3",
+  "application_interface_extended": false,
+  "new_application_operations": 0,
+  "total_declared_operations": 307,
+  "candidate_executed": false,
+  "candidate_applied": false,
+  "canonical_target_mutated": false,
+  "functional_execution_verified": false,
+  "external_model_called": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/unified_brody_obsidure_runtime.py": {
+      "before": "b2cef37165d9b5bffeef56a407ab4c699b06ffd95b39cad75233299a6ce4a2f6",
+      "after": "deb5418a1867b0d0787215e1790f115c88cd66b3b6a2f9dacbf8d0d8252bb6f3"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/governed_learning_execution.py": {
+      "before": "79d70b36df11a64bdaa54dc9ffb1b604ffc8e5c0b9c318f882a44b26a415c144",
+      "after": "ff94b095da4985732cc00d6e40fdc6e35491272383bd01b4ace1f3241dbc8c30"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/active_procedural_experience.py": {
+      "before": "fef4e5e53ff939b0954f6443a6476a0bb5bcd376267f7041648e4a757ba6523b",
+      "after": "5aca8f1dbfb45ca02ea7feb824b6c0b56adee40703c6ec41dcc71f9dd98f4918"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/native_repair_learning_feedback.py": {
+      "before": "620554f09b496bb377f4438bf2f4932d2f968593f62e2786669082ac737b315c",
+      "after": "649d539c2e4bc20e7b257720ec4340a5fe73c5d8946b1760954107833981778a"
+    }
+  }
+}

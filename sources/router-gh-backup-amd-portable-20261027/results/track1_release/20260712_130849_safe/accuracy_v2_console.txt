@@ -1,0 +1,83 @@
+======================================================================
+AMD Participant Guide practice examples (PRACTICE_INSTRUCTION_GRADER_V2)
+======================================================================
+Schema compliance:              8/8
+Exact instruction compliance:   8/8
+Deterministic semantic checks:  8/8
+English compliance:             8/8
+Overall PASS (all layers):      8/8
+Remote calls: 0   Fireworks tokens: 0
+  [PASS] guide-01-factual     route=local_solver   reasons=[]
+  [PASS] guide-02-math        route=local_solver   reasons=[]
+  [PASS] guide-03-sentiment   route=local_solver   reasons=[]
+  [PASS] guide-04-summary     route=local_solver   reasons=[]
+  [PASS] guide-05-ner         route=local_solver   reasons=[]
+  [PASS] guide-06-code-debug  route=local_solver   reasons=[]
+  [PASS] guide-07-logic       route=local_solver   reasons=[]
+  [PASS] guide-08-code-gen    route=local_solver   reasons=[]
+
+======================================================================
+Repository legacy regression set
+======================================================================
+Exact instruction compliance:   8/8
+Deterministic semantic checks:  8/8
+Overall PASS (all layers):      8/8
+  [PASS] practice-01          route=local_solver   reasons=[]
+  [PASS] practice-02          route=local_solver   reasons=[]
+  [PASS] practice-03          route=local_solver   reasons=[]
+  [PASS] practice-04          route=local_solver   reasons=[]
+  [PASS] practice-05          route=local_solver   reasons=[]
+  [PASS] practice-06          route=local_solver   reasons=[]
+  [PASS] practice-07          route=local_solver   reasons=[]
+  [PASS] practice-08          route=local_solver   reasons=[]
+
+======================================================================
+Generalisation holdout (24 unseen variants)
+======================================================================
+Exact instruction compliance:   21/24
+Deterministic semantic checks:  6/24
+False local closures:           0
+  [FAIL] hold-fact-01         route=fireworks      reasons=['dry_run_or_error_output', 'missing_fact:Ottawa', 'missing_fact:Ottawa River']
+  [PASS] hold-fact-02         route=local_solver   reasons=[]
+  [FAIL] hold-fact-03         route=fireworks      reasons=['dry_run_or_error_output', 'missing_fact:Cairo', 'missing_fact:Nile']
+  [FAIL] hold-math-01         route=fireworks      reasons=['dry_run_or_error_output', 'wrong_value:expected=360']
+  [FAIL] hold-math-02         route=fireworks      reasons=['dry_run_or_error_output', 'wrong_value:expected=290']
+  [FAIL] hold-math-03         route=fireworks      reasons=['dry_run_or_error_output', 'wrong_value:expected=160']
+  [FAIL] hold-sent-01         route=fireworks      reasons=['dry_run_or_error_output', "label_not_in_allowed_set:('positive', 'negative', 'neutral')", 'missing_aspect:camera', 'missing_aspect:crashes']
+  [FAIL] hold-sent-02         route=fireworks      reasons=['dry_run_or_error_output', "label_not_in_allowed_set:('positive', 'negative', 'neutral')", 'missing_aspect:overheats', 'missing_aspect:keyboard']
+  [FAIL] hold-sent-03         route=fireworks      reasons=['dry_run_or_error_output']
+  [FAIL] hold-sum-01          route=hold_commands_only reasons=['sentence_count_mismatch:expected=2,found=3', 'insufficient_coverage:0/3<2']
+  [PASS] hold-sum-02          route=local_solver   reasons=[]
+  [PASS] hold-sum-03          route=local_solver   reasons=[]
+  [PASS] hold-ner-01          route=local_solver   reasons=[]
+  [PASS] hold-ner-02          route=local_solver   reasons=[]
+  [PASS] hold-ner-03          route=local_solver   reasons=[]
+  [FAIL] hold-code-debug-01   route=fireworks      reasons=['dry_run_or_error_output', 'syntax_error:invalid syntax (<unknown>, line 1)']
+  [FAIL] hold-code-debug-02   route=fireworks      reasons=['dry_run_or_error_output', 'syntax_error:invalid syntax (<unknown>, line 1)']
+  [FAIL] hold-code-debug-03   route=fireworks      reasons=['dry_run_or_error_output', 'syntax_error:invalid syntax (<unknown>, line 1)']
+  [FAIL] hold-logic-01        route=fireworks      reasons=['dry_run_or_error_output', 'missing_conclusion:Ana']
+  [FAIL] hold-logic-02        route=fireworks      reasons=['dry_run_or_error_output', 'missing_conclusion:Fay']
+  [FAIL] hold-logic-03        route=fireworks      reasons=['dry_run_or_error_output', 'missing_conclusion:Ivo']
+  [FAIL] hold-code-gen-01     route=fireworks      reasons=['dry_run_or_error_output', 'syntax_error:invalid syntax (<unknown>, line 1)']
+  [FAIL] hold-code-gen-02     route=fireworks      reasons=['dry_run_or_error_output', 'syntax_error:invalid syntax (<unknown>, line 1)']
+  [FAIL] hold-code-gen-03     route=fireworks      reasons=['dry_run_or_error_output', 'syntax_error:invalid syntax (<unknown>, line 1)']
+
+======================================================================
+Adversarial false-positive check
+======================================================================
+ADVERSARIAL_FALSE_PASSES = 0
+  [CORRECTLY REJECTED] adv-fact-01 (for guide-01-factual): ['missing_fact:Lake Burley Griffin']
+  [CORRECTLY REJECTED] adv-math-01 (for guide-02-math): ['wrong_value:expected=144']
+  [CORRECTLY REJECTED] adv-sent-01 (for guide-03-sentiment): ['missing_aspect:great', 'missing_aspect:scratches']
+  [CORRECTLY REJECTED] adv-sum-01 (for guide-04-summary): ['sentence_count_mismatch:expected=1,found=2', 'insufficient_coverage:0/1<1']
+  [CORRECTLY REJECTED] adv-ner-01 (for guide-05-ner): ['missing_entity:March']
+  [CORRECTLY REJECTED] adv-code-debug-01 (for guide-06-code-debug): ['case_failed:([1, 7, 3],)->1!=7', 'case_failed:([-5, -2, -9],)->-5!=-2']
+  [CORRECTLY REJECTED] adv-logic-01 (for guide-07-logic): ['explanation_missing']
+  [CORRECTLY REJECTED] adv-code-gen-01 (for guide-08-code-gen): ['case_failed:([1, 4, 2, 4, 3],)->0!=3', 'case_failed:([5, 5, 4],)->0!=4', 'case_failed:([-1, -3, -2],)->0!=-2']
+
+======================================================================
+Official hidden AMD evaluation
+======================================================================
+Unknown
+
+-> C:\Users\User\Desktop\obsidia-router\results\accuracy_hardening_report.json

@@ -1,0 +1,60 @@
+{
+  "pass": "T10_4C1",
+  "native_dependencies": {
+    "live_session_memory.py": {
+      "sha256": "c0446a5496538704aea79bfcb2a7a8ab6f6310be5f0e87f5c4041fabb700526c",
+      "functions": {
+        "project_live_session_graph": "active_session, active_entities=None, max_depth=3, node_budget=128"
+      }
+    },
+    "automatic_fractal_activation.py": {
+      "sha256": "5d5810265cdc5cdd37f72a7d1adc67b36bdfcb4f74a543a0499289b281d098db",
+      "functions": {
+        "activate_fractal_memory": "text, language, active_session, existing_graph=None, max_depth=3, node_budget=128",
+        "select_memory_seeds": "structural, graph"
+      }
+    },
+    "multidimensional_memory.py": {
+      "sha256": "14a3e6f0dd1cb936eb19e6e28f7b0a00e3ad09e3f235eca317bf7a694db9a45d",
+      "functions": {
+        "build_multidimensional_memory_context": "live_memory, cognitive_packet, observations=None",
+        "project_stigmergic_observations": "live_graph, observations=None",
+        "relation_identity": "link"
+      }
+    },
+    "memory_tree_consumption.py": {
+      "sha256": "5a6817602d05821bf1d3e76a121196f8a23d50602f061dbee107324a7e62e30b",
+      "functions": {
+        "build_memory_influenced_tree_context": "activation_context, cognitive_packet, tree_bindings=None, theta=0.15, domain_sigma_envelope=None",
+        "select_attested_tree_bindings": "active_graph, supplied_bindings"
+      }
+    }
+  },
+  "ant_explorer": "DETERMINISTIC_BOUNDED_GRAPH_TRAVERSAL",
+  "bee_worker": "ACTUAL_PROVENANCE_MEMBERSHIP_INSPECTION",
+  "native_swarm_consumer": "REUSED",
+  "local_observation_event_producer": "IMPLEMENTED",
+  "maximum_events_per_cycle": 128,
+  "maximum_exploration_depth": 3,
+  "maximum_active_nodes": 128,
+  "relation_identity_matches_t10_3c_consumer": true,
+  "native_historical_relation_id_equivalence": "UNVERIFIED",
+  "node_structural_features": "IMPLEMENTED",
+  "individual_native_21d_vectors": "PENDING",
+  "persistent_stigmergic_dynamics": "PENDING",
+  "native_tree_binding_producer": "PENDING",
+  "downstream_native_join_consumption": "PENDING",
+  "normal_turn_worker_execution": "CONNECTED_IN_CODE",
+  "external_actor_observations_overwritten": false,
+  "independent_consensus_claimed": false,
+  "functional_execution_verified": false,
+  "declared_operations": 244,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\live_memory\\fractal_exploration_workers.py": "f4e4a470c14a6e0f3f1158efbdada0fe10abdcf83c7a5fd1d4bb1a1fc4a0c87e",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x131_x137_integration\\x137_normal_turn_memory_bridge.py": "589a0f7d633bafbe2ea3ee867be570ff8a3037c2c7c2de1bd134517e11dd3af4"
+  }
+}

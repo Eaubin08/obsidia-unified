@@ -1,0 +1,168 @@
+{
+  "pass": "T09C_C03_4C_2C",
+  "target_namespace": "brody/linguistic",
+  "merge_method": "FUNCTION_LEVEL_THREE_WAY",
+  "records": [
+    {
+      "file": "brody\\linguistic\\english_grammar.py",
+      "function": "_parse_english_structure",
+      "status": "THREE_WAY_MERGED",
+      "current_sha256": "6e17421dd60190ea2c318b978a6e5a5f9f4d1876352c29685085339b464cce0d",
+      "historical_before_sha256": "16156f1da7fca212b75f43f0581996bf623efc1b88cd0c5b36db612bf6b714c4",
+      "historical_after_sha256": "fd44d39723739307b30a89b51790f07b62f04ce42b448d151ebeca02c107bbf1",
+      "candidate_sha256": "b6d9a82256e216ca411480c262690b727c0ebf34f81c34d040b8547a8785c427"
+    },
+    {
+      "file": "brody\\linguistic\\english_grammar.py",
+      "function": "_parse_english_single",
+      "status": "HOLD_OVERLAPPING_CHANGES",
+      "current_sha256": "1c4ee1265da4a105534186dcd9a75d81dd19886da699330e78a9233aeffae3cf",
+      "historical_before_sha256": "d3b4097bd56caff45d57956ac70827635a0fa124913ccd3199b7f1295ad7cf86",
+      "historical_after_sha256": "eabc2c31db6f891c7e255acf123c735239746578750cb1f391a699f93ff39a6f"
+    },
+    {
+      "file": "brody\\linguistic\\french_grammar.py",
+      "function": "_Draft",
+      "status": "HISTORICAL_CHANGE_APPLIED",
+      "current_sha256": "287c81366add301ac25a9a7601daa0b42be0dce19e89a541bdc31b07666576fe",
+      "historical_before_sha256": "287c81366add301ac25a9a7601daa0b42be0dce19e89a541bdc31b07666576fe",
+      "historical_after_sha256": "92f64473ef438b70e43277e59a90e94f80c2158f4fdb75ef4350a5a9b353b3d7",
+      "candidate_sha256": "92f64473ef438b70e43277e59a90e94f80c2158f4fdb75ef4350a5a9b353b3d7"
+    },
+    {
+      "file": "brody\\linguistic\\french_grammar.py",
+      "function": "_build_drafts",
+      "status": "HOLD_OVERLAPPING_CHANGES",
+      "current_sha256": "d4657ef2151c31d3d19e5139dd0b16188120f8323bcc5ef390a2a147950aa1a8",
+      "historical_before_sha256": "44dc11e81166bcd6baa6a198f586c545d497ba09ea24e5e8c81b763b165f1b2a",
+      "historical_after_sha256": "97bd556baeac4c81cae1aebf976c121c73d551fda2f1d534836cc647de14e07a"
+    },
+    {
+      "file": "brody\\linguistic\\french_grammar.py",
+      "function": "_objects_for",
+      "status": "HISTORICAL_CHANGE_APPLIED",
+      "current_sha256": "83cd226e9017c5d7ac654029fa65206c3cccd0f0ae5dc0eea8af2b84e5be6d30",
+      "historical_before_sha256": "83cd226e9017c5d7ac654029fa65206c3cccd0f0ae5dc0eea8af2b84e5be6d30",
+      "historical_after_sha256": "7f3991d54be90f2a36408870900c6b2606eca8e60d7ca0de0e723531aab5ee01",
+      "candidate_sha256": "7f3991d54be90f2a36408870900c6b2606eca8e60d7ca0de0e723531aab5ee01"
+    },
+    {
+      "file": "brody\\linguistic\\french_grammar.py",
+      "function": "_structural_language_projection",
+      "status": "HOLD_OVERLAPPING_CHANGES",
+      "current_sha256": "9159cc45669baaa12d5db2b2492b32aea16c14abee41758f93f396011a31e1c5",
+      "historical_before_sha256": "8697c789966e3a467129ebc86ed51e568437ecb3f4d7d9c9f4d941fa344773fc",
+      "historical_after_sha256": "5e11aa5502d7779738588dc6dfc779023e40e04f260904d35dae0ec0a483b716"
+    }
+  ],
+  "counts": {
+    "THREE_WAY_MERGED": 1,
+    "HOLD_OVERLAPPING_CHANGES": 3,
+    "HISTORICAL_CHANGE_APPLIED": 2
+  },
+  "remaining_conflicts": 3,
+  "producer_files_changed": 2,
+  "app_producers_sha256": {
+    "app\\semantic\\lattice\\english_grammar.py": "8bb10d6697fd950de66095e38bc96de723bf8878fd474a7aa2f2cecc1e51bd2c",
+    "app\\semantic\\lattice\\french_grammar.py": "90552cbe40385e79214a5565bd0c9769c5f50120f6b5939efcd6576d9b97242e"
+  },
+  "routing": [
+    {
+      "path": "app\\semantic\\lattice\\english_grammar.py",
+      "sha256": "8bb10d6697fd950de66095e38bc96de723bf8878fd474a7aa2f2cecc1e51bd2c",
+      "imports": [
+        "from app.semantic.lattice.primitives import UtteranceFrame",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form",
+        "from periphery.language.lexical_corpus import corpus_identity"
+      ]
+    },
+    {
+      "path": "app\\semantic\\lattice\\french_grammar.py",
+      "sha256": "90552cbe40385e79214a5565bd0c9769c5f50120f6b5939efcd6576d9b97242e",
+      "imports": [
+        "from app.semantic.lattice.lexicon import fold, has_imperative_paradigm, lookup, predicate_of",
+        "from app.semantic.lattice.primitives import Argument, CoordinationRef, LatticeRelation, MannerRef, ObliqueArgumentRef, OperatorScopeRef, ParticipantConfigurationRef, PredicateUnit, RelationKind, UtteranceFrame",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form",
+        "from periphery.language.lexical_corpus import corpus_identity",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form",
+        "from periphery.language.lexical_corpus import corpus_identity",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form",
+        "from app.semantic.lattice.primitives import source_class",
+        "from periphery.language.lexical_corpus import get_senses_and_synonyms, corpus_identity",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form",
+        "from periphery.language.lexical_corpus import corpus_identity",
+        "from periphery.language.lexical_corpus import corpus_identity",
+        "from app.semantic.lattice.english_grammar import parse_english_utterance",
+        "from periphery.language.lexical_corpus import corpus_identity",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form",
+        "from periphery.language.lexical_corpus import corpus_identity",
+        "from periphery.language.lexical_corpus import corpus_identity",
+        "from periphery.language.lexical_corpus import corpus_identity",
+        "from periphery.language.lexical_corpus import corpus_identity",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form",
+        "from periphery.language.lexical_corpus import corpus_identity"
+      ]
+    },
+    {
+      "path": "brody\\linguistic\\english_grammar.py",
+      "sha256": "98c2fd1003c14f14584548817921bf02e29827ebebe5d397036818d1ad0d2e6f",
+      "imports": [
+        "from brody.linguistic.primitives import UtteranceFrame",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity"
+      ]
+    },
+    {
+      "path": "brody\\linguistic\\french_grammar.py",
+      "sha256": "a8386df33d65b8a387b0abdd5cbed9b3c134dc0fd6c004052a14cde02dfb92c4",
+      "imports": [
+        "from brody.linguistic.lexicon import fold, has_imperative_paradigm, lookup, predicate_of",
+        "from brody.linguistic.primitives import Argument, CoordinationRef, LatticeRelation, MannerRef, ObliqueArgumentRef, OperatorScopeRef, ParticipantConfigurationRef, PredicateUnit, RelationKind, UtteranceFrame",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.primitives import source_class",
+        "from brody.linguistic.lexical_corpus import get_senses_and_synonyms, corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.english_grammar import parse_english_utterance",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity, lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity",
+        "from brody.linguistic.lexical_corpus import lookup_surface_form",
+        "from brody.linguistic.lexical_corpus import corpus_identity"
+      ]
+    }
+  ],
+  "routing_convergence": "PENDING",
+  "x59_advisory": "HOLD_EXISTING_DIVERGENCE",
+  "functional_validation": "DEFERRED",
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD"
+}

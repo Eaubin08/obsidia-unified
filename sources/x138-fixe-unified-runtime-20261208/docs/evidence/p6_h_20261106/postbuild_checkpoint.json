@@ -1,0 +1,39 @@
+{
+  "mission": "P6-H",
+  "branch": "codex/brody-p6-h-versification-20261106",
+  "base_head": "004565de2961821e2737fd37142cf23567f322f2",
+  "validation": {
+    "focused_h": "19 PASS / 0 FAIL",
+    "targeted_compatibility": "162 PASS / 0 FAIL; overlapping suite",
+    "consolidated": "214 PASS / 0 FAIL",
+    "consolidated_command": "python tools/validate_brody_p6_c_offline.py --p6-h",
+    "consolidated_results_sha256": "7a7829735cbe422818437c09c1d7e350ac37035c70daa47bda98faf0bc634fab",
+    "published_safe_summary_sha256": "462d2acd472c11e288d2346132a744f77e50cf583c0b118c325a1d03e94872eb",
+    "independent_review": "APPROVE"
+  },
+  "h_scope_files": [
+    {"path": "app/semantic/lattice/french_versification.py", "sha256": "2c1e7bfb7071c84291186b3a89fd741e44c7858f9a57d1cfdaad114f160945bc"},
+    {"path": "app/semantic/lattice/verse_evidence.py", "sha256": "efa6cee22226cdeeadd18e32a3257846068d9c6e548d8d0cb17ec982fc854dd7a"},
+    {"path": "app/semantic/lattice/expressive_structures.py", "sha256": "37167339ad5d0c067e02cc468596d4fbf12ba9f3be2716f887920f5105c620ad"},
+    {"path": "tests/test_p6_h_versification.py", "sha256": "803ade47a7f82190fa2cc3b8efa25e052e2c026e0877e210bd516aee64f8694f"},
+    {"path": "tools/validate_brody_p6_c_offline.py", "sha256": "3fc3067191f8224773196c60ae59b967b9495e9815b5d8331cf9f6ea49cbc5c8"},
+    {"path": "docs/BRODY_P6_H_VERSIFICATION_AND_EXPRESSIVE_INTEGRATION_20261106.md", "sha256": "55768e37d7bc324e690ac6ac9b021cb00b9eae6fefbfc404a16589f53fad1053"}
+  ],
+  "protected_resource_sha256": {
+    "data/linguistic_corpus/lexicon.db": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+    "data/linguistic_corpus/DOWNLOAD_MANIFEST.json": "ccb7fc894d5fbb35fbd96ccfab73202081530cd74b610a35e112458e96cfd6cd",
+    "data/linguistic_corpus/MANIFEST.json": "acf8d833e20e74f10476a47836e6517e26d3cc5db25ab57a0f7e49e229988bc1",
+    "data/linguistic_corpus/PRE_REASONING_CORPUS_PIN_V1.json": "6469f8f7dc042e18370234f1408b74db71232d967558bf566acab07b36d2dc76"
+  },
+  "preservation": {
+    "three_preexisting_manifest_wip_files": "PRESERVED_UNCHANGED",
+    "previous_evidence": "PRESERVED; no prior evidence paths overwritten",
+    "inaccessible_path": "docs/evidence/p6_f_local_20261105/combined/temp",
+    "inaccessible_path_bypassed": false,
+    "raw_junit_in_publication": false,
+    "lexicon_database_in_publication": false,
+    "p7_started": false
+  },
+  "git_pre_stage_status": "H changes limited to listed code, test, report and H evidence; unrelated WIP remains unstaged",
+  "note": "Hashes are SHA-256 of local files at post-validation checkpoint. Raw JUnit and local evidence remain outside the public staged set."
+}

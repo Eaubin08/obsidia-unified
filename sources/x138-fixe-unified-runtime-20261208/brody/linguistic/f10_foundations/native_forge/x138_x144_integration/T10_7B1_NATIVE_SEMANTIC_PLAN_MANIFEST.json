@@ -1,0 +1,51 @@
+{
+  "pass": "T10_7B1",
+  "native_planning_organs_bound": 5,
+  "native_semantic_return_contracts": [
+    {
+      "producer": "x144_native_semantic_closure",
+      "line": 404,
+      "return_expression": "_envelope(operation, {'status': 'NATIVE_SEMANTIC_RESULT_RETURNED', 'source_text': text, 'language': language, 'source_sha256': _sha(text.encode('utf-8')), 'native_semantic_closure': native_result, 'native_semantic_closure_sha256': _digest(native_result), 'native_parser_invoked': True, 'historical_semantic_closure_invoked': True, 'event_relations_preserved': True, 'external_model_called': False, 'semantic_truth_certified': False, 'independent_oracle_supplied': False})"
+    },
+    {
+      "producer": "x144_native_semantic_ir",
+      "line": 485,
+      "return_expression": "_envelope(operation, {'status': 'NATIVE_SEMANTIC_IR_RETURNED', 'source_text': text, 'source_sha256': _sha(text.encode('utf-8')), 'language': language, 'native_ir': native_ir, 'native_ir_sha256': _digest(native_ir), 'native_semantic_closure': native_closure, 'native_semantic_closure_sha256': _digest(native_closure), 'shared_native_frame': True, 'native_parser_invoked': True, 'native_ir_projection_invoked': True, 'native_semantic_closure_invoked': True, 'semantic_certainty_injected': False, 'normal_turn_consumer': 'PENDING', 'independent_semantic_validation': False})"
+    },
+    {
+      "producer": "x144_native_event_semantic_chain",
+      "line": 838,
+      "return_expression": "_envelope(operation, payload)"
+    }
+  ],
+  "native_evidence_index": "IMPLEMENTED",
+  "native_relation_normalization": "IMPLEMENTED",
+  "exact_relation_field_provenance": "IMPLEMENTED",
+  "proposition_epistemic_mode": "IMPLEMENTED",
+  "proposition_dependency_ordering": "IMPLEMENTED",
+  "semantic_response_plan": "IMPLEMENTED_EXPLICIT_RELATIONS",
+  "native_x60_realization_inputs": "IMPLEMENTED",
+  "automatic_x144_relation_extraction": "PENDING",
+  "automatic_intent_inference": "PENDING",
+  "native_logical_entailment": "PENDING",
+  "native_realizer_consumption": "PENDING",
+  "epistemic_surface_realization": "PENDING",
+  "native_response_precedence": "PENDING",
+  "existing_answer_production_modified": false,
+  "external_model_called": false,
+  "verified_fact_admission": false,
+  "local_native_response_operations": 4,
+  "local_obsidure_application_operations": 21,
+  "local_learning_application_operations": 10,
+  "declared_operations": 244,
+  "functional_execution_verified": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/NATIVE_SEMANTIC_PLAN_CONTRACT.json": "55d4ff1e660f5e7bb303b8ecac07a0825b91ea8add8b6d1ac2f9ad638649adc9",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_semantic_response_planning.py": "f9a7738c3c26902c88ef2d3d79627c5248db4dedca76a688bbe72c67035ffbff",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/response_application_interface.py": "fb45d3a72bf6905499516727e631e6777855d355d6758b719b3356278949bf73"
+  }
+}

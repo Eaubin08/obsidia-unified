@@ -1,0 +1,189 @@
+{
+  "pass": "T10_7C1",
+  "native_realization_organs_bound": 5,
+  "native_lexical_corpus_binding": {
+    "path": "brody/linguistic/lexical_corpus.py",
+    "sha256": "6f40c331bbd2d97036f5c5d0b62bbcfefd3f0af01fcb71ab9db081bf566fc7d9",
+    "analysis_fields": [
+      "surface_form",
+      "lemma",
+      "lang",
+      "pos",
+      "mood",
+      "tense",
+      "person",
+      "number",
+      "gender",
+      "morpho_tag",
+      "source_id"
+    ],
+    "functions": {
+      "_find_lexicon_db": "",
+      "corpus_identity": "",
+      "_get_connection": "",
+      "lookup_surface_form": "form: str, lang: str | None=None",
+      "realize_inflection": "lemma: str, pos: str='verb', mood: str='indicative', tense: str='present', person: str='3', number: str='sg', gender: str='', lang: str='fr'",
+      "get_verb_paradigm": "lemma: str, lang: str='fr'",
+      "get_senses_and_synonyms": "lemma: str, lang: str='fr'",
+      "is_known_lexical_item": "word: str, lang: str | None=None",
+      "get_corpus_statistics": ""
+    }
+  },
+  "native_lexical_analysis": "CONNECTED_IN_CODE",
+  "exact_predicate_source_span_binding": "IMPLEMENTED",
+  "subject_predicate_agreement_intersection": "IMPLEMENTED_BOUNDED",
+  "morphological_alternative_preservation": "IMPLEMENTED",
+  "automatic_simple_relation_feature_resolution": "IMPLEMENTED_BOUNDED",
+  "morphology_to_semantic_plan": "CONNECTED_IN_CODE",
+  "native_x60_realizer": "CONNECTED_IN_CODE",
+  "normal_turn_native_realization_candidate": "CONNECTED_IN_CODE",
+  "native_realizer_limitations_preserved": true,
+  "native_morphology_producer_inventory": [
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x49_morphology/morph_constraint_engine.py",
+      "sha256": "c077e5a6c7f08f60172396f7d49c26c9c979bf770ca2f05f15d0285ab8311eab",
+      "function": "norm_feature",
+      "signature": "value: Any"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x49_morphology/native_bridge.py",
+      "sha256": "5919cc518fc82315389fac7e8f8a1678fbc4b69ba75b58639b27499e3636e9e7",
+      "function": "x49_morphological_rules",
+      "signature": "language, slots"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x49_morphology/source_bound_morphology.py",
+      "sha256": "17a5183855164df9f6cafc36627303097594778b0fa86d02490ef4bdad11700b",
+      "function": "compose_nominal_dossier",
+      "signature": "oracle, source_text, analysis, lexical, candidate_budget=512"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x49_morphology/source_bound_morphology.py",
+      "sha256": "17a5183855164df9f6cafc36627303097594778b0fa86d02490ef4bdad11700b",
+      "function": "x49_nominal_morphology",
+      "signature": "oracle, source_text, analysis, candidate_budget=512"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x49_morphology/source_candidates.py",
+      "sha256": "f479d129b459466c6c2ef4b62229e23631923ca92ef7b8cdbc424b6b38c8100f",
+      "function": "source_clause_context",
+      "signature": "groups, np_span, predicate_span"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_convergence.py",
+      "sha256": "2063c00fd4d436a18ddbd48ad7ff27a73b83ca01bf0e7214407e61c364152bd5",
+      "function": "finite_subject_anchor",
+      "signature": "analysis, np_span, predicate_span, anchor_candidates, predicate_head"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_convergence.py",
+      "sha256": "2063c00fd4d436a18ddbd48ad7ff27a73b83ca01bf0e7214407e61c364152bd5",
+      "function": "couple_nominal_subject",
+      "signature": "nominal, slots, subject_result"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_convergence.py",
+      "sha256": "2063c00fd4d436a18ddbd48ad7ff27a73b83ca01bf0e7214407e61c364152bd5",
+      "function": "finite_agreement_candidates",
+      "signature": "language, span, surface, role_candidates"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_convergence.py",
+      "sha256": "2063c00fd4d436a18ddbd48ad7ff27a73b83ca01bf0e7214407e61c364152bd5",
+      "function": "nominal_context",
+      "signature": "slots"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_convergence.py",
+      "sha256": "2063c00fd4d436a18ddbd48ad7ff27a73b83ca01bf0e7214407e61c364152bd5",
+      "function": "copular_clause",
+      "signature": "tree, clause, rng, base"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_native_bridge.py",
+      "sha256": "4cab8ce777719425716584ec54447893f78032b18e92e9345472c2d1e1c65421",
+      "function": "x50_finite_subject_anchor",
+      "signature": "analysis, np_span, predicate_span"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_native_bridge.py",
+      "sha256": "4cab8ce777719425716584ec54447893f78032b18e92e9345472c2d1e1c65421",
+      "function": "x50_nominal_context",
+      "signature": "language, slots"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_native_bridge.py",
+      "sha256": "4cab8ce777719425716584ec54447893f78032b18e92e9345472c2d1e1c65421",
+      "function": "x50_joint_morphology",
+      "signature": "language, source_text, analysis, np_span, predicate_span, nominal_slots, expected=None"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x57_diagnostics.py",
+      "sha256": "33202454b8ffae635dd946e7f59e24b1bc1f5ee72b356c15811412587c801a4c",
+      "function": "expected_features",
+      "signature": "row: dict"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x58_contract_adapters.py",
+      "sha256": "7c3851b5bff6ca1e8466aa24bbe2b40c139e36433eb34bed92b91402cc3a4514",
+      "function": "time_aspect_evidence",
+      "signature": "feature: dict[str, Any], chain: dict[str, Any]"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x58_native_bridge.py",
+      "sha256": "8f4a098499f8f8903fcee65a1985c8084560eb9fe1235d47d0e7e6d5ab5aeb1a",
+      "function": "x58_time_aspect_evidence",
+      "signature": "feature, chain"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_bridge.py",
+      "sha256": "44b3417e6e54bdbafab6d6bfeb2e0d04063cfdf2e0c6072f5798ed34c208dfa6",
+      "function": "x60_realize_relation",
+      "signature": "subject, verb_lemma, obj='', mood='indicative', tense='present', aspect='simple', is_pronominal=False, polarity='affirmative', person='3', number='sg', gender='masc', language='fr'"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_bridge.py",
+      "sha256": "44b3417e6e54bdbafab6d6bfeb2e0d04063cfdf2e0c6072f5798ed34c208dfa6",
+      "function": "x60_realize_clause_tree",
+      "signature": "tree, language"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_clause_realization.py",
+      "sha256": "ed1d101550d8a8090d6d8c3f4e158070c39d59a04e48205b6f64bac8258babd1",
+      "function": "realize_clause_tree",
+      "signature": "tree: dict, *, language: str"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_realization.py",
+      "sha256": "8876092f1c321b0414fc158aa31691e9d9aa45f0295fc839d18f5e253f545b74",
+      "function": "realize_semantic_relation",
+      "signature": "subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr'"
+    }
+  ],
+  "x49_x50_joint_nominal_resolution": "PENDING",
+  "x58_tense_aspect_reconciliation": "PENDING",
+  "compound_predicate_resolution": "PENDING",
+  "complex_clause_realization": "PENDING",
+  "epistemic_surface_realization": "PENDING",
+  "automatic_response_intent_inference": "PENDING",
+  "native_response_precedence": "PENDING",
+  "existing_answer_production_modified": false,
+  "native_realizer_executed_by_installer": false,
+  "external_model_called": false,
+  "verified_fact_admission": false,
+  "local_native_response_operations": 14,
+  "local_obsidure_application_operations": 21,
+  "local_learning_application_operations": 10,
+  "declared_operations": 244,
+  "functional_execution_verified": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/NATIVE_MORPHOLOGICAL_REALIZATION_BINDINGS.json": "d0e1302ee5fec974617466bd133bc812e7aeabcdb021d504221a7e09f2caca42",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_morphological_realization.py": "020e2430c0b58b26607773057c7cd3be66fc516a52cdf59cd1dcab700de1b71f",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/response_application_interface.py": "3d266017d519163cb8a497c175b793aa2833a20298372c4693cec53083cddec7",
+    "brody/orchestration/session_orchestrator.py": "366576a1d0b90585baa85c9aefd4a1b427524bacc4468c208ee15ad0f878dc9d"
+  }
+}

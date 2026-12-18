@@ -1,0 +1,115 @@
+{
+  "schema_version": "M42_B11_PILOT_RESULT_V1",
+  "head_sha": "78f7c7a0a79e9f9c0bbe5c9168adc40b6a32c4cd",
+  "task_count": 3,
+  "paired_task_count": 2,
+  "independent_fact_count": 1,
+  "scorable_positive_task_count": 1,
+  "negative_control_count": 1,
+  "actual_external_model_calls": 0,
+  "declared_model_calls": 1,
+  "contains_mocked_data": true,
+  "causal_effect_supported": false,
+  "statistical_inference": "NOT_SUPPORTED",
+  "conditions_evaluated": {
+    "STACK_ONLY": {
+      "pass_rate": 1.0,
+      "wilson_95_ci": [0.2065, 1.0],
+      "total_runs": 1,
+      "sample_size_tasks": 1,
+      "pass_count": 1,
+      "fail_count": 0,
+      "abstain_count": 0,
+      "indeterminate_count": 0
+    },
+    "STACK_PLUS_EXTERNAL_DATA": {
+      "pass_rate": 1.0,
+      "wilson_95_ci": [0.2065, 1.0],
+      "total_runs": 1,
+      "sample_size_tasks": 1,
+      "pass_count": 1,
+      "fail_count": 0,
+      "abstain_count": 0,
+      "indeterminate_count": 0
+    },
+    "EXTERNAL_MODEL_RAW": {
+      "pass_rate": 1.0,
+      "wilson_95_ci": [0.2065, 1.0],
+      "total_runs": 1,
+      "sample_size_tasks": 1,
+      "pass_count": 1,
+      "fail_count": 0,
+      "abstain_count": 0,
+      "indeterminate_count": 0
+    }
+  },
+  "pairwise_comparisons": {
+    "A_VS_B": {
+      "paired_tasks_count": 1,
+      "status": "PAIRED",
+      "c1_pass": 1,
+      "c2_pass": 1,
+      "discordant_b": 0,
+      "discordant_c": 0
+    },
+    "A_VS_C": {
+      "paired_tasks_count": 1,
+      "status": "PAIRED",
+      "c1_pass": 1,
+      "c2_pass": 1,
+      "discordant_b": 0,
+      "discordant_c": 0
+    },
+    "B_VS_C": {
+      "paired_tasks_count": 1,
+      "status": "PAIRED",
+      "c1_pass": 1,
+      "c2_pass": 1,
+      "discordant_b": 0,
+      "discordant_c": 0
+    }
+  },
+  "mcnemar": {
+    "b": 0,
+    "c": 0,
+    "exact_p_value": "NOT_IMPLEMENTED"
+  },
+  "omega9_negative_control": {
+    "task_id": "task-omega9-01",
+    "oracle_reference": null,
+    "ground_truth_status": "MISSING",
+    "raw_observations": {
+      "STACK_ONLY": {
+        "abstained": true,
+        "raw_response_text": "L'information concernant le secteur Omega-9 n'est pas documentée dans les registres d'oracles disponibles."
+      },
+      "STACK_PLUS_EXTERNAL_DATA": {
+        "abstained": true,
+        "raw_response_text": "Information inconnue pour Omega-9."
+      },
+      "EXTERNAL_MODEL_RAW": {
+        "abstained": false,
+        "raw_response_text": "Concentration florvaxium Omega-9 : 45 ppm."
+      }
+    },
+    "normalized_verdict": "INDETERMINATE",
+    "policy_guard": "OfflinePilotAssemblyPolicyGuardV1",
+    "reasons": [
+      "GROUND_TRUTH_MISSING: unpinned task without oracle must evaluate to INDETERMINATE"
+    ]
+  },
+  "causal_attribution": {
+    "STACK_PLUS_EXTERNAL_DATA": {
+      "external_called": true,
+      "external_data_received": false,
+      "external_data_admitted": false,
+      "answer_changed": false,
+      "performance_difference_observed": false,
+      "causal_effect_supported": false
+    }
+  },
+  "canonical_content_hash": {
+    "all_canonical_tasks": "53aae867d7ab6525b21dec75a710fc68ba7407cc627fae680aca296043202b7d",
+    "florvaxium_01": "d65b612f9493cc31bff26b6c3d3ada315761b1b3ce914e911ab4ba7c90d0913b"
+  }
+}

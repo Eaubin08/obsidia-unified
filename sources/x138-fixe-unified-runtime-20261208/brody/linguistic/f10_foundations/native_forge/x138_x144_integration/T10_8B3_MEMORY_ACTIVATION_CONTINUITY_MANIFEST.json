@@ -1,0 +1,242 @@
+{
+  "pass": "T10_8B3",
+  "existing_memory_organs": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py": {
+      "sha256": "4ecb4fad78b4d4fd84844d08e287f38d4697a292493baeb013d8adb0478d011a",
+      "functions": {
+        "_encode": "value",
+        "_digest": "value",
+        "_root": "",
+        "_store": "",
+        "_identifier": "value",
+        "_checkpoint_path": "checkpoint_id",
+        "_validate_links": "links",
+        "build_fractal_checkpoint": "active_session",
+        "validate_checkpoint": "checkpoint",
+        "persist_fractal_checkpoint": "checkpoint, *, explicit_local_save=False",
+        "reload_fractal_checkpoint": "checkpoint_id",
+        "project_checkpoint_continuity": "active_session, checkpoint_id",
+        "associate_checkpoint": "active_session, checkpoint_id"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_stigmergic_memory.py": {
+      "sha256": "8210ee20ba3df8512bc479201c2d15026754c850a151cafaa67f95fccd21b9a6",
+      "functions": {
+        "_encode": "value",
+        "_digest": "value",
+        "_trace_digest": "value",
+        "_hold": "reason, **details",
+        "_root": "",
+        "_database_path": "",
+        "_identifier": "value",
+        "_connect_write": "",
+        "_connect_readonly": "",
+        "build_stigmergic_cycle_record": "swarm_cycle, active_graph, session_id",
+        "persist_stigmergic_cycle": "record, *, explicit_local_save=False",
+        "reload_stigmergic_context": "active_graph, active_session",
+        "build_stigmergic_persistence_context": "activation_context, swarm_cycle, active_session, *, explicit_local_save=False"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/stigmergic_terrain.py": {
+      "sha256": "a0a750c8f06f23546437f6257de88436461cdb62054c39f6a1382699df587466",
+      "functions": {
+        "build_stigmergic_terrain": "historical_context, known_relation_ids",
+        "classify_relation": "relation_id, terrain",
+        "exploration_mode": "worker_index, depth",
+        "order_admissible_edges": "edges, terrain, mode"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/automatic_fractal_activation.py": {
+      "sha256": "5d5810265cdc5cdd37f72a7d1adc67b36bdfcb4f74a543a0499289b281d098db",
+      "functions": {
+        "_digest": "value",
+        "_normalize": "value",
+        "_root": "",
+        "resolve_cognitive_function": "module_name, function_name",
+        "_hold": "reason, **details",
+        "extract_structural_entities": "text, language",
+        "select_memory_seeds": "structural, graph",
+        "activate_fractal_memory": "text, language, active_session, existing_graph=None, max_depth=3, node_budget=128"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/fractal_exploration_workers.py": {
+      "sha256": "694688498687c33079b2c3f502906cb297223d2cd0c67c60c2afcf751086930c",
+      "functions": {
+        "_digest": "value",
+        "_hold": "reason, **details",
+        "prepare_exploration_graph": "activation_context",
+        "explore_ant_paths": "prepared, event_budget=64, historical_context=None",
+        "inspect_bee_relations": "prepared, ant_result, active_session, event_budget=64",
+        "run_local_fractal_swarm": "activation_context, active_session",
+        "project_node_memory_dimensions": "activation_context, swarm_result, point_cloud"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/individual_memory_point_cloud.py": {
+      "sha256": "bed8239546043c8f8e3c9f95d1b1f76a59337c851cac059bd7cc28cd1d584ee4",
+      "functions": {
+        "_digest": "value",
+        "_hold": "reason, **details",
+        "load_point_schema": "",
+        "_tree_vectors": "entities, associations",
+        "build_individual_memory_point_cloud": "activation_context, swarm_cycle=None, persistent_context=None, tree_associations=None, global_point_cloud=None",
+        "compare_memory_points": "left, right"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/memory_tree_consumption.py": {
+      "sha256": "5a6817602d05821bf1d3e76a121196f8a23d50602f061dbee107324a7e62e30b",
+      "functions": {
+        "_digest": "value",
+        "_hold": "reason, **details",
+        "_normalize": "value",
+        "_root": "",
+        "verify_native_bindings": "",
+        "_vector": "value",
+        "locate_native_tree_vector": "cognitive_packet",
+        "select_attested_tree_bindings": "active_graph, supplied_bindings",
+        "compute_memory_tree_gain": "active_graph, bindings",
+        "build_native_signal": "signal_id, values, theta, domain_sigma_envelope=None",
+        "build_memory_influenced_tree_context": "activation_context, cognitive_packet, tree_bindings=None, theta=0.15, domain_sigma_envelope=None"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/memory_native_cognitive_join.py": {
+      "sha256": "f0605508e775370dac192cf2c9b17b1babb2a13d20737f32e53c76e5913f76e7",
+      "functions": {
+        "_memory_join_observation": "memory_context",
+        "_digest": "value",
+        "_root": "",
+        "_hold": "reason, **details",
+        "_resolve_pre_join": "",
+        "_guard_native": "packet",
+        "_vector": "values",
+        "project_dominant_tree_rows": "signal, values",
+        "build_memory_join_packet": "cognitive_packet, tree_context",
+        "build_memory_influenced_native_join": "user_message, language, os_trad_ir, cognitive_packet, canonical_pre_join, memory_context",
+        "measure_native_memory_cognitive_effect": "baseline_vector, influenced_vector, *, memory_projection_sha256=None",
+        "measure_bound_tree_context_effect": "tree_context"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/automatic_tree_bindings.py": {
+      "sha256": "fc8ceaa18426c0b91e393707ad8f497ca7726af808fd952bb2f81b2b2a5d6dcd",
+      "functions": {
+        "_digest": "value",
+        "_normalize": "value",
+        "_root": "",
+        "_hold": "reason, **details",
+        "load_native_tree_registry": "",
+        "build_tree_name_index": "registry",
+        "_relation_references": "active_graph",
+        "produce_native_tree_bindings": "activation_context, node_features=None, existing_bindings=None"
+      }
+    }
+  },
+  "corrections": [
+    "INDIVIDUAL_POINT_CLOUD_CONTINUITY_VALIDATION",
+    "STIGMERGIC_OBSERVATION_IDENTITY_CONTINUITY",
+    "LIVE_MEMORY_CONTINUITY_EVIDENCE_CONSUMER",
+    "NORMAL_TURN_MEMORY_CONTINUITY_CONSUMPTION",
+    "FINAL_MEMORY_CONTINUITY_PROVENANCE"
+  ],
+  "source_binding_updates": [],
+  "persistence_contracts": [
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "name": "build_fractal_checkpoint",
+      "signature": "active_session",
+      "definition": "def build_fractal_checkpoint(active_session):\n\n    session_id = _identifier(\n        getattr(active_session, \"session_id\", None)\n    )\n\n    graph = project_live_session_graph(\n        active_session\n    )\n\n    if graph.get(\"status\") not in {\n        \"LIVE_SESSION_GRAPH_AVAILABLE\",\n        \"EMPTY_SESSION_GRAPH\",\n    }:\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"LIVE_GRAPH_UNAVAILABLE\",\n            \"projection\": graph,\n        }\n\n    links = _validate_links(\n        graph[\"global_links\"]\n    )\n\n    body = {\n        \"schema\": SCHEMA,\n\n        \"origin_session_id\": session_id,\n\n        \"links\": links,\n\n        \"links_sha256\": _digest(links),\n\n        \"session_ledger_sha256\":\n            graph[\"session_ledger_sha256\"],\n\n        \"proof_references\": sorted({\n            link[\"evidence\"]\n            for link in links\n        }),\n\n        \"proof_authenticity_verified\": False,\n\n        \"knowledge_admission\": False,\n\n        \"method_promotion\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n\n        \"execution_authorized\": False,\n    }\n\n    return {\n        \"status\": \"CHECKPOINT_CANDIDATE\",\n\n        \"checkpoint_id\": _digest(body),\n\n        \"body\": body,\n\n        \"disk_write_performed\": False,\n\n        \"automatic_admission\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "name": "validate_checkpoint",
+      "signature": "checkpoint",
+      "definition": "def validate_checkpoint(checkpoint):\n\n    if not isinstance(checkpoint, dict):\n\n        raise TypeError(\"CHECKPOINT_MAPPING_REQUIRED\")\n\n    body = checkpoint.get(\"body\")\n\n    if not isinstance(body, dict):\n\n        raise TypeError(\"CHECKPOINT_BODY_REQUIRED\")\n\n    if body.get(\"schema\") != SCHEMA:\n\n        raise ValueError(\"CHECKPOINT_SCHEMA_INVALID\")\n\n    checkpoint_id = checkpoint.get(\n        \"checkpoint_id\"\n    )\n\n    if _digest(body) != checkpoint_id:\n\n        raise ValueError(\"CHECKPOINT_HASH_INVALID\")\n\n    _identifier(body[\"origin_session_id\"])\n\n    if body.get(\"decision_authority\") != \"KX108_ONLY\":\n\n        raise ValueError(\"CHECKPOINT_AUTHORITY_INVALID\")\n\n    for field in (\n        \"proof_authenticity_verified\",\n        \"knowledge_admission\",\n        \"method_promotion\",\n        \"execution_authorized\",\n    ):\n\n        if body.get(field) is not False:\n\n            raise ValueError(\n                \"CHECKPOINT_BOUNDARY_INVALID:\" + field\n            )\n\n    links = body[\"links\"]\n\n    if _digest(links) != body[\"links_sha256\"]:\n\n        raise ValueError(\"CHECKPOINT_LINK_HASH_INVALID\")\n\n    _validate_links(links)\n\n    expected_refs = sorted({\n        row[\"evidence\"]\n        for row in links\n    })\n\n    if body.get(\"proof_references\") != expected_refs:\n\n        raise ValueError(\"CHECKPOINT_PROVENANCE_INVALID\")\n\n    return deepcopy(body)"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "name": "persist_fractal_checkpoint",
+      "signature": "checkpoint, *, explicit_local_save=False",
+      "definition": "def persist_fractal_checkpoint(\n    checkpoint,\n    *,\n    explicit_local_save=False,\n):\n\n    if explicit_local_save is not True:\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"EXPLICIT_LOCAL_SAVE_REQUIRED\",\n            \"disk_write_performed\": False,\n        }\n\n    body = validate_checkpoint(\n        checkpoint\n    )\n\n    checkpoint_id = checkpoint[\"checkpoint_id\"]\n\n    record = {\n        \"checkpoint_id\": checkpoint_id,\n        \"body\": body,\n    }\n\n    raw = _encode(record)\n\n    if len(raw) > MAX_BYTES:\n\n        raise ValueError(\"CHECKPOINT_SIZE_LIMIT\")\n\n    path = _checkpoint_path(\n        checkpoint_id\n    )\n\n    if path.exists():\n\n        if path.read_bytes() != raw:\n\n            raise ValueError(\n                \"EXISTING_CHECKPOINT_DIVERGENCE\"\n            )\n\n        return {\n            \"status\": \"CHECKPOINT_ALREADY_PRESENT\",\n            \"checkpoint_id\": checkpoint_id,\n            \"disk_write_performed\": False,\n            \"knowledge_admission\": False,\n            \"decision_authority\": \"KX108_ONLY\",\n        }\n\n    path.parent.mkdir(\n        parents=True,\n        exist_ok=True,\n    )\n\n    fd, temporary_name = tempfile.mkstemp(\n        prefix=\".fractal-\",\n        suffix=\".tmp\",\n        dir=path.parent,\n    )\n\n    temporary = Path(temporary_name)\n\n    try:\n\n        with os.fdopen(fd, \"wb\") as stream:\n\n            stream.write(raw)\n\n            stream.flush()\n\n            os.fsync(stream.fileno())\n\n        # Publish immutable content without replacing\n        # an existing checkpoint.\n\n        try:\n\n            os.link(temporary, path)\n\n            written = True\n\n        except FileExistsError:\n\n            if path.read_bytes() != raw:\n\n                raise ValueError(\n                    \"CONCURRENT_CHECKPOINT_DIVERGENCE\"\n                )\n\n            written = False\n\n        return {\n            \"status\": \"CHECKPOINT_PERSISTED\",\n            \"checkpoint_id\": checkpoint_id,\n            \"disk_write_performed\": written,\n            \"knowledge_admission\": False,\n            \"method_promotion\": False,\n            \"decision_authority\": \"KX108_ONLY\",\n        }\n\n    finally:\n\n        if temporary.exists():\n\n            temporary.unlink()"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "name": "reload_fractal_checkpoint",
+      "signature": "checkpoint_id",
+      "definition": "def reload_fractal_checkpoint(checkpoint_id):\n\n    path = _checkpoint_path(checkpoint_id)\n\n    if not path.is_file():\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"CHECKPOINT_NOT_FOUND\",\n        }\n\n    with path.open(\"rb\") as stream:\n\n        raw = stream.read(MAX_BYTES + 1)\n\n    if len(raw) > MAX_BYTES:\n\n        raise ValueError(\"CHECKPOINT_SIZE_LIMIT\")\n\n    record = json.loads(raw)\n\n    body = validate_checkpoint(record)\n\n    if record[\"checkpoint_id\"] != checkpoint_id:\n\n        raise ValueError(\"CHECKPOINT_ID_DIVERGENCE\")\n\n    return {\n        \"status\": \"CHECKPOINT_RELOADED\",\n\n        \"checkpoint_id\": checkpoint_id,\n\n        \"body\": body,\n\n        \"disk_read_performed\": True,\n\n        \"session_ledger_mutated\": False,\n\n        \"knowledge_admission\": False,\n\n        \"proof_authenticity_verified\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "name": "project_checkpoint_continuity",
+      "signature": "active_session, checkpoint_id",
+      "definition": "def project_checkpoint_continuity(\n    active_session,\n    checkpoint_id,\n):\n\n    restored = reload_fractal_checkpoint(\n        checkpoint_id\n    )\n\n    if restored[\"status\"] != \"CHECKPOINT_RELOADED\":\n\n        return restored\n\n    ledger = getattr(\n        active_session,\n        \"cognitive_ledger\",\n        None,\n    )\n\n    if not isinstance(ledger, dict):\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"CURRENT_SESSION_LEDGER_UNAVAILABLE\",\n        }\n\n    before = _digest(ledger)\n\n    active_values = ledger.get(\"active_proofs\", [])\n    rejected_values = ledger.get(\"rejected_proofs\", [])\n\n    for values in (active_values, rejected_values):\n\n        if not isinstance(values, (tuple, list)):\n\n            raise TypeError(\"SESSION_PROOF_LIST_INVALID\")\n\n        if any(not isinstance(value, str) for value in values):\n\n            raise ValueError(\"SESSION_PROOF_REFERENCE_INVALID\")\n\n    active = set(active_values)\n    rejected = set(rejected_values)\n\n    accepted = []\n    held = []\n\n    for row in restored[\"body\"][\"links\"]:\n\n        evidence = row[\"evidence\"]\n\n        if evidence in rejected:\n\n            held.append({\n                \"link\": row,\n                \"reason\": \"CURRENT_SESSION_PROOF_REJECTED\",\n            })\n\n        elif evidence not in active:\n\n            held.append({\n                \"link\": row,\n                \"reason\": \"CURRENT_SESSION_PROOF_NOT_ACTIVE\",\n            })\n\n        else:\n\n            accepted.append(row)\n\n    if before != _digest(\n        active_session.cognitive_ledger\n    ):\n\n        raise RuntimeError(\"SESSION_LEDGER_CHANGED\")\n\n    return {\n        \"schema\": \"F10_FRACTAL_CONTINUITY_CONTEXT_V1\",\n\n        \"status\": \"CONTINUITY_CANDIDATES_AVAILABLE\",\n\n        \"checkpoint_id\": checkpoint_id,\n\n        \"origin_session_id\":\n            restored[\"body\"][\"origin_session_id\"],\n\n        \"current_session_id\":\n            getattr(active_session, \"session_id\", None),\n\n        \"eligible_links\": accepted,\n\n        \"held_links\": held,\n\n        \"eligible_link_count\": len(accepted),\n\n        \"held_link_count\": len(held),\n\n        \"current_proof_references_checked\": True,\n\n        \"proof_authenticity_verified\": False,\n\n        \"session_ledger_mutated\": False,\n\n        \"automatic_relation_admission\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n\n        \"execution_authorized\": False,\n\n        \"memory_write\": False,\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "name": "associate_checkpoint",
+      "signature": "active_session, checkpoint_id",
+      "definition": "def associate_checkpoint(\n    active_session,\n    checkpoint_id,\n):\n\n    restored = reload_fractal_checkpoint(\n        checkpoint_id\n    )\n\n    if restored[\"status\"] != \"CHECKPOINT_RELOADED\":\n\n        return restored\n\n    # Process-local association only.\n    # No mutation of the native cognitive ledger.\n\n    active_session.f10_fractal_checkpoint_id = checkpoint_id\n\n    return {\n        \"status\": \"SESSION_CHECKPOINT_ASSOCIATED\",\n        \"checkpoint_id\": checkpoint_id,\n        \"knowledge_admission\": False,\n        \"session_ledger_mutated\": False,\n        \"decision_authority\": \"KX108_ONLY\",\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_stigmergic_memory.py",
+      "name": "build_stigmergic_cycle_record",
+      "signature": "swarm_cycle, active_graph, session_id",
+      "definition": "def build_stigmergic_cycle_record(\n\n    swarm_cycle,\n\n    active_graph,\n\n    session_id,\n):\n\n    if not isinstance(swarm_cycle, dict):\n\n        return _hold(\"LOCAL_SWARM_CYCLE_REQUIRED\")\n\n    if swarm_cycle.get(\"status\") != (\n\n        \"LOCAL_SWARM_EXPLORATION_EXECUTED\"\n    ):\n\n        return _hold(\"LOCAL_SWARM_NOT_EXECUTED\")\n\n    if swarm_cycle.get(\"decision_authority\") != (\n\n        \"KX108_ONLY\"\n    ):\n\n        return _hold(\"SWARM_AUTHORITY_INVALID\")\n\n    if swarm_cycle.get(\"memory_write\") is not False:\n\n        return _hold(\"SWARM_BOUNDARY_INVALID\")\n\n    if swarm_cycle.get(\"execution_authorized\") is not False:\n\n        return _hold(\"SWARM_EXECUTION_BOUNDARY_INVALID\")\n\n    if swarm_cycle.get(\"actor_model\") != (\n\n        \"DETERMINISTIC_LOCAL_WORKERS\"\n    ):\n\n        return _hold(\"LOCAL_WORKER_ORIGIN_REQUIRED\")\n\n    _identifier(session_id)\n\n    if not isinstance(active_graph, dict):\n\n        return _hold(\"ACTIVE_GRAPH_REQUIRED\")\n\n    layer = active_graph.get(\"active_layer\")\n\n    if not isinstance(layer, dict):\n\n        return _hold(\"ACTIVE_LAYER_REQUIRED\")\n\n    known = {\n\n        relation_identity(link): link\n\n        for link in layer.get(\"links\", [])\n\n        if (\n\n            link.get(\"governance\") == \"KX108_ONLY\"\n\n            and link.get(\"type\") not in {\n\n                \"CONFLICT\",\n\n                \"HYPOTHETICAL\",\n            }\n        )\n    }\n\n    events = swarm_cycle.get(\"observation_events\")\n\n    if not isinstance(events, list):\n\n        return _hold(\"OBSERVATION_EVENT_LIST_REQUIRED\")\n\n    if not 1 <= len(events) <= MAX_EVENTS_PER_CYCLE:\n\n        return _hold(\"OBSERVATION_EVENT_BUDGET_INVALID\")\n\n    traces = []\n\n    for key in (\n\n        \"ant_exploration\",\n\n        \"bee_inspection\",\n    ):\n\n        part = swarm_cycle.get(key)\n\n        if not isinstance(part, dict):\n\n            return _hold(\"WORKER_TRACE_UNAVAILABLE\")\n\n        records = part.get(\"traces\")\n\n        if not isinstance(records, list):\n\n            return _hold(\"WORKER_TRACE_LIST_REQUIRED\")\n\n        traces.extend(records)\n\n    trace_index = {}\n\n    for trace in traces:\n\n        if not isinstance(trace, dict):\n\n            return _hold(\"WORKER_TRACE_INVALID\")\n\n        identity = _trace_digest(trace)\n\n        if identity in trace_index:\n\n            return _hold(\"DUPLICATE_WORKER_TRACE\")\n\n        trace_index[identity] = trace\n\n    accepted = []\n\n    seen = set()\n\n    for event in events:\n\n        if not isinstance(event, dict):\n\n            return _hold(\"OBSERVATION_EVENT_INVALID\")\n\n        event_id = _identifier(event.get(\"event_id\"))\n\n        relation_id = _identifier(event.get(\"relation_id\"))\n\n        actor_id = _identifier(event.get(\"actor_id\"))\n\n        evidence_ref = _identifier(event.get(\"evidence_ref\"))\n\n        role = event.get(\"role\")\n\n        if role not in ROLES:\n\n            return _hold(\"OBSERVATION_ROLE_INVALID\")\n\n        if event.get(\"decision_authority\") != (\n\n            \"KX108_ONLY\"\n        ):\n\n            return _hold(\"OBSERVATION_AUTHORITY_INVALID\")\n\n        if event_id in seen:\n\n            return _hold(\"DUPLICATE_EVENT_IN_CYCLE\")\n\n        seen.add(event_id)\n\n        link = known.get(relation_id)\n\n        if link is None:\n\n            return _hold(\"OBSERVATION_RELATION_UNAVAILABLE\")\n\n        if evidence_ref != link[\"evidence\"]:\n\n            return _hold(\"OBSERVATION_PROVENANCE_DIVERGENCE\")\n\n        trace = trace_index.get(event_id)\n\n        if trace is None:\n\n            return _hold(\"EVENT_WITHOUT_MATCHING_TRACE\")\n\n        if trace.get(\"actor_id\") != actor_id:\n\n            return _hold(\"TRACE_ACTOR_DIVERGENCE\")\n\n        if trace.get(\"relation_id\") != relation_id:\n\n            return _hold(\"TRACE_RELATION_DIVERGENCE\")\n\n        if role == \"ANT_EXPLORER\":\n\n            if trace.get(\"operation\") != (\n\n                \"ACTUAL_ADJACENCY_TRAVERSAL\"\n            ):\n\n                return _hold(\"ANT_TRACE_OPERATION_INVALID\")\n\n        else:\n\n            if trace.get(\"operation\") != (\n\n                \"ACTUAL_PROVENANCE_MEMBERSHIP_CHECK\"\n            ):\n\n                return _hold(\"BEE_TRACE_OPERATION_INVALID\")\n\n            if trace.get(\"evidence_ref\") != evidence_ref:\n\n                return _hold(\"BEE_TRACE_PROVENANCE_INVALID\")\n\n            expected = (\n\n                role == \"BEE_FORAGER\"\n            )\n\n            if trace.get(\"reference_active\") is not expected:\n\n                return _hold(\"BEE_ROLE_TRACE_DIVERGENCE\")\n\n            if trace.get(\"reference_rejected\") is not False:\n\n                return _hold(\"REJECTED_PROOF_OBSERVATION\")\n\n        accepted.append({\n\n            \"event\": deepcopy(event),\n\n            \"trace\": deepcopy(trace),\n\n            \"relation\": deepcopy(link),\n        })\n\n    accepted.sort(\n\n        key=lambda row: row[\"event\"][\"event_id\"]\n    )\n\n    body = {\n\n        \"schema\": \"F10_STIGMERGIC_CYCLE_V1\",\n\n        \"session_id\": session_id,\n\n        \"global_map_sha256\":\n\n            active_graph.get(\"global_map_sha256\"),\n\n        \"observations\": accepted,\n\n        \"event_count\": len(accepted),\n\n        \"proof_authenticity_verified\": False,\n\n        \"knowledge_admission\": False,\n\n        \"independent_consensus\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n    }\n\n    if len(_encode(body)) > MAX_PAYLOAD_BYTES:\n\n        return _hold(\"STIGMERGIC_PAYLOAD_TOO_LARGE\")\n\n    return {\n\n        \"status\": \"STIGMERGIC_CYCLE_RECORD_AVAILABLE\",\n\n        \"cycle_id\": _digest(body),\n\n        \"body\": body,\n\n        \"disk_write_performed\": False,\n\n        \"knowledge_admission\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_stigmergic_memory.py",
+      "name": "persist_stigmergic_cycle",
+      "signature": "record, *, explicit_local_save=False",
+      "definition": "def persist_stigmergic_cycle(\n\n    record,\n\n    *,\n\n    explicit_local_save=False,\n):\n\n    if explicit_local_save is not True:\n\n        return _hold(\"EXPLICIT_LOCAL_SAVE_REQUIRED\")\n\n    if record.get(\"status\") != (\n\n        \"STIGMERGIC_CYCLE_RECORD_AVAILABLE\"\n    ):\n\n        return _hold(\"VALID_CYCLE_RECORD_REQUIRED\")\n\n    body = record[\"body\"]\n\n    cycle_id = record[\"cycle_id\"]\n\n    if _digest(body) != cycle_id:\n\n        return _hold(\"CYCLE_HASH_DIVERGENCE\")\n\n    if body.get(\"schema\") != \"F10_STIGMERGIC_CYCLE_V1\":\n\n        return _hold(\"CYCLE_SCHEMA_DIVERGENCE\")\n\n    if body.get(\"decision_authority\") != \"KX108_ONLY\":\n\n        return _hold(\"CYCLE_AUTHORITY_DIVERGENCE\")\n\n    if body.get(\"knowledge_admission\") is not False:\n\n        return _hold(\"CYCLE_ADMISSION_BOUNDARY_INVALID\")\n\n    if body.get(\"independent_consensus\") is not False:\n\n        return _hold(\"CYCLE_CONSENSUS_BOUNDARY_INVALID\")\n\n    if body.get(\"proof_authenticity_verified\") is not False:\n\n        return _hold(\"CYCLE_PROOF_BOUNDARY_INVALID\")\n\n    rows = body[\"observations\"]\n\n    if not isinstance(rows, list):\n\n        return _hold(\"CYCLE_OBSERVATIONS_INVALID\")\n\n    if not 1 <= len(rows) <= MAX_EVENTS_PER_CYCLE:\n\n        return _hold(\"CYCLE_EVENT_BUDGET_INVALID\")\n\n    if body.get(\"event_count\") != len(rows):\n\n        return _hold(\"CYCLE_EVENT_COUNT_DIVERGENCE\")\n\n    raw = _encode(body)\n\n    if len(raw) > MAX_PAYLOAD_BYTES:\n\n        return _hold(\"CYCLE_PAYLOAD_TOO_LARGE\")\n\n    inserted_events = 0\n\n    with closing(_connect_write()) as connection:\n\n        with connection:\n\n            connection.execute(\"BEGIN IMMEDIATE\")\n\n            previous = connection.execute(\n\n                \"SELECT payload FROM cycles WHERE cycle_id=?\",\n\n                (cycle_id,),\n            ).fetchone()\n\n            if previous is not None:\n\n                if previous[0] != raw:\n\n                    raise ValueError(\"EXISTING_CYCLE_DIVERGENCE\")\n\n            else:\n\n                connection.execute(\n\n                    \"\"\"\n\n                    INSERT INTO cycles\n\n                    VALUES (?, ?, ?, ?, ?)\n\n                    \"\"\",\n\n                    (\n\n                        cycle_id,\n\n                        raw,\n\n                        hashlib.sha256(raw).hexdigest(),\n\n                        body[\"session_id\"],\n\n                        len(rows),\n                    ),\n                )\n\n            for row in rows:\n\n                event = row[\"event\"]\n\n                trace = row[\"trace\"]\n\n                link = row[\"relation\"]\n\n                if _trace_digest(trace) != event[\"event_id\"]:\n\n                    raise ValueError(\"EVENT_TRACE_HASH_INVALID\")\n\n                if relation_identity(link) != event[\"relation_id\"]:\n\n                    raise ValueError(\"EVENT_RELATION_HASH_INVALID\")\n\n                payload = _encode(row)\n\n                existing = connection.execute(\n\n                    \"\"\"\n\n                    SELECT payload FROM observations\n\n                    WHERE event_id=?\n\n                    \"\"\",\n\n                    (event[\"event_id\"],),\n                ).fetchone()\n\n                if existing is not None:\n\n                    if existing[0] != payload:\n\n                        raise ValueError(\"EVENT_ID_COLLISION\")\n\n                else:\n\n                    connection.execute(\n\n                        \"\"\"\n\n                        INSERT INTO observations\n\n                        VALUES (?, ?, ?, ?, ?, ?, ?)\n\n                        \"\"\",\n\n                        (\n\n                            event[\"event_id\"],\n\n                            event[\"relation_id\"],\n\n                            event[\"actor_id\"],\n\n                            event[\"role\"],\n\n                            event[\"evidence_ref\"],\n\n                            payload,\n\n                            hashlib.sha256(payload).hexdigest(),\n                        ),\n                    )\n\n                    inserted_events += 1\n\n                connection.execute(\n\n                    \"\"\"\n\n                    INSERT OR IGNORE INTO cycle_events\n\n                    VALUES (?, ?)\n\n                    \"\"\",\n\n                    (\n\n                        cycle_id,\n\n                        event[\"event_id\"],\n                    ),\n                )\n\n    return {\n\n        \"status\": \"STIGMERGIC_CYCLE_PERSISTED\",\n\n        \"cycle_id\": cycle_id,\n\n        \"cycle_event_count\": len(rows),\n\n        \"new_event_count\": inserted_events,\n\n        \"already_present_event_count\":\n\n            len(rows) - inserted_events,\n\n        \"technical_disk_write_performed\": True,\n\n        \"knowledge_admission\": False,\n\n        \"proof_authenticity_verified\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n\n        \"execution_authorized\": False,\n\n        \"memory_write\": False,\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_stigmergic_memory.py",
+      "name": "reload_stigmergic_context",
+      "signature": "active_graph, active_session",
+      "definition": "def reload_stigmergic_context(\n\n    active_graph,\n\n    active_session,\n):\n\n    ledger = getattr(\n\n        active_session,\n\n        \"cognitive_ledger\",\n\n        None,\n    )\n\n    if not isinstance(ledger, dict):\n\n        return _hold(\"SESSION_LEDGER_REQUIRED\")\n\n    before = _digest(ledger)\n\n    active_values = ledger.get(\"active_proofs\", [])\n\n    rejected_values = ledger.get(\"rejected_proofs\", [])\n\n    for values in (active_values, rejected_values):\n\n        if not isinstance(values, (list, tuple)):\n\n            return _hold(\"SESSION_PROOF_LIST_INVALID\")\n\n        if any(\n\n            not isinstance(value, str)\n\n            for value in values\n        ):\n\n            return _hold(\"SESSION_PROOF_REFERENCE_INVALID\")\n\n    active_proofs = set(active_values)\n\n    rejected_proofs = set(rejected_values)\n\n    layer = active_graph.get(\"active_layer\")\n\n    if not isinstance(layer, dict):\n\n        return _hold(\"ACTIVE_LAYER_UNAVAILABLE\")\n\n    known = {}\n\n    for link in layer.get(\"links\", []):\n\n        if link.get(\"governance\") != \"KX108_ONLY\":\n\n            continue\n\n        if link.get(\"type\") in {\n\n            \"CONFLICT\",\n\n            \"HYPOTHETICAL\",\n        }:\n\n            continue\n\n        reference = link[\"evidence\"]\n\n        if reference in rejected_proofs:\n\n            continue\n\n        if reference not in active_proofs:\n\n            continue\n\n        known[relation_identity(link)] = link\n\n    if not known:\n\n        return _hold(\"NO_CURRENTLY_ADMISSIBLE_RELATION\")\n\n    connection = _connect_readonly()\n\n    if connection is None:\n\n        return {\n\n            \"status\": \"NO_PERSISTED_STIGMERGIC_MEMORY\",\n\n            \"observations\": [],\n\n            \"distinct_actor_features\": [],\n\n            \"knowledge_admission\": False,\n        }\n\n    accepted = []\n\n    truncated = False\n\n    with closing(connection):\n\n        for rid in sorted(known):\n\n            remaining = MAX_RELOADED_EVENTS - len(accepted)\n\n            if remaining <= 0:\n\n                truncated = True\n\n                break\n\n            rows = connection.execute(\n\n                \"\"\"\n\n                SELECT payload, payload_sha256\n\n                FROM observations\n\n                WHERE relation_id=?\n\n                ORDER BY event_id\n\n                LIMIT ?\n\n                \"\"\",\n\n                (\n\n                    rid,\n\n                    remaining + 1,\n                ),\n            )\n\n            for index, (raw, digest) in enumerate(rows):\n\n                if index >= remaining:\n\n                    truncated = True\n\n                    break\n\n                if hashlib.sha256(raw).hexdigest() != digest:\n\n                    return _hold(\"PERSISTED_EVENT_HASH_INVALID\")\n\n                row = json.loads(raw)\n\n                event = row[\"event\"]\n\n                trace = row[\"trace\"]\n\n                if _trace_digest(trace) != event[\"event_id\"]:\n\n                    return _hold(\"PERSISTED_TRACE_HASH_INVALID\")\n\n                if relation_identity(row[\"relation\"]) != rid:\n\n                    return _hold(\"PERSISTED_RELATION_HASH_INVALID\")\n\n                if event[\"relation_id\"] != rid:\n\n                    return _hold(\"PERSISTED_EVENT_RELATION_INVALID\")\n\n                if event[\"evidence_ref\"] != known[rid][\"evidence\"]:\n\n                    continue\n\n                if event[\"role\"] not in ROLES:\n\n                    return _hold(\"PERSISTED_EVENT_ROLE_INVALID\")\n\n                accepted.append(event)\n\n    # Deduplicate actor identity across all cycles.\n\n    groups = defaultdict(\n\n        lambda: {\n\n            role: set()\n\n            for role in ROLES\n        }\n    )\n\n    for event in accepted:\n\n        groups[event[\"relation_id\"]][\n\n            event[\"role\"]\n\n        ].add(event[\"actor_id\"])\n\n    features = []\n\n    for rid in sorted(groups):\n\n        actors = groups[rid]\n\n        confirmed = actors[\"BEE_FORAGER\"]\n\n        unconfirmed = (\n\n            actors[\"BEE_OBSERVER_NOT_CONFIRMED\"]\n\n            - confirmed\n        )\n\n        features.append({\n\n            \"relation_id\": rid,\n\n            \"ant_distinct_explorers\":\n\n                len(actors[\"ANT_EXPLORER\"]),\n\n            \"bee_distinct_foragers\":\n\n                len(confirmed),\n\n            \"bee_distinct_observers_not_confirmed\":\n\n                len(unconfirmed),\n\n            \"actor_identity_basis\":\n\n                \"DETERMINISTIC_LOCAL_WORKER_ID\",\n\n            \"independent_confirmation_count\":\n\n                None,\n        })\n\n    if before != _digest(active_session.cognitive_ledger):\n\n        return _hold(\"SESSION_LEDGER_CHANGED_DURING_RELOAD\")\n\n    return {\n\n        \"schema\": \"F10_PERSISTED_STIGMERGIC_CONTEXT_V1\",\n\n        \"status\": (\n\n            \"PERSISTED_STIGMERGIC_CONTEXT_AVAILABLE\"\n\n            if accepted\n\n            else \"NO_MATCHING_PERSISTED_OBSERVATION\"\n        ),\n\n        \"observations\": accepted,\n\n        \"distinct_actor_features\": features,\n\n        \"observation_count\": len(accepted),\n\n        \"relation_count\": len(features),\n\n        \"truncated\": truncated,\n\n        \"current_proof_references_checked\": True,\n\n        \"historical_actor_duplicates_removed\": True,\n\n        \"rejected_relations_activated\": False,\n\n        \"proof_authenticity_verified\": False,\n\n        \"independent_consensus_claimed\": False,\n\n        \"persistent_pheromone_algorithm\": None,\n\n        \"knowledge_admission\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n\n        \"execution_authorized\": False,\n\n        \"memory_write\": False,\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_stigmergic_memory.py",
+      "name": "build_stigmergic_persistence_context",
+      "signature": "activation_context, swarm_cycle, active_session, *, explicit_local_save=False",
+      "definition": "def build_stigmergic_persistence_context(\n\n    activation_context,\n\n    swarm_cycle,\n\n    active_session,\n\n    *,\n\n    explicit_local_save=False,\n):\n\n    try:\n\n        if activation_context.get(\"status\") != (\n\n            \"ACTIVE_FRACTAL_CONTEXT_AVAILABLE\"\n        ):\n\n            return _hold(\"FRACTAL_ACTIVATION_REQUIRED\")\n\n        graph = activation_context[\"active_graph\"]\n\n        previous = reload_stigmergic_context(\n\n            graph,\n\n            active_session,\n        )\n\n        candidate = build_stigmergic_cycle_record(\n\n            swarm_cycle,\n\n            graph,\n\n            getattr(active_session, \"session_id\", None),\n        )\n\n        save = {\n\n            \"status\": \"TECHNICAL_SAVE_NOT_ENABLED\",\n\n            \"disk_write_performed\": False,\n        }\n\n        if (\n\n            explicit_local_save is True\n\n            and candidate.get(\"status\") == (\n\n                \"STIGMERGIC_CYCLE_RECORD_AVAILABLE\"\n            )\n        ):\n\n            save = persist_stigmergic_cycle(\n\n                candidate,\n\n                explicit_local_save=True,\n            )\n\n        return {\n\n            \"schema\": \"F10_STIGMERGIC_PERSISTENCE_CONTEXT_V1\",\n\n            \"status\": \"STIGMERGIC_PERSISTENCE_CONTEXT_BUILT\",\n\n            \"previous_observations\": previous,\n\n            \"current_cycle_candidate\": candidate,\n\n            \"technical_save\": save,\n\n            \"historical_context_available\":\n\n                previous.get(\"status\") == (\n\n                    \"PERSISTED_STIGMERGIC_CONTEXT_AVAILABLE\"\n                ),\n\n            \"automatic_knowledge_admission\": False,\n\n            \"historical_observations_as_new_votes\": False,\n\n            \"decision_authority\": \"KX108_ONLY\",\n\n            \"execution_authorized\": False,\n\n            \"memory_write\": False,\n        }\n\n    except Exception as exc:\n\n        return _hold(\n\n            type(exc).__name__,\n\n            detail=str(exc)[:2048],\n        )"
+    }
+  ],
+  "individual_point_cloud_integrity": "IMPLEMENTED",
+  "stigmergic_actor_relation_identity": "IMPLEMENTED",
+  "historical_observation_double_count_protection": "CONNECTED_IN_CODE",
+  "normal_turn_memory_continuity_evidence": "CONNECTED_IN_CODE",
+  "final_response_memory_continuity_provenance": "CONNECTED_IN_CODE",
+  "existing_worker_algorithms_modified": false,
+  "existing_memory_gain_rules_modified": false,
+  "new_memory_database_created": false,
+  "automatic_checkpoint_persistence_added": false,
+  "fresh_process_rehydration": "PENDING_T10_8F",
+  "new_application_operations": 0,
+  "total_declared_operations": 307,
+  "functional_execution_verified": false,
+  "external_model_called": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/individual_memory_point_cloud.py": {
+      "before": "bed8239546043c8f8e3c9f95d1b1f76a59337c851cac059bd7cc28cd1d584ee4",
+      "after": "53858747bc0abda9ee613c4c2f6283f8d99f8e5a859809cde2300585ffc458f1"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/stigmergic_terrain.py": {
+      "before": "a0a750c8f06f23546437f6257de88436461cdb62054c39f6a1382699df587466",
+      "after": "15b4a002b6f846cb687fa1170a7e75fad3cda7a6fbba673b9167a1b81d69b713"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/memory_native_cognitive_join.py": {
+      "before": "f0605508e775370dac192cf2c9b17b1babb2a13d20737f32e53c76e5913f76e7",
+      "after": "909bd9a042ff78a0fb394642d27a37760ec87f3a9bb3770dbd34576b10c78d59"
+    },
+    "brody/orchestration/session_orchestrator.py": {
+      "before": "ebf0147bdb79c4cef64dc25e72789410787386f8853946fe290bf47767907647",
+      "after": "f212593586b0c42e5f76b442d51d8f524962e1c369ea9a08536c0798762ff4d3"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_final_response_closure.py": {
+      "before": "12ce11eb9fac23e6337a9b83137a450606dcd77e03736bee28fee0c0fa43ce0f",
+      "after": "417197a50b429611d4f8c3ad17f2290999329c9338f48fd9508b47e24f137fbc"
+    }
+  }
+}

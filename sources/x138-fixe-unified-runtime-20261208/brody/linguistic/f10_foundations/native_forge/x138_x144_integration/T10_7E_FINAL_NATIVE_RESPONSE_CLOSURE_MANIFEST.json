@@ -1,0 +1,59 @@
+{
+  "pass": "T10_7E",
+  "existing_cognitive_organs": {
+    "brody/cognition/real_cognitive_join.py": {
+      "sha256": "a5a4ea27419c1e4ee048c4bc1a3cb94351efedd200f9c99bab812874e8717887",
+      "functions": {
+        "build_pre_turn_cognitive_join": "*, user_message: str, language: str, os_trad_ir: dict[str, Any], cognitive_packet: dict[str, Any]",
+        "finalize_post_turn_cognitive_join": "*, pre_join: dict[str, Any], candidate_response: str, os_trad_ir: dict[str, Any], sigma_readonly_signal: dict[str, Any], reverse_os_projection: dict[str, Any], monde_engine_selection: dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_response_precedence.py": {
+      "sha256": "653a4b95e7a0d6553ac90c584645e008b8585c31e5f2af08af53a9ae6b562574",
+      "functions": {
+        "build_normal_turn_response_selection": "response_context, realization_candidate, *, complex_context=None, peripheral_consultation_enabled=False",
+        "select_native_response": "qualified_candidate, *, response_context, requested_intent=None, peripheral_consultation_enabled=False"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_response_evidence_context.py": {
+      "sha256": "430ae5f57c617e1b3e66ee0e0e3f9f73a3bd4c3bfcf7b130d1e3c7f8796f848d",
+      "functions": {
+        "validate_native_response_context": "context"
+      }
+    }
+  },
+  "original_pre_post_cognitive_join": "PRESERVED",
+  "actual_qwen_call_observation": "CONNECTED_IN_CODE",
+  "native_precedence_observation_before_qwen": "CONNECTED_IN_CODE",
+  "pre_closure_response_hash": "CONNECTED_IN_CODE",
+  "final_response_hash": "CONNECTED_IN_CODE",
+  "post_closure_surface_change_detection": "IMPLEMENTED",
+  "native_final_sense_and_action_meaning": "PRESERVED_IN_FINAL_TRACE",
+  "native_evidence_inventory": "IMPLEMENTED",
+  "legacy_branch_payload_continuity": "CONNECTED_IN_CODE",
+  "final_response_receipt": "CONNECTED_WHEN_RECEIPT_SUPPORTS_ENGINE_RESULTS",
+  "final_response_trace_integrity_validation": "IMPLEMENTED",
+  "qwen_existing_conditions_modified": false,
+  "native_answer_automatically_replaces_qwen": false,
+  "automatic_native_response_sufficiency": "PENDING",
+  "post_qualification_cognitive_recalibration": "PENDING_WHEN_REQUIRED",
+  "local_native_response_operations": 32,
+  "local_obsidure_application_operations": 21,
+  "local_learning_application_operations": 10,
+  "declared_operations": 244,
+  "total_declared_operations": 307,
+  "native_response_generated_by_installer": false,
+  "external_model_called": false,
+  "candidate_source_applied": false,
+  "verified_fact_admission": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "functional_execution_verified": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_final_response_closure.py": "7d29917ddc7d19b731ccc43d9789610ce8d71097dc42b4de649f1dc7b422d05a",
+    "brody/orchestration/session_orchestrator.py": "ceb6d906363ef0f12d70c7aada8a26bff1ff7f8576013bd3f4bc7dee41cc8f8e",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/response_application_interface.py": "853dd84d6c985db89dc5288492da59c39f11eefd66bf9eddac5812f5c7c6dc08"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "pass": "T09C_C03_4C_2D",
+  "merge_method": "RECURSIVE_STRUCTURAL_AST",
+  "records": [
+    {
+      "file": "brody\\linguistic\\english_grammar.py",
+      "function": "_parse_english_single",
+      "status": "HOLD_AST_SEMANTIC_OVERLAP",
+      "conflict": {
+        "path": "_parse_english_single.body[14].body[4].body.overlap",
+        "before": [
+          "next_finite = next((i for i in range(extent['end_i'], len(words)) if words[i] in set(_BE)), None)",
+          "if next_finite is not None:\n    observed = _BE[words[next_finite]]\n    start_i = extent['start_i']\n    stop_words = set(_BE) | set(_HAVE) | set(_DO) | set(_MODALS) | set(_PREPOSITIONS) | set(_NEGATORS) | {'did', 'had', 'and', 'but', 'when', 'because', 'although', 'if', 'while', 'after', 'before'}\n    candidates = []\n    for i in range(start_i, next_finite):\n        if words[i] in stop_words or words[i] in punctuation:\n            break\n        rows = [row for row in rows_by_word.get(words[i], ()) if row.pos.lower() in {'noun', 'n'} and row.number in {'sg', 'pl'}]\n        if rows:\n            candidates.append((i, rows))\n    compatible = [(i, rows) for i, rows in candidates if any((('3', row.number) in observed for row in rows))]\n    if compatible:\n        head_i, rows = compatible[-1]\n        extent = nominal_extent(start_i, preferred_number=rows[0].number)\n        if extent is not None:\n            extent['head_i'] = head_i\n            extent['end_i'] = head_i + 1\n            extent['head'] = words[head_i]\n            extent['head_token_ref'] = f't{head_i + 1}'\n            extent['text'] = raw[matches[start_i].start():matches[head_i].end()]\n            extent['span'] = [matches[start_i].start(), matches[head_i].end()]\n            extent['morphological_analyses'] = rows\n            extent['number'] = rows[0].number\n            extent['number_resolution'] = {'evidence': 'closed_be_paradigm_agreement_with_written_np_head', 'auxiliary': words[next_finite], 'source_id': 'closed_english_be_paradigm'}",
+          "return extent"
+        ],
+        "current": [
+          "next_finite = next((i for i in range(extent['end_i'], len(words)) if words[i] in set(_BE)), None)",
+          "if next_finite is not None:\n    observed = _BE[words[next_finite]]\n    start_i = extent['start_i']\n    stop_words = set(_BE) | set(_HAVE) | set(_DO) | set(_MODALS) | set(_PREPOSITIONS) | set(_NEGATORS) | {'did', 'had', 'and', 'but', 'when', 'because', 'although', 'if', 'while', 'after', 'before'}\n    candidates = []\n    for i in range(start_i, next_finite):\n        if words[i] in stop_words or words[i] in punctuation:\n            break\n        rows = [row for row in rows_by_word.get(words[i], ()) if row.pos.lower() in {'noun', 'n'} and row.number in {'sg', 'pl'}]\n        if rows:\n            candidates.append((i, rows))\n    compatible = [(i, rows) for i, rows in candidates if any((('3', row.number) in observed for row in rows))]\n    if compatible:\n        head_i, rows = compatible[-1]\n        extent = nominal_extent(start_i, preferred_number=rows[0].number)\n        if extent is not None:\n            extent['head_i'] = head_i\n            extent['end_i'] = head_i + 1\n            extent['head'] = words[head_i]\n            extent['head_token_ref'] = f't{head_i + 1}'\n            extent['text'] = raw[matches[start_i].start():matches[head_i].end()]\n            extent['span'] = [matches[start_i].start(), matches[head_i].end()]\n            extent['morphological_analyses'] = [row.to_dict() for row in rows]\n            extent['number'] = rows[0].number\n            extent['number_resolution'] = {'evidence': 'closed_be_paradigm_agreement_with_written_np_head', 'auxiliary': words[next_finite], 'source_id': 'closed_english_be_paradigm'}",
+          "return extent"
+        ],
+        "historical_after": [
+          "return extent"
+        ]
+      }
+    },
+    {
+      "file": "brody\\linguistic\\french_grammar.py",
+      "function": "_build_drafts",
+      "status": "AST_RECURSIVE_MERGE_APPLIED",
+      "candidate_sha256": "a2f96ba18854bd9fb13cbe594f4e3f8189f79436147fcd8db832b49cd09c0a16",
+      "merge_stats": {
+        "IDENTICAL_NODES": 14,
+        "CURRENT_EDITS_PRESERVED": 3,
+        "HISTORICAL_EDITS_REUSED": 2,
+        "AST_NODES_MERGED": 5,
+        "RECURSIVE_BLOCKS_MERGED": 4
+      }
+    },
+    {
+      "file": "brody\\linguistic\\french_grammar.py",
+      "function": "_structural_language_projection",
+      "status": "AST_RECURSIVE_MERGE_APPLIED",
+      "candidate_sha256": "4c33b42461c9921a6a8ca64e366252e19bdad3f53a624040b5dd2e7e43780844",
+      "merge_stats": {
+        "IDENTICAL_NODES": 6,
+        "CURRENT_EDITS_PRESERVED": 2,
+        "HISTORICAL_EDITS_REUSED": 3,
+        "AST_NODES_MERGED": 1
+      }
+    }
+  ],
+  "counts": {
+    "HOLD_AST_SEMANTIC_OVERLAP": 1,
+    "AST_RECURSIVE_MERGE_APPLIED": 2
+  },
+  "remaining_conflicts": 1,
+  "producer_files_changed": 1,
+  "previous_three_integrations_preserved": true,
+  "x59_advisory": {
+    "missing": [],
+    "divergent": [
+      "_english_proposals",
+      "_french_proposals"
+    ],
+    "identical": [
+      "_analyses",
+      "_case_like",
+      "_english_aux_target",
+      "_lexical_refs",
+      "_source_bound_proposal",
+      "_target_rows",
+      "_token_by_ref",
+      "build_grammar_correction_advisory"
+    ]
+  },
+  "functional_validation": "DEFERRED",
+  "routing_convergence": "PENDING",
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD"
+}

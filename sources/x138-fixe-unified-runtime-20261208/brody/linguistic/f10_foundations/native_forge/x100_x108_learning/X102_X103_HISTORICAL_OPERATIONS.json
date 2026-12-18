@@ -1,0 +1,14 @@
+{
+  "agreement_guard": {
+    "op_kind": "GUARD_INCOMPATIBLE_SUBJECT_VERB_AGREEMENT",
+    "anchor_substring": "            agreement[\"predicate_ref\"] = \"g3\"",
+    "guard_code": "    if any(a.get(\"kind\") == \"SUBJECT_VERB\" and a.get(\"status\") == \"INCOMPATIBLE\" for a in agreements):\n        status = \"PARTIAL\"\n        unresolved.append({\"kind\": \"SUBJECT_VERB_AGREEMENT_INCOMPATIBLE\", \"semantic_resolution\": False, \"verified_fact\": False})",
+    "author": "AGY_E4_INFRASTRUCTURE"
+  },
+  "trailing_digit_guard": {
+    "op_kind": "EXTEND_TRAILING_DIGIT_GUARD_IN_NOUN_PHRASE_AFTER",
+    "anchor_substring": "        if any(word not in punctuation for word in words[extent[\"end_i\"]:]):",
+    "replacement": "        if any(word not in punctuation and not word.isdigit() for word in words[extent[\"end_i\"]:]):",
+    "author": "AGY_E4_INFRASTRUCTURE"
+  }
+}

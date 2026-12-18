@@ -1,0 +1,41 @@
+
+# ---------------------------------------------------------------------------
+# SQLite schema
+# ---------------------------------------------------------------------------
+
+_SCHEMA = (
+    "CREATE TABLE IF NOT EXISTS b10_artifacts (  artifact_id    TEXT PRIMARY KEY,  artifact_type  TEXT NOT NULL,  slot_id        TEXT NOT NULL,  canonical_json TEXT NOT NULL,  recorded_at    TEXT NOT NULL);"
+    "CREATE TABLE IF NOT EXISTS b10_commits (  b10_commit_id      TEXT PRIMARY KEY,  slot_id            TEXT NOT NULL,  slot_revision      INTEGER NOT NULL,  artifact_ids_json  TEXT NOT NULL,  authorization_json TEXT NOT NULL,  verdict            TEXT NOT NULL,  recorded_at        TEXT NOT NULL);"
+    "CREATE TABLE IF NOT EXISTS b10_receipts (  b10_commit_id        TEXT PRIMARY KEY,  artifact_ids_json    TEXT NOT NULL,  slot_id              TEXT NOT NULL,  slot_revision_after  INTEGER NOT NULL,  authorization_json   TEXT NOT NULL,  verdict              TEXT NOT NULL,  failure_reason       TEXT,  recorded_at          TEXT NOT NULL);"
+    "CREATE TABLE IF NOT EXISTS b10_slot_revisions (  slot_id                      TEXT NOT NULL,  slot_revision                INTEGER NOT NULL,  b10_commit_id                TEXT NOT NULL,  committed_artifact_ids_json  TEXT NOT NULL,  recorded_at                  TEXT NOT NULL,  PRIMARY KEY (slot_id, slot_revision));"
+)
+
+
+class _BackendUnavailableError(RuntimeError):
+    pass
+
+
+def _serialize_auth(auth_ref: Any) -> str:
+    if dataclasses.is_dataclass(auth_ref):
+        return json.dumps(dataclasses.asdict(auth_ref), default=str)
+    return json.dumps({"repr": repr(auth_ref)})
+
+
+class B10PersistenceAdapter:
+    "B10 durable memory persistence adapter."
+
+    def __init__(self, db_path: Optional[str] = None) -> None:
+        if db_path is None:
+            db_path = ":memory:"
+        self._db_path = db_path
+        self._unavailable: bool = False
+        self._conn: Optional[sqlite3.Connection] = None
+        self._connect()
+
+    def _connect(self) -> None:
+        self._conn = sqlite3.connect(self._db_path)
+        self._conn.execute("PRAGMA journal_mode=WAL")
+        self._conn.execute("PRAGMA foreign_keys=ON")
+        self._conn.executescript(_SCHEMA)
+        self._conn.commit()
+

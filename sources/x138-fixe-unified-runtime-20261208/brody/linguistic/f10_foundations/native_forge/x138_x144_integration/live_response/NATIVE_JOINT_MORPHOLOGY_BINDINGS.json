@@ -1,0 +1,56 @@
+{
+  "schema": "F10_NATIVE_JOINT_MORPHOLOGY_BINDINGS_V1",
+  "native_organs": {
+    "brody/linguistic/f10_foundations/native_forge/x49_morphology/native_bridge.py": {
+      "sha256": "5919cc518fc82315389fac7e8f8a1678fbc4b69ba75b58639b27499e3636e9e7",
+      "functions": {
+        "x49_morphological_rules": "language, slots"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x49_morphology/source_bound_morphology.py": {
+      "sha256": "17a5183855164df9f6cafc36627303097594778b0fa86d02490ef4bdad11700b",
+      "functions": {
+        "x49_nominal_morphology": "oracle, source_text, analysis, candidate_budget=512"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_native_bridge.py": {
+      "sha256": "4cab8ce777719425716584ec54447893f78032b18e92e9345472c2d1e1c65421",
+      "functions": {
+        "x50_finite_subject_anchor": "analysis, np_span, predicate_span",
+        "x50_joint_morphology": "language, source_text, analysis, np_span, predicate_span, nominal_slots, expected=None",
+        "x50_nominal_context": "language, slots"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x58_native_bridge.py": {
+      "sha256": "8f4a098499f8f8903fcee65a1985c8084560eb9fe1235d47d0e7e6d5ab5aeb1a",
+      "functions": {
+        "x58_time_aspect_evidence": "feature, chain"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x58_contract_adapters.py": {
+      "sha256": "7c3851b5bff6ca1e8466aa24bbe2b40c139e36433eb34bed92b91402cc3a4514",
+      "functions": {
+        "time_aspect_evidence": "feature: dict[str, Any], chain: dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_frame_response_planning.py": {
+      "sha256": "325296547262b76764bf9dd47c2c2ca2eb0c2fa44d360764724f526edb70f151",
+      "functions": {
+        "build_frame_reformulation_plan": "frame_context, grammatical_features"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_morphological_realization.py": {
+      "sha256": "1ece57a188c3e810d3e91e7a5b7be656565cd88307c7c77a8adee86f6b3d3750",
+      "functions": {
+        "analyze_native_response_morphology": "frame_context",
+        "realize_native_semantic_plan": "response_context, semantic_plan",
+        "resolve_native_frame_morphology": "frame_context, morphology"
+      }
+    }
+  },
+  "expected_answer_injected": false,
+  "nominal_alternatives_preserved": true,
+  "tense_aspect_distinction_preserved": true,
+  "native_results_as_verified_facts": false,
+  "decision_authority": "KX108_ONLY"
+}

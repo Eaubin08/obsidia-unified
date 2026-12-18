@@ -1,0 +1,71 @@
+{
+  "schema": "F10_NATIVE_MORPHOLOGICAL_REALIZATION_BINDINGS_V1",
+  "native_organs": {
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_realization.py": {
+      "sha256": "7cd8565dbc631ce8f6ea980833efe94f94e0faad9483c0bf3e32f7d4f2ea9842",
+      "functions": {
+        "realize_semantic_relation": "subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr'"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_lexical_text.py": {
+      "sha256": "f590a7ea7e0969eff0921f8a59e195ed7efa4cf8ce83cb9b3bac4b711df6850d",
+      "functions": {
+        "analyze_lexical_text": "text: str, *, language: str, include_senses: bool"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_frame_response_planning.py": {
+      "sha256": "325296547262b76764bf9dd47c2c2ca2eb0c2fa44d360764724f526edb70f151",
+      "functions": {
+        "build_frame_reformulation_plan": "frame_context, grammatical_features",
+        "build_native_frame_response_context": "text, language",
+        "extract_native_response_frame": "text, language",
+        "project_native_frame_relations": "native_frame"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_semantic_response_planning.py": {
+      "sha256": "005b9ab285e4ab88289689d82d40f793aba412db9c185c657deee093765b3024",
+      "functions": {
+        "prepare_native_realization_inputs": "response_context, semantic_plan"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_response_evidence_context.py": {
+      "sha256": "1157dc7299ae48fa0a2a83165d933446e2f33e207c0cbb35ab95d478d2e82c5c",
+      "functions": {
+        "validate_native_response_context": "context"
+      }
+    }
+  },
+  "lexical_corpus": {
+    "path": "brody/linguistic/lexical_corpus.py",
+    "sha256": "6f40c331bbd2d97036f5c5d0b62bbcfefd3f0af01fcb71ab9db081bf566fc7d9",
+    "analysis_fields": [
+      "surface_form",
+      "lemma",
+      "lang",
+      "pos",
+      "mood",
+      "tense",
+      "person",
+      "number",
+      "gender",
+      "morpho_tag",
+      "source_id"
+    ],
+    "functions": {
+      "_find_lexicon_db": "",
+      "corpus_identity": "",
+      "_get_connection": "",
+      "lookup_surface_form": "form: str, lang: str | None=None",
+      "realize_inflection": "lemma: str, pos: str='verb', mood: str='indicative', tense: str='present', person: str='3', number: str='sg', gender: str='', lang: str='fr'",
+      "get_verb_paradigm": "lemma: str, lang: str='fr'",
+      "get_senses_and_synonyms": "lemma: str, lang: str='fr'",
+      "is_known_lexical_item": "word: str, lang: str | None=None",
+      "get_corpus_statistics": ""
+    }
+  },
+  "morphological_resolution_policy": "EXACT_SOURCE_SPAN_LEMMA_AND_AGREEMENT",
+  "ambiguous_reading_policy": "PRESERVE_ALTERNATIVES",
+  "unsupported_realization_policy": "HOLD",
+  "automatic_fact_admission": false,
+  "decision_authority": "KX108_ONLY"
+}

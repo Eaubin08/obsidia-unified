@@ -1,0 +1,623 @@
+{
+  "pass": "T09C_C03_4B_1",
+  "functional_sources": [
+    {
+      "milestone": "X50",
+      "name": "bridge.py",
+      "sha256": "a9f720718327192c8ebd4ee1c6de2a477158705c57c059d8532b473e080a92d6",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x50-isolated/bridge.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X50\\functional_sources\\a9f720718327_bridge.py.original",
+      "functions": [
+        {
+          "name": "finite_subject_anchor",
+          "signature": "analysis, np_span, predicate_span, anchor_candidates, predicate_head"
+        },
+        {
+          "name": "couple_nominal_subject",
+          "signature": "nominal, slots, subject_result"
+        },
+        {
+          "name": "finite_agreement_candidates",
+          "signature": "language, span, surface, role_candidates"
+        }
+      ],
+      "imports": [
+        "from pathlib import Path"
+      ]
+    },
+    {
+      "milestone": "X50",
+      "name": "context.py",
+      "sha256": "24b23b7d251e33e2ca46aff10dd26ced00c3e2a30fb5ff6ce4af7717f15c3686",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x50-isolated/context.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X50\\functional_sources\\24b23b7d251e_context.py.original",
+      "functions": [
+        {
+          "name": "nominal_context",
+          "signature": "slots"
+        },
+        {
+          "name": "main",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "import csv, json, sys",
+        "from collections import Counter",
+        "from bridge import HERE, SOURCE",
+        "from morph_constraint_engine import compose_constraints, rules_for, norm_feature"
+      ]
+    },
+    {
+      "milestone": "X50",
+      "name": "copula.py",
+      "sha256": "1bd2ea3d66240e6a21e0a2c7f13703c53448b25625a148c4efbce651f566e4ea",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x50-isolated/copula.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X50\\functional_sources\\1bd2ea3d6624_copula.py.original",
+      "functions": [
+        {
+          "name": "copular_clause",
+          "signature": "tree, clause, rng, base"
+        },
+        {
+          "name": "analyze_surface",
+          "signature": "text, feature, language"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "milestone": "X51",
+      "name": "transformations.py",
+      "sha256": "9613c4464cbaccc90ff86ec07328ba75e4cd4337528388eeab349af53e47105b",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x51-isolated/transformations.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X51\\functional_sources\\9613c4464cba_transformations.py.original",
+      "functions": [
+        {
+          "name": "hash_file",
+          "signature": "p"
+        },
+        {
+          "name": "outcome",
+          "signature": "f, kind, expected"
+        },
+        {
+          "name": "score",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "import csv, json, hashlib, sys",
+        "from pathlib import Path",
+        "import bootstrap",
+        "from app.semantic.lattice.french_grammar import parse_utterance",
+        "from app.semantic.lattice.communication import project_communication",
+        "from app.semantic.lattice.ir_projection import governable_summary"
+      ]
+    },
+    {
+      "milestone": "X52",
+      "name": "interface_audit52.py",
+      "sha256": "75dabf4ef7a777f990ff872e30181bd7870bf41bb206816c108e4f2be7094964",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x52-isolated/interface_audit52.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X52\\functional_sources\\75dabf4ef7a7_interface_audit52.py.original",
+      "functions": [
+        {
+          "name": "emit",
+          "signature": "name, head, rows"
+        },
+        {
+          "name": "main",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "import csv, json",
+        "from collections import Counter",
+        "from pathlib import Path",
+        "import bootstrap",
+        "from relational_sidecar import describe",
+        "from app.semantic.lattice.french_grammar import parse_utterance",
+        "from app.semantic.lattice.ir_projection import governable_summary"
+      ]
+    },
+    {
+      "milestone": "X52",
+      "name": "relational_sidecar.py",
+      "sha256": "dda5eca9253c304a3db92b86c7ee54c4df826e0e17edafd24d65bd995710e323",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x52-isolated/relational_sidecar.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X52\\functional_sources\\dda5eca9253c_relational_sidecar.py.original",
+      "functions": [
+        {
+          "name": "describe",
+          "signature": "frame: UtteranceFrame, *, context=None"
+        }
+      ],
+      "imports": [
+        "import hashlib",
+        "from copy import deepcopy",
+        "from app.semantic.lattice.communication import project_communication",
+        "from app.semantic.lattice.primitives import UtteranceFrame",
+        "from app.semantic.lattice.structural_deciphering import _check_boundary"
+      ]
+    },
+    {
+      "milestone": "X53",
+      "name": "held_properties53.py",
+      "sha256": "f14b15ffb3d99f18106dfe3d78234d7b5e4f9280bd833883189c94da48cd094a",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x53-isolated/held_properties53.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X53\\functional_sources\\f14b15ffb3d9_held_properties53.py.original",
+      "functions": [
+        {
+          "name": "digest",
+          "signature": "path"
+        },
+        {
+          "name": "hashes",
+          "signature": ""
+        },
+        {
+          "name": "score",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "import csv, hashlib, json, sys",
+        "from pathlib import Path"
+      ]
+    },
+    {
+      "milestone": "X53",
+      "name": "relations53.py",
+      "sha256": "842fc98fe6098b439e8537e63b10dea205255c519278facbfb0f8af7b93b50ce",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x53-isolated/relations53.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X53\\functional_sources\\842fc98fe609_relations53.py.original",
+      "functions": [
+        {
+          "name": "sha",
+          "signature": "path"
+        },
+        {
+          "name": "bind",
+          "signature": "path, names, env"
+        },
+        {
+          "name": "seal",
+          "signature": ""
+        },
+        {
+          "name": "score",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "import ast, csv, hashlib, json, re, sqlite3, sys",
+        "from collections import Counter",
+        "from pathlib import Path",
+        "from types import SimpleNamespace"
+      ]
+    },
+    {
+      "milestone": "X54",
+      "name": "relations54.py",
+      "sha256": "6ecbceba24b0720e8d9279bada4e04fd461f34e71c5c41206b755fce4b8608b2",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x54-isolated/relations54.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X54\\functional_sources\\6ecbceba24b0_relations54.py.original",
+      "functions": [
+        {
+          "name": "sha",
+          "signature": "path"
+        },
+        {
+          "name": "bind",
+          "signature": "path, names, env"
+        },
+        {
+          "name": "seal",
+          "signature": ""
+        },
+        {
+          "name": "score",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "import ast, csv, hashlib, json, re, sqlite3, sys",
+        "from collections import Counter",
+        "from pathlib import Path",
+        "from types import SimpleNamespace"
+      ]
+    },
+    {
+      "milestone": "X54",
+      "name": "trace54.py",
+      "sha256": "68e0ba2777b39861566f5f4c564e05c7dc70d55ce60fb9100d84cdc84db48707",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x54-isolated/trace54.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X54\\functional_sources\\68e0ba2777b3_trace54.py.original",
+      "functions": [
+        {
+          "name": "shape",
+          "signature": "frame"
+        }
+      ],
+      "imports": [
+        "import csv, importlib.util, json, sys",
+        "from pathlib import Path",
+        "import bootstrap",
+        "from app.semantic.lattice.english_grammar import parse_english_utterance"
+      ]
+    },
+    {
+      "milestone": "X57",
+      "name": "diagnose_partials.py",
+      "sha256": "97f4c9064c723e7b8be36bb176a42f5ecf1011c8085f2fe5b4fc4123772d12f7",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x58-isolated/evals/x57/diagnose_partials.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X57\\functional_sources\\97f4c9064c72_diagnose_partials.py.original",
+      "functions": [
+        {
+          "name": "folded",
+          "signature": "value: str"
+        },
+        {
+          "name": "candidate_lemmas",
+          "signature": "chain: dict"
+        },
+        {
+          "name": "expected_features",
+          "signature": "row: dict"
+        },
+        {
+          "name": "matching_chain",
+          "signature": "analysis: dict, feature: dict"
+        },
+        {
+          "name": "passive_candidate_checks",
+          "signature": "analysis: dict, chain: dict, feature: dict"
+        },
+        {
+          "name": "analyze",
+          "signature": "row: dict"
+        },
+        {
+          "name": "main",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import csv",
+        "import json",
+        "import sys",
+        "import unicodedata",
+        "from collections import Counter",
+        "from pathlib import Path",
+        "import bootstrap",
+        "import scorer",
+        "from app.semantic.lattice.french_grammar import parse_utterance"
+      ]
+    },
+    {
+      "milestone": "X58",
+      "name": "contract_adapters.py",
+      "sha256": "7c3851b5bff6ca1e8466aa24bbe2b40c139e36433eb34bed92b91402cc3a4514",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x58-isolated/evals/x58/contract_adapters.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X58\\functional_sources\\7c3851b5bff6_contract_adapters.py.original",
+      "functions": [
+        {
+          "name": "token_analyses_at_span",
+          "signature": "analysis: dict[str, Any], span: Iterable[int]"
+        },
+        {
+          "name": "lemma_evidence",
+          "signature": "*, language: str, expected: str, candidates: Iterable[str], analysis: dict[str, Any], head_span: Iterable[int]"
+        },
+        {
+          "name": "time_aspect_evidence",
+          "signature": "feature: dict[str, Any], chain: dict[str, Any]"
+        }
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "from dataclasses import dataclass",
+        "from typing import Any, Iterable"
+      ]
+    },
+    {
+      "milestone": "X58",
+      "name": "run_x58_reconciliation.py",
+      "sha256": "94479dc23aa0c1e4336217a34d3d17f9933834acbb6e27dcdca255fd3c816543",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x58-isolated/evals/x58/run_x58_reconciliation.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X58\\functional_sources\\94479dc23aa0_run_x58_reconciliation.py.original",
+      "functions": [
+        {
+          "name": "sha",
+          "signature": "path: Path"
+        },
+        {
+          "name": "write_csv",
+          "signature": "path: Path, rows: list[dict], fields: list[str] | None=None"
+        },
+        {
+          "name": "load_exam",
+          "signature": ""
+        },
+        {
+          "name": "load_old_results",
+          "signature": ""
+        },
+        {
+          "name": "chains_by_head",
+          "signature": "analysis: dict"
+        },
+        {
+          "name": "candidate_lemmas",
+          "signature": "chain: dict"
+        },
+        {
+          "name": "feature_support",
+          "signature": "row: dict, analysis: dict, diagnosis: dict"
+        },
+        {
+          "name": "family_subcontract",
+          "signature": "row: dict, analysis: dict, diagnosis: dict, advisory: dict | None"
+        },
+        {
+          "name": "evaluate_case",
+          "signature": "row: dict, old: dict, *, run_advisory: bool=False"
+        },
+        {
+          "name": "main",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import csv",
+        "import hashlib",
+        "import json",
+        "import sys",
+        "from collections import Counter, defaultdict",
+        "from pathlib import Path",
+        "import bootstrap",
+        "import scorer",
+        "from app.semantic.lattice.french_grammar import parse_utterance",
+        "from app.semantic.lattice.native_grammar_correction import build_grammar_correction_advisory",
+        "from oracle_scope import scoped_results",
+        "from evals.x58.contract_adapters import lemma_evidence, time_aspect_evidence"
+      ]
+    },
+    {
+      "milestone": "X60",
+      "name": "contracts60.py",
+      "sha256": "cf65f1b7d327da93e45b08b6af8f2767f630e6b960b142744a65cfaebc553aa0",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x60-isolated/contracts60.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X60\\functional_sources\\cf65f1b7d327_contracts60.py.original",
+      "functions": [
+        {
+          "name": "read",
+          "signature": "path"
+        },
+        {
+          "name": "sha",
+          "signature": "path"
+        },
+        {
+          "name": "written_words",
+          "signature": "text, language"
+        },
+        {
+          "name": "english_reference",
+          "signature": "word"
+        },
+        {
+          "name": "seal",
+          "signature": ""
+        },
+        {
+          "name": "canonical",
+          "signature": "unit"
+        },
+        {
+          "name": "score",
+          "signature": ""
+        },
+        {
+          "name": "write",
+          "signature": "name, rows"
+        }
+      ],
+      "imports": [
+        "import csv",
+        "from collections import Counter, defaultdict",
+        "from functools import lru_cache",
+        "import hashlib",
+        "import json",
+        "from pathlib import Path",
+        "import sqlite3",
+        "import sys"
+      ]
+    },
+    {
+      "milestone": "X60",
+      "name": "correction60.py",
+      "sha256": "6885c94cd1304d4b8ce9d31bbca86f0f728071329d3fa7ed08d38949e08b8d5d",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x60-isolated/correction60.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X60\\functional_sources\\6885c94cd130_correction60.py.original",
+      "functions": [
+        {
+          "name": "seal",
+          "signature": ""
+        },
+        {
+          "name": "score",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "from collections import Counter",
+        "from itertools import product",
+        "import json",
+        "from pathlib import Path",
+        "import random",
+        "import sys",
+        "from contracts60 import HERE, X59, read, sha, write"
+      ]
+    },
+    {
+      "milestone": "X60",
+      "name": "generation60.py",
+      "sha256": "21efe5c440a3c77a1bee66b28bb85dc49246d3a7c6d8c8d45419c14a89af33e9",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x60-isolated/generation60.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X60\\functional_sources\\21efe5c440a3_generation60.py.original",
+      "functions": [
+        {
+          "name": "seal",
+          "signature": ""
+        },
+        {
+          "name": "score",
+          "signature": ""
+        }
+      ],
+      "imports": [
+        "from collections import Counter",
+        "from itertools import product",
+        "import json",
+        "from pathlib import Path",
+        "import random",
+        "import sys",
+        "from contracts60 import HERE, X59, read, sha, write",
+        "from correction60 import PARADIGMS"
+      ]
+    },
+    {
+      "milestone": "X60",
+      "name": "native_clause_realization.py",
+      "sha256": "ed1d101550d8a8090d6d8c3f4e158070c39d59a04e48205b6f64bac8258babd1",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x60-isolated/app/semantic/lattice/native_clause_realization.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X60\\functional_sources\\ed1d101550d8_native_clause_realization.py.original",
+      "functions": [
+        {
+          "name": "realize_clause_tree",
+          "signature": "tree: dict, *, language: str"
+        }
+      ],
+      "imports": [
+        "from .native_realization import realize_semantic_relation"
+      ]
+    },
+    {
+      "milestone": "X60",
+      "name": "native_lexical_text.py",
+      "sha256": "3cc6c2fddef563ce9b0fb3a7932ea40ad333adcba9ddb2ad635394a25d1980a6",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x60-isolated/app/semantic/lattice/native_lexical_text.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X60\\functional_sources\\3cc6c2fddef5_native_lexical_text.py.original",
+      "functions": [
+        {
+          "name": "_units",
+          "signature": "text, language"
+        },
+        {
+          "name": "_english_closed_form",
+          "signature": "word"
+        },
+        {
+          "name": "analyze_lexical_text",
+          "signature": "text: str, *, language: str, include_senses: bool"
+        }
+      ],
+      "imports": [
+        "import re",
+        "from . import lexical_corpus",
+        "from .english_grammar import _DETERMINERS, _SUBJECTS",
+        "from .french_grammar import _ELIDED_LETTERS"
+      ]
+    },
+    {
+      "milestone": "X60",
+      "name": "native_realization.py",
+      "sha256": "8afde9135e93a3ae9c82101696496a6c47243911af894848929fd94ee87d0a9c",
+      "origin": "OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x60-isolated/app/semantic/lattice/native_realization.py",
+      "path": "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\X60\\functional_sources\\8afde9135e93_native_realization.py.original",
+      "functions": [
+        {
+          "name": "_english_be_form",
+          "signature": "tense: str, person: str, number: str"
+        },
+        {
+          "name": "_apply_french_elision",
+          "signature": "prefix: str, following_word: str"
+        },
+        {
+          "name": "realize_semantic_relation",
+          "signature": "subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr'"
+        }
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import re",
+        "from typing import Any",
+        "from app.semantic.lattice.lexical_corpus import lookup_surface_form, realize_inflection, is_known_lexical_item"
+      ]
+    }
+  ],
+  "declared_operations": [
+    "AST_CROSS_COMPOSE",
+    "AST_FIRST_CONSTRUCT",
+    "AST_FIRST_FAMILIES",
+    "AST_SURFACE_ORACLE_RECONCILE",
+    "COMPOSITION_FAMILIES",
+    "CONFIGURATIONS",
+    "CORPUS_INTEGRITY",
+    "DOUBLE_SPAN_CONSTRUCT",
+    "MUTATIONS",
+    "NATIVE_CELL_CONSTRUCT",
+    "NATIVE_CELL_CONTRACTS",
+    "NATIVE_DEPTH_COMPOSE",
+    "PAIRWISE",
+    "PROFILES",
+    "REALIZE",
+    "STABILIZED_METHOD_RECONCILE",
+    "STABILIZED_PAIRED_DIFFERENTIAL",
+    "X11C_CONSTRUCT",
+    "X12C_CONSTRUCT",
+    "X13_COMPOSE",
+    "X19_X20_EVALUATE",
+    "X20_RELATION_METRICS",
+    "X21_MULTIDIMENSIONAL_EVALUATE",
+    "X21_ORACLE_CONTRACTS",
+    "X23_SUBORDINATION_PAIR",
+    "X23_SUBORDINATION_TEMPLATES",
+    "X26_INDEPENDENT_CONSTRUCT",
+    "X31_ISOLATED_ABLATION",
+    "X36_CROSS_CONTRACTS",
+    "X36_DEPENDENCY_GRAPH",
+    "X36_EXPLICIT_CROSS",
+    "X36_MATRIX_BOUND_CROSS",
+    "X36_MATRIX_CONTEXT",
+    "X36_ORDERED_PRODUCT",
+    "X37_COMPILE_CONTRACTS",
+    "X38_ROLE_EVALUATE",
+    "X39_COPULAR_REALIZE",
+    "X42_X44_LOCAL_CONTRACTS",
+    "X45R_INDEPENDENT_CONSTRUCT",
+    "X45R_X48_AUTOMATIC_EVALUATION",
+    "X45R_X49_AUTOMATIC_EVALUATION",
+    "X46_FAMILY_CONTRACTS",
+    "X47_INDEPENDENT_ORACLE",
+    "X47_V2_LOCAL_EVALUATION",
+    "X48_SOURCE_BOUND_EVALUATION",
+    "X49_COMPOSE_CONSTRAINTS",
+    "X49_MORPHOLOGICAL_RULES",
+    "X49_NOMINAL_MORPHOLOGY",
+    "X49_SOURCE_CANDIDATES",
+    "X58_LEMMA_EVIDENCE",
+    "X58_TIME_ASPECT_EVIDENCE"
+  ],
+  "x58_engine_sha256": "7c3851b5bff6ca1e8466aa24bbe2b40c139e36433eb34bed92b91402cc3a4514",
+  "x58_original_engine_preserved": true,
+  "remaining_runtime_binding": "PENDING",
+  "functional_validation": "DEFERRED",
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD"
+}

@@ -1,0 +1,39 @@
+{
+  "brody.linguistic.freedict_phonetics": {
+    "path": "brody\\linguistic\\freedict_phonetics.py",
+    "source_sha256": "1fcb301908b53da054d51fa8bfea6a15676e403a6c92a86f1b872cca1f937799",
+    "interfaces": {
+      "lookup_freedict_pronunciations": "extraction, lemma",
+      "decode_freedict_pronunciation": "record"
+    }
+  },
+  "brody.linguistic.native_phonetics_f9": {
+    "path": "brody\\linguistic\\native_phonetics_f9.py",
+    "source_sha256": "d805f44d40c7dfab9cba0d793ab1326aaf512fb9d9a3515949e723103c1f4b03",
+    "interfaces": {
+      "text_to_phonemes": "extraction: dict[str, Any], *, original_text: str, language: str",
+      "phonemes_to_candidates": "extraction: dict[str, Any], *, phonetic_candidate: dict[str, Any], language: str"
+    }
+  },
+  "brody.linguistic.french_grammar": {
+    "path": "brody\\linguistic\\french_grammar.py",
+    "source_sha256": "f2d7119f493747fa23bf391ea73edd54a067e95dea36b6d9b3c96e1e510a770d",
+    "interfaces": {
+      "parse_utterance": "raw: str, *, language: str='fr'"
+    }
+  },
+  "brody.linguistic.semantic_closure": {
+    "path": "brody\\linguistic\\semantic_closure.py",
+    "source_sha256": "75febcc79bd61e9a919bf37533f4f39c688701e22fd3635ab00a1dc8cd687022",
+    "interfaces": {
+      "semantic_closure": "frame: UtteranceFrame, event_index: EventIndex | None=None"
+    }
+  },
+  "brody.linguistic.ir_projection": {
+    "path": "brody\\linguistic\\ir_projection.py",
+    "source_sha256": "9f564ddfe87626005975b160042bf2efb52fd08a6baa48fd0bc4b69b8bf9441c",
+    "interfaces": {
+      "governable_summary": "frame: UtteranceFrame"
+    }
+  }
+}

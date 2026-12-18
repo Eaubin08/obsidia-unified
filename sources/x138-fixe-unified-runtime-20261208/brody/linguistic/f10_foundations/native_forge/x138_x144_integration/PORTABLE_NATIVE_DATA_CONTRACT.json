@@ -1,0 +1,27 @@
+{
+  "schema": "F10_PORTABLE_NATIVE_DATA_V1",
+  "sources": {
+    "native_memory_index": {
+      "path": "data/native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/obsidia_native_memory_records_v1.jsonl",
+      "sha256": "dbed6240a86ce71f1c6f144194acb8c03718a9f82d449b31a221e5369d154540",
+      "role": "NATIVE_READONLY_RETRIEVAL",
+      "bytes": 11164203
+    },
+    "freedict_corpus": {
+      "path": "data/linguistic_corpus/freedict/freedict_fra_eng.tei",
+      "sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      "role": "NATIVE_PHONETIC_SOURCE",
+      "bytes": 2691924
+    },
+    "historical_graphiti_source": {
+      "path": "data/native_memory/historical_sources/graphiti_readonly_records_v2.jsonl",
+      "sha256": "19cbe49198599f1f94faff28ee92bc634592bfd4e6bd5294391674db2d368693",
+      "role": "HISTORICAL_MIGRATION_REFERENCE_ONLY",
+      "bytes": 22110590
+    }
+  },
+  "absolute_machine_paths": false,
+  "graphiti_active_dependency": false,
+  "documentary_index_as_fractal_memory": false,
+  "decision_authority": "KX108_ONLY"
+}

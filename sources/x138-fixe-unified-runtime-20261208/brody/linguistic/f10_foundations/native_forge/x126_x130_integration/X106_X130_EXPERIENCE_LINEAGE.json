@@ -1,0 +1,75 @@
+{
+  "EXP-X106-W2-X106-W02-026": {
+    "mechanism_id": "EXP-X106-OBJ-AMBIG-NUMBER",
+    "binding_kind": "RESTORED_OPERATION_ADAPTER",
+    "historical_origin": "NATIVE_REUSED",
+    "historical_operations": [
+      {
+        "op_kind": "PROPAGATE_KWARG_TO_CALLEE",
+        "enclosing_function": "_parse_english_single",
+        "target_function": "noun_phrase_after",
+        "callee": "nominal_extent",
+        "kwarg": "allow_ambiguous_number",
+        "value": true
+      }
+    ],
+    "historical_provenance_sha256": "1ac11d33f583f9f6dfd6fdbc3d7fd9576907676099f0b74330d5407c787fcd82",
+    "historical_green_verdict": "PASS",
+    "historical_proof_reverified": false,
+    "current_method_admitted": false
+  },
+  "EXP-X106-TEACH-W3-X106-W03-051": {
+    "mechanism_id": "EXP-INIT-TRAILING-DIGIT",
+    "binding_kind": "EXISTING_X95_OPERATION",
+    "historical_origin": "TEACHER_SUPPLIED",
+    "historical_operations": [
+      {
+        "op_kind": "EXTEND_DISJUNCTIVE_GUARD",
+        "enclosing_function": "_parse_english_single",
+        "target_function": "trailing",
+        "anchor_substring": "if words[cursor] in punctuation or words[cursor] in _TIME_ADVERBIALS:",
+        "extra_predicate": "words[cursor].isdigit()"
+      }
+    ],
+    "historical_provenance_sha256": "17ca9c529aa04c3940e33ba7936642856dec8d10ce108be44290b97c1cd1f5d1",
+    "historical_green_verdict": "PASS_AFTER_TEACHER",
+    "historical_proof_reverified": false,
+    "current_method_admitted": false
+  },
+  "EXP-X106-W4-X106-W04-076": {
+    "mechanism_id": "EXP-A-EN-RELATIVE-MOOD-FILTER",
+    "binding_kind": "EXISTING_X95_OPERATION",
+    "historical_origin": "NATIVE_REUSED",
+    "historical_operations": [
+      {
+        "op_kind": "EXTEND_MOOD_FILTER_IN_FUNCTION",
+        "target_function": "_parse_bounded_subject_relative",
+        "anchor_substring": "row.pos == \"verb\" and row.mood == \"indicative\"",
+        "replacement": "row.pos == \"verb\" and row.mood in {\"indicative\", \"infinitive\"}"
+      }
+    ],
+    "historical_provenance_sha256": "747ddc281078a078d403d746b51b061f9492c3a2444170e86cda32c4e961f4a2",
+    "historical_green_verdict": "PASS",
+    "historical_proof_reverified": false,
+    "current_method_admitted": false
+  },
+  "EXP-X106-W6-X106-W06-126": {
+    "mechanism_id": "EXP-A-IN-SUBJECT-PROPAGATION",
+    "binding_kind": "EXISTING_X95_OPERATION",
+    "historical_origin": "NATIVE_REUSED",
+    "historical_operations": [
+      {
+        "op_kind": "PROPAGATE_KWARG_TO_CALLEE",
+        "enclosing_function": "_parse_english_single",
+        "target_function": "nominal_subject_extent",
+        "callee": "nominal_extent",
+        "kwarg": "in_subject",
+        "value": true
+      }
+    ],
+    "historical_provenance_sha256": "3bcccefba4348c5050d73a469e467b5652028060e86a75cee9f15b97acc70811",
+    "historical_green_verdict": "PASS",
+    "historical_proof_reverified": false,
+    "current_method_admitted": false
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "BRODY_P6_V_EVALUATION_V1",
+  "protocol": {
+    "sample_size_requested": 250,
+    "sample_rule": "lowest SHA-256 ranks of casefolded surface forms among eligible LeXiK A rows",
+    "reference_filter": "LeXiK confidence A only; unique surface; content UPOS; plain IPA plus syllable-dot notation; at least two provenance sources",
+    "seed": "SHA-256(surface.casefold()) ranking; lowest ranks selected",
+    "no_training_or_tuning": true,
+    "reference_contamination_controls": [
+      "LeXiK raw sources excluded from repository and publication",
+      "LeXiK confidence G model-generated pronunciations excluded",
+      "Brody rules and source modules unchanged during evaluation",
+      "reference SHA-256 values verified before evaluation"
+    ]
+  },
+  "inputs": {
+    "lexik_version": "1.0 (2026-10; LeXiK 1.2.4)",
+    "lexik_license": "CC BY-SA 4.0",
+    "lexik_integrity": {
+      "lexik_formes_mots.tsv.gz": "43df3316f4efb4b4192bbd04e15a2abf647b92839313132ffac470008f1bdf6d",
+      "lexik_provenance.tsv.gz": "ad10e2e69bbec6bea3ce60357354c2199008f104b4f755d1f5b6d2fbd6e959c4",
+      "LICENSE": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "checksums.sha256": "b44e183177b91b49cdd03132278a33e0519d5d0cc15968913192d102fb257345"
+    },
+    "lexik_examples": 250,
+    "lexik_reference_analyses": 284,
+    "freedict_source_id": "freedict_fra_eng",
+    "freedict_source_version": "0.4.1",
+    "freedict_source_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+    "freedict_input_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114"
+  },
+  "configurations": {
+    "A_structural_only": {
+      "same_examples": 250,
+      "free_dict_lexical_predictions": 0,
+      "free_dict_phonetic_predictions": 0,
+      "status": "STRUCTURAL_AVAILABILITY_BASELINE_NOT_EXECUTED",
+      "interpretation": "zero lexical-resource predictions is the no-resource baseline; a separate paired pipeline execution was not performed"
+    },
+    "B_plus_freedict": {
+      "same_examples": 250,
+      "free_dict_lexical_coverage": 0.076,
+      "exact_surface_covered": 19,
+      "descriptive_delta_examples_vs_baseline": 19,
+      "ablation_interpretation": "descriptive availability contrast on this fixed sample; not a controlled causal pipeline ablation"
+    },
+    "C_other_local_resources": {
+      "status": "NOT_AVAILABLE_THROUGH_P6_I_API",
+      "reason": "The P6-I grounding entry point accepts the FreeDict extraction and does not expose independent lexical-corpus switches; no additional source is attributed to this configuration."
+    },
+    "D_external_resource_ceiling": {
+      "reference_rows": 284,
+      "reference_surface_forms": 250,
+      "status": "REFERENCE_AVAILABILITY_ONLY_NOT_BRODY_CAPABILITY"
+    }
+  },
+  "metrics": {
+    "lexical_exact_surface_coverage": {
+      "examples": 250,
+      "covered": 19,
+      "uncovered_or_abstained": 231,
+      "coverage": 0.076,
+      "wilson_95_coverage": [
+        0.0492,
+        0.1156
+      ]
+    },
+    "lexical_ambiguity": {
+      "ambiguous_bindings": 4,
+      "unresolved_bindings": 195,
+      "sampled_forms": 250
+    },
+    "p1_morphological_candidate_precision": {
+      "examples": 318,
+      "predictions": 318,
+      "correct": 311,
+      "incorrect": 7,
+      "abstained": 0,
+      "coverage": 1.0,
+      "conditional_precision": 0.978,
+      "conditional_error_rate": 0.022,
+      "wilson_95_conditional_precision": null
+    },
+    "p1_morphological_word_hit": {
+      "examples": 250,
+      "predictions": 245,
+      "correct": 245,
+      "incorrect": 0,
+      "abstained": 5,
+      "coverage": 0.98,
+      "conditional_precision": 1.0,
+      "conditional_error_rate": 0.0,
+      "wilson_95_conditional_precision": [
+        0.9846,
+        1.0
+      ]
+    },
+    "pronunciation_source_coverage": {
+      "examples": 250,
+      "covered": 19,
+      "uncovered_or_abstained": 231,
+      "coverage": 0.076,
+      "wilson_95_coverage": [
+        0.0492,
+        0.1156
+      ]
+    },
+    "p6f_phoneme_sequence_exact_match": {
+      "examples": 20,
+      "predictions": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "abstained": 0,
+      "coverage": 1.0,
+      "conditional_precision": 0.5,
+      "conditional_error_rate": 0.5,
+      "wilson_95_conditional_precision": null
+    },
+    "p6g_syllabification_boundary_match": {
+      "examples": 20,
+      "predictions": 5,
+      "correct": 5,
+      "incorrect": 0,
+      "abstained": 15,
+      "coverage": 0.25,
+      "conditional_precision": 1.0,
+      "conditional_error_rate": 0.0,
+      "wilson_95_conditional_precision": null
+    },
+    "p6g_final_sound_tail_match": {
+      "examples": 20,
+      "predictions": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "abstained": 10,
+      "coverage": 0.5,
+      "conditional_precision": 1.0,
+      "conditional_error_rate": 0.0,
+      "wilson_95_conditional_precision": null
+    },
+    "traceability": {
+      "exact_bound_tokens_with_source_sha_entry_and_variant_refs": 19,
+      "sampled_examples": 250,
+      "end_to_end_pipeline_checks": 30,
+      "end_to_end_pipeline_checks_pass": 30
+    }
+  },
+  "not_evaluable": {
+    "french_metric": "NOT_EVALUABLE: no independent, licensed, reproducible gold set with line-level scansion was verified for this run.",
+    "poetic_rhyme": "NOT_EVALUABLE: no independently annotated, redistributable French rhyme reference was verified; terminal phonetic tails are measured separately above.",
+    "expressive_semantics": "NOT_IMPLEMENTED_OR_NOT_EVALUABLE: no independent licensed French figurative-interpretation reference set was verified; structural projection is not semantic understanding.",
+    "morphological_verified_lemma": "NOT_EVALUABLE_AS_VERIFIED: P1 does not emit a verified-lemma attestation; only candidate intersections are measured."
+  },
+  "outcomes": {},
+  "limitations": [
+    "LeXiK confidence A is a multi-source consensus, not a human gold standard; its source pool differs from Brody's FreeDict input but is not statistically independent of all linguistic traditions.",
+    "Exact phonetic disagreement may reflect edition, dialect, or transcription conventions; FreeDict edition 0.4.1 notation remains historically unverified.",
+    "LeXiK syllable dots instantiate its documented syllabification policy; agreement is a method comparison, not universal syllable truth.",
+    "The fixed lexical sample is bounded to the declared filter and cannot support claims about all French forms."
+  ],
+  "publication": {
+    "reference_rows_embedded": false,
+    "details_excluded": "Per-form LeXiK-derived rows remain local; aggregate counts and source hashes are retained."
+  }
+}

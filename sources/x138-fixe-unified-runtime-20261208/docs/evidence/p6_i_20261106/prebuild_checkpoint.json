@@ -1,0 +1,36 @@
+{
+  "mission": "P6-I",
+  "branch": "codex/brody-p6-i-lexical-grounding-20261106",
+  "base_head": "52cc519cc99c88cec5bae85508216af48a4f0cf5",
+  "base_validation": "214 PASS / 0 FAIL (P6-H)",
+  "captured_at": "2026-11-06",
+  "existing_wip": {
+    "tracked_modified": [
+      "data/linguistic_corpus/DOWNLOAD_MANIFEST.json",
+      "data/linguistic_corpus/MANIFEST.json",
+      "data/linguistic_corpus/PRE_REASONING_CORPUS_PIN_V1.json"
+    ],
+    "prior_untracked_evidence": "PRESERVED; not staged",
+    "git_reset_clean_or_global_stash_used": false
+  },
+  "protected_sha256": {
+    "data/linguistic_corpus/lexicon.db": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+    "data/linguistic_corpus/DOWNLOAD_MANIFEST.json": "ccb7fc894d5fbb35fbd96ccfab73202081530cd74b610a35e112458e96cfd6cd",
+    "data/linguistic_corpus/MANIFEST.json": "acf8d833e20e74f10476a47836e6517e26d3cc5db25ab57a0f7e49e229988bc1",
+    "data/linguistic_corpus/PRE_REASONING_CORPUS_PIN_V1.json": "6469f8f7dc042e18370234f1408b74db71232d967558bf566acab07b36d2dc76",
+    "docs/evidence/p6_e_local_20261105/source/freedict_fra_eng.tei": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114"
+  },
+  "p6_h_evidence": {
+    "report": "docs/BRODY_P6_H_VERSIFICATION_AND_EXPRESSIVE_INTEGRATION_20261106.md",
+    "report_sha256": "55768e37d7bc324e690ac6ac9b021cb00b9eae6fefbfc404a16589f53fad1053",
+    "prebuild_checkpoint_sha256": "6059f851b6c096b8871f0b49e739c14255a41e7aeac90cbe840cc9b68af2c482",
+    "postbuild_checkpoint_sha256": "214a1d2b6dcdfca42f34c35b531253ecdc93e69617d3e68dbf74017294c210c4",
+    "summary_sha256": "462d2acd472c11e288d2346132a744f77e50cf583c0b118c325a1d03e94872eb",
+    "h_branch_commit": "52cc519cc99c88cec5bae85508216af48a4f0cf5"
+  },
+  "notes": [
+    "H-specific source and evidence are local to the P6-I branch but not changed by this checkpoint.",
+    "The P6-I branch was created from the H commit without altering the existing WIP.",
+    "No canonical memory, KX108, Studio, lexicon.db, or manifest file was modified by P6-I at checkpoint time."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "pass": "T09C_C03_4B_5",
+  "sources": {
+    "en54_old": "f98c7c41666936bfa44a6f9902831403e78ef1fdd16ff092177419af5c64fdb6",
+    "en58": "70e9abc112ebf4792fa3fcb263ed5d49a2d8ea5125f9deea3dba35e621411725",
+    "en59": "95a9c002b6dba6b1f4ee2943b02efe43845aad5fb6482a8428ea7ad68a0a6b2e",
+    "fr_old": "8a3537812ef17cceba9c23a5f97ea3c0275f3dda21e445e6b64c0af451e2c086",
+    "fr58": "fc0c0663cf5415d190013f6cbd3d944cc0595f8d92f7a227c36f25fc64de8689",
+    "ad58": "eb42eafd62842d4920f1b7051ce025498d1452890bbd845ce21dad9255a40458",
+    "ad59": "f629f17a6d5ca53f179a9e8ecfa7716cd4a688bda2a5cac431253f0d845bea6e",
+    "x58": "94479dc23aa0c1e4336217a34d3d17f9933834acbb6e27dcdca255fd3c816543"
+  },
+  "producer_status": {
+    "english_grammar.py": {
+      "status": "HOLD_DIVERGENCE",
+      "functions": [
+        {
+          "name": "_parse_english_structure",
+          "status": "HOLD_DIVERGENCE"
+        },
+        {
+          "name": "_parse_english_single",
+          "status": "HOLD_DIVERGENCE"
+        }
+      ]
+    },
+    "french_grammar.py": {
+      "status": "HOLD_DIVERGENCE",
+      "functions": [
+        {
+          "name": "_Draft",
+          "status": "HOLD_DIVERGENCE"
+        },
+        {
+          "name": "_build_drafts",
+          "status": "HOLD_DIVERGENCE"
+        },
+        {
+          "name": "_objects_for",
+          "status": "HOLD_DIVERGENCE"
+        },
+        {
+          "name": "_structural_language_projection",
+          "status": "HOLD_DIVERGENCE"
+        }
+      ]
+    },
+    "native_grammar_correction.py": {
+      "status": "HOLD_MISSING"
+    }
+  },
+  "operations": [
+    "X58_PREDICATE_RECONCILIATION",
+    "X59_SOURCE_BOUND_ADVISORY"
+  ],
+  "declared_operations": 63,
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\c03_4b_5_conflicts\\english_grammar.py._parse_english_structure.json": "549abf9bc98584d35c5d2d96be6186a05e0bc1be9f6b59c4c2d679ab38cf3f5e",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\c03_4b_5_conflicts\\english_grammar.py._parse_english_single.json": "56ba731b8c961ceb64d52b0dd48f4d7e7d7582068b90480f34b5ae841b626930",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\c03_4b_5_conflicts\\french_grammar.py._Draft.json": "3c8fbe4a5cbe81726ad595fe9f497fd70ef280a02c7c5d33f6dc9b57be4d8c29",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\c03_4b_5_conflicts\\french_grammar.py._build_drafts.json": "9021cc428732530b3a1ae503ab390228d3d54bb016bfe6a2abd0d4be4c474733",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\c03_4b_5_conflicts\\french_grammar.py._objects_for.json": "7def5f996ff2e5bdee9c6fb27a2c0c6c34f5151314b153a5216bf9373f07f2bd",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\c03_4b_5_conflicts\\french_grammar.py._structural_language_projection.json": "ab284b2445f802e8e2aa013aeeada70786394059a0074e26859d2ba2fae11b6e",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x59_original_advisory.py": "f629f17a6d5ca53f179a9e8ecfa7716cd4a688bda2a5cac431253f0d845bea6e",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x58_feature_helpers.py": "54408a17fa03366ce7efc8adaa501db14d86376ab10e88a382ac48733458e4d6",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x58_x59_native_bridge.py": "8619edfd3742156841a48afabedf3ac012a0e859abca1ab258d4e1336df01ad5",
+    "brody\\learning\\native_grammar_construction.py": "ec232c88ae164bcdf635839f2d24adc8238ba2125d1bd26ece415505fc7c1ddc"
+  },
+  "full_x58_family_reconciliation": "PENDING",
+  "functional_validation": "DEFERRED",
+  "freeze": "HOLD"
+}

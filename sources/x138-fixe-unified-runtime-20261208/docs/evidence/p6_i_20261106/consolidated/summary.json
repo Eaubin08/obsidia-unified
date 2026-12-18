@@ -1,0 +1,42 @@
+{
+  "mission": "P6-I",
+  "command": "python tools/validate_brody_p6_c_offline.py --p6-i",
+  "result": "PASS",
+  "tests": 228,
+  "failures": 0,
+  "exit_code": 0,
+  "baseline": "214 PASS / 0 FAIL (P6-H)",
+  "focused_p6_i": "14 PASS / 0 FAIL",
+  "targeted_compatibility": "176 PASS / 0 FAIL (overlapping suite)",
+  "junit_relative_path": "results.xml",
+  "junit_sha256": "ab50264f7da04f775d3ea4a878cbf47f161ebad34f03764125e7f86fe05e22a8",
+  "junit_publication": "EXCLUDED_RAW_LOCAL_ARTIFACT",
+  "independent_review": "APPROVE",
+  "free_dict": {
+    "source_id": "freedict_fra_eng",
+    "source_version": "0.4.1",
+    "license": "GPL v2+",
+    "source_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+    "lexical_forms": 8505,
+    "pronunciation_records": 8293,
+    "forms_without_usable_pronunciation": 212
+  },
+  "grounding_examples": {
+    "Adonis": "AMBIGUOUS_BINDING; casefold collision between distinct source forms retained",
+    "aime": "MORPHOLOGICAL_ALTERNATIVE; P1 candidate is not verified lemma evidence",
+    "qxqzxv": "UNRESOLVED_BINDING",
+    "bungalow": "lexical form retained; PHONETIC_UNRESOLVED"
+  },
+  "integrity": {
+    "corpus_database_unchanged": true,
+    "three_manifest_wip_unchanged": true,
+    "p6f_evidence_unchanged": true,
+    "p6h_evidence_unchanged": true,
+    "validator_network_attempts": 0,
+    "validator_subprocess_attempts": 0,
+    "validator_writes_outside_evidence": 0,
+    "validator_private_session_reads": 0,
+    "validator_sqlite_readonly_connections": 14
+  },
+  "note": "Raw TEI, SQLite, manifests, full JUnit, and local absolute-path artifacts are excluded from publication."
+}

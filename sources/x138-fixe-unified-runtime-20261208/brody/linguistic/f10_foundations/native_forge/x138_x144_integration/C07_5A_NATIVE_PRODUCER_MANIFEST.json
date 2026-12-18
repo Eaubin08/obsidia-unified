@@ -1,0 +1,841 @@
+{
+  "pass": "T09C_C07_5A",
+  "historical_sources": {
+    "UCR25_FINAL_INTEGRATION_VERDICT.md": "50b690c74e3d0b1fa2107aeab2ca12acbece670475cad3f539e3f699d86a2111",
+    "UCR26_FINAL_REPORT.md": "28af42c39b37cc4945d4f936b4c3f573450568a6e780ea0a5b221e3684cfb57d",
+    "UCR26B_FINAL_REPORT.md": "9effffc33fd141f211b145c730bbc1dfc94b4ba62c59a3f3c51bcce08184d4b4",
+    "UCR27_FINAL_REPORT.md": "0cd2f8ed15c704ebb8725ab6077b48391cdae33ff33af287b83636f9be98aebe",
+    "UCR28_FINAL_REPORT.md": "ecc8a2c757d1c7103b99dd99ec97c17f9ebff041826cf9d96942adc2d721cef4",
+    "UCR29_FINAL_DECISION.md": "fb85106a3f37e3bae8d62ae8f899e3376cbd4d69947460ddccb0a48f2948587b",
+    "OBSIDIA_GLOBAL_FINAL_REPORT.md": "f9b88284153f8c9c25d0a346634739215d660cfbcdc53887382203b4667a51be",
+    "OBSIDIA_GLOBAL_MANIFEST.json": "3085953bac3a30a457862ffe6386047088bd967e33c579695aa5fe59869c51f7",
+    "OBSIDIA_GLOBAL_RECOVERED_CAPABILITIES.csv": "277cdd9a7f557e218f597cb5a1e88a7a223ce50cfb2593bf9184d8f7736fe016",
+    "OBSIDIA_GLOBAL_RUNTIME_CONNECTIONS.csv": "0bd845f8fed9d4388a65adc5b241d8fcc47ba702a20b0e747c5840b344d4be00",
+    "OBSIDIA_GLOBAL_HISTORICAL_VS_CURRENT_METRICS.csv": "166dd8beb2123de17d865a96367629841cc549abed2e6067da0fd0dc8d145cd9",
+    "OBSIDIA_GLOBAL_MEMORY_METHOD_LEARNING.csv": "2b7571c48570958096140af85d520306b8e68065f71b4a8b2972a234a066f251",
+    "OBSIDIA_GLOBAL_THREE_RAIL_RESULTS.csv": "afa3ef3270020fddd373cefe1396ae4be6125a4b7a281bcb25ff60e016aeafe4",
+    "OBSIDIA_GLOBAL_UNRECOVERED_CAPABILITIES.csv": "7d17c4643d68d4792f3e4fbab4ecd9cb425237ae7aa2db478a471289233220e0",
+    "UCR28_203_CAPABILITY_EXECUTION_PROOF.csv": "1eb931384d90404c4785a9e56ddfdaf0b02ce0e552b26b028457db11fb9fb29f",
+    "UCR29_DECLARED_VS_OBSERVED.csv": "5876767cff8c95e057465ac77d1b52b7a4afe257db205fbbea628107b9039267",
+    "UCR29_STRUCTURAL_FIX_RESULTS.csv": "bdc2e53ea8a8ffe077da4f00330f003246a23767bab8e89430e754db9a9656a9",
+    "run_global_patrimoine_evaluation.py": "cbc983cdb4c557ae415bf986ec2855ce078bc20ab1c60142d1530bd640ab27af",
+    "brody/cognition/final_sense_halo.py": "176f7c4d5a7e6692482daf78d4dc5057ada88e8ca7da8aac6cff478cd97c977e",
+    "brody/context/sens_adapter.py": "2ba6882a7c66eea4f0ad0dc8a911eb74d30dc34717a02a0d2f3ffe9fea9c1092",
+    "brody/linguistic/R25_RUN.py": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+    "brody/linguistic/__init__.py": "21b6414f2d3be2931f881b3ad6f2627c1e3c6d1dc33ae8519323247ca635e378",
+    "brody/linguistic/communication.py": "1b1e21d7423818608ad064da85a1bed73d8bd3e4f8dd577bf77fc0610d10abab",
+    "brody/linguistic/complement_commitment.py": "060fc17ed361cb2d6abbc060a10c71ec88744a5b6c1b6bd0a9ba9902a0abf21f",
+    "brody/linguistic/data/reverse_os_interlanguage_canon_v1.json": "02f8c95f40095e4d5696b1f3f46c8fce1e8a5d4c5ab34d5c8a0f510d29e0ad31",
+    "brody/linguistic/english_grammar.py": "3124322fc3ef19c386d5d1bedc3a9df5f5272a3153f37ce6d8cfbfd4bc72d003",
+    "brody/linguistic/event_coreference.py": "9317ec15e2dff4392186b68e29d3a4e4fd3ce09a9cdfc25571bf0c0d19cd8c85",
+    "brody/linguistic/event_extraction.py": "fed703ceb56994587f5637917bb389e587d23b4342f644afcd058d3be4808eea",
+    "brody/linguistic/event_index.py": "148dd7d9acc719053951d24d219f9c3c703804e53e04b99729f31c576e97ac0e",
+    "brody/linguistic/event_reference_resolution.py": "b964491445f8aef51e4fed8cc8abcbfb0c33ba7584218bbc6ff93241c44048e6",
+    "brody/linguistic/events.py": "c4313d8087bfe0b3703ba693a2118a695abc008233af5c09442f0e32f82c7962",
+    "brody/linguistic/flow_validators.py": "7546cc4eaadfcfaf7e462af0d807e148fe7c2f04090c2215aae9613730707f73",
+    "brody/linguistic/freedict_phonetics.py": "cb65d2c1e032fe6dcd7a311734caa758e234a4e8d9eb1a5e239e3b9022b485f5",
+    "brody/linguistic/french_grammar.py": "a3b875a2c9dd729869497cd35726f45d435a0f485cb064d5531e899a93b84083",
+    "brody/linguistic/ir_projection.py": "ba936e803b42d1fbdcaf82d6f818e2bae66ddd83f741ca93df2512ea97e22e61",
+    "brody/linguistic/knowledge_event_extraction.py": "eaa2ac150fcb8feb1172effedf58d11b0798bbd5f8557a8e9f52e2b9656766bd",
+    "brody/linguistic/language_flow_projection.py": "cca10039724f12590e8d23876cbe0dfec8ccfc2c420ce97ba3374e3aa26a9d5a",
+    "brody/linguistic/lexical_calibrator.py": "81d80ec14741bf591446799d2924e4d75a3ede97ee6f03160e0bad3171e14763",
+    "brody/linguistic/lexical_corpus.py": "04d86c5fbf310abff988c8831395dfe2ed3cd1fa85673f653ac34115a66a7012",
+    "brody/linguistic/lexicon.py": "667bb6a48cc8e55f3d2006bcc45ccdd54da9160493c62ce89aa1ea33d55046e8",
+    "brody/linguistic/meta_event_relations.py": "0fbf3ec4fc19cc57f66ffe0aa7c2ec243bff7118775a486e4a2e6b87b0581132",
+    "brody/linguistic/native_grammar_correction.py": "18b0877a53e1c87d5d288d369c5f72a93bc04760e210646713acd284c0dff394",
+    "brody/linguistic/native_phonetics_f9.py": "777c089d76564a587e410bc76d244c698b8ca9918e433006ee2b8fc8aee95474",
+    "brody/linguistic/native_realization.py": "47ca2cd20dac6850f4965904d2b0f559b7d6e2aa2011bb29e327880c6e559a84",
+    "brody/linguistic/observation_event_extraction.py": "286adea1e79e9a79a40f604f88b4a81dbfc9befd1a6624b3f8dcf319bcf6d777",
+    "brody/linguistic/occurrence_derivation.py": "504d38e0bac9b39db6209deffb831bddd3482b4f4b741a41e934ca0d7fb70756",
+    "brody/linguistic/occurrence_projection.py": "14544a86927c3ce069353d521ca0c9d405c165e9f0ac392daf9948b56d4606bd",
+    "brody/linguistic/ordered_meaning_flow.py": "fcbf647665a69cc42f68b1e58a9bd392a3fdf3c79b6bb02c6071ee1d36b9ae37",
+    "brody/linguistic/primitives.py": "5bbd526199ec5a67aa68122497a64bd3979b5dd558b42ce5f86cbfe67822ad5c",
+    "brody/linguistic/semantic_closure.py": "a797ddf72336681706ae276c1fdb48fba52271630aa534d50a37b674dfc3433c",
+    "brody/linguistic/structural_deciphering.py": "2cb620097985065b3f5eacae082c781d36f635accb00be7eba82de3e3d0caccc"
+  },
+  "historical_references_recovered": 18,
+  "historical_producers_recovered": 33,
+  "producer_status": {
+    "brody/cognition/final_sense_halo.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "176f7c4d5a7e6692482daf78d4dc5057ada88e8ca7da8aac6cff478cd97c977e",
+      "current_sha256": "2d386775e955230b21fedd9498ef36b01fae0ea66220af8830a844d53bbaef3a",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_dict",
+        "_uniq_strings",
+        "build_final_sense_halo"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/context/sens_adapter.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "2ba6882a7c66eea4f0ad0dc8a911eb74d30dc34717a02a0d2f3ffe9fea9c1092",
+      "current_sha256": "2b5af7f564e4282478b7c52615c65d22593ed8197e35570a897109810c958ba8",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "serialize_frame"
+      ],
+      "divergent_definitions": [
+        "_source_bound_ambiguity_markers",
+        "contextual_sens_entry",
+        "sens_state_entries"
+      ],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/R25_RUN.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+      "current_sha256": "9c0acfae925e57f291fabfff294a7c547adee5ab44c1c4d0e48dbb5632bbdde5",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "main",
+        "sha",
+        "transform_agent"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/__init__.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "21b6414f2d3be2931f881b3ad6f2627c1e3c6d1dc33ae8519323247ca635e378",
+      "current_sha256": "ade5205df189ff3df569bc641994931dbf628fe97851eaa7ad2881330f48fa8a",
+      "identical_bytes": false,
+      "identical_definitions": [],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/communication.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "1b1e21d7423818608ad064da85a1bed73d8bd3e4f8dd577bf77fc0610d10abab",
+      "current_sha256": "b892f7a5d0cfc23ae8eaa38f0a56de0867cf845b30995ea60e7c302a755d7f67",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_binding",
+        "_communication_intent_unit",
+        "_complete_enunciation",
+        "_declared_speaker",
+        "_is_reflexive_address",
+        "_link_p2_mentions",
+        "_merge_source_mentions",
+        "_record_native_role_correction",
+        "_record_role_correction",
+        "digest",
+        "organize_communication",
+        "project_communication",
+        "validate_context"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/complement_commitment.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "060fc17ed361cb2d6abbc060a10c71ec88744a5b6c1b6bd0a9ba9902a0abf21f",
+      "current_sha256": "faaca000a866df5d41104906b3aa8d10cb489ea3feb1e8ecc74d59e810dcae41",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "CommitmentResolution",
+        "ComplementCommitment",
+        "ComplementCommitmentProfile",
+        "ConstructionType",
+        "DoctrineStatus",
+        "OperatorCell",
+        "PerspectiveKind",
+        "PerspectiveStance",
+        "ProjectionOperator",
+        "ProjectionRule",
+        "StatusDerivation",
+        "_attribution",
+        "_base_only",
+        "_closed",
+        "profile_for",
+        "resolve_commitment"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/data/reverse_os_interlanguage_canon_v1.json": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "02f8c95f40095e4d5696b1f3f46c8fce1e8a5d4c5ab34d5c8a0f510d29e0ad31",
+      "current_sha256": "4d5bba1af537820f44350546a9420c2871780db1ceb0dea87ed33d9f9fd2dd1e",
+      "identical_bytes": false
+    },
+    "brody/linguistic/english_grammar.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "3124322fc3ef19c386d5d1bedc3a9df5f5272a3153f37ce6d8cfbfd4bc72d003",
+      "current_sha256": "954f66e3cb1dcedc5268751db5dbb93470016c811f7ffa05c11f9b81b118b9dc",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_lookup"
+      ],
+      "divergent_definitions": [
+        "parse_english_utterance"
+      ],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/event_coreference.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "9317ec15e2dff4392186b68e29d3a4e4fd3ce09a9cdfc25571bf0c0d19cd8c85",
+      "current_sha256": "6726b1de8f8340855c84288fcc8425faeccbaba7cbc9c25ef489a6f896738f83",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "EventTargetReference",
+        "ResolutionStatus",
+        "TargetKind",
+        "_check_target_consistency"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/event_extraction.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "fed703ceb56994587f5637917bb389e587d23b4342f644afcd058d3be4808eea",
+      "current_sha256": "45060f9fd89e2f4b5215b1bb8b8557fa9d4218e1d6205c23f295edce7857ab0e",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "EventCandidate",
+        "ExtractionStatus",
+        "OccurrenceStatus",
+        "_conditional_sources",
+        "_conditional_targets",
+        "_event_id",
+        "_event_kind",
+        "_frame_ref",
+        "_local_occurrence_status",
+        "_occurrence_status",
+        "extract_event_candidates",
+        "occurrence_claim_for",
+        "occurrence_status_for",
+        "resolve_epistemic_ancestor_occurrence"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/event_index.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "148dd7d9acc719053951d24d219f9c3c703804e53e04b99729f31c576e97ac0e",
+      "current_sha256": "7e8ded50619ab8fd2d3feaecd0c0161e63a03c0060c2df581aa253272de1c1f0",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "EventIndex",
+        "EventIndexConflict",
+        "_conflict",
+        "_signature",
+        "build_event_index",
+        "build_frame_event_index",
+        "target_index_violation"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/event_reference_resolution.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "b964491445f8aef51e4fed8cc8abcbfb0c33ba7584218bbc6ff93241c44048e6",
+      "current_sha256": "f55d26b6a424cd1ac4136acac9c92ee2b7a9ee5d010c1d71f3961db9c22763d4",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "ExplicitEventReferenceResult",
+        "_ReferenceMention",
+        "_admit",
+        "_ambiguous",
+        "_base_metadata",
+        "_base_provenance",
+        "_claim_value",
+        "_compatible",
+        "_frame_ref",
+        "_generic_reference",
+        "_governor",
+        "_mentions",
+        "_resolved",
+        "_sentence_index",
+        "_unbound",
+        "_unresolved",
+        "_unresolved_target_kind",
+        "is_event_reference_bindable",
+        "resolve_explicit_event_references"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/events.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "c4313d8087bfe0b3703ba693a2118a695abc008233af5c09442f0e32f82c7962",
+      "current_sha256": "7917f0a94aca310ae0f021fad4366947c396b6d442c53cdd0e14b426d7837f92",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "EventKind",
+        "EventRef",
+        "EventReferenceRelation",
+        "EventRelationKind"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/flow_validators.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "7546cc4eaadfcfaf7e462af0d807e148fe7c2f04090c2215aae9613730707f73",
+      "current_sha256": "68305cb65adaef201bc9311e41713a80a6cca50b4728a0eb5f048c80398f2614",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_validate_causal",
+        "_validate_epistemic",
+        "_validate_governance",
+        "_validate_memory",
+        "_validate_temporal",
+        "_value",
+        "validate_flow_fields"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/freedict_phonetics.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "cb65d2c1e032fe6dcd7a311734caa758e234a4e8d9eb1a5e239e3b9022b485f5",
+      "current_sha256": "1fcb301908b53da054d51fa8bfea6a15676e403a6c92a86f1b872cca1f937799",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_decoding_provenance",
+        "_explicit_language",
+        "_find_all",
+        "_find_child",
+        "_local",
+        "_notation_status",
+        "_sha256",
+        "_source_metadata",
+        "_text",
+        "bind_freedict_pronunciations",
+        "build_freedict_notation_inventory",
+        "compare_freedict_sound_candidates",
+        "compare_freedict_variant_sets",
+        "decode_freedict_pronunciation",
+        "extract_freedict_pronunciations",
+        "lookup_freedict_lexical_forms",
+        "lookup_freedict_pronunciations"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/french_grammar.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "a3b875a2c9dd729869497cd35726f45d435a0f485cb064d5531e899a93b84083",
+      "current_sha256": "f2d7119f493747fa23bf391ea73edd54a067e95dea36b6d9b3c96e1e510a770d",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_ability_speech_act",
+        "_action_agent",
+        "_agrees_with_antecedent",
+        "_agrees_with_subject",
+        "_assess_determiner_noun_agreement",
+        "_assess_noun_adjective_agreement",
+        "_bare_infinitive",
+        "_bare_nominal_subject_evidence",
+        "_bare_noun_phrase",
+        "_bounded_copular_attribute",
+        "_clause_follows",
+        "_cls",
+        "_constraints",
+        "_content_operators",
+        "_content_word",
+        "_continues_prep_chain",
+        "_continues_protasis_modal",
+        "_contradictions",
+        "_coordinated_complement",
+        "_copula_evidence",
+        "_en_only",
+        "_evidence_needs",
+        "_feats",
+        "_finite_clause_after",
+        "_floating_each",
+        "_heads",
+        "_is_complement",
+        "_is_puis_je",
+        "_is_verb",
+        "_known_complement_governor",
+        "_last_verb",
+        "_lemma",
+        "_lost_verb_evidence",
+        "_lower_aligned",
+        "_main_imperative_only",
+        "_main_pragmatics",
+        "_mark_governed",
+        "_mark_verbal_ni",
+        "_meaning_construction_bindings",
+        "_negated_periphrasis_infinitive",
+        "_negates_operator",
+        "_next_verb",
+        "_occurrence_conflict_candidates",
+        "_oral_head_negator",
+        "_plural_verb",
+        "_polarity",
+        "_politeness_formula",
+        "_pred",
+        "_project_semantic_editorial_brief",
+        "_qualify_nominal_construction",
+        "_request_target",
+        "_resolve_references",
+        "_role",
+        "_share_auxiliary",
+        "_share_kind",
+        "_si_nominal_subject",
+        "_si_unresolved_governor",
+        "_source_marker",
+        "_subordinating_quand",
+        "_tokenize",
+        "_unanalyzed_predicative",
+        "_unknown_finite_governor",
+        "_unresolved_governor_draft",
+        "_unresolved_governor_index",
+        "_unresolved_profile_complements",
+        "_wh_complement_governor",
+        "project_editorial_brief",
+        "requested_explanation_question_binding"
+      ],
+      "divergent_definitions": [
+        "_Clause",
+        "_Draft",
+        "_Tok",
+        "_build_drafts",
+        "_disambiguate_nominal_context",
+        "_np_from",
+        "_objects_for",
+        "_oblique_members",
+        "_relative_antecedent",
+        "_relative_chain_end",
+        "_segment",
+        "_split_relative_main",
+        "_structural_language_projection",
+        "_subject_before",
+        "_tense_of",
+        "parse_utterance"
+      ],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/ir_projection.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "ba936e803b42d1fbdcaf82d6f818e2bae66ddd83f741ca93df2512ea97e22e61",
+      "current_sha256": "9f564ddfe87626005975b160042bf2efb52fd08a6baa48fd0bc4b69b8bf9441c",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_compact",
+        "fail_closed_summary",
+        "governable_summary"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/knowledge_event_extraction.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "eaa2ac150fcb8feb1172effedf58d11b0798bbd5f8557a8e9f52e2b9656766bd",
+      "current_sha256": "4692a8d68e0965dce6dfe4da8358adce6dac5120f8251e32a14bd2470acec088",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "KnowledgeEventExtraction",
+        "_event_id",
+        "_frame_ref",
+        "_knowledge_candidate",
+        "_target_metadata",
+        "_unresolved_target",
+        "bind_knowledge_targets",
+        "discover_knowledge_events",
+        "extract_knowledge_event_targets"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/language_flow_projection.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "cca10039724f12590e8d23876cbe0dfec8ccfc2c420ce97ba3374e3aa26a9d5a",
+      "current_sha256": "672e32d98b0907f513e52848cec3fcaebde6a36e17ba5f28460f9ae8f839b9da",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_claim_level",
+        "_families",
+        "_flow",
+        "_governance_state",
+        "_unit_ambiguities",
+        "_unit_epistemic_state",
+        "project_causal_flows",
+        "project_epistemic_flows",
+        "project_governance_flows",
+        "project_ordered_flows",
+        "project_temporal_flows"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/lexical_calibrator.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "81d80ec14741bf591446799d2924e4d75a3ede97ee6f03160e0bad3171e14763",
+      "current_sha256": "27fabff80d5c7c70af29247c8446f1e122b74742bc140d63da5fc5ebdfff4956",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_alias_variants",
+        "_known_aliases",
+        "_load_canon",
+        "_normalize",
+        "calibrate_lexical_knownness",
+        "calibrate_lexical_with_corpus"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/lexical_corpus.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "04d86c5fbf310abff988c8831395dfe2ed3cd1fa85673f653ac34115a66a7012",
+      "current_sha256": "6f40c331bbd2d97036f5c5d0b62bbcfefd3f0af01fcb71ab9db081bf566fc7d9",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "LinguisticAnalysis",
+        "SenseDefinition",
+        "_find_lexicon_db",
+        "_get_connection",
+        "corpus_identity",
+        "get_corpus_statistics",
+        "get_senses_and_synonyms",
+        "get_verb_paradigm",
+        "is_known_lexical_item",
+        "lookup_surface_form",
+        "realize_inflection"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/lexicon.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "667bb6a48cc8e55f3d2006bcc45ccdd54da9160493c62ce89aa1ea33d55046e8",
+      "current_sha256": "431507255c296cbdbb5e181ea173c87cf8ad223799fd83913ea733b5663b3f6b",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_build",
+        "_er_forms",
+        "_er_present_persons",
+        "fold",
+        "has_imperative_paradigm",
+        "lookup",
+        "predicate_of"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/meta_event_relations.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "0fbf3ec4fc19cc57f66ffe0aa7c2ec243bff7118775a486e4a2e6b87b0581132",
+      "current_sha256": "ec1785649bdc3038abffc83e567e578112d7e025850e3c12c86d9a373d37abe3",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "MetaEventRelationResult",
+        "_checked",
+        "_claim",
+        "_extract_meta_relations",
+        "_metadata",
+        "_unresolved",
+        "extract_belief_event_relations",
+        "extract_nominal_reference_relations",
+        "extract_report_event_relations",
+        "select_immediate_meta_target"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/native_grammar_correction.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "18b0877a53e1c87d5d288d369c5f72a93bc04760e210646713acd284c0dff394",
+      "current_sha256": "da8a5f6bc49028ca6067491e759215c3ef493696cec908ab92518d9bfbc3ec91",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_analyses",
+        "_case_like",
+        "_english_aux_target",
+        "_lexical_refs",
+        "_source_bound_proposal",
+        "_target_rows",
+        "_token_by_ref",
+        "build_grammar_correction_advisory"
+      ],
+      "divergent_definitions": [
+        "_english_proposals",
+        "_french_proposals"
+      ],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/native_phonetics_f9.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "777c089d76564a587e410bc76d244c698b8ca9918e433006ee2b8fc8aee95474",
+      "current_sha256": "d805f44d40c7dfab9cba0d793ab1326aaf512fb9d9a3515949e723103c1f4b03",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_notation_qualification",
+        "_signature",
+        "_valid_extraction",
+        "phonemes_to_candidates",
+        "text_to_phonemes"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/native_realization.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "47ca2cd20dac6850f4965904d2b0f559b7d6e2aa2011bb29e327880c6e559a84",
+      "current_sha256": "cb9bf7ccba0250ef3ffa05a087a5edbeb58a8969e1e790a3a2293de140ec2cec",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_apply_french_elision",
+        "_english_be_form",
+        "realize_semantic_relation"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/observation_event_extraction.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "286adea1e79e9a79a40f604f88b4a81dbfc9befd1a6624b3f8dcf319bcf6d777",
+      "current_sha256": "d06002a2b1eaa87877035b65f642d047c7599cfbe679adc99764ea0cd31507e7",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "ObservationEventResult",
+        "_ambiguous_target",
+        "_direct_entity_target",
+        "_entity_target",
+        "_event_id",
+        "_event_target",
+        "_frame_ref",
+        "_observation_candidate",
+        "_proposition_target",
+        "_target_metadata",
+        "_unknown_target",
+        "bind_observation_targets",
+        "discover_observation_events",
+        "extract_observation_event_targets"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/occurrence_derivation.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "504d38e0bac9b39db6209deffb831bddd3482b4f4b741a41e934ca0d7fb70756",
+      "current_sha256": "c0c31efda9ae2fc9a3a25ce03e93137b8a8229f0b82fd9dba81ed6a84ac7e27c",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "OccurrenceClaim",
+        "OccurrenceDerivation",
+        "OccurrenceInput",
+        "_derive",
+        "derive_occurrence"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/occurrence_projection.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "14544a86927c3ce069353d521ca0c9d405c165e9f0ac392daf9948b56d4606bd",
+      "current_sha256": "e7e3102b9e5eaf92e7fb0f939f163e2b069b0c9a166596c1861cde96bfa91584",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "FrameOccurrenceProjection",
+        "_Context",
+        "occurrence_projection"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/ordered_meaning_flow.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "fcbf647665a69cc42f68b1e58a9bd392a3fdf3c79b6bb02c6071ee1d36b9ae37",
+      "current_sha256": "0c12dfadf37ccae90c67f2ea4f266d30cf608e9de4e37dfb32a385f28f9d998d",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "FlowFamily",
+        "FlowPath",
+        "OrderedMeaningFlow",
+        "_epistemic_flows",
+        "_family",
+        "_first_unit_id",
+        "_fold",
+        "_temporal",
+        "_temporal_before_path",
+        "derive_ordered_meaning_flows",
+        "infer_family_path",
+        "no_proven_connection"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/primitives.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "5bbd526199ec5a67aa68122497a64bd3979b5dd558b42ce5f86cbfe67822ad5c",
+      "current_sha256": "99e266885010948201ccf981faf88f9f862511d3a5b7b1efad2139acdcae1e35",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "Argument",
+        "ConnectionKind",
+        "CoordinationRef",
+        "LatticeRelation",
+        "MannerRef",
+        "ObliqueArgumentRef",
+        "OperatorScopeRef",
+        "ParticipantConfigurationRef",
+        "PredicateUnit",
+        "RelationKind",
+        "SourceClass",
+        "UtteranceFrame",
+        "request_content_positive",
+        "source_class"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/semantic_closure.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "a797ddf72336681706ae276c1fdb48fba52271630aa534d50a37b674dfc3433c",
+      "current_sha256": "75febcc79bd61e9a919bf37533f4f39c688701e22fd3635ab00a1dc8cd687022",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "SemanticClosure",
+        "semantic_closure"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    },
+    "brody/linguistic/structural_deciphering.py": {
+      "status": "CURRENT_SOURCE_PRESERVED",
+      "historical_sha256": "2cb620097985065b3f5eacae082c781d36f635accb00be7eba82de3e3d0caccc",
+      "current_sha256": "0bb0137ab4b3f47156f80b23d1a017d134a4d518b95fc540c2f4c1b04e11be68",
+      "identical_bytes": false,
+      "identical_definitions": [
+        "_check_boundary",
+        "_is_pos",
+        "decipher_dialogue",
+        "decipher_frame"
+      ],
+      "divergent_definitions": [],
+      "missing_historical_definitions": []
+    }
+  },
+  "producer_counts": {
+    "CURRENT_SOURCE_PRESERVED": 33
+  },
+  "dependency_residuals": [],
+  "native_interface_bindings": {
+    "brody.linguistic.freedict_phonetics": {
+      "path": "brody\\linguistic\\freedict_phonetics.py",
+      "source_sha256": "1fcb301908b53da054d51fa8bfea6a15676e403a6c92a86f1b872cca1f937799",
+      "interfaces": {
+        "lookup_freedict_pronunciations": "extraction, lemma",
+        "decode_freedict_pronunciation": "record"
+      }
+    },
+    "brody.linguistic.native_phonetics_f9": {
+      "path": "brody\\linguistic\\native_phonetics_f9.py",
+      "source_sha256": "d805f44d40c7dfab9cba0d793ab1326aaf512fb9d9a3515949e723103c1f4b03",
+      "interfaces": {
+        "text_to_phonemes": "extraction: dict[str, Any], *, original_text: str, language: str",
+        "phonemes_to_candidates": "extraction: dict[str, Any], *, phonetic_candidate: dict[str, Any], language: str"
+      }
+    },
+    "brody.linguistic.french_grammar": {
+      "path": "brody\\linguistic\\french_grammar.py",
+      "source_sha256": "f2d7119f493747fa23bf391ea73edd54a067e95dea36b6d9b3c96e1e510a770d",
+      "interfaces": {
+        "parse_utterance": "raw: str, *, language: str='fr'"
+      }
+    },
+    "brody.linguistic.semantic_closure": {
+      "path": "brody\\linguistic\\semantic_closure.py",
+      "source_sha256": "75febcc79bd61e9a919bf37533f4f39c688701e22fd3635ab00a1dc8cd687022",
+      "interfaces": {
+        "semantic_closure": "frame: UtteranceFrame, event_index: EventIndex | None=None"
+      }
+    },
+    "brody.linguistic.ir_projection": {
+      "path": "brody\\linguistic\\ir_projection.py",
+      "source_sha256": "9f564ddfe87626005975b160042bf2efb52fd08a6baa48fd0bc4b69b8bf9441c",
+      "interfaces": {
+        "governable_summary": "frame: UtteranceFrame"
+      }
+    }
+  },
+  "operations": [
+    "X144_NATIVE_PHONETIC_PROJECTION",
+    "X144_NATIVE_SEMANTIC_CLOSURE",
+    "X144_NATIVE_SEMANTIC_IR"
+  ],
+  "declared_operation_count": 241,
+  "canonical_producers_overwritten": 0,
+  "historical_certification_imported": false,
+  "historical_catalog_entries": 400,
+  "historical_ucr29_entries": 203,
+  "native_phonetic_projection": "CALL_ADAPTER_IMPLEMENTED",
+  "native_semantic_closure": "CALL_ADAPTER_IMPLEMENTED",
+  "native_semantic_ir": "CALL_ADAPTER_IMPLEMENTED",
+  "full_freedict_corpus_binding": "PENDING",
+  "native_phonetic_reverse_execution": "PENDING",
+  "semantic_ir_normal_turn_consumption": "PENDING",
+  "live_fractal_graph_binding": "PENDING",
+  "native_memory_index_payload_restored": false,
+  "native_engine_execution": "NOT_YET_INVOKED",
+  "functional_validation": "DEFERRED",
+  "historical_campaigns_executed": 0,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\__init__.py": "ea20ff0858c6b89c1e446bf0012e4f2ce152bfbf68c32b3a0d8d8cb446bef9ec",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\UCR25_FINAL_INTEGRATION_VERDICT.md.original": "50b690c74e3d0b1fa2107aeab2ca12acbece670475cad3f539e3f699d86a2111",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\UCR26_FINAL_REPORT.md.original": "28af42c39b37cc4945d4f936b4c3f573450568a6e780ea0a5b221e3684cfb57d",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\UCR26B_FINAL_REPORT.md.original": "9effffc33fd141f211b145c730bbc1dfc94b4ba62c59a3f3c51bcce08184d4b4",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\UCR27_FINAL_REPORT.md.original": "0cd2f8ed15c704ebb8725ab6077b48391cdae33ff33af287b83636f9be98aebe",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\UCR28_FINAL_REPORT.md.original": "ecc8a2c757d1c7103b99dd99ec97c17f9ebff041826cf9d96942adc2d721cef4",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\UCR29_FINAL_DECISION.md.original": "fb85106a3f37e3bae8d62ae8f899e3376cbd4d69947460ddccb0a48f2948587b",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\OBSIDIA_GLOBAL_FINAL_REPORT.md.original": "f9b88284153f8c9c25d0a346634739215d660cfbcdc53887382203b4667a51be",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\OBSIDIA_GLOBAL_MANIFEST.json.original": "3085953bac3a30a457862ffe6386047088bd967e33c579695aa5fe59869c51f7",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\OBSIDIA_GLOBAL_RECOVERED_CAPABILITIES.csv.original": "277cdd9a7f557e218f597cb5a1e88a7a223ce50cfb2593bf9184d8f7736fe016",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\OBSIDIA_GLOBAL_RUNTIME_CONNECTIONS.csv.original": "0bd845f8fed9d4388a65adc5b241d8fcc47ba702a20b0e747c5840b344d4be00",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\OBSIDIA_GLOBAL_HISTORICAL_VS_CURRENT_METRICS.csv.original": "166dd8beb2123de17d865a96367629841cc549abed2e6067da0fd0dc8d145cd9",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\OBSIDIA_GLOBAL_MEMORY_METHOD_LEARNING.csv.original": "2b7571c48570958096140af85d520306b8e68065f71b4a8b2972a234a066f251",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\OBSIDIA_GLOBAL_THREE_RAIL_RESULTS.csv.original": "afa3ef3270020fddd373cefe1396ae4be6125a4b7a281bcb25ff60e016aeafe4",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\OBSIDIA_GLOBAL_UNRECOVERED_CAPABILITIES.csv.original": "7d17c4643d68d4792f3e4fbab4ecd9cb425237ae7aa2db478a471289233220e0",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\UCR28_203_CAPABILITY_EXECUTION_PROOF.csv.original": "1eb931384d90404c4785a9e56ddfdaf0b02ce0e552b26b028457db11fb9fb29f",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\UCR29_DECLARED_VS_OBSERVED.csv.original": "5876767cff8c95e057465ac77d1b52b7a4afe257db205fbbea628107b9039267",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\UCR29_STRUCTURAL_FIX_RESULTS.csv.original": "bdc2e53ea8a8ffe077da4f00330f003246a23767bab8e89430e754db9a9656a9",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_references\\run_global_patrimoine_evaluation.py.original": "cbc983cdb4c557ae415bf986ec2855ce078bc20ab1c60142d1530bd640ab27af",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\cognition\\final_sense_halo.py.original": "176f7c4d5a7e6692482daf78d4dc5057ada88e8ca7da8aac6cff478cd97c977e",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\context\\sens_adapter.py.original": "2ba6882a7c66eea4f0ad0dc8a911eb74d30dc34717a02a0d2f3ffe9fea9c1092",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\R25_RUN.py.original": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\__init__.py.original": "21b6414f2d3be2931f881b3ad6f2627c1e3c6d1dc33ae8519323247ca635e378",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\communication.py.original": "1b1e21d7423818608ad064da85a1bed73d8bd3e4f8dd577bf77fc0610d10abab",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\complement_commitment.py.original": "060fc17ed361cb2d6abbc060a10c71ec88744a5b6c1b6bd0a9ba9902a0abf21f",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\data\\reverse_os_interlanguage_canon_v1.json.original": "02f8c95f40095e4d5696b1f3f46c8fce1e8a5d4c5ab34d5c8a0f510d29e0ad31",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\english_grammar.py.original": "3124322fc3ef19c386d5d1bedc3a9df5f5272a3153f37ce6d8cfbfd4bc72d003",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\event_coreference.py.original": "9317ec15e2dff4392186b68e29d3a4e4fd3ce09a9cdfc25571bf0c0d19cd8c85",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\event_extraction.py.original": "fed703ceb56994587f5637917bb389e587d23b4342f644afcd058d3be4808eea",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\event_index.py.original": "148dd7d9acc719053951d24d219f9c3c703804e53e04b99729f31c576e97ac0e",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\event_reference_resolution.py.original": "b964491445f8aef51e4fed8cc8abcbfb0c33ba7584218bbc6ff93241c44048e6",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\events.py.original": "c4313d8087bfe0b3703ba693a2118a695abc008233af5c09442f0e32f82c7962",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\flow_validators.py.original": "7546cc4eaadfcfaf7e462af0d807e148fe7c2f04090c2215aae9613730707f73",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\freedict_phonetics.py.original": "cb65d2c1e032fe6dcd7a311734caa758e234a4e8d9eb1a5e239e3b9022b485f5",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\french_grammar.py.original": "a3b875a2c9dd729869497cd35726f45d435a0f485cb064d5531e899a93b84083",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\ir_projection.py.original": "ba936e803b42d1fbdcaf82d6f818e2bae66ddd83f741ca93df2512ea97e22e61",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\knowledge_event_extraction.py.original": "eaa2ac150fcb8feb1172effedf58d11b0798bbd5f8557a8e9f52e2b9656766bd",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\language_flow_projection.py.original": "cca10039724f12590e8d23876cbe0dfec8ccfc2c420ce97ba3374e3aa26a9d5a",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\lexical_calibrator.py.original": "81d80ec14741bf591446799d2924e4d75a3ede97ee6f03160e0bad3171e14763",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\lexical_corpus.py.original": "04d86c5fbf310abff988c8831395dfe2ed3cd1fa85673f653ac34115a66a7012",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\lexicon.py.original": "667bb6a48cc8e55f3d2006bcc45ccdd54da9160493c62ce89aa1ea33d55046e8",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\meta_event_relations.py.original": "0fbf3ec4fc19cc57f66ffe0aa7c2ec243bff7118775a486e4a2e6b87b0581132",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\native_grammar_correction.py.original": "18b0877a53e1c87d5d288d369c5f72a93bc04760e210646713acd284c0dff394",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\native_phonetics_f9.py.original": "777c089d76564a587e410bc76d244c698b8ca9918e433006ee2b8fc8aee95474",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\native_realization.py.original": "47ca2cd20dac6850f4965904d2b0f559b7d6e2aa2011bb29e327880c6e559a84",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\observation_event_extraction.py.original": "286adea1e79e9a79a40f604f88b4a81dbfc9befd1a6624b3f8dcf319bcf6d777",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\occurrence_derivation.py.original": "504d38e0bac9b39db6209deffb831bddd3482b4f4b741a41e934ca0d7fb70756",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\occurrence_projection.py.original": "14544a86927c3ce069353d521ca0c9d405c165e9f0ac392daf9948b56d4606bd",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\ordered_meaning_flow.py.original": "fcbf647665a69cc42f68b1e58a9bd392a3fdf3c79b6bb02c6071ee1d36b9ae37",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\primitives.py.original": "5bbd526199ec5a67aa68122497a64bd3979b5dd558b42ce5f86cbfe67822ad5c",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\semantic_closure.py.original": "a797ddf72336681706ae276c1fdb48fba52271630aa534d50a37b674dfc3433c",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\historical_producers\\brody\\linguistic\\structural_deciphering.py.original": "2cb620097985065b3f5eacae082c781d36f635accb00be7eba82de3e3d0caccc",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\X144_NATIVE_PRODUCER_BINDINGS.json": "69630e29662eeef833955cccc1bf7bb9d4979052e91644ded0981700ad955ca2",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\x144_native_producer_runtime.py": "fb1de4341566cf841653d8dc4fd2f6783a5d417e12dbc91d76e8fac3d15a06bf",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x138_x144_integration\\X144_HISTORICAL_ACCOUNTING_BOUNDARY.json": "f930c5e15354e8ed54370166105cb91102b525d2705a2044d2f928a5cdd1dc14",
+    "brody\\learning\\native_grammar_construction.py": "c36a5e5d8a494d0e8030f4b1d45bdfc4aed987d28058e4eb6c88863acc8a2b4a"
+  }
+}

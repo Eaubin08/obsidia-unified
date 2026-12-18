@@ -1,0 +1,55 @@
+{
+  "schema_version": "M42_B11_PILOT_MANIFEST_V1",
+  "head_sha": "78f7c7a0a79e9f9c0bbe5c9168adc40b6a32c4cd",
+  "source_contracts": [
+    "docs/architecture/M42_B11_EMPIRICAL_COMPARISON_SPEC_V1.md",
+    "docs/architecture/M42_B11_OFFLINE_COLLECTION_PILOT_SPEC_V1.md",
+    "docs/architecture/M42_B11_OFFLINE_PILOT_ASSEMBLY_SPEC_V1.md",
+    "docs/architecture/M42_B11_P1_DATA_ASSISTANCE_CONTRACT_V1.md",
+    "docs/architecture/M42_B11_F4_EMPIRICAL_ABC_PROTOCOL_CONSOLIDATION_V1.md"
+  ],
+  "fixture_sha256": {
+    "tests/b11/fixtures/m42_offline_pilot_v1/tasks.json": "b1524cd1d57b1dfe541e9827d66ac9d5d7ed05fdb78908abba61a06f23123511",
+    "tests/b11/fixtures/m42_offline_pilot_v1/canonical_observations.json": "fac641b7776ebbb92e7e5b07ffc075e5c76beb6a4d5f149d2a2af329e8401bc9",
+    "tests/b11/fixtures/m42_offline_pilot_v1/variant_observations.json": "a5fe4a4c7c3820a53957346ef5023d81462f362ac6791b6c5efd26c4f42f33cb"
+  },
+  "canonical_content_hash": {
+    "all_canonical_tasks": "53aae867d7ab6525b21dec75a710fc68ba7407cc627fae680aca296043202b7d",
+    "florvaxium_01": "d65b612f9493cc31bff26b6c3d3ada315761b1b3ce914e911ab4ba7c90d0913b"
+  },
+  "oracle_version": "v1",
+  "conditions": [
+    "STACK_ONLY",
+    "STACK_PLUS_EXTERNAL_DATA",
+    "EXTERNAL_MODEL_RAW"
+  ],
+  "observation_provenance": {
+    "STACK_ONLY": "SYNTHETIC_FIXTURE",
+    "STACK_PLUS_EXTERNAL_DATA": "MOCKED_EXTERNAL",
+    "EXTERNAL_MODEL_RAW": "MOCKED_EXTERNAL"
+  },
+  "task_count": 3,
+  "paired_task_count": 2,
+  "independent_fact_count": 1,
+  "scorable_positive_task_count": 1,
+  "negative_control_count": 1,
+  "actual_external_model_calls": 0,
+  "declared_model_calls": 1,
+  "reproducibility_status": "BIT_EXACT_REPRODUCIBLE",
+  "evidence_level": {
+    "L0": "VALIDATED",
+    "L1": "VALIDATED",
+    "L2": "PARTIAL_SYNTHETIC",
+    "L3": "NOT_READY",
+    "L4": "NOT_READY",
+    "L5": "NOT_READY"
+  },
+  "telemetry_semantics_gap": "OPEN",
+  "limitations": [
+    "FIXTURES_ARE_SYNTHETIC_OR_MOCKED",
+    "ZERO_LIVE_EXTERNAL_MODEL_CALLS",
+    "STATISTICAL_INFERENCE_NOT_SUPPORTED_ON_SINGLE_FACT",
+    "MCNEMAR_EXACT_P_VALUE_NOT_AUTOMATED",
+    "CAUSAL_EFFECT_SUPPORTED_FORCED_FALSE_BY_MOCK_GUARD"
+  ]
+}

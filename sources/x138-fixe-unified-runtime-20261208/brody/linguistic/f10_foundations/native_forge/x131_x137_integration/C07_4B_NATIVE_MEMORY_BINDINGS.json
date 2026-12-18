@@ -1,0 +1,25 @@
+{
+  "brody.memory.native_reader": {
+    "path": "brody\\memory\\native_reader.py",
+    "sha256": "06276aa6cef88b050f502bf56891c3caa8b507f2965b85c816fa4e6564dcc9fc",
+    "definitions": {
+      "get_native_memory_index_path": "",
+      "build_native_memory_retrieval_snapshot": "query: str, *, memory_required: bool, limit: int=8, index_path: str | Path | None=None"
+    }
+  },
+  "apps.obsidia_api.brody_project_memory_runtime": {
+    "path": "apps\\obsidia_api\\brody_project_memory_runtime.py",
+    "sha256": "68d7378cb13200100d21e708e833bce9b694446187b252ba6b8e011a3cac5d1a",
+    "definitions": {
+      "build_project_memory_snapshot": "workspace_root: Path | None=None, freeze_metrics: dict[str, Any] | None=None"
+    }
+  },
+  "apps.obsidia_api.brody_session_memory_runtime": {
+    "path": "apps\\obsidia_api\\brody_session_memory_runtime.py",
+    "sha256": "baae4d6df5632b875a0016d633d330cba3a89afc9be06053ad6eca3585056226",
+    "definitions": {
+      "build_session_memory_snapshot": "workspace_root: Path | None=None, session_id: str='local', current_user_message: str=''",
+      "resolve_session_followup": "session_id: str='local', current_message: str='', workspace_root: Path | None=None"
+    }
+  }
+}

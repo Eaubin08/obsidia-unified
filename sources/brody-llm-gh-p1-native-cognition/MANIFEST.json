@@ -1,0 +1,829 @@
+{
+ "schema": "OBSIDIA_UNIFIED_SOURCE_MANIFEST_V1",
+ "label": "brody-llm-gh-p1-native-cognition",
+ "origin": {
+  "kind": "github",
+  "repository": "Eaubin08/obsidia-brody-LLm--nouveau-genre-convergence-",
+  "ref": "convergence/p1-native-cognition",
+  "tree_sha": "67656aed9abeceeb10d3d74bd67b4d10526c5486"
+ },
+ "imported_at": "2026-12-18T18:45:48+00:00",
+ "filters": {
+  "extensions": [
+   ".cjs",
+   ".csv",
+   ".html",
+   ".js",
+   ".json",
+   ".jsx",
+   ".lean",
+   ".md",
+   ".mjs",
+   ".ps1",
+   ".py",
+   ".rst",
+   ".sh",
+   ".toml",
+   ".ts",
+   ".tsx",
+   ".txt",
+   ".yaml",
+   ".yml"
+  ],
+  "max_bytes": 300000
+ },
+ "snapshot_sha256": "1814fbcdaa219f891557a01c449950a6a0a2a0c1c37d86836d9b974e4d7fe5e6",
+ "file_count": 157,
+ "skipped": {
+  "secret": 0,
+  "chemin": 0
+ },
+ "skipped_secret_paths": [],
+ "files": [
+  {
+   "path": "LEGAL_NOTICES.md",
+   "bytes": 5833,
+   "sha256": "2f420031d60c913211cd6c48936ad1d84a2b464712c9ffb7f70c8af7e4abf2de"
+  },
+  {
+   "path": "README.md",
+   "bytes": 1332,
+   "sha256": "726f902321b91297c673b30ef3a52888d4ca54aa6473c9cae48ba9c75b3fced8"
+  },
+  {
+   "path": "brody/__init__.py",
+   "bytes": 89,
+   "sha256": "f0be30a41fbef5ba0f9bc268a34be6bdab41e8f5d5ab094482b6a1ac220a0103"
+  },
+  {
+   "path": "brody/cognition/__init__.py",
+   "bytes": 5619,
+   "sha256": "9b8dd37a4736d579087f31b73482e7cfc8f09ce284250c472490322f2b9d39b9"
+  },
+  {
+   "path": "brody/cognition/balance_engine.py",
+   "bytes": 15132,
+   "sha256": "d08d8a6a8416004d7d2b43ca6bb4b9a9b7715fc729ee4bbd6d9fb81dbc7fbe35"
+  },
+  {
+   "path": "brody/cognition/micro_core.py",
+   "bytes": 21732,
+   "sha256": "493e58e7d893ec053b2d6c1ddb202318c3aec0efa9064bb2f416e727ffc84d02"
+  },
+  {
+   "path": "brody/cognition/point_cloud_21d.py",
+   "bytes": 15057,
+   "sha256": "1c564dbd2be61c91b8f0d5eb8554124a6518fcc685e6a00b4c09adf4c939882e"
+  },
+  {
+   "path": "brody/cognition/shazam.py",
+   "bytes": 5589,
+   "sha256": "c42e8e8f19a055f72749ac58c4fc9d2841302548a0da87727f780d26036587eb"
+  },
+  {
+   "path": "brody/cognition/trees/__init__.py",
+   "bytes": 1199,
+   "sha256": "3247978ff1db0d7602585e1ca68ab15dd6e6655b1c65fdbe264ad07f25e5d545"
+  },
+  {
+   "path": "brody/cognition/trees/arbres_34.canon.json",
+   "bytes": 7595,
+   "sha256": "0b9af809dd8a4c865b8dbee07ec8f0c8d0b6a95ee364b9dafcb6656bba6d41ff"
+  },
+  {
+   "path": "brody/cognition/trees/dominant_trees.py",
+   "bytes": 3500,
+   "sha256": "c7de085e18504c722411b8f9d691b19d40b3290020aeae5eac283a606a0f05c2"
+  },
+  {
+   "path": "brody/cognition/trees/memory_world_mapper.py",
+   "bytes": 2549,
+   "sha256": "9e2f591ca5d78b5e11c30b9282a37d478476fd559ca91a23d0d7e853e39336c3"
+  },
+  {
+   "path": "brody/cognition/trees/shazam_cognitif.py",
+   "bytes": 2013,
+   "sha256": "959829f593481a466347df1999b28ab796850d1dc8b5f20f011a0a263cdac3d1"
+  },
+  {
+   "path": "brody/cognition/trees/tree_activation_vector.py",
+   "bytes": 1506,
+   "sha256": "3ae1971d4001e9927c3c9eda5bad51d65ee64b4a8d848d0f0832623caa142a70"
+  },
+  {
+   "path": "brody/cognition/trees/tree_registry.py",
+   "bytes": 8118,
+   "sha256": "895e709af679e7ea7f9806b9051d139878a743a4228db643a20c3c23198b3154"
+  },
+  {
+   "path": "brody/cognition/trees/tree_signal_packet.py",
+   "bytes": 4049,
+   "sha256": "460da200b7fa6ba19549f79e650079f0be25e33fd0fd8ab762b440347fe96f6b"
+  },
+  {
+   "path": "brody/composition/__init__.py",
+   "bytes": 3002,
+   "sha256": "3e1046107b901b05b6478793676e064c6db1117d6f51c1d9d453a053ff61214f"
+  },
+  {
+   "path": "brody/composition/contracts.py",
+   "bytes": 3644,
+   "sha256": "0a59b95b3dcdf9b928cca9de6f4efbc1a4039b993d557808d14d69f08520a9d5"
+  },
+  {
+   "path": "brody/composition/e11_consumer.py",
+   "bytes": 13351,
+   "sha256": "e74b38fed9f9c7950933e6d919c4f9b9a234bb39deaf16d2732b457ce480264c"
+  },
+  {
+   "path": "brody/composition/e11_receipt_diagnostics.py",
+   "bytes": 8946,
+   "sha256": "0b508398e81efff0f22a4195dea15d0fa56fcc256bb1576ec517478384c65a8e"
+  },
+  {
+   "path": "brody/composition/editorial_cleanup.py",
+   "bytes": 1889,
+   "sha256": "66d7b5a9fc5de2f9d0a1b04a1c0ae346eb11f68cfd31535b4187c0de605919ae"
+  },
+  {
+   "path": "brody/composition/editorial_intent.py",
+   "bytes": 883,
+   "sha256": "f7c03a4a67645fbcd8f42df7d0c13c6229fd6e9e5048a7ba5ba1811e57755580"
+  },
+  {
+   "path": "brody/composition/editorial_planner.py",
+   "bytes": 27799,
+   "sha256": "051e898e9740c8cb71d7a4d36bdfda8a8d136641b33da9baa0ed23eada4cc354"
+  },
+  {
+   "path": "brody/composition/local_engine.py",
+   "bytes": 4600,
+   "sha256": "c129fa47f6f8920e5c9674f97f7cff6f09ca9c65a95f453c14a110680c15b30a"
+  },
+  {
+   "path": "brody/composition/studio_contract.py",
+   "bytes": 1807,
+   "sha256": "b73c5cc3e09fb7ccf4a791d8e624c2b999b8f54a938c0751e79a258b3b047663"
+  },
+  {
+   "path": "brody/context/__init__.py",
+   "bytes": 2951,
+   "sha256": "b3fa0f00cf079864ec933248cbba1ad7498c41c4147d573633bdcb92477a65dd"
+  },
+  {
+   "path": "brody/context/capabilities.py",
+   "bytes": 1456,
+   "sha256": "4cb054791e67c64b888a1995c43388246814d9da114a09bde97a401647d823ed"
+  },
+  {
+   "path": "brody/context/context_assembly.py",
+   "bytes": 7109,
+   "sha256": "aa3e3075da3e67f1490f608eeb10d9cf3f5d189239e4b7d23b4b852acb47b2b6"
+  },
+  {
+   "path": "brody/context/contracts.py",
+   "bytes": 8197,
+   "sha256": "ee12a0542eb92a4eb9b7b3649305488355e7caf8ec15ab529180359758ad09c4"
+  },
+  {
+   "path": "brody/context/instructions.py",
+   "bytes": 3368,
+   "sha256": "e86955b2cbf5c04148b88693aa15118dc57563a1684dfdd735f252d711e130cc"
+  },
+  {
+   "path": "brody/context/memory_adapter.py",
+   "bytes": 2455,
+   "sha256": "302e3d9401fdc9d1e2941744be782ef574f16aebd8d4c98636ccf7a0720166a5"
+  },
+  {
+   "path": "brody/context/projection.py",
+   "bytes": 5469,
+   "sha256": "b8abe9534d9fa9baf5a03e38021d4941e0d6eb94422d93bb0e066d4954c7b70e"
+  },
+  {
+   "path": "brody/context/registry.py",
+   "bytes": 1351,
+   "sha256": "889ca69c9a094c5627afd5183da1ecfb2b83395071d63435ba7d01d94f5743fd"
+  },
+  {
+   "path": "brody/context/rights_matrix.py",
+   "bytes": 21050,
+   "sha256": "1a3e5f7dbea2f7d31ced755ee63f0365f72ee41c9ac2d98bc2fc7781bf8d8c0d"
+  },
+  {
+   "path": "brody/context/sens_adapter.py",
+   "bytes": 12063,
+   "sha256": "05e314f348b41174a64481180dc81815ee31ee98bdf3522d9543372b4119de33"
+  },
+  {
+   "path": "brody/core/__init__.py",
+   "bytes": 696,
+   "sha256": "28c8a510a8ea338b4e56b135098c1653a4d67596a9d834b7679fd9512cf323d4"
+  },
+  {
+   "path": "brody/core/exceptions.py",
+   "bytes": 654,
+   "sha256": "c0b1b1bc42e8905127a6a423721bb468c459a5a18d9036d3a7933c154a62bb47"
+  },
+  {
+   "path": "brody/core/paths.py",
+   "bytes": 1898,
+   "sha256": "c86315bdc4b62e3c5c00339ac49682f8d6e4289400358e4545e6292e0c9626a8"
+  },
+  {
+   "path": "brody/linguistic/__init__.py",
+   "bytes": 3361,
+   "sha256": "21b6414f2d3be2931f881b3ad6f2627c1e3c6d1dc33ae8519323247ca635e378"
+  },
+  {
+   "path": "brody/linguistic/communication.py",
+   "bytes": 41888,
+   "sha256": "1b1e21d7423818608ad064da85a1bed73d8bd3e4f8dd577bf77fc0610d10abab"
+  },
+  {
+   "path": "brody/linguistic/complement_commitment.py",
+   "bytes": 12849,
+   "sha256": "060fc17ed361cb2d6abbc060a10c71ec88744a5b6c1b6bd0a9ba9902a0abf21f"
+  },
+  {
+   "path": "brody/linguistic/english_grammar.py",
+   "bytes": 39890,
+   "sha256": "3124322fc3ef19c386d5d1bedc3a9df5f5272a3153f37ce6d8cfbfd4bc72d003"
+  },
+  {
+   "path": "brody/linguistic/event_coreference.py",
+   "bytes": 5677,
+   "sha256": "9317ec15e2dff4392186b68e29d3a4e4fd3ce09a9cdfc25571bf0c0d19cd8c85"
+  },
+  {
+   "path": "brody/linguistic/event_extraction.py",
+   "bytes": 12787,
+   "sha256": "fed703ceb56994587f5637917bb389e587d23b4342f644afcd058d3be4808eea"
+  },
+  {
+   "path": "brody/linguistic/event_index.py",
+   "bytes": 7045,
+   "sha256": "148dd7d9acc719053951d24d219f9c3c703804e53e04b99729f31c576e97ac0e"
+  },
+  {
+   "path": "brody/linguistic/event_reference_resolution.py",
+   "bytes": 16372,
+   "sha256": "b964491445f8aef51e4fed8cc8abcbfb0c33ba7584218bbc6ff93241c44048e6"
+  },
+  {
+   "path": "brody/linguistic/events.py",
+   "bytes": 5203,
+   "sha256": "c4313d8087bfe0b3703ba693a2118a695abc008233af5c09442f0e32f82c7962"
+  },
+  {
+   "path": "brody/linguistic/flow_validators.py",
+   "bytes": 5771,
+   "sha256": "7546cc4eaadfcfaf7e462af0d807e148fe7c2f04090c2215aae9613730707f73"
+  },
+  {
+   "path": "brody/linguistic/freedict_phonetics.py",
+   "bytes": 28134,
+   "sha256": "cb65d2c1e032fe6dcd7a311734caa758e234a4e8d9eb1a5e239e3b9022b485f5"
+  },
+  {
+   "path": "brody/linguistic/ir_projection.py",
+   "bytes": 4628,
+   "sha256": "ba936e803b42d1fbdcaf82d6f818e2bae66ddd83f741ca93df2512ea97e22e61"
+  },
+  {
+   "path": "brody/linguistic/knowledge_event_extraction.py",
+   "bytes": 11564,
+   "sha256": "eaa2ac150fcb8feb1172effedf58d11b0798bbd5f8557a8e9f52e2b9656766bd"
+  },
+  {
+   "path": "brody/linguistic/language_flow_projection.py",
+   "bytes": 11581,
+   "sha256": "cca10039724f12590e8d23876cbe0dfec8ccfc2c420ce97ba3374e3aa26a9d5a"
+  },
+  {
+   "path": "brody/linguistic/lexical_corpus.py",
+   "bytes": 15127,
+   "sha256": "04d86c5fbf310abff988c8831395dfe2ed3cd1fa85673f653ac34115a66a7012"
+  },
+  {
+   "path": "brody/linguistic/lexicon.py",
+   "bytes": 21526,
+   "sha256": "667bb6a48cc8e55f3d2006bcc45ccdd54da9160493c62ce89aa1ea33d55046e8"
+  },
+  {
+   "path": "brody/linguistic/meta_event_relations.py",
+   "bytes": 17373,
+   "sha256": "0fbf3ec4fc19cc57f66ffe0aa7c2ec243bff7118775a486e4a2e6b87b0581132"
+  },
+  {
+   "path": "brody/linguistic/native_grammar_correction.py",
+   "bytes": 19922,
+   "sha256": "18b0877a53e1c87d5d288d369c5f72a93bc04760e210646713acd284c0dff394"
+  },
+  {
+   "path": "brody/linguistic/native_phonetics_f9.py",
+   "bytes": 9995,
+   "sha256": "777c089d76564a587e410bc76d244c698b8ca9918e433006ee2b8fc8aee95474"
+  },
+  {
+   "path": "brody/linguistic/native_realization.py",
+   "bytes": 15828,
+   "sha256": "47ca2cd20dac6850f4965904d2b0f559b7d6e2aa2011bb29e327880c6e559a84"
+  },
+  {
+   "path": "brody/linguistic/observation_event_extraction.py",
+   "bytes": 13718,
+   "sha256": "286adea1e79e9a79a40f604f88b4a81dbfc9befd1a6624b3f8dcf319bcf6d777"
+  },
+  {
+   "path": "brody/linguistic/occurrence_derivation.py",
+   "bytes": 10356,
+   "sha256": "504d38e0bac9b39db6209deffb831bddd3482b4f4b741a41e934ca0d7fb70756"
+  },
+  {
+   "path": "brody/linguistic/occurrence_projection.py",
+   "bytes": 24015,
+   "sha256": "14544a86927c3ce069353d521ca0c9d405c165e9f0ac392daf9948b56d4606bd"
+  },
+  {
+   "path": "brody/linguistic/ordered_meaning_flow.py",
+   "bytes": 10663,
+   "sha256": "fcbf647665a69cc42f68b1e58a9bd392a3fdf3c79b6bb02c6071ee1d36b9ae37"
+  },
+  {
+   "path": "brody/linguistic/primitives.py",
+   "bytes": 17680,
+   "sha256": "5bbd526199ec5a67aa68122497a64bd3979b5dd558b42ce5f86cbfe67822ad5c"
+  },
+  {
+   "path": "brody/linguistic/semantic_closure.py",
+   "bytes": 3399,
+   "sha256": "a797ddf72336681706ae276c1fdb48fba52271630aa534d50a37b674dfc3433c"
+  },
+  {
+   "path": "brody/linguistic/structural_deciphering.py",
+   "bytes": 14813,
+   "sha256": "2cb620097985065b3f5eacae082c781d36f635accb00be7eba82de3e3d0caccc"
+  },
+  {
+   "path": "brody/memory/__init__.py",
+   "bytes": 1331,
+   "sha256": "1dae39b632475c9fba3cd0da90c9240ad76723b16ccf7383692a3e1a6bd13205"
+  },
+  {
+   "path": "brody/memory/continuity.py",
+   "bytes": 3383,
+   "sha256": "67d3fa6a0944dc5dfa285e8795fdd987eee9101c94fb6ea6bece3bfe25d0c749"
+  },
+  {
+   "path": "brody/memory/native_reader.py",
+   "bytes": 33144,
+   "sha256": "72b53d64f7cc01ccce95ce02c74dc72b3307daac3a6245ae6ca5f801fd4e4664"
+  },
+  {
+   "path": "brody/memory/sufficiency.py",
+   "bytes": 4436,
+   "sha256": "5449a873a068ef65cb0dd3febbef5d6dcf68dfc89cd7a7e855cada3ee2a3e94c"
+  },
+  {
+   "path": "brody/orchestration/__init__.py",
+   "bytes": 2854,
+   "sha256": "ee0b5583c855e133ac9847a56be49bb9f468775dc74ea3041c4d4ac52a4f13ac"
+  },
+  {
+   "path": "brody/orchestration/contracts.py",
+   "bytes": 8474,
+   "sha256": "2fedfe57dbf834e8e426ae4f7e06981444d9d7655e57394005e80a898939580e"
+  },
+  {
+   "path": "brody/orchestration/qwen_fallback.py",
+   "bytes": 3801,
+   "sha256": "46e10d557b44f7cdb93fb6e228a953fb6c6114c6bd3f2d2ed5fb323875674686"
+  },
+  {
+   "path": "brody/orchestration/router_core.py",
+   "bytes": 19912,
+   "sha256": "05d1bec2d9f6c62cc122626905e26e8122a21dfcd67e6da91beec6cc1f7406f3"
+  },
+  {
+   "path": "brody/orchestration/session_orchestrator.py",
+   "bytes": 29230,
+   "sha256": "b5b5a1d5e45d7fea292e27dbbf75437d0ba68073567ad07679ee6f2f68fad7dd"
+  },
+  {
+   "path": "brody/reasoning/__init__.py",
+   "bytes": 2005,
+   "sha256": "7e7fc76976b28c0a64d5dfde588270f41b2d1f7e8d84b6d0ee61e354e93f2966"
+  },
+  {
+   "path": "brody/reasoning/arithmetic_engine.py",
+   "bytes": 6603,
+   "sha256": "f544c23a644a598ca857a28c7b330e693fdb81e52aa04ba2ae5ea4310635cdec"
+  },
+  {
+   "path": "brody/reasoning/causal_evaluator.py",
+   "bytes": 4346,
+   "sha256": "d68cbe763c7b45f01794656fbd2476e70b24ea139db2dc45de2dd5029c1808ef"
+  },
+  {
+   "path": "brody/reasoning/contracts.py",
+   "bytes": 7508,
+   "sha256": "ddd18202609c0f15dde26a8f0ff9561071bcab311925ff69554c35230a5ef602"
+  },
+  {
+   "path": "brody/reasoning/evidence_reasoner.py",
+   "bytes": 24787,
+   "sha256": "f3e9406d7287b5368049d2c651c4db3ca6240095a50d2f0cc40c1ce06ca29f72"
+  },
+  {
+   "path": "brody/reasoning/governance_evaluator.py",
+   "bytes": 3796,
+   "sha256": "5a281e9fdb71623c5a68f5e19953b500ac1b795bc7a3951d92c08319dd41cb1a"
+  },
+  {
+   "path": "brody/reasoning/pipeline_bridge.py",
+   "bytes": 8581,
+   "sha256": "ea8ad7d750bada919d4d6631938818ca87718a250a344775617d45e68355c207"
+  },
+  {
+   "path": "brody/voice/__init__.py",
+   "bytes": 3275,
+   "sha256": "05d0d826cda29a3c1a896684ad0d98cca27517f784353b5f5f94873b88bb1441"
+  },
+  {
+   "path": "brody/voice/contracts.py",
+   "bytes": 3178,
+   "sha256": "e663c03b36aaee98627a97a40a6bd7a68fbe0c4f670aa78b78a8e0080d81a1ec"
+  },
+  {
+   "path": "brody/voice/governed_audio.py",
+   "bytes": 1208,
+   "sha256": "f3985a6c7dc0632bbb822d603491da6275aae2c548db7238bda61b58cca919ac"
+  },
+  {
+   "path": "brody/voice/ingress.py",
+   "bytes": 4691,
+   "sha256": "b4d6682256854fdf19e7796d448787c4268254affe17c996d4a9c0f638cb74c2"
+  },
+  {
+   "path": "brody/voice/microphone.py",
+   "bytes": 4357,
+   "sha256": "b4726f412d0f4198a4bfc1c3f383bf7642faa820048a03fb265beb45854edf7d"
+  },
+  {
+   "path": "brody/voice/runtime.py",
+   "bytes": 2312,
+   "sha256": "dd159e22bde21aa824976e78a167f9f8be288099506c9091e28f2b22a6be7f45"
+  },
+  {
+   "path": "brody/voice/stt.py",
+   "bytes": 5443,
+   "sha256": "0ad91e02743d7bd735519d144aa7703b14a6b08a8ee92ab66a0ec44fd19ad727"
+  },
+  {
+   "path": "brody/voice/tts.py",
+   "bytes": 6898,
+   "sha256": "575eade24a47cd8ef06338b82a3b319ccc9c07a813cb5e9ab293c27e54519c05"
+  },
+  {
+   "path": "brody/voice/turn_orchestrator.py",
+   "bytes": 4638,
+   "sha256": "e08eebeb53478a4cdf03fe107752f227054f5608ba99b6de89910a353ed49a5f"
+  },
+  {
+   "path": "brody/voice/wake.py",
+   "bytes": 6232,
+   "sha256": "a66012e1f92b70b10a0f06554907281d0bf1ab3b387913eb7164f83b65d9491f"
+  },
+  {
+   "path": "data/linguistic_corpus/DOWNLOAD_MANIFEST.json",
+   "bytes": 3416,
+   "sha256": "ccb7fc894d5fbb35fbd96ccfab73202081530cd74b610a35e112458e96cfd6cd"
+  },
+  {
+   "path": "data/linguistic_corpus/MANIFEST.json",
+   "bytes": 5292,
+   "sha256": "acf8d833e20e74f10476a47836e6517e26d3cc5db25ab57a0f7e49e229988bc1"
+  },
+  {
+   "path": "data/linguistic_corpus/PRE_REASONING_CORPUS_PIN_V1.json",
+   "bytes": 1031,
+   "sha256": "6469f8f7dc042e18370234f1408b74db71232d967558bf566acab07b36d2dc76"
+  },
+  {
+   "path": "pyproject.toml",
+   "bytes": 1008,
+   "sha256": "f566800deb7acb53866d8f1924aaf3a8a5d36e55fdc295599cea5a55257b50e6"
+  },
+  {
+   "path": "requirements.txt",
+   "bytes": 107,
+   "sha256": "aaf54008512c617428372cc42e944643924f7c5c8923eb5f7c9bdb4881403974"
+  },
+  {
+   "path": "scripts/__init__.py",
+   "bytes": 63,
+   "sha256": "ee7f264a84d9e04dde99aee8e69348aa112537a4bf8c184a066b8396f7ad7c09"
+  },
+  {
+   "path": "scripts/build_linguistic_corpus.py",
+   "bytes": 46700,
+   "sha256": "118851d7cb8daf3b6add9ae9577b3f70da32d8bd456611d2ceadf41b80e2b92f"
+  },
+  {
+   "path": "scripts/download_linguistic_corpora.py",
+   "bytes": 6061,
+   "sha256": "2034c01aec722c0858c76a6738837f970ed1eb217c52bd1a0c0762b7bf9ae3fa"
+  },
+  {
+   "path": "tests/__init__.py",
+   "bytes": 43,
+   "sha256": "e01b59b94039637a34a6cc0e66fe95c9ee4e3a36bf72403079bd9a884b5b25ef"
+  },
+  {
+   "path": "tests/cognition/__init__.py",
+   "bytes": 101,
+   "sha256": "7f1f3dab4b30fee288cfc58692b821fc9b9dce3cecf6638145cad859e0ed0d0d"
+  },
+  {
+   "path": "tests/cognition/test_p1_34_trees_registry.py",
+   "bytes": 3341,
+   "sha256": "b353a480999272645fc160ec745bbb841a1e7bf1a93d22930e96f7716b57f465"
+  },
+  {
+   "path": "tests/cognition/test_p1_micro_core.py",
+   "bytes": 4454,
+   "sha256": "0f27987b5ddd8ba9262432b556ac47bbad064b574e74f092e47278e1deb38d68"
+  },
+  {
+   "path": "tests/cognition/test_p1_point_cloud_21d.py",
+   "bytes": 2935,
+   "sha256": "57cb65a4c4d4bdd64908a1f4ef6fbad91ec794febbe6cd308fea67cabc814ab1"
+  },
+  {
+   "path": "tests/cognition/test_p1_runtime_orchestrator_cognition.py",
+   "bytes": 3702,
+   "sha256": "4c913b5920aa097fe7095f7d94aeb5970e7c2db415c7a03acbebfca690c02ac8"
+  },
+  {
+   "path": "tests/cognition/test_p1_shazam_cognitif.py",
+   "bytes": 2881,
+   "sha256": "63df563ea23e28baead0546c8401919855fdc5978360d1478427c2f94380c50a"
+  },
+  {
+   "path": "tests/composition/__init__.py",
+   "bytes": 95,
+   "sha256": "257d5fb721d2bef9c5430518ae72f1f03d0d72811bb5e37d60b6664de0e444cd"
+  },
+  {
+   "path": "tests/composition/test_composition_pipeline_e2e.py",
+   "bytes": 3213,
+   "sha256": "a912d8aeb069c91f5533b5b9a746e2662de21108410bbb85f559b6a173212b7f"
+  },
+  {
+   "path": "tests/composition/test_editorial_cleanup.py",
+   "bytes": 2328,
+   "sha256": "b594d53e52d2b4ed728dbb9303127d02dd71652aacb53fad9b7659362764a821"
+  },
+  {
+   "path": "tests/composition/test_editorial_intent.py",
+   "bytes": 1533,
+   "sha256": "6faac1ad75689f6f2abf4b512155349013190b1d72b45d9ea08cfa53f31698ed"
+  },
+  {
+   "path": "tests/composition/test_editorial_planner.py",
+   "bytes": 3425,
+   "sha256": "53619374c775c0538b384cba07fa802bf86c1092601f2c2ddee5e3c085da30c3"
+  },
+  {
+   "path": "tests/composition/test_studio_e11_contract.py",
+   "bytes": 9051,
+   "sha256": "f8ce6b4811ad74d6708891729aecff2f75a6bff5fef930ac60c35a2eb6533c46"
+  },
+  {
+   "path": "tests/composition/test_studio_editorial_contract.py",
+   "bytes": 1374,
+   "sha256": "7b75a5948dff4b8d9d0e2ceb09e2f8f05a6f070c8f2d74f62b77e5bb32231915"
+  },
+  {
+   "path": "tests/composition/test_studio_editorial_engine.py",
+   "bytes": 3330,
+   "sha256": "3f0f786210623b33904f3edee0438b52397c67a57c1d044c90214f0d14b49d1c"
+  },
+  {
+   "path": "tests/conftest.py",
+   "bytes": 814,
+   "sha256": "12021f566b68b7200f4b7c0caddc57f6bf920a97230215d47762a2bde3750a27"
+  },
+  {
+   "path": "tests/context/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "tests/context/test_b6_authority_boundary.py",
+   "bytes": 3150,
+   "sha256": "af42c3aafc341bb26ec780832deda924c3308bf834486bdb204fee4caa3ccc90"
+  },
+  {
+   "path": "tests/context/test_b6_context_assembly.py",
+   "bytes": 4123,
+   "sha256": "e8dc010d3d173eb05138bb7559cd74e58962914a7f654674df2283b9bee6012f"
+  },
+  {
+   "path": "tests/context/test_b6_query_projection.py",
+   "bytes": 2413,
+   "sha256": "769c6b54e1bf6e17e14ebd35dde7a3d6e5920c4fa005679cc82a6ffade5141a0"
+  },
+  {
+   "path": "tests/context/test_b6_remediation_r1_r5.py",
+   "bytes": 6746,
+   "sha256": "75b896b92c3f863ddd35539a0f46af374f3aed104d2737a5d541f28207292f05"
+  },
+  {
+   "path": "tests/context/test_b6_sens_adapter.py",
+   "bytes": 3945,
+   "sha256": "b26dbf6f29c2c8be087ff8deabc1935e11e10246075147266a791d91de583e6b"
+  },
+  {
+   "path": "tests/context/test_b6_state_explicit_contracts.py",
+   "bytes": 2528,
+   "sha256": "6d051b75ebfd94f776bd0990f5ca520e40b0d41312a739a522a211cd83f3c898"
+  },
+  {
+   "path": "tests/context/test_b6_working_state_registry.py",
+   "bytes": 1442,
+   "sha256": "fefa1a2f141a493302adb639aba3778fcc77e0ae3f41c6321fb7a70f1873b563"
+  },
+  {
+   "path": "tests/linguistic/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "tests/linguistic/test_native_chain_e2e.py",
+   "bytes": 4580,
+   "sha256": "e748d32b21a77302ed9991e0f3a04d52880636784909d513b677ae91cbff5e65"
+  },
+  {
+   "path": "tests/linguistic/test_native_english_grammar_f6.py",
+   "bytes": 5575,
+   "sha256": "cb43ff1b446d58d76543f705d18bff0eb6ec3cca23ba40955e2b42dd5cd16d0c"
+  },
+  {
+   "path": "tests/linguistic/test_native_fr_en_grammar_analysis_v1.py",
+   "bytes": 6066,
+   "sha256": "2ebcf93d6cfc0e4ee1c2531c844d914770ff397d31a5d067a18a27c0c308264b"
+  },
+  {
+   "path": "tests/linguistic/test_native_fr_en_morphological_completeness_f7b.py",
+   "bytes": 12232,
+   "sha256": "9758d7f3d3efabae4a398da582c18d31cef8d676deb1e07f28041a4f1996f91d"
+  },
+  {
+   "path": "tests/linguistic/test_native_fr_en_morphology_f7.py",
+   "bytes": 10431,
+   "sha256": "68bb48e2ff818f002406b4a6ff6846bbce0cbbcad21746948853dff16c0e8472"
+  },
+  {
+   "path": "tests/linguistic/test_native_fr_participle_adjective_f5.py",
+   "bytes": 5157,
+   "sha256": "da659e5449400c75d3a427d47086ab4f1e2b1e938eede73fdf81dcc0770caeb4"
+  },
+  {
+   "path": "tests/linguistic/test_native_grammar_correction_f8.py",
+   "bytes": 6877,
+   "sha256": "79c86daf28546f25c823bbd62cc85ee23e0466a34d5c28a806dd9cc0548cf393"
+  },
+  {
+   "path": "tests/linguistic/test_native_phonetics_f9.py",
+   "bytes": 7085,
+   "sha256": "15ff063093ffb382c54b519cc8f684250792c5aeada1f07127d5cb4c9f723765"
+  },
+  {
+   "path": "tests/linguistic/test_native_realization_fr_en_grammar.py",
+   "bytes": 2451,
+   "sha256": "8c8e4060c07b8ec7d29b0d8475b277c6f80c0cdd860d36a917747c6055e5dc18"
+  },
+  {
+   "path": "tests/memory/__init__.py",
+   "bytes": 93,
+   "sha256": "7a983c112f302cc83412b80bf229528899d9db766986e4775049d70372c3f451"
+  },
+  {
+   "path": "tests/memory/test_native_memory_e2e.py",
+   "bytes": 11250,
+   "sha256": "2cf9b99a9c3d700bca032c06aee7b0da491cf2c9006bcc1c192ef5be950d61f3"
+  },
+  {
+   "path": "tests/memory/test_native_memory_reader.py",
+   "bytes": 7021,
+   "sha256": "7a23ff1ae5b04a366a6b9c8bc564634f7bb343df2befa348de3ce833ec9ed0fb"
+  },
+  {
+   "path": "tests/orchestration/test_advanced_multi_turn_dialogue.py",
+   "bytes": 8749,
+   "sha256": "2fa912a544651fdd52267f9f46b1cbd00a0b0a1b0fc6abbbcf2eb6ee8b182ae7"
+  },
+  {
+   "path": "tests/orchestration/test_multi_turn_campaign_e2e.py",
+   "bytes": 7947,
+   "sha256": "a11b8cf9fbdab90729f70182ee89d2999b0041b094c7e7676f0883fbae6450cc"
+  },
+  {
+   "path": "tests/orchestration/test_native_engines_execution.py",
+   "bytes": 5343,
+   "sha256": "19ca86507fa23b3d6905787cc82cc0905012a502230d860ae7a48ec685fad1cb"
+  },
+  {
+   "path": "tests/orchestration/test_qwen_fallback_governance.py",
+   "bytes": 2749,
+   "sha256": "f1c5721d5efaa47d2d3535f83841c101f452953bb12935d4f4ff62b3c9a511ce"
+  },
+  {
+   "path": "tests/orchestration/test_router_contracts_and_gates.py",
+   "bytes": 5990,
+   "sha256": "8c0e6570a9d3d628f6a879b05e0ebc37c70f656993aeb29f78160b066487bc5c"
+  },
+  {
+   "path": "tests/reasoning/__init__.py",
+   "bytes": 46,
+   "sha256": "1a86b6af6ca0e547a1b080734836a8d12c5e43ccde273a253b9893875c3ac86a"
+  },
+  {
+   "path": "tests/reasoning/test_arithmetic_engine.py",
+   "bytes": 3973,
+   "sha256": "c25cfc4aa6447921be3c146a2c061a3274ca57182c35ce586d92dc5324bdf479"
+  },
+  {
+   "path": "tests/reasoning/test_causal_and_governance.py",
+   "bytes": 5173,
+   "sha256": "5437acdd616311a11f7bd6d4081f7396003a5de3e068b688c97bedf8ce7e4407"
+  },
+  {
+   "path": "tests/reasoning/test_evidence_reasoner.py",
+   "bytes": 7026,
+   "sha256": "734998ea16762333b9b5578534fffc581391af74b82a48a1edd4193cd7efa3aa"
+  },
+  {
+   "path": "tests/reasoning/test_reasoning_pipeline_e2e.py",
+   "bytes": 8530,
+   "sha256": "91d192d0eaa94a8a348d1bbaa68f4d901af8a580b9e56f16a9ee2f4044531854"
+  },
+  {
+   "path": "tests/unit/__init__.py",
+   "bytes": 37,
+   "sha256": "821a7871c6718e5966f8bfdef8e120bebbc61dc3d77a653b1b2c6c15045f751c"
+  },
+  {
+   "path": "tests/unit/test_paths.py",
+   "bytes": 1986,
+   "sha256": "8fa35cde8a12b48f079030eb8b890ad9493dc1a06f707d0460b31222aabecefa"
+  },
+  {
+   "path": "tests/unit/test_repository_hygiene.py",
+   "bytes": 3273,
+   "sha256": "19a8e4c2edeff2d904ed108921efc20977b0dc299cec77f5ad6d1abb2baccf06"
+  },
+  {
+   "path": "tests/voice/__init__.py",
+   "bytes": 80,
+   "sha256": "b127b29ac3e8546d3e9a521a75d22cea36092f118f60a60f98d93406243ae6d4"
+  },
+  {
+   "path": "tests/voice/test_governed_audio.py",
+   "bytes": 1131,
+   "sha256": "027d85a26c4de3b2108b12affb79edb2f635e59d743e8a3b38b46568a2a47fe3"
+  },
+  {
+   "path": "tests/voice/test_stt_and_tts.py",
+   "bytes": 2665,
+   "sha256": "b5484c812c5e64cf87ad434296fcb2c1ea394aa956c1fcbcbd8f2818c0ed5fdb"
+  },
+  {
+   "path": "tests/voice/test_voice_contracts.py",
+   "bytes": 1406,
+   "sha256": "76465d27b565c279be154f3944781a806a1cd365ed93939fab4d195d8fc67965"
+  },
+  {
+   "path": "tests/voice/test_voice_ingress.py",
+   "bytes": 3205,
+   "sha256": "e1f461f7aa24ea070b3749ecd90efd7041e61d21a69532ac3c1546988c1451ce"
+  },
+  {
+   "path": "tests/voice/test_voice_pipeline_e2e.py",
+   "bytes": 6224,
+   "sha256": "43326e3f8d516c6e0d099e86cb25456167cc4789b5d5b1b8af02e61a24c3bef6"
+  },
+  {
+   "path": "tests/voice/test_voice_runtime.py",
+   "bytes": 2768,
+   "sha256": "90713b77c8e9171c253f4c8d9c9a9ed23764d3b3e5e706d9be5da117827d887a"
+  },
+  {
+   "path": "tests/voice/test_wake_input_runtime.py",
+   "bytes": 3535,
+   "sha256": "7d06995de198d866f540b858c355f58aac50a87f3487514379e10688bd797f0b"
+  }
+ ]
+}

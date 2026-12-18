@@ -1,0 +1,43 @@
+{
+  "pass": "T09C_C05_2",
+  "historical_sources": {
+    "audit_m02_m08_metamorphic_x82.py": "eac599d83d98c832edbdfd4d06e1c565a3534b105fd52781391b813368e537eb",
+    "fuzz_engine_x83.py": "6f7b4f6da6d178b0d7cba2d798986b0ef2d6086b608016d9f264e9356b9de824",
+    "million_runner_x87.py": "42019cd7d681d9b560b8fdaf1cc33d4e03990cd1b4f535b046c4767db7b8f7cd",
+    "hard_complement_x88.py": "3ab50b1656c0905666904687f94c3fac88c1dc5133c585e52868b0b74afd2397",
+    "eval_x89_fresh_40k.py": "5ed81f2d4dc913c22b9ecdf463bce73bab6820583d7f9622652fc4bf45b682f5"
+  },
+  "operations": [
+    "X82_DIRECT_OBJECT_CONTRACT",
+    "X82_METAMORPHIC_COMPARISON",
+    "X83_ADVERSARIAL_FORGE",
+    "X87_RESUMABLE_BATCH",
+    "X88_TOPOLOGICAL_NOVELTY",
+    "X89_CONTRACT_BATCH_EVALUATION",
+    "X89_FOUR_CLASS_EVALUATION"
+  ],
+  "declared_operation_count": 133,
+  "x82_metamorphic_comparison": "INSTALLED_BOUNDED",
+  "x82_direct_object_contract": "INSTALLED",
+  "x83_original_clause_primitives": "INSTALLED",
+  "x83_bounded_adversarial_generator": "INSTALLED_ADAPTATION",
+  "x87_resumable_batch": "INSTALLED_CURSOR_ADAPTATION",
+  "x88_topological_novelty": "INSTALLED_SUPPLIED_REGISTRY",
+  "x88_native_registry_persistence": "PENDING",
+  "x89_four_class_evaluator": "HISTORICAL_BODY_REUSED",
+  "x89_batch_evaluator": "INSTALLED",
+  "x89_producer_repairs": "PENDING",
+  "native_memory_write": false,
+  "historical_campaigns_executed": 0,
+  "functional_validation": "DEFERRED",
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x81_x89_scientific\\x82_metamorphic_primitives.py": "efd63dd6972414ace86a76696f6372a1ab51edd186ae8dd40b79cf92a02fa3f7",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x81_x89_scientific\\x83_adversarial_primitives.py": "891182f2c012e046b15e44e5e70d2e910b0112c2de41622eb5b1063d71a760b6",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x81_x89_scientific\\x89_historical_evaluator.py": "e91e6ae4d2494119c983942f90bcd877abffa451c40fd2945dff29b0d70cc7cc",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x81_x89_scientific\\x82_x89_complementary_runtime.py": "3057249637f7c61b0830f5c3897e38c86cb6f1e90f002821cec209840ad7897f",
+    "brody\\learning\\native_grammar_construction.py": "3504bea04a98b73ac6fd883c32892b51eb277f1a091d8a1278322afe411af2ef"
+  }
+}

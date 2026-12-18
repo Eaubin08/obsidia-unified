@@ -1,0 +1,23 @@
+{
+  "source_sha256": "0a5fc010eb313e36606e09b3be82da3268c65727e73fd35d02c4f897e1bbc01c",
+  "class": "BrodyDialogueSession",
+  "methods": [
+    {
+      "name": "__init__",
+      "signature": "self, session_id: Optional[str]=None",
+      "historical_body": "def __init__(self, session_id: Optional[str]=None) -> None:\n    self.session_id = session_id or f'session_{hashlib.md5(str(time.time()).encode()).hexdigest()[:8]}'\n    self.turns: list[TurnRecord] = []\n    self.registry = WorkingStateRegistry()\n    self.root_path = BRODY_ROOT\n    self.cognitive_ledger: dict[str, Any] = {'initial_proofs': [], 'added_proofs': [], 'rejected_proofs': [], 'active_proofs': [], 'active_relations': []}"
+    },
+    {
+      "name": "add_turn",
+      "signature": "self, turn: TurnRecord",
+      "historical_body": "def add_turn(self, turn: TurnRecord) -> None:\n    if not turn.candidate_engines and turn.route_decision:\n        turn.candidate_engines = list(turn.route_decision.candidate_engines)\n    if not turn.admitted_engines and turn.route_decision:\n        turn.admitted_engines = list(turn.route_decision.admitted_engines)\n    if not turn.executed_engines:\n        turn.executed_engines = list(turn.native_modules_invoked)\n    self.turns.append(turn)\n    turn_entry = StateEntry(state_id=f'turn_{turn.turn_index}', state_type='dialogue_turn', source_ref='brody://dialogue/turn_history', payload={'query': turn.query, 'answer': turn.answer_text, 'status': turn.status, 'route_class': turn.route_decision.route_class}, summary=f'Tour {turn.turn_index} de dialogue', status=StateStatus.KNOWN, visibility=Visibility.FULL, provenance=('multi_turn_history',))\n    self.registry.register(turn_entry)\n    if isinstance(turn.structured_payload, dict) and 'cognitive_packet' in turn.structured_payload:\n        cog = turn.structured_payload['cognitive_packet']\n        cog_entry = StateEntry(state_id=f'turn_{turn.turn_index}_cognition', state_type='cognitive_signals', source_ref='brody://cognition/tree_signals', payload={'dominant_trees': cog.get('dominant_trees', []), 'patterns_detected': cog.get('patterns_detected', []), 'active_layers': cog.get('active_layers', []), 'forbidden_layers': cog.get('forbidden_layers', []), 'bio_animal': cog.get('bio_animal_signal', {}), 'weak_signals': cog.get('weak_signals', []), 'dead_paths': cog.get('dead_paths', [])}, summary=f'Signaux cognitifs P1 du tour {turn.turn_index}', status=StateStatus.KNOWN, visibility=Visibility.FULL, provenance=('p1_cognitive_pipeline',))\n        self.registry.register(cog_entry)"
+    },
+    {
+      "name": "get_snapshot",
+      "signature": "self",
+      "historical_body": "def get_snapshot(self) -> DialogueSessionSnapshot:\n    snapshot = DialogueSessionSnapshot(session_id=self.session_id, turns=list(self.turns))\n    snapshot.compute_metrics()\n    return snapshot"
+    }
+  ],
+  "legacy_session_demo_sha256": "c7ffbee58d91075c4ca17f518ad1e84c7a7245882b45cd2297fd025b514ec77c",
+  "legacy_hardcoded_anaphora_reintroduced": false
+}

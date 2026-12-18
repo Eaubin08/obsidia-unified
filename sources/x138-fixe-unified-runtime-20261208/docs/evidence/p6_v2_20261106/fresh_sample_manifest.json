@@ -1,0 +1,22 @@
+{
+  "schema": "BRODY_P6_V2_FRESH_SAMPLE_MANIFEST_V2",
+  "sample_set": "FRESH_EVALUATION_SET",
+  "status": "FIXED_BEFORE_SCORING",
+  "size": 250,
+  "sample_offset_supported_rank": 500,
+  "selection": "SHA-256(casefold(surface)) ascending after all filters, including >=2 distinct provenance sources",
+  "reference_integrity": {
+    "lexik_formes_mots.tsv.gz": "43df3316f4efb4b4192bbd04e15a2abf647b92839313132ffac470008f1bdf6d",
+    "lexik_provenance.tsv.gz": "ad10e2e69bbec6bea3ce60357354c2199008f104b4f755d1f5b6d2fbd6e959c4",
+    "LICENSE": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "checksums.sha256": "b44e183177b91b49cdd03132278a33e0519d5d0cc15968913192d102fb257345"
+  },
+  "surface_set_sha256": "314556d11822cc0303dd863c5ea65ced14239e793cecc5a3c1a25c29eb92dad1",
+  "surface_set_hash_encoding": "SHA-256 of casefolded selected surfaces, sorted lexicographically and joined by LF",
+  "surface_set_hash_reconciled_after_execution": true,
+  "previously_exposed_set_size": 498,
+  "previously_exposed_set_sha256": "808f7974d3a0660c9b5daf03d07a39e4d4b5ade2d4e5241d0a4105da8064fb6f",
+  "overlap_count": 0,
+  "form_names_embedded": false,
+  "previous_incomplete_selection_excluded_from_confirmatory_scores": true
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "BRODY_P6_V_SOURCE_MANIFEST_V1",
+  "evaluation_date": "2026-11-06",
+  "sources": [
+    {
+      "id": "lexik_1_0",
+      "classification": "FOUND_VERIFIED",
+      "version": "LeXiK 1.0, base 1.2.4 (October 2026)",
+      "url": "https://lexique.lectura.world/lexik/telechargement",
+      "format": "UTF-8 TSV gzip; one form per row, phonological IPA, syllable dots, lemma, UPOS, confidence and source provenance",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "official_checksums_url": "https://lexique.lectura.world/telechargements/lexik/checksums.sha256",
+      "official_checksums_sha256": "b44e183177b91b49cdd03132278a33e0519d5d0cc15968913192d102fb257345",
+      "files_used": [
+        {
+          "name": "lexik_formes_mots.tsv.gz",
+          "bytes": 49272187,
+          "sha256": "43df3316f4efb4b4192bbd04e15a2abf647b92839313132ffac470008f1bdf6d",
+          "official_url": "https://lexique.lectura.world/telechargements/lexik/lexik_formes_mots.tsv.gz"
+        },
+        {
+          "name": "provenance/lexik_provenance.tsv.gz",
+          "bytes": 26123633,
+          "sha256": "ad10e2e69bbec6bea3ce60357354c2199008f104b4f755d1f5b6d2fbd6e959c4",
+          "official_url": "https://lexique.lectura.world/telechargements/lexik/provenance/lexik_provenance.tsv.gz"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 20138,
+          "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+          "official_url": "https://lexique.lectura.world/telechargements/lexik/LICENSE"
+        }
+      ],
+      "evaluation_filter": "confidence A only; at least two row-level provenance sources; confidence G model-generated pronunciations excluded; entries with contextual or unknown phonetic notation excluded",
+      "independence_note": "LeXiK documents sources including Lexique 3/4, GLAFF, Wiktionnaire/Kaikki, Grammalecte and ipa-dict; it does not list FreeDict as an input. This is independent of Brody's pinned FreeDict source, but not independent of every linguistic source tradition.",
+      "documentation": "https://lexique.lectura.world/documentation"
+    },
+    {
+      "id": "freedict_fra_eng_input",
+      "classification": "FOUND_VERIFIED",
+      "version": "FreeDict TEI 0.4.1 (2018-08-11)",
+      "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/fra-eng/fra-eng.tei",
+      "license": "GPL v2+",
+      "bytes": 2691924,
+      "sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      "role": "Brody input resource only, not a phonetic gold reference"
+    },
+    {
+      "id": "metrique_en_ligne",
+      "classification": "FOUND_UNVERIFIED",
+      "url": "https://crisco4.unicaen.fr/verlaine/",
+      "candidate_export": "https://github.com/linhd-postdata/metrique-en-ligne",
+      "data_claim": "Public description reports automated metrical lengths, rhyme labels and stanza structures; corpus-level annotation is not a human gold guarantee.",
+      "license_status": "No explicit redistribution license verified for the candidate export; not downloaded or used.",
+      "reason_excluded": "No license-cleared, frozen, reproducible test subset established in this pass."
+    },
+    {
+      "id": "oupoco_sonnets",
+      "classification": "LICENSE_BLOCKED_FOR_MIXED_SUBSET",
+      "url": "https://doi.org/10.5281/zenodo.5646939",
+      "license_note": "The data paper reports mixed source rights, including a BnF subset marked CC-BY-SA-NC and a small Malherbe subset without an explicit license; the overall CC BY 4.0 metadata is not sufficient to clear those components individually.",
+      "reason_excluded": "No source-level filtered subset was constructed; no data downloaded."
+    },
+    {
+      "id": "metanet_french_repository",
+      "classification": "REFERENCED_NOT_RECOVERED",
+      "url": "https://metanet.english.ubc.ca/",
+      "data_claim": "Project page describes a French repository with manually annotated metaphor examples and source provenance.",
+      "license_status": "No redistribution terms for the French data verified from the consulted public page; not downloaded or used."
+    }
+  ]
+}

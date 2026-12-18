@@ -1,0 +1,44 @@
+{
+  "run_id": "20260712_125625_semantic_phase2",
+  "timestamp": "2026-07-12T12:56:25.506446+00:00",
+  "git_commit": "d4265d87aa98b5b897554cc8f754284fdfbb83f4",
+  "worktree": "dirty (phases 1+2, uncommitted by rule)",
+  "python": "3.13.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "seed": 108,
+  "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+  "classification": [
+    {
+      "change": "sentiment label-set policy (_extract_label_set + forced-label branch)",
+      "class": "GENERIC_ALGORITHM"
+    },
+    {
+      "change": "summary quote/punctuation cleanup (_strip_quotes)",
+      "class": "SEMANTIC_NORMALIZATION"
+    },
+    {
+      "change": "math multistep: generic noun + verb class + addition + ambiguity/integer guards",
+      "class": "BOUNDED_GRAMMAR (upgraded to derivation-checked bounded family)"
+    },
+    {
+      "change": "logic puzzle verbs own->8-verb class + optional article",
+      "class": "BOUNDED_GRAMMAR"
+    },
+    {
+      "change": "logic derivation sentence in answer",
+      "class": "GENERIC_ALGORITHM"
+    },
+    {
+      "change": "fact corpus +6 countries",
+      "class": "CORPUS_EXPANSION (not generalisation)"
+    },
+    {
+      "change": "NER _ORG_SUFFIX +11 suffixes",
+      "class": "BOUNDED_GRAMMAR"
+    },
+    {
+      "change": "grader v2 / fixtures / accuracy_v2",
+      "class": "TEST_ONLY / REPORT_ONLY"
+    }
+  ]
+}

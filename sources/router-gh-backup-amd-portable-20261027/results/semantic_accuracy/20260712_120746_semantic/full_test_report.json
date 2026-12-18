@@ -1,0 +1,27 @@
+{
+  "run_id": "20260712_120746_semantic",
+  "timestamp": "2026-07-12T12:07:46.440390+00:00",
+  "git_commit": "d4265d87aa98b5b897554cc8f754284fdfbb83f4",
+  "worktree_state": "dirty (accuracy-hardening + semantic-extension lots, uncommitted by rule)",
+  "python_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+  "full_pytest": "1276 passed",
+  "amd_guide": {
+    "schema": "8/8",
+    "instruction": "8/8",
+    "semantic": "8/8",
+    "english": "8/8"
+  },
+  "legacy_regression": "8/8 all layers",
+  "holdout": {
+    "semantic_local": "13/24",
+    "instruction": "21/24",
+    "false_local_closures": 0,
+    "adversarial_false_passes": 0
+  },
+  "frontier_dry": "15 local / 12 frontier-escalation / 8 governed, false closures 0",
+  "fireworks_calls": 0,
+  "fireworks_tokens": 0,
+  "amd_hidden_evaluation": "UNKNOWN"
+}

@@ -1,0 +1,23 @@
+{
+  "version": "BRODY_RUNTIME_PREFLIGHT_V1",
+  "repository": "obsidia-brody",
+  "governance": {"authority": "KX108_ONLY", "freeze": "HOLD", "auto_apply": false},
+  "profiles": {
+    "LINGUISTIC_NATIVE": {"required": ["brody_python"], "optional": [], "governed": []},
+    "COGNITIVE_MEMORY": {"required": ["brody_python"], "optional": ["memory_api"], "governed": []},
+    "METHOD_SELECTION": {"required": ["brody_python"], "optional": ["memory_api"], "governed": []},
+    "METHOD_SYNTHESIS": {"required": ["brody_python"], "optional": ["memory_api"], "governed": ["obsidure", "sigma_guard"]},
+    "QWEN_ASSISTED": {"required": ["brody_python"], "optional": ["qwen_llama_server"], "governed": []},
+    "GOVERNED_PROPOSAL": {"required": ["brody_python", "sigma_guard", "obsidure", "kx108"], "optional": [], "governed": ["kx108"]}
+  },
+  "components": {
+    "brody_python": {"type": "IN_PROCESS_MODULE", "launcher": null, "ports": [], "health": null, "modules": ["app.router.decision", "app.semantic.lattice.french_grammar", "app.semantic.lattice.structural_deciphering", "app.semantic.lattice.language_flow_projection", "app.semantic.lattice.native_grammar_correction"]},
+    "memory_api": {"type": "HTTP_SERVER", "launcher": "scripts/runtime/start_api.ps1", "ports": [8000], "identity": "uvicorn apps.obsidia_api.main:app", "health": "http://127.0.0.1:8000/api/memory/status", "required_for": "read-only memory probe"},
+    "qwen_llama_server": {"type": "EXTERNAL_RUNTIME", "launcher": "llama-server.exe", "ports": [8080], "identity": "llama-server", "health": "http://127.0.0.1:8080/health", "model_required": true, "model_path": "C:\\Users\\Aubin\\.cache\\huggingface\\hub\\models--ggml-org--Qwen2.5-VL-3B-Instruct-GGUF\\snapshots\\5037fcf163dd95d1e41d1974465f0898ed108ca2\\Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf"},
+    "obsidia_api": {"type": "HTTP_SERVER", "launcher": "scripts/runtime/start_api.ps1", "ports": [8000], "identity": "uvicorn apps.obsidia_api.main:app", "health": "http://127.0.0.1:8000/api/health"},
+    "kx108": {"type": "HTTP_SERVER", "launcher": "scripts/runtime/start_kernel.ps1", "ports": [3001], "health": null, "dependency": "runtime_terrain_bank_trading_gps/package.json declares express; node_modules currently absent"},
+    "sigma_guard": {"type": "PYTHON_LIBRARY", "launcher": null, "ports": [], "health": null, "modules": ["sigma.evaluate", "sigma.guard"]},
+    "obsidure": {"type": "PYTHON_LIBRARY", "launcher": null, "ports": [], "health": null, "modules": ["periphery.agents.obsidure_repair_bridge"]},
+    "ollama": {"type": "EXTERNAL_RUNTIME", "launcher": "ollama.exe serve", "ports": [11434], "health": "http://127.0.0.1:11434/api/tags", "optional": true}
+  }
+}

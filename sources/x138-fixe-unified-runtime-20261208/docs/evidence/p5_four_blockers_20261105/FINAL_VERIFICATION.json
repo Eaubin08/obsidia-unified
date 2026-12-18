@@ -1,0 +1,61 @@
+{
+  "verdict": "P5_CLOSED_WITH_EVIDENCE",
+  "source_final": {
+    "PASS": 54,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "compat_final": {
+    "PASS": 15,
+    "FAIL": 3,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "compat_delta": {
+    "changed": [],
+    "missing": [],
+    "new": []
+  },
+  "historical_failures": [
+    "tests.test_h16_deontic_scope::test_obligation[Il est obligatoire de lancer P.-il]",
+    "tests.test_h16_deontic_scope::test_not_required[Il n'est pas obligatoire de lancer P.]",
+    "tests.test_h16_deontic_scope::test_not_required[Il n'est pas n\\xe9cessaire de lancer P.]"
+  ],
+  "preserved_sources": {
+    "app/semantic/lattice/structural_deciphering.py": true,
+    "app/semantic/lattice/communication.py": true,
+    "app/semantic/lattice/primitives.py": true,
+    "apps/obsidia_api/brody_user_expression_calibration.py": true,
+    "tests/test_language_structural_deciphering.py": true,
+    "tests/test_language_meaning_modifiers.py": true,
+    "tests/test_p5_required_capabilities.py": true,
+    "docs/BRODY_LANGUAGE_STRUCTURAL_FOUNDATION_P5_20261105.md": true
+  },
+  "applied_sha256": {
+    "app/semantic/lattice/french_grammar.py": "4295a903a14737c1a147acade5edaf09c1c8086a4afbcb95dbc25d5fed4e06f6",
+    "app/semantic/lattice/meaning_modifiers.py": "339499767cd237b752081badb749d3eedbdfa7b4de675cee56f15dfe70f48dd3",
+    "tests/test_p5_four_blockers_diff.py": "103d5b24ea634699fbcc489c462316021ba6fb7e2b13168c66bdccf510bfc665"
+  },
+  "studio_tracked_changes": [],
+  "studio_manifest_unchanged": true,
+  "frames": {
+    "identical_except_three_declared_projections": 29,
+    "intended_nominal_boundary_corrections": [
+      "Si Paul arrive, Marie partira.",
+      "Si Paul arrivait, Marie partirait.",
+      "Si Paul Ã©tait arrivÃ©, Marie serait partie."
+    ]
+  },
+  "guard": {
+    "framework_ipc_pairs_prepared": 96,
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "source_write_attempts": 0,
+    "sqlite_readonly_connections": 1,
+    "blocked_network_callers": [],
+    "blocked_write_callers": [],
+    "private_session_read_attempts": 0,
+    "blocked_private_read_callers": []
+  }
+}

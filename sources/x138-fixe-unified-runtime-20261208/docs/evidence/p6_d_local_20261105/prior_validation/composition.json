@@ -1,0 +1,59 @@
+{
+  "schema": "BRODY_EXPRESSIVE_CONSTRAINT_CHECK_V0",
+  "verdict": "UNKNOWN",
+  "checks": [
+    {
+      "constraint": {
+        "kind": "LINE_COUNT",
+        "count": 2
+      },
+      "verdict": "PASS",
+      "evidence": {
+        "nonblank_lines": 2
+      }
+    },
+    {
+      "constraint": {
+        "kind": "TOKEN_REPETITION",
+        "form": "Paul",
+        "count": 2
+      },
+      "verdict": "PASS",
+      "evidence": {
+        "token_count": 2
+      }
+    },
+    {
+      "constraint": {
+        "kind": "RHYME_SCHEME",
+        "scheme": "AA"
+      },
+      "verdict": "UNKNOWN",
+      "evidence": "FRENCH_RHYME_OR_METRIC_RULES_NOT_VALIDATED"
+    },
+    {
+      "constraint": {
+        "kind": "METER",
+        "count": 12
+      },
+      "verdict": "UNKNOWN",
+      "evidence": "FRENCH_RHYME_OR_METRIC_RULES_NOT_VALIDATED"
+    }
+  ],
+  "source_sha256": "fb869dd6040bd788307a517aea753bb8f3e08857b99b36884adec510e5d6f51a",
+  "boundary": {
+    "readonly": true,
+    "decision_authority": "KX108_ONLY",
+    "memory_write": false,
+    "canonical_write": false,
+    "verified_fact": false,
+    "semantic_resolution": false,
+    "execution_authorized": false,
+    "human_review_required": true,
+    "publication_permitted": false,
+    "permission_granted": false
+  },
+  "phonetic_evidence_status": "RESOURCE_MISSING",
+  "phonetic_conformity_established": false,
+  "generation_performed": false
+}

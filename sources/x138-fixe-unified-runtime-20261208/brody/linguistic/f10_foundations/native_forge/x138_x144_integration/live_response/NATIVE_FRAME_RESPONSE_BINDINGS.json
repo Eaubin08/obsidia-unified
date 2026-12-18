@@ -1,0 +1,116 @@
+{
+  "schema": "F10_NATIVE_FRAME_RESPONSE_BINDINGS_V1",
+  "native_producers": {
+    "brody/linguistic/primitives.py": {
+      "sha256": "99e266885010948201ccf981faf88f9f862511d3a5b7b1efad2139acdcae1e35",
+      "definitions": {
+        "Argument": {
+          "fields": [
+            "text",
+            "head",
+            "kind",
+            "reference",
+            "antecedent",
+            "antecedent_unit",
+            "span"
+          ]
+        },
+        "PredicateUnit": {
+          "fields": [
+            "id",
+            "predicate",
+            "lemma",
+            "surface",
+            "span",
+            "clause",
+            "predicate_class",
+            "verb_form",
+            "polarity",
+            "negator",
+            "negation_confirmed",
+            "ne_omitted",
+            "ne_expletive",
+            "restriction",
+            "modality",
+            "politeness",
+            "pragmatic",
+            "tense_aspect",
+            "realized",
+            "epistemic",
+            "subject",
+            "subject_ref",
+            "action_agent",
+            "request_target",
+            "role",
+            "objects",
+            "embedded_under",
+            "confidence",
+            "provenance"
+          ]
+        },
+        "UtteranceFrame": {
+          "fields": [
+            "raw",
+            "normalized",
+            "units",
+            "relations",
+            "constraints",
+            "surface_act",
+            "unresolved_references",
+            "presupposed_referents",
+            "deixis",
+            "ambiguities",
+            "contradictions",
+            "evidence_needs",
+            "missing",
+            "disfluencies",
+            "orthography_flags",
+            "boundary",
+            "coordinations",
+            "operator_scopes",
+            "participant_configurations",
+            "oblique_arguments",
+            "manner_modifiers",
+            "structural_analysis"
+          ]
+        }
+      }
+    },
+    "brody/linguistic/french_grammar.py": {
+      "sha256": "f2d7119f493747fa23bf391ea73edd54a067e95dea36b6d9b3c96e1e510a770d",
+      "definitions": {
+        "parse_utterance": {
+          "signature": "raw: str, *, language: str='fr'"
+        }
+      }
+    },
+    "brody/linguistic/english_grammar.py": {
+      "sha256": "954f66e3cb1dcedc5268751db5dbb93470016c811f7ffa05c11f9b81b118b9dc",
+      "definitions": {
+        "parse_english_utterance": {
+          "signature": "raw: str"
+        }
+      }
+    },
+    "brody/linguistic/ir_projection.py": {
+      "sha256": "9f564ddfe87626005975b160042bf2efb52fd08a6baa48fd0bc4b69b8bf9441c",
+      "definitions": {
+        "governable_summary": {
+          "signature": "frame: UtteranceFrame"
+        }
+      }
+    },
+    "brody/linguistic/semantic_closure.py": {
+      "sha256": "75febcc79bd61e9a919bf37533f4f39c688701e22fd3635ab00a1dc8cd687022",
+      "definitions": {
+        "semantic_closure": {
+          "signature": "frame: UtteranceFrame, event_index: EventIndex | None=None"
+        }
+      }
+    }
+  },
+  "governable_ir_is_complete_lexical_frame": false,
+  "predicate_units_preserved": true,
+  "semantic_closure_is_truth_proof": false,
+  "decision_authority": "KX108_ONLY"
+}

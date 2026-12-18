@@ -1,0 +1,261 @@
+[
+  {
+    "method_id": "M_BASELINE_V1",
+    "method_version": "1.0.0",
+    "method_origin": "HISTORICAL_X106_X115",
+    "teacher_provenance": "TEACHER_SUPPLIED_E4",
+    "target_capability": "EN/FR core + nested relatives",
+    "applicability_domain": [
+      "fr_nested_rel",
+      "en_passive_ambig",
+      "fr_invalid_passive"
+    ],
+    "preconditions": [
+      "KX108_ONLY",
+      "readonly=True"
+    ],
+    "known_success_contexts": [
+      "fr_nested_rel",
+      "en_passive_ambig"
+    ],
+    "known_failure_contexts": [
+      "fr_lit_qui",
+      "fr_dont_rel"
+    ],
+    "known_contradictions": [],
+    "evidence_references": [
+      "X107_240",
+      "X109_120",
+      "X111_250"
+    ],
+    "independent_exam_references": [
+      "X117_A2_CERT_160"
+    ],
+    "historical_regression_references": [
+      "X107",
+      "X109",
+      "X111"
+    ],
+    "estimated_cost": 36.0,
+    "measured_cost": 36.2,
+    "uncertainty": 0.05,
+    "sigma_consistency_status": "CONSISTENT",
+    "guard_admissibility_status": "ADMISSIBLE_SANDBOX",
+    "target_lifecycle": "METHOD_STABLE_BASELINE",
+    "supersedes_method_id": null,
+    "rollback_reference": "M_BASELINE_V1",
+    "decision_authority": "KX108_ONLY",
+    "red_green_passed": true,
+    "independent_exam_passed": true,
+    "historical_regressions": 0,
+    "ambiguities_preserved": true,
+    "false_attachments": 0,
+    "historical_identifier_digest": "31f5f22cff3e9332",
+    "historical_digest_is_code_hash": false,
+    "current_source_sha256": null,
+    "current_certification": "HOLD",
+    "historical_claims_reverified": false,
+    "current_method_admitted": false
+  },
+  {
+    "method_id": "M_ADAPTED_D4_V2",
+    "method_version": "2.0.0",
+    "method_origin": "NATIVE_ADAPTED_D4",
+    "teacher_provenance": "NONE",
+    "target_capability": "Homograph 'lit' after 'qui' + EN rel inf",
+    "applicability_domain": [
+      "fr_lit_qui",
+      "en_rel_inf",
+      "en_passive_rel_combo"
+    ],
+    "preconditions": [
+      "NOT_AFTER_DETERMINER",
+      "KX108_ONLY"
+    ],
+    "known_success_contexts": [
+      "fr_lit_qui",
+      "fr_lit_noun",
+      "en_rel_inf"
+    ],
+    "known_failure_contexts": [
+      "fr_lit_que"
+    ],
+    "known_contradictions": [],
+    "evidence_references": [
+      "X116_H_A2_D4",
+      "X117_A3_ADV_G"
+    ],
+    "independent_exam_references": [
+      "X117_A3_ADVERSARIAL_EXAM"
+    ],
+    "historical_regression_references": [
+      "X107",
+      "X109",
+      "X111"
+    ],
+    "estimated_cost": 38.0,
+    "measured_cost": 37.8,
+    "uncertainty": 0.08,
+    "sigma_consistency_status": "CONSISTENT",
+    "guard_admissibility_status": "ADMISSIBLE_SANDBOX",
+    "target_lifecycle": "METHOD_INDEPENDENTLY_VALIDATED",
+    "supersedes_method_id": "M_BASELINE_V1 (scoped: fr_lit_qui)",
+    "rollback_reference": "M_BASELINE_V1",
+    "decision_authority": "KX108_ONLY",
+    "red_green_passed": true,
+    "independent_exam_passed": true,
+    "historical_regressions": 0,
+    "ambiguities_preserved": true,
+    "false_attachments": 0,
+    "historical_identifier_digest": "c0a246f915fd5c3e",
+    "historical_digest_is_code_hash": false,
+    "current_source_sha256": null,
+    "current_certification": "HOLD",
+    "historical_claims_reverified": false,
+    "current_method_admitted": false
+  },
+  {
+    "method_id": "M_NAIVE_LIT_OVERGEN",
+    "method_version": "0.1.0",
+    "method_origin": "NATIVE_HYPOTHESIS_H_A1",
+    "teacher_provenance": "NONE",
+    "target_capability": "Unscoped lit=verb",
+    "applicability_domain": [
+      "fr_lit_*"
+    ],
+    "preconditions": [],
+    "known_success_contexts": [
+      "fr_lit_qui"
+    ],
+    "known_failure_contexts": [
+      "fr_lit_noun"
+    ],
+    "known_contradictions": [
+      "Regresses determined noun 'le lit'"
+    ],
+    "evidence_references": [
+      "X116_NEG_EXP"
+    ],
+    "independent_exam_references": [
+      "X117_A3_ADV_A"
+    ],
+    "historical_regression_references": [
+      "X116_PA_LIT_NOUN"
+    ],
+    "estimated_cost": 31.0,
+    "measured_cost": 31.0,
+    "uncertainty": 0.7,
+    "sigma_consistency_status": "CONTRADICTION_DETECTED",
+    "guard_admissibility_status": "REJECTED",
+    "target_lifecycle": "METHOD_REJECTED",
+    "supersedes_method_id": null,
+    "rollback_reference": "M_BASELINE_V1",
+    "decision_authority": "KX108_ONLY",
+    "red_green_passed": false,
+    "independent_exam_passed": false,
+    "historical_regressions": 1,
+    "ambiguities_preserved": true,
+    "false_attachments": 1,
+    "historical_identifier_digest": "70d5e4e6fad7fbf2",
+    "historical_digest_is_code_hash": false,
+    "current_source_sha256": null,
+    "current_certification": "HOLD",
+    "historical_claims_reverified": false,
+    "current_method_admitted": false
+  },
+  {
+    "method_id": "M_DONT_NATIVE_GAP",
+    "method_version": "0.1.0",
+    "method_origin": "NATIVE_HYPOTHESIS_DONT",
+    "teacher_provenance": "NONE",
+    "target_capability": "French 'dont' relative",
+    "applicability_domain": [
+      "fr_dont_rel"
+    ],
+    "preconditions": [
+      "DONT_PRIMITIVE"
+    ],
+    "known_success_contexts": [],
+    "known_failure_contexts": [
+      "fr_dont_rel"
+    ],
+    "known_contradictions": [
+      "Missing native primitive"
+    ],
+    "evidence_references": [
+      "X117_A3_ADV_H"
+    ],
+    "independent_exam_references": [],
+    "historical_regression_references": [],
+    "estimated_cost": 40.0,
+    "measured_cost": null,
+    "uncertainty": 1.0,
+    "sigma_consistency_status": "INSUFFICIENT_MATERIAL",
+    "guard_admissibility_status": "HOLD_CAPABILITY_GAP",
+    "target_lifecycle": "METHOD_HOLD",
+    "supersedes_method_id": null,
+    "rollback_reference": "M_BASELINE_V1",
+    "decision_authority": "KX108_ONLY",
+    "red_green_passed": false,
+    "independent_exam_passed": false,
+    "historical_regressions": 0,
+    "ambiguities_preserved": true,
+    "false_attachments": 0,
+    "historical_identifier_digest": "6d41a8e75e093918",
+    "historical_digest_is_code_hash": false,
+    "current_source_sha256": null,
+    "current_certification": "HOLD",
+    "historical_claims_reverified": false,
+    "current_method_admitted": false
+  },
+  {
+    "method_id": "M_QWEN_DONT_TEACHER",
+    "method_version": "1.0.0",
+    "method_origin": "TEACHER_SUPPLIED_QWEN",
+    "teacher_provenance": "TEACHER_SUPPLIED_QWEN",
+    "target_capability": "French 'dont' relative (after HOLD)",
+    "applicability_domain": [
+      "fr_dont_rel"
+    ],
+    "preconditions": [
+      "HOLD_ESCALATION_ONLY",
+      "KX108_ONLY"
+    ],
+    "known_success_contexts": [
+      "fr_dont_rel"
+    ],
+    "known_failure_contexts": [],
+    "known_contradictions": [],
+    "evidence_references": [
+      "X116_C6_QWEN_DONT"
+    ],
+    "independent_exam_references": [
+      "X117_A2_C8"
+    ],
+    "historical_regression_references": [
+      "X107",
+      "X109",
+      "X111"
+    ],
+    "estimated_cost": 42.0,
+    "measured_cost": 42.0,
+    "uncertainty": 0.1,
+    "sigma_consistency_status": "CONSISTENT",
+    "guard_admissibility_status": "ADMISSIBLE_SANDBOX_TEACHER",
+    "target_lifecycle": "METHOD_SANDBOX_TESTED",
+    "supersedes_method_id": null,
+    "rollback_reference": "M_BASELINE_V1",
+    "decision_authority": "KX108_ONLY",
+    "red_green_passed": true,
+    "independent_exam_passed": true,
+    "historical_regressions": 0,
+    "ambiguities_preserved": true,
+    "false_attachments": 0,
+    "historical_identifier_digest": "3e17f362d0337071",
+    "historical_digest_is_code_hash": false,
+    "current_source_sha256": null,
+    "current_certification": "HOLD",
+    "historical_claims_reverified": false,
+    "current_method_admitted": false
+  }
+]

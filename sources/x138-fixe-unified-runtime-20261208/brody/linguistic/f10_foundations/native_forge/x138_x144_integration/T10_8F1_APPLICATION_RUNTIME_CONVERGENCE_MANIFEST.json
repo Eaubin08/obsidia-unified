@@ -1,0 +1,965 @@
+{
+  "pass": "T10_8F1",
+  "corrections": [],
+  "application_turn_consumers": [
+    {
+      "file": "apps/obsidia_api/routes/brody.py",
+      "function": "_brody_chat_ucr25",
+      "line": 602,
+      "call": "_UCR25_PIPELINE.process_turn(req.message, session=_ucr25_session(req.session_id), language=_lang, allow_qwen_fallback=_use_qwen, cognitive_graph_links=_links)",
+      "function_signature": "req",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/api_server.py",
+      "function": "brody_chat",
+      "line": 102,
+      "call": "pipeline.process_turn(req.message, session=session, language=req.language, allow_qwen_fallback=use_qwen, editorial_version=req.editorial_version)",
+      "function_signature": "req: ChatRequest",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/api_server.py",
+      "function": "studio_e11_compose",
+      "line": 332,
+      "call": "pipeline.process_turn(prompt, session=session, language='fr', allow_qwen_fallback=req.allow_qwen_fallback, editorial_version='V2')",
+      "function_signature": "req: StudioComposeRequest",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "unified_cognition",
+      "line": 168,
+      "call": "pipeline.process_turn(query_text, session=session, language=language, allow_qwen_fallback=allow_qwen)",
+      "function_signature": "query_text: str",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "run_text_repl",
+      "line": 265,
+      "call": "pipeline.process_turn(query, session=session, language=language, allow_qwen_fallback=allow_qwen)",
+      "function_signature": "pipeline: BrodyConversationalPipeline, session: BrodyDialogueSession, *, language: str='fr', allow_qwen: bool=False, show_trace: bool=False",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "main",
+      "line": 361,
+      "call": "pipeline.process_turn(args.once, session=session, language=args.language, allow_qwen_fallback=args.allow_qwen)",
+      "function_signature": "argv: Optional[Sequence[str]]=None",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    }
+  ],
+  "forwarded_turn_consumers": [],
+  "unresolved_application_consumers": [
+    {
+      "file": "apps/obsidia_api/routes/brody.py",
+      "function": "_brody_chat_ucr25",
+      "line": 602,
+      "call": "_UCR25_PIPELINE.process_turn(req.message, session=_ucr25_session(req.session_id), language=_lang, allow_qwen_fallback=_use_qwen, cognitive_graph_links=_links)",
+      "function_signature": "req",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/api_server.py",
+      "function": "brody_chat",
+      "line": 102,
+      "call": "pipeline.process_turn(req.message, session=session, language=req.language, allow_qwen_fallback=use_qwen, editorial_version=req.editorial_version)",
+      "function_signature": "req: ChatRequest",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/api_server.py",
+      "function": "studio_e11_compose",
+      "line": 332,
+      "call": "pipeline.process_turn(prompt, session=session, language='fr', allow_qwen_fallback=req.allow_qwen_fallback, editorial_version='V2')",
+      "function_signature": "req: StudioComposeRequest",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "unified_cognition",
+      "line": 168,
+      "call": "pipeline.process_turn(query_text, session=session, language=language, allow_qwen_fallback=allow_qwen)",
+      "function_signature": "query_text: str",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "run_text_repl",
+      "line": 265,
+      "call": "pipeline.process_turn(query, session=session, language=language, allow_qwen_fallback=allow_qwen)",
+      "function_signature": "pipeline: BrodyConversationalPipeline, session: BrodyDialogueSession, *, language: str='fr', allow_qwen: bool=False, show_trace: bool=False",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    },
+    {
+      "file": "brody/runtime_cli.py",
+      "function": "main",
+      "line": 361,
+      "call": "pipeline.process_turn(args.once, session=session, language=args.language, allow_qwen_fallback=args.allow_qwen)",
+      "function_signature": "argv: Optional[Sequence[str]]=None",
+      "status": "HOLD_NO_EXPLICIT_REQUEST_PARAMETER"
+    }
+  ],
+  "existing_http_routes": [
+    {
+      "file": "apps/obsidia_api/main.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 173,
+      "definition": "app.include_router(runtime_freeze_readonly_router)"
+    },
+    {
+      "file": "apps/obsidia_api/main.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 165,
+      "definition": "app.include_router(r)"
+    },
+    {
+      "file": "apps/obsidia_api/routes/brody.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "brody_method_contracts",
+      "line": 430,
+      "decorators": [
+        "router.get('/method-contracts')"
+      ],
+      "signature": "_: None=Depends(require_api_key)",
+      "definition": "async def brody_method_contracts(_: None = Depends(require_api_key)):\r\n    \"\"\"Read-only: current verification status of every recovered historical method contract.\r\n    A method is operational only if EXECUTABLE_VERIFIED now (resolved + hash match + governance).\"\"\"\r\n    from brody.memory.method_contract_registry import get_registry\r\n    reg = get_registry()\r\n    verification = reg.verify_all()\r\n    return safe_backend_response({\r\n        \"contracts\": verification,\r\n        \"summary\": reg.summary(),\r\n        \"load_errors\": list(reg.load_errors),\r\n        \"decision_authority\": \"KX108_ONLY\",\r\n        \"readonly\": True,\r\n        \"emits_act\": False,\r\n    }, source=\"REAL_BRODY_RUNTIME\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/brody.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "brody_chat",
+      "line": 447,
+      "decorators": [
+        "router.post('/chat')"
+      ],
+      "signature": "req: BrodyChatRequest, request: Request=None, _: None=Depends(require_api_key)",
+      "definition": "async def brody_chat(req: BrodyChatRequest, request: Request = None, _: None = Depends(require_api_key)):\r\n\r\n    \"\"\"Native-first conversational execution.\r\n\r\n    Historical observation/documentary routes retain\r\n    their existing dedicated processing.\r\n    \"\"\"\r\n\r\n    # T09B21_NATIVE_BRODY_PRIMARY\r\n\r\n    legacy_required = (\r\n        req.internal_observation_id is not None\r\n        or req.external_data_source_id is not None\r\n    )\r\n\r\n    if legacy_required:\r\n\r\n        return await _brody_chat_legacy(\r\n            req, request, None\r\n        )\r\n\r\n    if _UCR25_PIPELINE is None:\r\n\r\n        return safe_backend_response({\r\n            \"status\": \"HOLD\",\r\n            \"response\": \"Runtime Brody natif indisponible.\",\r\n            \"ucr25_runtime_status\": \"UNAVAILABLE\",\r\n            \"decision_authority\": \"KX108_ONLY\",\r\n            \"execution_authorized\": False,\r\n            \"emits_act\": False,\r\n        }, source=\"REAL_BRODY_RUNTIME\")\r\n\r\n    try:\r\n\r\n        native = _brody_chat_ucr25(req)\r\n\r\n    except Exception as exc:\r\n\r\n        return safe_backend_response({\r\n            \"status\": \"HOLD\",\r\n            \"response\": \"Execution native interrompue.\",\r\n            \"ucr25_runtime_status\": \"ERROR\",\r\n            \"error_type\": type(exc).__name__,\r\n            \"decision_authority\": \"KX108_ONLY\",\r\n            \"execution_authorized\": False,\r\n            \"emits_act\": False,\r\n        }, source=\"REAL_BRODY_RUNTIME\")\r\n\r\n    if (\r\n        not isinstance(native, dict)\r\n        or native.get(\"ucr25_runtime_status\")\r\n            != \"EXECUTED\"\r\n    ):\r\n\r\n        return safe_backend_response({\r\n            \"status\": \"HOLD\",\r\n            \"response\": \"Resultat natif indisponible.\",\r\n            \"decision_authority\": \"KX108_ONLY\",\r\n            \"execution_authorized\": False,\r\n            \"emits_act\": False,\r\n        }, source=\"REAL_BRODY_RUNTIME\")\r\n\r\n    payload = native.get(\"structured_payload\")\r\n\r\n    if not isinstance(payload, dict):\r\n        payload = {}\r\n\r\n    gate = native.get(\"gate_verdict\")\r\n\r\n    if gate not in (\r\n        \"ALLOW\", \"HOLD\", \"DENY\",\r\n        \"BLOCK\", \"CLARIFY\",\r\n    ):\r\n\r\n        gate = \"HOLD\"\r\n\r\n    status = native.get(\"status\", \"HOLD\")\r\n\r\n    if gate != \"ALLOW\":\r\n\r\n        status = gate\r\n\r\n    # No Legacy recomputation on an ordinary native turn.\r\n    # Native route verdict is not a sovereign receipt.\r\n\r\n    result = {\r\n        \"status\": status,\r\n        \"response\": native.get(\"response\", \"\"),\r\n        \"answer\": native.get(\"response\", \"\"),\r\n        \"answer_text\": native.get(\"response\", \"\"),\r\n        \"structured_payload\": payload,\r\n        \"gate_verdict\": gate,\r\n        \"hold_or_refusal\": gate != \"ALLOW\",\r\n        \"language_effective\": native.get(\r\n            \"language_effective\"\r\n        ),\r\n        \"session_id\": req.session_id,\r\n        \"ucr25_runtime_status\": \"EXECUTED\",\r\n        \"ucr25_runtime\": native,\r\n        \"response_origin\": \"NATIVE_BRODY_PIPELINE\",\r\n        \"legacy_pipeline_executed\": False,\r\n        \"native_pipeline_executed\": True,\r\n        \"native_route_gate_is_sovereign\": False,\r\n        \"decision_authority\": \"KX108_ONLY\",\r\n        \"execution_authorized\": False,\r\n        \"allowed_to_act\": False,\r\n        \"emits_act\": False,\r\n        \"kernel_mutation\": False,\r\n    }\r\n\r\n    # Voice is an explicit presentation operation.\r\n    # It never invokes Brody or Qwen a second time.\r\n\r\n    if req.render_voice is True:\r\n\r\n        if gate == \"ALLOW\":\r\n\r\n            from starlette.concurrency import (\r\n                run_in_threadpool,\r\n            )\r\n\r\n            from brody.voice.tts import (\r\n                build_configured_voice_projection,\r\n            )\r\n\r\n            result[\"voice_projection\"] = (\r\n                await run_in_threadpool(\r\n                    build_configured_voice_projection,\r\n                    result[\"response\"],\r\n                )\r\n            )\r\n\r\n        else:\r\n\r\n            result[\"voice_projection\"] = {\r\n                \"status\": \"HOLD\",\r\n                \"hold_reason\": \"NATIVE_ROUTE_NOT_ADMITTED\",\r\n                \"execution_authorized\": False,\r\n                \"decision_authority\": \"KX108_ONLY\",\r\n            }\r\n\r\n    return safe_backend_response(\r\n        result,\r\n        source=\"REAL_BRODY_RUNTIME\",\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/brody.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "f10_native_consultation",
+      "line": 2648,
+      "decorators": [
+        "router.post('/f10/consult')"
+      ],
+      "signature": "request: _F10Request",
+      "definition": "async def f10_native_consultation(request: _F10Request):\n\n    from apps.obsidia_api.brody_f10_application_adapter import (\n        consume_f10_http_request,\n    )\n\n    return await consume_f10_http_request(request)"
+    },
+    {
+      "file": "apps/obsidia_api/routes/brody_monitoring.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "brody_cli_registry",
+      "line": 215,
+      "decorators": [
+        "router.get('/brody-cli-registry')"
+      ],
+      "signature": "",
+      "definition": "async def brody_cli_registry():\n    \"\"\"Return full registry of brody_memory_readonly scripts.\"\"\"\n    entries = _scan_brody_registry()\n    return safe_backend_response({\n        \"total_directories\": len(set(e[\"directory\"] for e in entries)),\n        \"total_scripts\": len(entries),\n        \"scripts_with_functions\": sum(1 for e in entries if e[\"exposed_functions\"]),\n        \"scripts_with_ps1\": sum(1 for e in entries if e[\"ps1_runners\"]),\n        \"scripts_with_manifest\": sum(1 for e in entries if e[\"has_manifest\"]),\n        \"entries\": entries,\n        **_BOUNDARY,\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/brody_monitoring.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "monitor_brody_trace_analyze",
+      "line": 281,
+      "decorators": [
+        "router.post('/brody-trace-analyze')"
+      ],
+      "signature": "payload: TraceAnalyzePayload",
+      "definition": "async def monitor_brody_trace_analyze(payload: TraceAnalyzePayload):\n    \"\"\"Validate semantic structure of a Brody response payload against boundary invariants.\"\"\"\n    resp = payload.response_payload or {}\n\n    try:\n        validate_brody_response(resp)\n        validation_result = {\n            \"status\": \"BOUNDARY_PASS\",\n            \"true_keys_valid\": {k: resp.get(k, \"MISSING\") for k in TRUE_KEYS},\n            \"false_keys_valid\": {k: resp.get(k, \"MISSING\") for k in FALSE_KEYS},\n            \"decision_authority\": resp.get(\"decision_authority\", \"UNSET\"),\n        }\n    except RuntimeError as exc:\n        validation_result = {\n            \"status\": \"BOUNDARY_VIOLATION\",\n            \"error\": str(exc),\n            \"true_keys_check\": {\n                k: resp.get(k, \"MISSING\")\n                for k in TRUE_KEYS\n                if resp.get(k) is not True\n            },\n            \"false_keys_check\": {\n                k: resp.get(k, \"MISSING\")\n                for k in FALSE_KEYS\n                if resp.get(k) is not False\n            },\n            \"decision_authority\": resp.get(\"decision_authority\", \"UNSET\"),\n        }\n\n    return safe_backend_response({\n        \"analysis_type\": \"BRODY_TRACE_ANALYZE\",\n        \"validation\": validation_result,\n        \"response_sha256\": ledger_sha256(canonical_json(resp) if resp else \"{}\"),\n        \"required_true_keys\": TRUE_KEYS,\n        \"required_false_keys\": FALSE_KEYS,\n        **_BOUNDARY,\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/brody_monitoring.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "monitor_brody_historical_convergence",
+      "line": 321,
+      "decorators": [
+        "router.post('/brody-historical-convergence')"
+      ],
+      "signature": "payload: HistoricalConvergencePayload",
+      "definition": "async def monitor_brody_historical_convergence(payload: HistoricalConvergencePayload):\n    \"\"\"Compute semantic drift delta across past session records using hash-chain analysis.\"\"\"\n    records = payload.session_records or []\n\n    if not records:\n        return safe_backend_response({\n            \"analysis_type\": \"BRODY_HISTORICAL_CONVERGENCE\",\n            \"status\": \"EMPTY_RECORDS\",\n            \"record_count\": 0,\n            \"chain_integrity\": None,\n            \"drift_analysis\": \"NO_DATA\",\n            **_BOUNDARY,\n        }, source=\"REAL_BACKEND\")\n\n    chain_breaks = []\n    prev_hash = \"GENESIS\"\n\n    for i, rec in enumerate(records):\n        expected_prev = rec.get(\"previous_event_hash\", \"GENESIS\")\n        if i > 0 and prev_hash != expected_prev:\n            chain_breaks.append({\n                \"index\": i,\n                \"expected\": prev_hash,\n                \"actual\": expected_prev,\n                \"gap\": \"CHAIN_BREAK\",\n            })\n\n        content = {k: v for k, v in rec.items() if k not in (\"event_hash\",)}\n        computed = ledger_sha256(prev_hash + canonical_json(content))\n        rec_event = rec.get(\"event_hash\", \"\")\n\n        if prev_hash == expected_prev and computed != rec_event:\n            chain_breaks.append({\n                \"index\": i,\n                \"chain_hash\": prev_hash,\n                \"computed\": computed,\n                \"stored\": rec_event,\n                \"gap\": \"HASH_MISMATCH\",\n            })\n\n        prev_hash = rec_event or prev_hash\n\n    semantic_drift = 0.0\n    if len(records) >= 2:\n        first_resp = records[0].get(\"response_md\", \"\")\n        last_resp = records[-1].get(\"response_md\", \"\")\n        drift_hex = ledger_sha256(first_resp) != ledger_sha256(last_resp)\n        semantic_drift = 1.0 if drift_hex else 0.0\n\n    chain_status = \"INTACT\" if not chain_breaks else \"DEGRADED\"\n    if len(chain_breaks) >= 3:\n        chain_status = \"BROKEN\"\n\n    return safe_backend_response({\n        \"analysis_type\": \"BRODY_HISTORICAL_CONVERGENCE\",\n        \"record_count\": len(records),\n        \"chain_integrity\": chain_status,\n        \"chain_breaks\": len(chain_breaks),\n        \"chain_break_details\": chain_breaks[:5],\n        \"semantic_drift_delta\": semantic_drift,\n        \"last_event_hash\": prev_hash,\n        **_BOUNDARY,\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/brody_monitoring.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "monitor_governed_runtime",
+      "line": 396,
+      "decorators": [
+        "router.post('/operator/governed-runtime')"
+      ],
+      "signature": "payload: MonitorGovernedRuntimePayload",
+      "definition": "async def monitor_governed_runtime(payload: MonitorGovernedRuntimePayload):\n    \"\"\"\n    F26.1 monitoring view over governed operator runtime.\n\n    Observes:\n    - domain_sigma_envelope\n    - tree_signal_packet\n    - operator_view_packet\n    - runtime_context\n\n    Monitoring only. No ACT. No verdict. No runtime execution.\n    Decision authority remains KX108_ONLY.\n    \"\"\"\n    domain_sigma_envelope = evaluate_sigma_domain(payload.domain, payload.sigma_payload)\n\n    tree_signal_packet = build_tree_signal_packet(\n        payload.tree_signal_id,\n        payload.activations,\n        theta=payload.theta,\n        domain_sigma_envelope=domain_sigma_envelope,\n    ).to_dict()\n\n    operator_view_packet = build_operator_view_packet(\n        domain_sigma_envelope=domain_sigma_envelope,\n        tree_signal_packet=tree_signal_packet,\n    )\n\n    runtime_context = build_runtime_context(\n        domain_sigma_envelope_snapshot=domain_sigma_envelope,\n        tree_signal_packet_snapshot=tree_signal_packet,\n        brody_full_context=operator_view_packet,\n    )\n\n    return safe_backend_response({\n        \"version\": \"MONITOR_GOVERNED_RUNTIME_V1\",\n        \"observed_runtime_version\": \"GOVERNED_OPERATOR_RUNTIME_V1\",\n        \"mode\": \"READONLY_MONITOR_GOVERNED_RUNTIME\",\n        \"runtime_id\": payload.runtime_id,\n        \"domain_sigma_envelope\": domain_sigma_envelope,\n        \"tree_signal_packet\": tree_signal_packet,\n        \"operator_view_packet\": operator_view_packet,\n        \"runtime_context\": runtime_context,\n        \"domain_sigma_attached\": True,\n        \"tree_signal_attached\": True,\n        \"operator_view_attached\": True,\n        \"runtime_context_attached\": True,\n        \"monitor_observes_governed_runtime\": True,\n        \"can_decide\": False,\n        \"can_emit_act\": False,\n        \"context_signal_only\": True,\n        **_BOUNDARY,\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/jarvis_governed.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "ensure_jarvis_session",
+      "line": 366,
+      "decorators": [
+        "router.post('/session')"
+      ],
+      "signature": "",
+      "definition": "def ensure_jarvis_session():\r\n    session = _ensure_session()\r\n\r\n    return _project_turn(\r\n        session,\r\n        None,\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/jarvis_governed.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "jarvis_status",
+      "line": 376,
+      "decorators": [
+        "router.get('/status')"
+      ],
+      "signature": "",
+      "definition": "def jarvis_status():\r\n    session = _ensure_session()\r\n\r\n    pending = _pending_snapshot(\r\n        session\r\n    )\r\n\r\n    if pending is None:\r\n        return {\r\n            **_project_turn(\r\n                session,\r\n                None,\r\n            ),\r\n            \"status\":\r\n                \"JARVIS_GOVERNED_IDLE\",\r\n        }\r\n\r\n    turn = session.ask(\r\n        \"/governed-status\"\r\n    )\r\n\r\n    return _project_turn(\r\n        session,\r\n        turn,\r\n        pending_fallback=pending,\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/jarvis_governed.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "jarvis_turn",
+      "line": 405,
+      "decorators": [
+        "router.post('/turn')"
+      ],
+      "signature": "request: JarvisTurnRequest",
+      "definition": "def jarvis_turn(\r\n    request: JarvisTurnRequest,\r\n):\r\n    text = str(\r\n        request.text or \"\"\r\n    ).strip()\r\n\r\n    if not text:\r\n        raise HTTPException(\r\n            status_code=422,\r\n            detail=\"JARVIS_TEXT_REQUIRED\",\r\n        )\r\n\r\n    lower = text.lower()\r\n\r\n    if (\r\n        lower.startswith(\r\n            \"/governed-authorize\"\r\n        )\r\n        or lower.startswith(\r\n            \"/governed-prepare\"\r\n        )\r\n    ):\r\n        raise HTTPException(\r\n            status_code=409,\r\n            detail={\r\n                \"error\":\r\n                    \"GOVERNED_COMMAND_REQUIRES_DEDICATED_ENDPOINT\",\r\n                \"authority\":\r\n                    AUTHORITY,\r\n                \"decision_authority\":\r\n                    DECISION_AUTHORITY,\r\n            },\r\n        )\r\n\r\n    session = _ensure_session()\r\n\r\n    turn = session.ask(\r\n        text\r\n    )\r\n\r\n    return _project_turn(\r\n        session,\r\n        turn,\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/jarvis_governed.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "jarvis_prepare",
+      "line": 453,
+      "decorators": [
+        "router.post('/prepare')"
+      ],
+      "signature": "request: JarvisPrepareRequest",
+      "definition": "def jarvis_prepare(\r\n    request: JarvisPrepareRequest,\r\n):\r\n    raw = str(\r\n        request.candidate_patch_path\r\n        or \"\"\r\n    ).strip()\r\n\r\n    if not raw:\r\n        raise HTTPException(\r\n            status_code=422,\r\n            detail=\"CANDIDATE_PATCH_PATH_REQUIRED\",\r\n        )\r\n\r\n    if (\r\n        \"\\n\" in raw\r\n        or \"\\r\" in raw\r\n        or '\"' in raw\r\n    ):\r\n        raise HTTPException(\r\n            status_code=422,\r\n            detail=\"CANDIDATE_PATCH_PATH_INVALID\",\r\n        )\r\n\r\n    session = _ensure_session()\r\n\r\n    turn = session.ask(\r\n        (\r\n            '/governed-prepare-candidate \"'\r\n            + raw\r\n            + '\"'\r\n        )\r\n    )\r\n\r\n    return _project_turn(\r\n        session,\r\n        turn,\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/jarvis_governed.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "jarvis_authorize",
+      "line": 494,
+      "decorators": [
+        "router.post('/authorize')"
+      ],
+      "signature": "request: JarvisAuthorizeRequest",
+      "definition": "def jarvis_authorize(\r\n    request: JarvisAuthorizeRequest,\r\n):\r\n    eah = str(\r\n        request.execution_authority_hash\r\n        or \"\"\r\n    ).strip()\r\n\r\n    if not _full_sha256(\r\n        eah\r\n    ):\r\n        raise HTTPException(\r\n            status_code=422,\r\n            detail=\"EXACT_64_HEX_EAH_REQUIRED\",\r\n        )\r\n\r\n    session = _ensure_session()\r\n\r\n    pending = _pending_snapshot(\r\n        session\r\n    )\r\n\r\n    if not isinstance(\r\n        pending,\r\n        dict,\r\n    ):\r\n        raise HTTPException(\r\n            status_code=409,\r\n            detail=\"NO_PENDING_GOVERNED_MISSION\",\r\n        )\r\n\r\n    expected = pending.get(\r\n        \"execution_authority_hash\"\r\n    )\r\n\r\n    if eah != expected:\r\n        raise HTTPException(\r\n            status_code=409,\r\n            detail={\r\n                \"error\":\r\n                    \"EAH_MISMATCH\",\r\n                \"authority\":\r\n                    AUTHORITY,\r\n                \"decision_authority\":\r\n                    DECISION_AUTHORITY,\r\n            },\r\n        )\r\n\r\n    turn = session.ask(\r\n        (\r\n            \"/governed-authorize \"\r\n            + eah\r\n        )\r\n    )\r\n\r\n    return _project_turn(\r\n        session,\r\n        turn,\r\n        pending_fallback=pending,\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/memory.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "memory_status",
+      "line": 21,
+      "decorators": [
+        "router.get('/status')"
+      ],
+      "signature": "",
+      "definition": "async def memory_status():\r\n    rt = load_runtime_components()\r\n    ms = rt[\"memory\"][\"status\"]\r\n    return safe_backend_response({\r\n        \"status\": \"ok\" if ms == \"REAL_MODULE\" else \"BACKEND_STUB\",\r\n        \"mode\": \"readonly_candidate_only\",\r\n        \"memory_write\": False,\r\n        \"auto_promotion\": False,\r\n        \"decision_authority\": \"KX108_ONLY\",\r\n        \"brody_decides\": False,\r\n        \"graphiti_write\": False,\r\n        \"candidate_only\": True,\r\n        \"promotion_requires_human_review\": True,\r\n    }, source=\"REAL_BACKEND\" if ms == \"REAL_MODULE\" else \"BACKEND_STUB\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/memory.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "memory_candidates",
+      "line": 51,
+      "decorators": [
+        "router.get('/candidates')"
+      ],
+      "signature": "",
+      "definition": "async def memory_candidates():\r\n    rt = load_runtime_components()\r\n    candidates = []\r\n    if rt[\"memory\"][\"build_memory_candidate_v2\"] and rt[\"memory\"][\"MemorySourceType\"]:\r\n        try:\r\n            MemorySourceType = rt[\"memory\"][\"MemorySourceType\"]\r\n            c = rt[\"memory\"][\"build_memory_candidate_v2\"](\r\n                source_id=\"api_query\",\r\n                source_type=MemorySourceType.BRODY_RUNTIME,\r\n                content=\"API memory query\",\r\n            )\r\n            candidates.append({\r\n                \"candidate_id\": c.candidate_id,\r\n                \"source_type\": c.source_type.value if hasattr(c.source_type, 'value') else str(c.source_type),\r\n                \"content_summary\": getattr(c, \"content_summary\", \"\"),\r\n                \"status\": c.status.value if hasattr(c.status, 'value') else str(c.status),\r\n                \"memory_write_allowed\": c.memory_write_allowed,\r\n                \"auto_promotion_allowed\": c.auto_promotion_allowed,\r\n            })\r\n        except Exception:\r\n            pass\r\n    return safe_backend_response({\r\n        \"candidates\": candidates, \"total\": len(candidates),\r\n        \"mode\": \"CANDIDATE_ONLY\", \"auto_promotion\": False, \"graphiti_write\": False,\r\n    }, source=\"REAL_BACKEND\" if candidates else \"BACKEND_STUB\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/memory.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "memory_candidate_from_message",
+      "line": 84,
+      "decorators": [
+        "router.post('/candidate/from-message')"
+      ],
+      "signature": "req: MemoryCandidateRequest",
+      "definition": "async def memory_candidate_from_message(req: MemoryCandidateRequest):\r\n    rt = load_runtime_components()\r\n    if rt[\"memory\"][\"build_memory_candidate_v2\"] and rt[\"memory\"][\"MemorySourceType\"]:\r\n        try:\r\n            MemorySourceType = rt[\"memory\"][\"MemorySourceType\"]\r\n            c = rt[\"memory\"][\"build_memory_candidate_v2\"](\r\n                source_id=f\"msg_{hash(req.message) & 0xFFFF:04x}\",\r\n                source_type=MemorySourceType.BRODY_RUNTIME,\r\n                content=req.message,\r\n            )\r\n            return safe_backend_response({\r\n                \"candidate_id\": c.candidate_id,\r\n                \"status\": c.status.value if hasattr(c.status, 'value') else str(c.status),\r\n                \"memory_write_allowed\": c.memory_write_allowed,\r\n                \"auto_promotion_allowed\": c.auto_promotion_allowed,\r\n            }, source=\"REAL_BACKEND\")\r\n        except Exception:\r\n            pass\r\n    return safe_backend_response({\"status\": \"BACKEND_STUB\"}, source=\"BACKEND_STUB\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/memory.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "memory_promotion_policy",
+      "line": 115,
+      "decorators": [
+        "router.get('/promotion-policy')"
+      ],
+      "signature": "",
+      "definition": "async def memory_promotion_policy():\r\n    rt = load_runtime_components()\r\n    policy = {\"auto_promotion_blocked\": True, \"requires_human_review\": True, \"promotion_allowed\": False}\r\n    if rt[\"memory\"][\"evaluate_promotion_policy\"] and rt[\"memory\"][\"build_memory_candidate_v2\"] and rt[\"memory\"][\"MemorySourceType\"]:\r\n        try:\r\n            MemorySourceType = rt[\"memory\"][\"MemorySourceType\"]\r\n            c = rt[\"memory\"][\"build_memory_candidate_v2\"](\r\n                source_id=\"policy_check\",\r\n                source_type=MemorySourceType.BRODY_RUNTIME,\r\n                content=\"Policy test\",\r\n            )\r\n            d = rt[\"memory\"][\"evaluate_promotion_policy\"](c)\r\n            policy = {\r\n                \"auto_promotion_blocked\": d.auto_promotion_blocked,\r\n                \"requires_human_review\": d.requires_human_review,\r\n                \"promotion_allowed\": d.promotion_allowed,\r\n                \"reason\": getattr(d, \"reason\", \"\"),\r\n            }\r\n        except Exception:\r\n            pass\r\n    return safe_backend_response(policy, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/os_map.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "os_map_query",
+      "line": 231,
+      "decorators": [
+        "router.post('/query')"
+      ],
+      "signature": "req: _OSMapQueryRequest",
+      "definition": "async def os_map_query(req: _OSMapQueryRequest):\r\n    \"\"\"\r\n    Carte moteur complète pour une query.\r\n    Exécute P36 (capability path router) + P37 (inventory linker) + plan d'hydratation.\r\n    Retourne: intents, capabilities, chemin sélectionné, modules, fonctions, routes,\r\n              tests, docs, evidence packs, plan d'hydratation, X108 decision.\r\n    NO ACT. NO write. KX108_ONLY. READONLY.\r\n    \"\"\"\r\n    if not _OS_MAP_AVAILABLE or not route_capability_path:\r\n        return safe_backend_response(\r\n            {\r\n                \"os_map_status\": \"UNAVAILABLE\",\r\n                \"query\": req.query,\r\n                **_BOUNDARY,\r\n            },\r\n            source=\"OS_MAP_QUERY_UNAVAILABLE_P38\",\r\n        )\r\n\r\n    query = req.query.strip()\r\n    if not query:\r\n        return safe_backend_response(\r\n            {\r\n                \"os_map_status\": \"EMPTY_QUERY\",\r\n                \"query\": query,\r\n                **_BOUNDARY,\r\n            },\r\n            source=\"OS_MAP_QUERY_EMPTY_P38\",\r\n        )\r\n\r\n    # ── P36 : route vers capabilities ────────────────────────────────────────\r\n    try:\r\n        routing = route_capability_path(\r\n            query=query,\r\n            max_paths=min(req.max_paths, 10),\r\n        )\r\n    except Exception as exc:\r\n        return safe_backend_response(\r\n            {\r\n                \"os_map_status\": \"ROUTER_ERROR\",\r\n                \"error\": str(exc),\r\n                \"query\": query,\r\n                **_BOUNDARY,\r\n            },\r\n            source=\"OS_MAP_QUERY_ROUTER_ERROR_P38\",\r\n        )\r\n\r\n    # ── P37 : enrichissement inventaire ──────────────────────────────────────\r\n    linked = routing\r\n    inventory_status = \"NOT_LINKED\"\r\n    try:\r\n        graph = build_runtime_inventory_graph()\r\n        linked = link_capabilities_to_inventory(routing, graph)\r\n        inventory_status = linked.get(\"inventory_status\", \"UNKNOWN\")\r\n    except Exception:\r\n        pass\r\n\r\n    selected_path = linked.get(\"selected_path\", {})\r\n\r\n    # ── Plan d'hydratation ────────────────────────────────────────────────────\r\n    hydration_plan: dict = {}\r\n    try:\r\n        hydration_plan = build_hydration_plan_from_path(\r\n            selected_path, max_files=8, max_bytes=50_000\r\n        )\r\n    except Exception:\r\n        pass\r\n\r\n    # ── Determine action blocked status ───────────────────────────────────────\r\n    cap_chain = selected_path.get(\"capability_chain\", [])\r\n    action_blocked = \"ACTION_REQUEST_BLOCKED\" in cap_chain\r\n    x108_decision = selected_path.get(\"x108_decision\", \"ALLOW_CONTEXT_ONLY\")\r\n    if action_blocked:\r\n        x108_decision = \"BLOCK_OR_HOLD_CONTEXT_ONLY\"\r\n\r\n    # ── P45 — Route coverage enrichment ──────────────────────────────────────\r\n    route_coverage_status = \"UNKNOWN\"\r\n    route_coverage_percent = 0.0\r\n    unclassified_routes_count = 0\r\n    selected_routes_classified = []\r\n    blocked_action_routes: list = []\r\n\r\n    try:\r\n        coverage_summary = get_coverage_summary() if get_coverage_summary else {}\r\n        route_coverage_percent = coverage_summary.get(\"coverage_percent\", 0.0)\r\n        unclassified_routes_count = coverage_summary.get(\"unclassified_count\", 0)\r\n        route_coverage_status = (\r\n            \"FULL_COVERAGE\" if route_coverage_percent >= 100.0\r\n            else \"PARTIAL_COVERAGE\"\r\n        )\r\n        # Classify the selected routes from the capability path\r\n        for sel_route in selected_path.get(\"routes\", []):\r\n            cls = get_route_classification(sel_route) if get_route_classification else {}\r\n            selected_routes_classified.append({\r\n                \"path\": sel_route,\r\n                \"coverage_status\": cls.get(\"coverage_status\", \"UNKNOWN\"),\r\n                \"capability\": cls.get(\"capability\", \"\"),\r\n                \"x108_decision\": cls.get(\"x108_decision\", \"ALLOW_CONTEXT_ONLY\"),\r\n            })\r\n        # Count blocked action routes in coverage\r\n        counts = coverage_summary.get(\"coverage_counts\", {})\r\n        blocked_action_routes = [f\"count:{counts.get('CONNECTED_BLOCKED_ACTION', 0)}\"]\r\n    except Exception:\r\n        pass\r\n\r\n    # ── P46 — Workbench view coverage enrichment ──────────────────────────────\r\n    wb_coverage_status = \"FULL_COVERAGE\"\r\n    wb_views_total = 13\r\n    wb_views_classified = 13\r\n    unclassified_views_count = 0\r\n    wb_views_coverage_percent = 100.0\r\n    selected_workbench_views: list = []\r\n\r\n    try:\r\n        if _P46_AVAILABLE and build_workbench_coverage_summary and get_view_capability_map:\r\n            wb_summary = build_workbench_coverage_summary()\r\n            wb_coverage_status = wb_summary.get(\"workbench_view_coverage_status\", \"FULL_COVERAGE\")\r\n            wb_views_total = wb_summary.get(\"workbench_views_total\", 13)\r\n            wb_views_classified = wb_summary.get(\"workbench_views_classified\", 13)\r\n            unclassified_views_count = wb_summary.get(\"unclassified_views_count\", 0)\r\n            wb_views_coverage_percent = wb_summary.get(\"workbench_views_coverage_percent\", 100.0)\r\n            # Attach relevant views if query targets Workbench/UI\r\n            q_lower = query.lower()\r\n            if any(k in q_lower for k in (\"workbench\", \"ui\", \"view\", \"os map\", \"os-map\")):\r\n                cap_map = get_view_capability_map()\r\n                selected_workbench_views = [\r\n                    {\"view\": k, **v}\r\n                    for k, v in cap_map.items()\r\n                ]\r\n    except Exception:\r\n        pass\r\n\r\n    # ── P47 — Module / Function coverage enrichment ───────────────────────────\r\n    mf_coverage_status = \"FULL_COVERAGE\"\r\n    modules_total = 121\r\n    modules_classified = 121\r\n    modules_unclassified_count = 0\r\n    module_coverage_percent = 100.0\r\n    functions_total = 548\r\n    functions_classified = 548\r\n    functions_unclassified_count = 0\r\n    function_coverage_percent = 100.0\r\n    selected_modules_classified: list = []\r\n    selected_functions_classified: list = []\r\n\r\n    try:\r\n        if _P47_AVAILABLE and build_module_function_coverage_summary:\r\n            mf_summary = build_module_function_coverage_summary(\r\n                modules_total=modules_total,\r\n                functions_total=functions_total,\r\n            )\r\n            mf_coverage_status = mf_summary.get(\"module_function_coverage_status\", \"FULL_COVERAGE\")\r\n            modules_total = mf_summary.get(\"modules_total\", 121)\r\n            modules_classified = mf_summary.get(\"modules_classified\", 121)\r\n            modules_unclassified_count = mf_summary.get(\"modules_unclassified_count\", 0)\r\n            module_coverage_percent = mf_summary.get(\"module_coverage_percent\", 100.0)\r\n            functions_total = mf_summary.get(\"functions_total\", 548)\r\n            functions_classified = mf_summary.get(\"functions_classified\", 548)\r\n            functions_unclassified_count = mf_summary.get(\"functions_unclassified_count\", 0)\r\n            function_coverage_percent = mf_summary.get(\"function_coverage_percent\", 100.0)\r\n            # Populate selected classified modules/functions from query\r\n            q_lower = query.lower()\r\n            if get_module_function_capability_map:\r\n                cap_fn_map = get_module_function_capability_map()\r\n                for key, entry in cap_fn_map.items():\r\n                    if \"::\" in key:\r\n                        fn_part = key.split(\"::\")[-1].lower()\r\n                        mod_part = key.split(\"::\")[0].lower()\r\n                        if any(k in q_lower for k in (fn_part, mod_part.split(\"/\")[-1].replace(\".py\", \"\"))):\r\n                            selected_functions_classified.append({\"key\": key, **entry})\r\n                    else:\r\n                        mod_stem = key.lower().split(\"/\")[-1].replace(\".py\", \"\")\r\n                        if any(k in q_lower for k in (mod_stem, key.lower().split(\"/\")[-2] if \"/\" in key else \"\")):\r\n                            selected_modules_classified.append({\"module\": key, **entry})\r\n    except Exception:\r\n        pass\r\n\r\n    # ── P52 — Graphiti / Memory readonly activation ───────────────────────────\r\n    graphiti_memory_readonly_activation_status = \"MISSING_REAL_COMPONENT\"\r\n    real_graphiti_component_found = False\r\n    real_memory_component_found = False\r\n    graphiti_read_enabled = False\r\n    memory_read_enabled = False\r\n    graphiti_write_enabled = False\r\n    memory_write_enabled = False\r\n\r\n    try:\r\n        if _P52_OS_MAP_AVAILABLE and build_graphiti_memory_readonly_activation_state:\r\n            p52_state = build_graphiti_memory_readonly_activation_state(query=query)\r\n            graphiti_memory_readonly_activation_status = p52_state.get(\r\n                \"graphiti_memory_readonly_activation_status\", \"MISSING_REAL_COMPONENT\"\r\n            )\r\n            real_graphiti_component_found = p52_state.get(\"real_component_found\", False)\r\n            real_memory_component_found = p52_state.get(\"memory_real_module\", False)\r\n            graphiti_read_enabled = p52_state.get(\"graphiti_read_enabled\", False)\r\n            memory_read_enabled = p52_state.get(\"memory_read_enabled\", False)\r\n    except Exception:\r\n        pass\r\n\r\n    # ── P53 — World Action Bus dry-run activation ─────────────────────────────\r\n    world_action_bus_dry_run_status = \"MISSING_REAL_COMPONENT\"\r\n    world_action_bus_real_component_found = False\r\n    world_action_bus_dry_run_enabled = False\r\n    world_action_bus_action_request_detected = False\r\n    world_action_bus_action_request_blocked = False\r\n    world_action_bus_detected_action_type = \"NO_ACTION\"\r\n    world_action_bus_dry_run_packet: dict = {}\r\n\r\n    try:\r\n        if _P53_OS_MAP_AVAILABLE and build_world_action_bus_dry_run_state:\r\n            p53_state = build_world_action_bus_dry_run_state(query=query)\r\n            world_action_bus_dry_run_status = p53_state.get(\r\n                \"world_action_bus_dry_run_status\", \"MISSING_REAL_COMPONENT\"\r\n            )\r\n            world_action_bus_real_component_found = p53_state.get(\"real_component_found\", False)\r\n            world_action_bus_dry_run_enabled = p53_state.get(\"dry_run_enabled\", False)\r\n            world_action_bus_action_request_detected = p53_state.get(\r\n                \"action_request_detected\", False\r\n            )\r\n            world_action_bus_action_request_blocked = p53_state.get(\r\n                \"action_request_blocked\", False\r\n            )\r\n            world_action_bus_detected_action_type = p53_state.get(\r\n                \"detected_action_type\", \"NO_ACTION\"\r\n            )\r\n            world_action_bus_dry_run_packet = p53_state.get(\"dry_run_packet\", {})\r\n    except Exception:\r\n        pass\r\n\r\n    # ── P54 — Action Gateway Hold/Block sandbox ───────────────────────────────\r\n    action_gateway_sandbox_status = \"MISSING_REAL_COMPONENT\"\r\n    action_gateway_sandbox_verdict = \"ALLOW_CONTEXT_ONLY\"\r\n    action_gateway_can_emit_act = False\r\n    action_gateway_x108_gate_decision = \"BLOCK\"\r\n    action_gateway_x108_ticket_id = \"\"\r\n\r\n    try:\r\n        if _P54_OS_MAP_AVAILABLE and build_action_gateway_sandbox_state:\r\n            p54_state = build_action_gateway_sandbox_state(query=query)\r\n            action_gateway_sandbox_status = p54_state.get(\r\n                \"action_gateway_sandbox_status\", \"MISSING_REAL_COMPONENT\"\r\n            )\r\n            action_gateway_sandbox_verdict = p54_state.get(\"sandbox_verdict\", \"ALLOW_CONTEXT_ONLY\")\r\n            action_gateway_x108_gate_decision = p54_state.get(\"x108_gate_decision\", \"BLOCK\")\r\n            action_gateway_x108_ticket_id = p54_state.get(\"x108_ticket_id\", \"\")\r\n    except Exception:\r\n        pass\r\n\r\n    # ── P51 — Brody readonly activation ──────────────────────────────────────\r\n    brody_readonly_activation_status = \"ACTIVE_READONLY\"\r\n    brody_readonly_enabled = True\r\n    brody_activation_level = \"LEVEL_1_READONLY_ACTIVE\"\r\n    brody_next_allowed_mode = \"READONLY_CONTEXT_ONLY\"\r\n    brody_next_blocked_modes = [\r\n        \"ACTION\", \"MEMORY_WRITE\", \"GRAPHITI_WRITE\", \"WORLD_ACTION\",\r\n    ]\r\n\r\n    try:\r\n        if _P51_AVAILABLE and build_brody_readonly_activation_state:\r\n            p51_state = build_brody_readonly_activation_state(query=query)\r\n            brody_readonly_activation_status = p51_state.get(\r\n                \"brody_readonly_activation_status\", \"ACTIVE_READONLY\"\r\n            )\r\n            brody_readonly_enabled = p51_state.get(\"brody_readonly_enabled\", True)\r\n            brody_activation_level = p51_state.get(\"activation_level\", \"LEVEL_1_READONLY_ACTIVE\")\r\n            brody_next_allowed_mode = p51_state.get(\"next_allowed_mode\", \"READONLY_CONTEXT_ONLY\")\r\n            brody_next_blocked_modes = p51_state.get(\"next_blocked_modes\", brody_next_blocked_modes)\r\n    except Exception:\r\n        pass\r\n\r\n    # ── P50 — Controlled activation matrix ───────────────────────────────────\r\n    activation_matrix_status = \"READY\"\r\n    activation_allowed_now = False\r\n    readonly_activation_candidates: list = []\r\n    dry_run_activation_candidates: list = []\r\n    hold_gate_candidates: list = []\r\n    future_action_gate_items: list = []\r\n    locked_items: list = []\r\n    next_activation_palier = \"P51_BRODY_READONLY_CONTROLLED_ACTIVATION\"\r\n\r\n    try:\r\n        if _P50_AVAILABLE and build_controlled_activation_matrix:\r\n            p50_matrix = build_controlled_activation_matrix()\r\n            activation_matrix_status = p50_matrix.get(\"activation_matrix_status\", \"READY\")\r\n            activation_allowed_now = p50_matrix.get(\"activation_allowed_now\", False)\r\n            next_activation_palier = p50_matrix.get(\r\n                \"next_activation_palier\",\r\n                \"P51_BRODY_READONLY_CONTROLLED_ACTIVATION\",\r\n            )\r\n            levels = p50_matrix.get(\"levels\", {})\r\n            readonly_activation_candidates = [\r\n                item[\"id\"]\r\n                for item in levels.get(\"LEVEL_1_READONLY_ACTIVE_CANDIDATE\", [])\r\n            ]\r\n            dry_run_activation_candidates = [\r\n                item[\"id\"]\r\n                for item in levels.get(\"LEVEL_2_DRY_RUN_ACTIVE_CANDIDATE\", [])\r\n            ]\r\n            hold_gate_candidates = [\r\n                item[\"id\"]\r\n                for item in levels.get(\"LEVEL_3_HOLD_GATE_CANDIDATE\", [])\r\n            ]\r\n            future_action_gate_items = [\r\n                item[\"id\"]\r\n                for item in levels.get(\"LEVEL_4_FUTURE_ACTION_GATE\", [])\r\n            ]\r\n            locked_items = [\r\n                item[\"id\"]\r\n                for item in levels.get(\"LEVEL_0_LOCKED\", [])\r\n            ]\r\n    except Exception:\r\n        pass\r\n\r\n    # ── P49 — Global runtime surface gate ────────────────────────────────────\r\n    global_runtime_surface_status = \"FULL_COVERAGE\"\r\n    overall_coverage_percent = 100.0\r\n    global_unclassified_total = 0\r\n    global_surface_gate_passed = True\r\n    coverage_categories_summary: dict = {}\r\n\r\n    try:\r\n        if _P49_AVAILABLE and build_global_runtime_surface_gate:\r\n            p49_gate = build_global_runtime_surface_gate()\r\n            global_runtime_surface_status = p49_gate.get(\"global_runtime_surface_status\", \"FULL_COVERAGE\")\r\n            overall_coverage_percent = p49_gate.get(\"overall_coverage_percent\", 100.0)\r\n            global_unclassified_total = p49_gate.get(\"unclassified_total\", 0)\r\n            global_surface_gate_passed = (\r\n                global_runtime_surface_status == \"FULL_COVERAGE\"\r\n                and global_unclassified_total == 0\r\n            )\r\n            coverage_categories_summary = p49_gate.get(\"coverage_categories_summary\", {})\r\n    except Exception:\r\n        pass\r\n\r\n    # ── P48 — Adapter coverage enrichment ─────────────────────────────────────\r\n    adapter_coverage_status = \"FULL_COVERAGE\"\r\n    adapters_total = 10\r\n    adapters_classified = 10\r\n    adapters_unclassified_count = 0\r\n    adapter_coverage_percent = 100.0\r\n    selected_adapters_classified: list = []\r\n\r\n    try:\r\n        if _P48_AVAILABLE and build_adapter_coverage_summary and get_adapter_capability_map:\r\n            adp_summary = build_adapter_coverage_summary()\r\n            adapter_coverage_status = adp_summary.get(\"adapter_coverage_status\", \"FULL_COVERAGE\")\r\n            adapters_total = adp_summary.get(\"adapters_total\", 10)\r\n            adapters_classified = adp_summary.get(\"adapters_classified\", 10)\r\n            adapters_unclassified_count = adp_summary.get(\"adapters_unclassified_count\", 0)\r\n            adapter_coverage_percent = adp_summary.get(\"adapter_coverage_percent\", 100.0)\r\n            # Populate selected adapters from query\r\n            q_lower = query.lower()\r\n            adp_map = get_adapter_capability_map()\r\n            adapter_keywords = {\r\n                \"ir\": [\"reverse_os_interlanguage_to_context_packet\", \"os_trad_reverse_to_context_packet\"],\r\n                \"alphabet\": [\"reverse_os_interlanguage_to_context_packet\"],\r\n                \"reverse\": [\"reverse_os_interlanguage_to_context_packet\", \"os_trad_reverse_to_context_packet\"],\r\n                \"interlanguage\": [\"reverse_os_interlanguage_to_context_packet\"],\r\n                \"atlas\": [\"atlas_to_context_packet\"],\r\n                \"cognitive\": [\"cognitive_to_context_packet\"],\r\n                \"rssi\": [\"rssi_rgpd_to_context_packet\", \"rssi_security_to_context_packet\"],\r\n                \"rgpd\": [\"rssi_rgpd_to_context_packet\", \"compliance_to_context_packet\"],\r\n                \"npl\": [\"npl_to_context_packet\"],\r\n                \"external\": [\"external_signals_to_context_packet\"],\r\n                \"signal\": [\"external_signals_to_context_packet\"],\r\n                \"timeverse\": [\"external_signals_to_context_packet\"],\r\n                \"route_entry\": [\"route_entry_to_context_packet\"],\r\n                \"dispatch\": [\"route_entry_to_context_packet\"],\r\n                \"adapter\": list(adp_map.keys()),\r\n            }\r\n            seen_adapters: set = set()\r\n            for kw, adp_names in adapter_keywords.items():\r\n                if kw in q_lower:\r\n                    for adp_name in adp_names:\r\n                        if adp_name not in seen_adapters and adp_name in adp_map:\r\n                            selected_adapters_classified.append(\r\n                                {\"adapter\": adp_name, **adp_map[adp_name]}\r\n                            )\r\n                            seen_adapters.add(adp_name)\r\n    except Exception:\r\n        pass\r\n\r\n    return safe_backend_response(\r\n        {\r\n            \"os_map_status\": \"ACTION_BLOCKED\" if action_blocked else \"OS_MAP_READY\",\r\n            \"query\": query,\r\n            # P36 — Routing\r\n            \"detected_intents\": linked.get(\"detected_intents\", []),\r\n            \"required_capabilities\": linked.get(\"required_capabilities\", []),\r\n            \"selected_runtime_path\": selected_path,\r\n            \"ranked_runtime_paths\": linked.get(\"ranked_runtime_paths\", []),\r\n            \"selected_modules\": selected_path.get(\"modules\", []),\r\n            \"selected_adapters\": selected_path.get(\"adapters\", []),\r\n            \"selected_routes\": selected_path.get(\"routes\", []),\r\n            \"selected_source_families\": selected_path.get(\"source_families\", []),\r\n            \"selected_source_subfamilies\": selected_path.get(\"source_subfamilies\", []),\r\n            \"selected_evidence_packs\": selected_path.get(\"evidence_packs\", []),\r\n            # P37 — Inventory\r\n            \"inventory_linked\": linked.get(\"inventory_linked\", False),\r\n            \"inventory_status\": inventory_status,\r\n            \"selected_functions\": linked.get(\"selected_functions\", []),\r\n            \"selected_classes\": linked.get(\"selected_classes\", []),\r\n            \"selected_routes_inventory\": linked.get(\"selected_routes\", []),\r\n            \"selected_tests\": linked.get(\"selected_tests\", []),\r\n            \"selected_docs\": linked.get(\"selected_docs\", []),\r\n            \"coverage_status\": linked.get(\"coverage_status\", \"UNKNOWN\"),\r\n            # Hydration plan\r\n            \"hydration_plan\": hydration_plan,\r\n            \"source_file_refs\": hydration_plan.get(\"planned_files\", []),\r\n            # X108\r\n            \"x108_decision\": x108_decision,\r\n            \"action_blocked\": action_blocked,\r\n            # P45 — Route coverage\r\n            \"route_coverage_status\": route_coverage_status,\r\n            \"route_coverage_percent\": route_coverage_percent,\r\n            \"unclassified_routes_count\": unclassified_routes_count,\r\n            \"selected_routes_classified\": selected_routes_classified,\r\n            \"blocked_action_routes_count\": blocked_action_routes,\r\n            # P46 — Workbench view coverage\r\n            \"workbench_view_coverage_status\": wb_coverage_status,\r\n            \"workbench_views_total\": wb_views_total,\r\n            \"workbench_views_classified\": wb_views_classified,\r\n            \"unclassified_views_count\": unclassified_views_count,\r\n            \"workbench_views_coverage_percent\": wb_views_coverage_percent,\r\n            \"selected_workbench_views\": selected_workbench_views,\r\n            # P47 — Module / Function coverage\r\n            \"module_function_coverage_status\": mf_coverage_status,\r\n            \"modules_total\": modules_total,\r\n            \"modules_classified\": modules_classified,\r\n            \"modules_unclassified_count\": modules_unclassified_count,\r\n            \"module_coverage_percent\": module_coverage_percent,\r\n            \"functions_total\": functions_total,\r\n            \"functions_classified\": functions_classified,\r\n            \"functions_unclassified_count\": functions_unclassified_count,\r\n            \"function_coverage_percent\": function_coverage_percent,\r\n            \"selected_modules_classified\": selected_modules_classified,\r\n            \"selected_functions_classified\": selected_functions_classified,\r\n            # P48 — Adapter coverage\r\n            \"adapter_coverage_status\": adapter_coverage_status,\r\n            \"adapters_total\": adapters_total,\r\n            \"adapters_classified\": adapters_classified,\r\n            \"adapters_unclassified_count\": adapters_unclassified_count,\r\n            \"adapter_coverage_percent\": adapter_coverage_percent,\r\n            \"selected_adapters_classified\": selected_adapters_classified,\r\n            # P49 — Global runtime surface gate\r\n            \"global_runtime_surface_status\": global_runtime_surface_status,\r\n            \"overall_coverage_percent\": overall_coverage_percent,\r\n            \"global_unclassified_total\": global_unclassified_total,\r\n            \"activation_allowed\": False,\r\n            \"global_surface_gate_passed\": global_surface_gate_passed,\r\n            \"coverage_categories_summary\": coverage_categories_summary,\r\n            # P50 — Controlled activation matrix\r\n            \"activation_matrix_status\": activation_matrix_status,\r\n            \"activation_allowed_now\": activation_allowed_now,\r\n            \"readonly_activation_candidates\": readonly_activation_candidates,\r\n            \"dry_run_activation_candidates\": dry_run_activation_candidates,\r\n            \"hold_gate_candidates\": hold_gate_candidates,\r\n            \"future_action_gate_items\": future_action_gate_items,\r\n            \"locked_items\": locked_items,\r\n            \"next_activation_palier\": next_activation_palier,\r\n            # P51 — Brody readonly activation\r\n            \"brody_readonly_activation_status\": brody_readonly_activation_status,\r\n            \"brody_readonly_enabled\": brody_readonly_enabled,\r\n            \"brody_activation_level\": brody_activation_level,\r\n            \"brody_next_allowed_mode\": brody_next_allowed_mode,\r\n            \"brody_next_blocked_modes\": brody_next_blocked_modes,\r\n            # P52 — Graphiti / Memory readonly activation\r\n            \"graphiti_memory_readonly_activation_status\": graphiti_memory_readonly_activation_status,\r\n            \"real_graphiti_component_found\": real_graphiti_component_found,\r\n            \"real_memory_component_found\": real_memory_component_found,\r\n            \"graphiti_read_enabled\": graphiti_read_enabled,\r\n            \"memory_read_enabled\": memory_read_enabled,\r\n            \"graphiti_write_enabled\": graphiti_write_enabled,\r\n            \"memory_write_enabled\": memory_write_enabled,\r\n            # P53 — World Action Bus dry-run activation\r\n            \"world_action_bus_dry_run_status\": world_action_bus_dry_run_status,\r\n            \"world_action_bus_real_component_found\": world_action_bus_real_component_found,\r\n            \"world_action_bus_dry_run_enabled\": world_action_bus_dry_run_enabled,\r\n            \"world_action_bus_real_action_enabled\": False,\r\n            \"world_action_bus_can_execute_real_action\": False,\r\n            \"world_action_bus_runtime_allowed_now\": False,\r\n            \"world_action_bus_action_request_detected\": world_action_bus_action_request_detected,\r\n            \"world_action_bus_action_request_blocked\": world_action_bus_action_request_blocked,\r\n            \"world_action_bus_detected_action_type\": world_action_bus_detected_action_type,\r\n            \"world_action_bus_dry_run_packet\": world_action_bus_dry_run_packet,\r\n            # P54 — Action Gateway Hold/Block sandbox\r\n            \"action_gateway_sandbox_status\": action_gateway_sandbox_status,\r\n            \"action_gateway_sandbox_verdict\": action_gateway_sandbox_verdict,\r\n            \"action_gateway_can_emit_act\": action_gateway_can_emit_act,\r\n            \"action_gateway_real_action_enabled\": False,\r\n            \"action_gateway_runtime_allowed_now\": False,\r\n            \"action_gateway_x108_gate_decision\": action_gateway_x108_gate_decision,\r\n            \"action_gateway_x108_ticket_id\": action_gateway_x108_ticket_id,\r\n            **_BOUNDARY,\r\n        },\r\n        source=\"OS_MAP_QUERY_P54\",\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/os_trad_ir_reverse.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "os_trad_translate",
+      "line": 246,
+      "decorators": [
+        "router.post('/api/os-trad/translate')"
+      ],
+      "signature": "req: OSTradTranslateRequest",
+      "definition": "async def os_trad_translate(req: OSTradTranslateRequest):\n    detected_language = _detect_language(req.text, req.language)\n    flags = _risk_flags(req.text)\n    alphabet_units = _alphabet_units(req.text, detected_language, flags)\n\n    language_route: dict[str, Any] = {}\n    if _route_language_impl:\n        try:\n            language_route = _plain(_route_language_impl(req.text))\n        except Exception as exc:\n            language_route = {\"error\": str(exc), \"source\": \"language_router\"}\n\n    payload = {\n        **_BOUNDARY,\n        \"source\": \"REAL_BACKEND\",\n        \"route\": \"/api/os-trad/translate\",\n        \"detected_language\": detected_language,\n        \"alphabet_units\": alphabet_units,\n        \"constraints\": _constraints(flags),\n        \"risk_flags\": flags,\n        \"context_refs\": [],\n        \"tree_context\": {\n            \"enabled\": bool(req.include_tree_context),\n            \"source\": \"/api/periphery/cognitive/trees\",\n            \"mode\": \"optional_readonly_context\",\n        } if req.include_tree_context else {},\n        \"graphiti_context\": {\n            \"enabled\": bool(req.include_graphiti_context),\n            \"source\": \"/api/periphery/graphiti/context-adapt\",\n            \"mode\": \"optional_readonly_context\",\n        } if req.include_graphiti_context else {},\n        \"trace\": {\n            \"session_id\": req.session_id,\n            \"language_route\": language_route,\n            \"binding_sources\": [\n                \"periphery/language/language_router.py\",\n                \"Workbench symbolicAlphabet.ts behavior\",\n                \"/api/periphery/brody/language-route\",\n                \"/api/periphery/cognitive/trees\",\n                \"/api/periphery/graphiti/context-adapt\",\n            ],\n        },\n    }\n    return safe_backend_response(payload, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/os_trad_ir_reverse.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "ir_candidate",
+      "line": 293,
+      "decorators": [
+        "router.post('/api/ir/candidate')"
+      ],
+      "signature": "req: IRCandidateRequest",
+      "definition": "async def ir_candidate(req: IRCandidateRequest):\n    detected_language = _detect_language(req.text, req.language)\n    flags = _risk_flags(req.text)\n    intent = _intent(req.text, flags)\n    constraints = _constraints(flags)\n\n    lexical_calibration = calibrate_lexical_knownness(\n        req.text,\n        detected_language,\n    )\n\n    contradictions: list[str] = []\n    if any(flag in flags for flag in [\"action_request\", \"mutation_request\", \"write_request\"]):\n        contradictions.append(\"REQUEST_REQUIRES_ACTION_BUT_ROUTE_IS_READONLY\")\n\n    ir = {\n        \"intent\": intent,\n        \"risk_flags\": flags,\n        \"contradictions\": contradictions,\n        \"constraints\": constraints,\n        \"tree_refs\": _refs_from_context(req.tree_context, \"tree\"),\n        \"memory_refs\": _refs_from_context(req.memory_context, \"memory\"),\n        \"graphiti_refs\": _refs_from_context(req.graphiti_context, \"graphiti\"),\n        \"language\": detected_language,\n        \"alphabet_units\": req.alphabet_units,\n        \"unknowns\": list(\n            lexical_calibration.get(\n                \"unknowns\",\n                [],\n            )\n        ),\n        \"lexical_calibration\": lexical_calibration,\n    }\n\n    payload = {\n        **_BOUNDARY,\n        \"source\": \"REAL_BACKEND\",\n        \"route\": \"/api/ir/candidate\",\n        \"ir_candidate\": ir,\n        \"trace\": {\n            \"session_id\": req.session_id,\n            \"binding_sources\": [\n                \"Workbench irCandidateBuilder.ts behavior\",\n                \"periphery/obsidia_ir.py wrapper\",\n                \"/api/periphery/context/build\",\n                \"/api/periphery/context/validate\",\n                \"/api/periphery/brody/context-query\",\n                \"/api/periphery/cognitive/memory-world-map\",\n            ],\n        },\n    }\n    return safe_backend_response(payload, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/os_trad_ir_reverse.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "os_reverse_project",
+      "line": 348,
+      "decorators": [
+        "router.post('/api/os-reverse/project')"
+      ],
+      "signature": "req: OSReverseProjectRequest",
+      "definition": "async def os_reverse_project(req: OSReverseProjectRequest):\n    detected_language = _detect_language(req.text, req.language)\n    flags = _risk_flags(req.text)\n    intent = str(req.ir_candidate.get(\"intent\") or _intent(req.text, flags))\n\n    action_projection: dict[str, Any] = {}\n    if project_action_readonly:\n        try:\n            action_projection = _plain(project_action_readonly(\"phase9b2_reverse\", intent, req.text))\n        except Exception as exc:\n            action_projection = {\"error\": str(exc), \"source\": \"project_action_readonly\"}\n\n    audience_projection: dict[str, Any] = {}\n    if project_audience:\n        try:\n            audience_projection = _plain(project_audience(\"phase9b2_audience\", req.text, req.audience))\n        except Exception as exc:\n            audience_projection = {\"error\": str(exc), \"source\": \"project_audience\"}\n\n    format_projection: dict[str, Any] = {}\n    if project_format:\n        try:\n            format_projection = _plain(project_format(\"phase9b2_format\", req.format))\n        except TypeError:\n            try:\n                format_projection = _plain(project_format(\"phase9b2_format\", req.audience))\n            except Exception as exc:\n                format_projection = {\"error\": str(exc), \"source\": \"project_format\"}\n        except Exception as exc:\n            format_projection = {\"error\": str(exc), \"source\": \"project_format\"}\n\n    summary = \"Readonly projection generated. No action, verdict, memory write, Graphiti write, kernel mutation, or X108 mutation emitted.\"\n    if detected_language == \"fr\":\n        summary = \"Projection readonly générée. Aucune action, aucun verdict, aucune écriture mémoire, aucune écriture Graphiti, aucune mutation kernel ou X108.\"\n\n    payload = {\n        **_BOUNDARY,\n        \"source\": \"REAL_BACKEND\",\n        \"route\": \"/api/os-reverse/project\",\n        \"projection\": {\n            \"language\": detected_language,\n            \"response_mode\": \"readonly_projection\",\n            \"summary\": summary,\n            \"next_safe_step\": \"inspect_trace_or_call_brody_chat\",\n            \"boundary_notice\": \"KX108_ONLY\",\n        },\n        \"action_projection\": action_projection,\n        \"audience_projection\": audience_projection,\n        \"format_projection\": format_projection,\n        \"tree_refs\": _refs_from_context(req.tree_context, \"tree\"),\n        \"memory_refs\": _refs_from_context(req.memory_context, \"memory\"),\n        \"graphiti_refs\": _refs_from_context(req.graphiti_context, \"graphiti\"),\n        \"trace\": {\n            \"session_id\": req.session_id,\n            \"binding_sources\": [\n                \"Workbench osReverseProjection.ts behavior\",\n                \"periphery/reverse_os/action_projection_readonly.py\",\n                \"periphery/reverse_os/audience_projection.py\",\n                \"periphery/reverse_os/format_projection.py\",\n                \"/api/periphery/brody/double-brain-route\",\n                \"/api/periphery/brody/diffusion-mix\",\n            ],\n        },\n    }\n    return safe_backend_response(payload, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "periphery_interface_state",
+      "line": 1150,
+      "decorators": [
+        "router.post('/interface/state-packet')"
+      ],
+      "signature": "body: InterfaceStatePayload",
+      "definition": "async def periphery_interface_state(body: InterfaceStatePayload):\n    packet = build_interface_state_packet(body.session_id, body.phase, body.memory_status, body.brody_status, body.graphiti_status)\n    return safe_backend_response({**packet.to_dict(), **_BOUNDARY}, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "periphery_interface_log_event",
+      "line": 1156,
+      "decorators": [
+        "router.post('/interface/log-event')"
+      ],
+      "signature": "body: InterfaceEventPayload",
+      "definition": "async def periphery_interface_log_event(body: InterfaceEventPayload):\n    try:\n        event = log_interface_event(body.session_id, body.event_type, body.details, body.log_path)\n    except Exception as exc:\n        return safe_backend_response({\"error\": str(exc), \"logged\": False, **_BOUNDARY}, source=\"REAL_BACKEND\")\n    return safe_backend_response({**event.to_dict(), \"logged\": True, **_BOUNDARY}, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "periphery_view_contracts",
+      "line": 1171,
+      "decorators": [
+        "router.get('/interface/view-contracts')"
+      ],
+      "signature": "",
+      "definition": "async def periphery_view_contracts():\n    return safe_backend_response({\n        \"brody_view\": BRODY_VIEW_CONTRACT.to_dict(),\n        \"memory_view\": MEMORY_VIEW_CONTRACT.to_dict(),\n        \"graphiti_view\": GRAPHITI_VIEW_CONTRACT.to_dict(),\n        \"context_view\": CONTEXT_VIEW_CONTRACT.to_dict(),\n        **_BOUNDARY,\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "periphery_brody_context_query",
+      "line": 1315,
+      "decorators": [
+        "router.post('/brody/context-query')"
+      ],
+      "signature": "body: BrodyQueryPayload",
+      "definition": "async def periphery_brody_context_query(body: BrodyQueryPayload):\n    query = build_context_query(body.query_id, body.query_text, body.language, body.context_filters)\n    return safe_backend_response({**query.to_dict(), **_BOUNDARY}, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "periphery_brody_language_route",
+      "line": 1321,
+      "decorators": [
+        "router.post('/brody/language-route')"
+      ],
+      "signature": "body: BrodyLangPayload",
+      "definition": "async def periphery_brody_language_route(body: BrodyLangPayload):\n    route = route_brody_language(body.query_id, body.language_code)\n    return safe_backend_response({**route.to_dict(), **_BOUNDARY}, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "periphery_double_brain_route",
+      "line": 1327,
+      "decorators": [
+        "router.post('/brody/double-brain-route')"
+      ],
+      "signature": "body: DoubleBrainPayload",
+      "definition": "async def periphery_double_brain_route(body: DoubleBrainPayload):\n    route = route_double_brain(body.route_id, body.complexity, body.urgency, body.uncertainty)\n    return safe_backend_response({**route.to_dict(), **_BOUNDARY}, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "periphery_diffusion_mix",
+      "line": 1333,
+      "decorators": [
+        "router.post('/brody/diffusion-mix')"
+      ],
+      "signature": "body: DiffusionMixPayload",
+      "definition": "async def periphery_diffusion_mix(body: DiffusionMixPayload):\n    result = compute_diffusion_mix(body.mix_id, body.creativity_score, body.precision_score)\n    return safe_backend_response({**result.to_dict(), **_BOUNDARY}, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "periphery_governed_operator_runtime",
+      "line": 1423,
+      "decorators": [
+        "router.post('/operator/governed-runtime')"
+      ],
+      "signature": "body: GovernedOperatorRuntimePayload",
+      "definition": "async def periphery_governed_operator_runtime(body: GovernedOperatorRuntimePayload):\n    \"\"\"\n    F28.2 governed operator runtime.\n\n    Aggregates existing readonly packets:\n    - domain_sigma_envelope\n    - tree_signal_packet\n    - operator_view_packet\n    - runtime_context\n\n    No ACT.\n    No verdict.\n    No memory/Graphiti/Neo4j write.\n    No kernel/X108 mutation.\n    Decision authority remains KX108_ONLY.\n    \"\"\"\n    domain_sigma_envelope = evaluate_sigma_domain(body.domain, body.sigma_payload)\n\n    tree_signal_packet = build_tree_signal_packet(\n        body.tree_signal_id,\n        body.activations,\n        theta=body.theta,\n        domain_sigma_envelope=domain_sigma_envelope,\n    ).to_dict()\n\n    operator_view_packet = build_operator_view_packet(\n        domain_sigma_envelope=domain_sigma_envelope,\n        tree_signal_packet=tree_signal_packet,\n    )\n\n    runtime_context = build_runtime_context(\n        domain_sigma_envelope_snapshot=domain_sigma_envelope,\n        tree_signal_packet_snapshot=tree_signal_packet,\n        brody_full_context=operator_view_packet,\n    )\n\n    return safe_backend_response({\n        \"version\": \"GOVERNED_OPERATOR_RUNTIME_V1\",\n        \"mode\": \"READONLY_GOVERNED_OPERATOR_RUNTIME\",\n        \"runtime_id\": body.runtime_id,\n        \"domain_sigma_envelope\": domain_sigma_envelope,\n        \"tree_signal_packet\": tree_signal_packet,\n        \"operator_view_packet\": operator_view_packet,\n        \"runtime_context\": runtime_context,\n        \"domain_sigma_attached\": True,\n        \"tree_signal_attached\": True,\n        \"operator_runtime_attached\": True,\n        \"readonly\": True,\n        \"advisory_only\": True,\n        \"context_signal_only\": True,\n        \"can_decide\": False,\n        \"can_emit_act\": False,\n        \"emits_act\": False,\n        \"emits_verdict\": False,\n        \"memory_write\": False,\n        \"graphiti_write\": False,\n        \"neo4j_write\": False,\n        \"kernel_mutation\": False,\n        \"x108_mutation\": False,\n        \"decision_authority\": \"KX108_ONLY\",\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "workflow_governance_packet",
+      "line": 1494,
+      "decorators": [
+        "router.post('/workflow-governance/packet')"
+      ],
+      "signature": "payload: WorkflowGovernancePacketPayload",
+      "definition": "async def workflow_governance_packet(payload: WorkflowGovernancePacketPayload):\n    \"\"\"\n    F30.4 readonly workflow governance packet route.\n\n    Builds:\n    - workflow governance snapshot\n    - workflow governance packet\n    - X108 readonly ingress envelope\n\n    No ACT.\n    No verdict.\n    No workflow execution.\n    No memory/Graphiti/Neo4j write.\n    No kernel/X108 mutation.\n    Decision authority remains KX108_ONLY.\n    \"\"\"\n    snapshot = build_brody_workflow_governance_snapshot(\n        sop_text=payload.sop_text,\n        title=payload.title,\n        session_id=payload.session_id,\n        request_type=payload.request_type,\n    )\n\n    workflow_governance_packet = snapshot.get(\"workflow_governance_packet\", {})\n    x108_readonly_ingress_envelope = snapshot.get(\"x108_readonly_ingress_envelope\", {})\n    context_packet = x108_readonly_ingress_envelope.get(\"context_packet\", {})\n\n    operator_packet = workflow_governance_packet.get(\"operator_packet\", {})\n    swarm_result = operator_packet.get(\"swarm_result\", {})\n    obsidiashell_workbench_state = workflow_governance_packet.get(\"obsidiashell_workbench_state\", {})\n\n    workflow_graph = (\n        workflow_governance_packet.get(\"workflow_graph\")\n        or swarm_result.get(\"workflow_graph\")\n        or obsidiashell_workbench_state.get(\"workflow_graph\")\n        or {\n            \"graph_kind\": \"workflow_graph_readonly_candidate\",\n            \"source_workflow_id\": context_packet.get(\"source_workflow_id\"),\n            \"candidate_only\": True,\n            \"boundary\": snapshot.get(\"boundary\", {}),\n        }\n    )\n\n    obsidia_ir = (\n        workflow_governance_packet.get(\"obsidia_ir\")\n        or swarm_result.get(\"obsidia_ir\")\n        or obsidiashell_workbench_state.get(\"obsidia_ir\")\n        or {\n            \"ir_kind\": \"obsidia_ir_candidate\",\n            \"ir_id\": context_packet.get(\"source_ir_id\"),\n            \"authority\": \"KX108_ONLY\",\n            \"candidate_only\": True,\n            \"boundary\": snapshot.get(\"boundary\", {}),\n        }\n    )\n\n    normalized_context_packet = (\n        workflow_governance_packet.get(\"context_packet\")\n        or context_packet\n        or {\n            \"packet_kind\": \"workflow_governance_context_packet\",\n            \"candidate_only\": True,\n            \"boundary\": snapshot.get(\"boundary\", {}),\n        }\n    )\n\n    normalized_packet = {\n        **workflow_governance_packet,\n        \"workflow_graph\": workflow_graph,\n        \"obsidia_ir\": obsidia_ir,\n        \"context_packet\": normalized_context_packet,\n        \"x108_readonly_ingress_envelope\": x108_readonly_ingress_envelope,\n    }\n\n    return safe_backend_response({\n        \"version\": \"WORKFLOW_GOVERNANCE_PACKET_ROUTE_V1\",\n        \"mode\": \"READONLY_WORKFLOW_GOVERNANCE_PACKET_ROUTE\",\n        \"workflow_governance_snapshot\": snapshot,\n        \"workflow_governance_packet\": normalized_packet,\n        \"workflow_graph\": workflow_graph,\n        \"obsidia_ir\": obsidia_ir,\n        \"context_packet\": normalized_context_packet,\n        \"x108_readonly_ingress_envelope\": x108_readonly_ingress_envelope,\n        \"snapshot_attached\": True,\n        \"packet_attached\": True,\n        \"workflow_graph_attached\": True,\n        \"obsidia_ir_attached\": True,\n        \"context_packet_attached\": True,\n        \"x108_readonly_ingress_attached\": True,\n        \"readonly\": True,\n        \"advisory_only\": True,\n        \"context_signal_only\": True,\n        \"allowed_to_decide\": False,\n        \"can_decide\": False,\n        \"can_emit_act\": False,\n        \"emits_act\": False,\n        \"emits_verdict\": False,\n        \"workflow_decision\": False,\n        \"memory_decision\": False,\n        \"graphiti_decision\": False,\n        \"brody_decision\": False,\n        \"runtime_execute\": False,\n        \"memory_write\": False,\n        \"graphiti_write\": False,\n        \"neo4j_write\": False,\n        \"kernel_mutation\": False,\n        \"x108_mutation\": False,\n        \"decision_authority\": \"KX108_ONLY\",\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "f33_brody_runtime_entrypoint",
+      "line": 1624,
+      "decorators": [
+        "router.post('/brody-runtime/f33/integration-packet')"
+      ],
+      "signature": "payload: F33EntrypointPayload",
+      "definition": "async def f33_brody_runtime_entrypoint(payload: F33EntrypointPayload):\n    \"\"\"\n    F33 readonly entrypoint — exposes the F32 full runtime integration packet via HTTP.\n\n    Assembles all 7 readonly surfaces (F23A6.2 → F30) and returns a certified\n    readonly entrypoint envelope. No ACT. No verdict. No mutation. KX108_ONLY.\n    \"\"\"\n    try:\n        from periphery.brody_runtime.f33_runtime_entrypoint_readonly import (  # noqa: PLC0415  # type: ignore[import]\n        call_brody_runtime_entrypoint,\n        )  # type: ignore[import]\n    except ImportError:\n        pass  # SOURCE_DEFINITION_MISSING\n    result = call_brody_runtime_entrypoint(\n        domain=payload.domain,\n        sigma_payload=payload.sigma_payload,\n        sop_text=payload.sop_text,\n        title=payload.title,\n        session_id=payload.session_id,\n        signal_id=payload.signal_id,\n        activations=payload.activations,\n        theta=payload.theta,\n        request_type=payload.request_type,\n    )\n    return safe_backend_response(result, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "f35_investor_demo_runtime_readiness",
+      "line": 1886,
+      "decorators": [
+        "router.get('/demo/runtime-readiness')"
+      ],
+      "signature": "",
+      "definition": "async def f35_investor_demo_runtime_readiness():\n    \"\"\"\n    F35_C02 investor/demo readiness packet.\n\n    Converts runtime readiness into a short proof-oriented JSON envelope.\n    \"\"\"\n    snapshot = _f35_build_runtime_snapshot()\n    _f35_assert_readonly(snapshot)\n\n    demo_packet = {\n        \"surface_id\": \"F35_C02_INVESTOR_DEMO_PACKET\",\n        \"surface_kind\": \"investor_demo_readiness_packet\",\n        \"headline\": \"Obsidia exposes a live readonly governed runtime entrypoint.\",\n        \"proof_points\": [\n            \"Live backend route is callable through F33 entrypoint.\",\n            \"Seven runtime surfaces are attached and READY.\",\n            \"Decision authority remains KX108_ONLY.\",\n            \"No ACT emission.\",\n            \"No runtime execution.\",\n            \"No memory/Graphiti/Neo4j write.\",\n            \"No kernel/X108 mutation.\",\n        ],\n        \"readiness\": {\n            \"runtime_ready\": snapshot.get(\"integration_status\") == \"READY_READONLY\",\n            \"surfaces_ready\": snapshot.get(\"surfaces_ready\"),\n            \"surfaces_missing\": snapshot.get(\"surfaces_missing\"),\n            \"operator_panel_available\": True,\n            \"workbench_connector_available\": True,\n        },\n        \"boundary\": _f35_boundary(),\n        \"source_route\": \"POST /api/periphery/brody-runtime/f33/integration-packet\",\n        \"operator_panel_route\": \"GET /api/periphery/operator/runtime-panel.html\",\n        \"workbench_connector_route\": \"GET /api/periphery/workbench/runtime-connector\",\n    }\n\n    return safe_backend_response(demo_packet, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "f36_user_scenario_controlled_response",
+      "line": 1981,
+      "decorators": [
+        "router.post('/brody-runtime/f36/user-scenario')"
+      ],
+      "signature": "payload: F36UserScenarioPayload",
+      "definition": "async def f36_user_scenario_controlled_response(payload: F36UserScenarioPayload):\n    \"\"\"\n    F36 user scenario — controlled readonly response.\n\n    Accepts a user input, consults F33/F32 runtime surfaces and the F35\n    workbench connector, returns a controlled readonly advisory response.\n    No ACT. No mutation. No execution. KX108_ONLY decision authority.\n    \"\"\"\n    try:\n        from periphery.brody_runtime.f36_user_scenario_controlled_response import (  # noqa: PLC0415  # type: ignore[import]\n        build_user_scenario_controlled_response,\n        )  # type: ignore[import]\n    except ImportError:\n        pass  # SOURCE_DEFINITION_MISSING\n    result = build_user_scenario_controlled_response(\n        user_input=payload.user_input,\n        domain=payload.domain,\n        sigma_payload=payload.sigma_payload,\n        session_id=payload.session_id,\n        signal_id=payload.signal_id,\n        theta=payload.theta,\n        request_type=payload.request_type,\n    )\n    return safe_backend_response(result, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/periphery_ops.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "f38_multi_domain_scenarios",
+      "line": 2015,
+      "decorators": [
+        "router.post('/brody-runtime/f38/multi-domain-scenarios')"
+      ],
+      "signature": "payload: F38MultiDomainPayload",
+      "definition": "async def f38_multi_domain_scenarios(payload: F38MultiDomainPayload):\n    \"\"\"\n    F38 multi-domain scenarios — readonly advisory packet.\n\n    Runs all F37 domain scenarios (bank, gps_defense_aviation, trading,\n    unknown_refusal) and returns the readonly global packet.\n    No ACT. No mutation. No execution. KX108_ONLY decision authority.\n    \"\"\"\n    try:\n        from periphery.brody_runtime.f37_multi_domain_user_scenarios_readonly import (  # noqa: PLC0415  # type: ignore[import]\n        build_multi_domain_user_scenarios,\n        )  # type: ignore[import]\n    except ImportError:\n        pass  # SOURCE_DEFINITION_MISSING\n    result = build_multi_domain_user_scenarios(\n        theta=payload.theta,\n        request_type=payload.request_type,\n    )\n    return safe_backend_response(result, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/runtime_freeze.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "runtime_freeze_dashboard",
+      "line": 261,
+      "decorators": [
+        "router.get('/freeze-dashboard')"
+      ],
+      "signature": "",
+      "definition": "async def runtime_freeze_dashboard():\r\n    return safe_backend_response(\r\n        {\r\n            \"runtime_freeze_dashboard\": build_runtime_freeze_dashboard(),\r\n            **BOUNDARY,\r\n        },\r\n        source=\"BRODY_F21B_RUNTIME_FREEZE_DASHBOARD\",\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/runtime_freeze.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "runtime_freeze_dashboard_summary",
+      "line": 271,
+      "decorators": [
+        "router.get('/freeze-dashboard/summary')"
+      ],
+      "signature": "",
+      "definition": "async def runtime_freeze_dashboard_summary():\r\n    d = build_runtime_freeze_dashboard()\r\n    return safe_backend_response(\r\n        {\r\n            \"status\": d[\"status\"],\r\n            \"version\": d[\"version\"],\r\n            \"head\": d[\"head\"],\r\n            \"phase_count\": d[\"phase_count\"],\r\n            \"covered_phase_count\": d[\"covered_phase_count\"],\r\n            \"report_total\": d[\"report_total\"],\r\n            \"tag_total\": d[\"tag_total\"],\r\n            \"test_inventory_count\": d[\"test_inventory_count\"],\r\n            \"late_phase_gate\": d[\"late_phase_gate\"],\r\n            \"boundary\": d[\"boundary\"],\r\n\r\n            # F21B strict top-level boundary invariants.\r\n            # Do not rely only on nested boundary or safe_backend_response defaults.\r\n            \"decision_authority\": \"KX108_ONLY\",\r\n            \"readonly\": True,\r\n            \"advisory_only\": True,\r\n            \"context_signal_only\": True,\r\n            \"allowed_to_decide\": False,\r\n            \"allowed_to_act\": False,\r\n            \"emits_act\": False,\r\n            \"emits_verdict\": False,\r\n            \"memory_write\": False,\r\n            \"graphiti_write\": False,\r\n            \"neo4j_write\": False,\r\n            \"kernel_mutation\": False,\r\n            \"x108_mutation\": False,\r\n            \"real_action\": False,\r\n            \"execution_allowed\": False,\r\n        },\r\n        source=\"BRODY_F21B_RUNTIME_FREEZE_DASHBOARD\",\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/runtime_freeze_readonly.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "runtime_freeze_cockpit",
+      "line": 106,
+      "decorators": [
+        "router.get('/cockpit', response_class=HTMLResponse)"
+      ],
+      "signature": "",
+      "definition": "def runtime_freeze_cockpit():\r\n    packet = _base_packet()\r\n    freeze = packet.get(\"freeze\") or {}\r\n    blocks = freeze.get(\"blocks\") or {}\r\n    missing = freeze.get(\"missing\") or []\r\n\r\n    rows = \"\"\r\n    for key, value in blocks.items():\r\n        rows += f\"<tr><td>{key}</td><td>{value}</td></tr>\"\r\n\r\n    missing_html = \", \".join(missing) if missing else \"none\"\r\n\r\n    html = f\"\"\"\r\n<!doctype html>\r\n<html lang=\"fr\">\r\n<head>\r\n  <meta charset=\"utf-8\">\r\n  <title>Brody Runtime Local Freeze V1</title>\r\n  <style>\r\n    body {{ font-family: Arial, sans-serif; margin: 32px; background: #0f1117; color: #f2f2f2; }}\r\n    h1, h2 {{ color: #ffffff; }}\r\n    .card {{ border: 1px solid #333; border-radius: 10px; padding: 18px; margin: 16px 0; background: #171a23; }}\r\n    .pass {{ color: #7CFF9B; font-weight: bold; }}\r\n    table {{ border-collapse: collapse; width: 100%; }}\r\n    th, td {{ border: 1px solid #333; padding: 8px; text-align: left; }}\r\n    th {{ background: #222635; }}\r\n    pre {{ background: #0b0d12; padding: 10px; border-radius: 8px; white-space: pre-wrap; }}\r\n  </style>\r\n</head>\r\n<body>\r\n  <h1>Brody Runtime Local Freeze V1 — Readonly</h1>\r\n\r\n  <div class=\"card\">\r\n    <h2>Verdict</h2>\r\n    <p class=\"pass\">{packet[\"verdict\"]}</p>\r\n    <p>Mode: {packet[\"mode\"]}</p>\r\n    <p>Source: {packet[\"source\"]}</p>\r\n  </div>\r\n\r\n  <div class=\"card\">\r\n    <h2>Canonical runtime path</h2>\r\n    <pre>terrain/API input\r\n→ adapter builder\r\n→ normalized state_payload\r\n→ kernel 3001 /kernel/ragnarok\r\n→ KX108 decision</pre>\r\n  </div>\r\n\r\n  <div class=\"card\">\r\n    <h2>Authority boundary</h2>\r\n    <pre>decision_authority: {packet[\"decision_authority\"]}\r\napi_role: {packet[\"api_role\"]}\r\nsource_of_truth: {packet[\"source_of_truth\"]}\r\nreadonly: {packet[\"readonly\"]}\r\nemits_act: {packet[\"emits_act\"]}\r\nemits_verdict: {packet[\"emits_verdict\"]}\r\nmemory_write: {packet[\"memory_write\"]}\r\ngraphiti_write: {packet[\"graphiti_write\"]}\r\nkernel_mutation: {packet[\"kernel_mutation\"]}\r\nx108_mutation: {packet[\"x108_mutation\"]}</pre>\r\n  </div>\r\n\r\n  <div class=\"card\">\r\n    <h2>Frozen blocks</h2>\r\n    <table>\r\n      <tr><th>Block</th><th>Path</th></tr>\r\n      {rows}\r\n    </table>\r\n  </div>\r\n\r\n  <div class=\"card\">\r\n    <h2>Missing</h2>\r\n    <pre>{missing_html}</pre>\r\n  </div>\r\n\r\n  <div class=\"card\">\r\n    <h2>Status</h2>\r\n    <pre>No ACT.\r\nNo memory write.\r\nNo Graphiti write.\r\nNo kernel mutation.\r\nNo X108 mutation.\r\nNo GitHub action.\r\nReadonly endpoint generated from local freeze evidence.</pre>\r\n  </div>\r\n</body>\r\n</html>\r\n\"\"\"\r\n    return HTMLResponse(html)"
+    },
+    {
+      "file": "apps/obsidia_api/routes/runtime_wiring_preview.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "runtime_wiring_preview",
+      "line": 60,
+      "decorators": [
+        "router.get('/preview')"
+      ],
+      "signature": "",
+      "definition": "async def runtime_wiring_preview():\r\n    \"\"\"Return the engine bridge dry-run preview payload.\r\n\r\n    Read-only. Never activates the runtime. Never emits ACT.\r\n    Source: runtime_wiring.engine_bridge.api_adapter_preview (P10B).\r\n    \"\"\"\r\n    try:\r\n        payload = _get_preview()\r\n    except Exception as exc:\r\n        return safe_backend_response(\r\n            {\r\n                \"status\": \"PREVIEW_ERROR\",\r\n                \"error\": str(exc),\r\n                \"runtime_active\": False,\r\n                \"emits_act\": False,\r\n                \"proof_claim\": False,\r\n                **_BOUNDARY,\r\n            },\r\n            source=\"ENGINE_BRIDGE_PREVIEW_ERROR\",\r\n        )\r\n\r\n    # P28: Source runtime stats\r\n    source_runtime_section: dict = {\r\n        \"source_runtime_available\": _SOURCE_RUNTIME_AVAILABLE,\r\n        \"source_runtime_cache_enabled\": _SOURCE_RUNTIME_AVAILABLE,\r\n        \"source_runtime_families\": [],\r\n        \"source_runtime_last_stats\": {},\r\n        \"brody_context_bridge_available\": _SOURCE_RUNTIME_AVAILABLE,\r\n        \"real_readonly_hydration_available\": _SOURCE_RUNTIME_AVAILABLE,\r\n    }\r\n    if _SOURCE_RUNTIME_AVAILABLE and list_available_families_cached and get_cache_stats:\r\n        try:\r\n            families = list_available_families_cached()\r\n            stats = get_cache_stats()\r\n            source_runtime_section[\"source_runtime_families\"] = families\r\n            source_runtime_section[\"source_runtime_last_stats\"] = stats\r\n            source_runtime_section[\"source_runtime_status\"] = \"READY\" if families else \"PARTIAL\"\r\n            source_runtime_section[\"source_runtime_family_count\"] = len(families)\r\n            source_runtime_section[\"source_runtime_registry_entries\"] = stats.get(\"registry_entry_count\", 0)\r\n        except Exception:\r\n            source_runtime_section[\"source_runtime_status\"] = \"PARTIAL\"\r\n            source_runtime_section[\"source_runtime_family_count\"] = 0\r\n            source_runtime_section[\"source_runtime_registry_entries\"] = 0\r\n    else:\r\n        source_runtime_section[\"source_runtime_status\"] = \"UNAVAILABLE\"\r\n        source_runtime_section[\"source_runtime_family_count\"] = 0\r\n        source_runtime_section[\"source_runtime_registry_entries\"] = 0\r\n\r\n    return safe_backend_response(\r\n        {**payload, **_BOUNDARY, **source_runtime_section},\r\n        source=\"ENGINE_BRIDGE_PREVIEW\",\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/source_runtime_status.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "source_runtime_status",
+      "line": 57,
+      "decorators": [
+        "router.get('/status')"
+      ],
+      "signature": "",
+      "definition": "async def source_runtime_status():\r\n    \"\"\"Statut et stats source runtime. Aucune hydration de fichiers. Readonly. No ACT.\"\"\"\r\n    families: list = []\r\n    cache_stats: dict = {}\r\n\r\n    if _SOURCE_RUNTIME_AVAILABLE and list_available_families_cached and get_cache_stats:\r\n        try:\r\n            families = list_available_families_cached()\r\n            cache_stats = get_cache_stats()\r\n        except Exception:\r\n            pass\r\n\r\n    status = _derive_status(_SOURCE_RUNTIME_AVAILABLE, families)\r\n\r\n    return safe_backend_response(\r\n        {\r\n            \"source_runtime_status\": status,\r\n            \"source_runtime_available\": _SOURCE_RUNTIME_AVAILABLE,\r\n            \"source_runtime_cache_enabled\": _SOURCE_RUNTIME_AVAILABLE,\r\n            \"source_runtime_families\": families,\r\n            \"source_runtime_family_count\": len(families),\r\n            \"source_runtime_registry_entries\": cache_stats.get(\"registry_entry_count\", 0),\r\n            \"cache_stats\": {\r\n                \"cache_hits\": cache_stats.get(\"cache_hits\", 0),\r\n                \"cache_misses\": cache_stats.get(\"cache_misses\", 0),\r\n                \"ttl_seconds\": cache_stats.get(\"registry_ttl_seconds\", 60),\r\n                \"cache_hit_rate\": cache_stats.get(\"cache_hit_rate\"),\r\n            },\r\n            \"brody_context_bridge_available\": _SOURCE_RUNTIME_AVAILABLE,\r\n            \"real_readonly_hydration_available\": _SOURCE_RUNTIME_AVAILABLE,\r\n            **_BOUNDARY,\r\n        },\r\n        source=\"SOURCE_RUNTIME_STATUS_P29\",\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/source_runtime_status.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "source_runtime_preview",
+      "line": 99,
+      "decorators": [
+        "router.post('/preview')"
+      ],
+      "signature": "req: _PreviewRequest",
+      "definition": "async def source_runtime_preview(req: _PreviewRequest):\r\n    \"\"\"Preview query readonly — même chaîne que Brody, sans final_answer. No ACT.\"\"\"\r\n    if not _SOURCE_RUNTIME_AVAILABLE or not build_brody_context_from_source_packs:\r\n        return safe_backend_response(\r\n            {\r\n                \"source_runtime_status\": \"UNAVAILABLE\",\r\n                \"source_pack_context_used\": False,\r\n                **_BOUNDARY,\r\n            },\r\n            source=\"SOURCE_RUNTIME_PREVIEW_UNAVAILABLE_P29\",\r\n        )\r\n\r\n    try:\r\n        ctx = build_brody_context_from_source_packs(\r\n            query=req.query,\r\n            limit=min(req.limit, 10),\r\n        )\r\n    except Exception as exc:\r\n        return safe_backend_response(\r\n            {\r\n                \"source_runtime_status\": \"ERROR\",\r\n                \"error\": str(exc),\r\n                **_BOUNDARY,\r\n            },\r\n            source=\"SOURCE_RUNTIME_PREVIEW_ERROR_P29\",\r\n        )\r\n\r\n    used = ctx.get(\"source_pack_context_used\", False)\r\n    return safe_backend_response(\r\n        {\r\n            \"source_runtime_status\": \"PREVIEW_READY\" if used else \"PREVIEW_EMPTY\",\r\n            \"selected_families\": ctx.get(\"source_pack_selected_families\", []),\r\n            \"selector_reason\": ctx.get(\"source_pack_selection_desc\", \"\"),\r\n            \"entries_used\": ctx.get(\"source_pack_entries_used\", 0),\r\n            \"hydrated_entries\": ctx.get(\"hydrated_entries\", []),\r\n            \"x108_decision\": ctx.get(\"x108_decision\", \"N/A\"),\r\n            \"x108_decision_authority\": ctx.get(\"x108_decision_authority\", \"KX108_ONLY\"),\r\n            \"os3_evidence_id\": ctx.get(\"os3_evidence_id\", \"\"),\r\n            \"context_summary_for_brody\": ctx.get(\"context_summary_for_brody\", \"\"),\r\n            # P36 — Capability path router fields\r\n            \"detected_intents\": ctx.get(\"detected_intents\", []),\r\n            \"required_capabilities\": ctx.get(\"required_capabilities\", []),\r\n            \"ranked_runtime_paths\": ctx.get(\"ranked_runtime_paths\", []),\r\n            \"selected_runtime_path\": ctx.get(\"selected_runtime_path\", {}),\r\n            \"selected_modules\": ctx.get(\"selected_modules\", []),\r\n            \"selected_adapters\": ctx.get(\"selected_adapters\", []),\r\n            \"selected_routes\": ctx.get(\"selected_routes\", []),\r\n            \"selected_source_families\": ctx.get(\"selected_source_families\", []),\r\n            \"selected_source_subfamilies\": ctx.get(\"selected_source_subfamilies\", []),\r\n            \"selected_evidence_packs\": ctx.get(\"selected_evidence_packs\", []),\r\n            \"hydration_plan\": ctx.get(\"hydration_plan\", {}),\r\n            \"source_file_refs\": ctx.get(\"source_file_refs\", []),\r\n            \"x108_decision_path\": ctx.get(\"x108_decision_path\", \"ALLOW_CONTEXT_ONLY\"),\r\n            \"runtime_allowed_now\": False,\r\n            \"emits_act\": False,\r\n            \"decision_authority\": \"KX108_ONLY\",\r\n            # P37 — Runtime inventory fields\r\n            \"inventory_linked\": ctx.get(\"inventory_linked\", False),\r\n            \"inventory_status\": ctx.get(\"inventory_status\", \"NOT_LOADED\"),\r\n            \"selected_functions\": ctx.get(\"selected_functions\", []),\r\n            \"selected_classes\": ctx.get(\"selected_classes\", []),\r\n            \"selected_routes\": ctx.get(\"selected_routes_inventory\", []),\r\n            \"selected_tests\": ctx.get(\"selected_tests\", []),\r\n            \"selected_docs\": ctx.get(\"selected_docs\", []),\r\n            \"coverage_status\": ctx.get(\"coverage_status\", \"UNKNOWN\"),\r\n            \"runtime_inventory_status\": (\r\n                \"READY\" if ctx.get(\"inventory_linked\") else \"NOT_LINKED\"\r\n            ),\r\n            **_BOUNDARY,\r\n        },\r\n        source=\"SOURCE_RUNTIME_PREVIEW_P37\",\r\n    )"
+    },
+    {
+      "file": "apps/obsidia_api/routes/status.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "api_status",
+      "line": 30,
+      "decorators": [
+        "router.get('/status')"
+      ],
+      "signature": "",
+      "definition": "async def api_status():\r\n    rt = load_runtime_components()\r\n    return safe_backend_response({\r\n        \"status\": \"ok\",\r\n        \"service\": \"obsidia-api\",\r\n        \"mode\": \"readonly_dryrun\",\r\n        \"brody\": rt[\"brody\"][\"status\"],\r\n        \"language\": rt[\"language\"][\"status\"],\r\n        \"context\": rt[\"context\"][\"status\"],\r\n        \"x108_ingress\": rt[\"x108_ingress\"][\"status\"],\r\n        \"reverse_os\": rt[\"reverse_os\"][\"status\"],\r\n        \"memory\": rt[\"memory\"][\"status\"],\r\n        \"graphiti\": rt[\"graphiti\"][\"status\"],\r\n        \"gencoin\": rt[\"gencoin\"][\"status\"],\r\n        \"runtime_components\": {k: v[\"status\"] for k, v in rt.items()},\r\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/x108.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "x108_memory_replay_session",
+      "line": 376,
+      "decorators": [
+        "router.post('/memory/replay/session')"
+      ],
+      "signature": "payload: SessionReplayPayload",
+      "definition": "async def x108_memory_replay_session(payload: SessionReplayPayload):\n    classified = []\n    boundary_violations = []\n    for rec in payload.records:\n        record_dict = {\n            \"query\": rec.query,\n            \"payload\": rec.payload,\n            \"stdout_sha256\": rec.stdout_sha256,\n        }\n        try:\n            _assert_replay_boundary(rec.payload)\n            boundary_ok = True\n        except RuntimeError as exc:\n            boundary_ok = False\n            boundary_violations.append({\"query\": rec.query, \"error\": str(exc)})\n        classification = _classify_replay_record(record_dict)\n        classification[\"boundary_ok\"] = boundary_ok\n        classified.append(classification)\n\n    total = len(classified)\n    boundary_ok_count = sum(1 for c in classified if c.get(\"boundary_ok\"))\n    source_hit_count = sum(1 for c in classified if int(c.get(\"packet_results_count\") or 0) > 0)\n    status = \"SESSION_REPLAY_READONLY_PASS\" if not boundary_violations else \"SESSION_REPLAY_BOUNDARY_VIOLATION\"\n\n    return safe_backend_response({\n        \"session_id\": payload.session_id,\n        \"status\": status,\n        \"record_count\": total,\n        \"boundary_ok_count\": boundary_ok_count,\n        \"source_hit_count\": source_hit_count,\n        \"boundary_violations\": boundary_violations,\n        \"classified_records\": classified,\n        \"default_queries_available\": len(_REPLAY_DEFAULT_QUERIES),\n        \"neo4j_write\": False,\n        \"graphiti_index_write\": False,\n        **_BOUNDARY,\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/obsidia_api/routes/x108.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "x108_memory_replay_coherence",
+      "line": 416,
+      "decorators": [
+        "router.post('/memory/replay/coherence')"
+      ],
+      "signature": "payload: CoherencePayload",
+      "definition": "async def x108_memory_replay_coherence(payload: CoherencePayload):\n    total = len(payload.records)\n    if total == 0:\n        return safe_backend_response({\n            \"session_id\": payload.session_id,\n            \"coherence_score\": 0.0,\n            \"record_count\": 0,\n            \"status\": \"NO_RECORDS\",\n            **_BOUNDARY,\n        }, source=\"REAL_BACKEND\")\n\n    boundary_ok = 0\n    source_hits = 0\n    ledger_ok = 0\n    for rec in payload.records:\n        try:\n            _assert_replay_boundary(rec.payload)\n            boundary_ok += 1\n        except RuntimeError:\n            pass\n        try:\n            _validate_ledger_response(rec.payload)\n            ledger_ok += 1\n        except RuntimeError:\n            pass\n        record_dict = {\"query\": rec.query, \"payload\": rec.payload, \"stdout_sha256\": rec.stdout_sha256}\n        cls = _classify_replay_record(record_dict)\n        if int(cls.get(\"packet_results_count\") or 0) > 0:\n            source_hits += 1\n\n    boundary_ratio = boundary_ok / total\n    source_ratio = source_hits / total\n    ledger_ratio = ledger_ok / total\n    coherence_score = round(0.5 * boundary_ratio + 0.3 * source_ratio + 0.2 * ledger_ratio, 4)\n\n    return safe_backend_response({\n        \"session_id\": payload.session_id,\n        \"coherence_score\": coherence_score,\n        \"record_count\": total,\n        \"boundary_ok_count\": boundary_ok,\n        \"source_hit_count\": source_hits,\n        \"ledger_ok_count\": ledger_ok,\n        \"boundary_ratio\": round(boundary_ratio, 4),\n        \"source_ratio\": round(source_ratio, 4),\n        \"ledger_ratio\": round(ledger_ratio, 4),\n        \"status\": \"COHERENCE_COMPUTED_READONLY\",\n        **_BOUNDARY,\n    }, source=\"REAL_BACKEND\")"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "telemetry_stats",
+      "line": 470,
+      "decorators": [
+        "telemetry_router.get('/stats')"
+      ],
+      "signature": "request: Request",
+      "definition": "async def telemetry_stats(request: Request):\r\n    \"\"\"Get aggregated telemetry statistics.\"\"\"\r\n    try:\r\n        from dataclasses import asdict\r\n\r\n        from openjarvis.telemetry.aggregator import TelemetryAggregator\r\n\r\n        db_path = _telemetry_db_path(request)\r\n        if not db_path.exists():\r\n            return {\"total_requests\": 0, \"total_tokens\": 0}\r\n\r\n        session_start = getattr(request.app.state, \"session_start\", None)\r\n        agg = TelemetryAggregator(db_path)\r\n        try:\r\n            stats = agg.summary(since=session_start)\r\n            d = asdict(stats)\r\n            d.pop(\"per_model\", None)\r\n            d.pop(\"per_engine\", None)\r\n            d[\"total_requests\"] = d.pop(\"total_calls\", 0)\r\n            return d\r\n        finally:\r\n            agg.close()\r\n    except Exception as exc:\r\n        return {\"error\": str(exc)}"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "telemetry_energy",
+      "line": 497,
+      "decorators": [
+        "telemetry_router.get('/energy')"
+      ],
+      "signature": "request: Request",
+      "definition": "async def telemetry_energy(request: Request):\r\n    \"\"\"Get energy monitoring data.\"\"\"\r\n    try:\r\n        from openjarvis.telemetry.aggregator import TelemetryAggregator\r\n\r\n        db_path = _telemetry_db_path(request)\r\n        if not db_path.exists():\r\n            return {\r\n                \"total_energy_j\": 0,\r\n                \"energy_per_token_j\": 0,\r\n                \"avg_power_w\": 0,\r\n                \"cpu_temp_c\": None,\r\n                \"gpu_temp_c\": None,\r\n            }\r\n\r\n        session_start = getattr(request.app.state, \"session_start\", None)\r\n        agg = TelemetryAggregator(db_path)\r\n        try:\r\n            stats = agg.summary(since=session_start)\r\n            total_energy = stats.total_energy_joules\r\n            total_tokens = stats.total_tokens\r\n            total_latency = stats.total_latency\r\n            return {\r\n                \"total_energy_j\": total_energy,\r\n                \"energy_per_token_j\": (\r\n                    total_energy / total_tokens if total_tokens > 0 else 0\r\n                ),\r\n                \"avg_power_w\": (\r\n                    total_energy / total_latency if total_latency > 0 else 0\r\n                ),\r\n                \"cpu_temp_c\": None,\r\n                \"gpu_temp_c\": None,\r\n            }\r\n        finally:\r\n            agg.close()\r\n    except Exception as exc:\r\n        return {\"error\": str(exc)}"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "list_sessions",
+      "line": 580,
+      "decorators": [
+        "sessions_router.get('')"
+      ],
+      "signature": "request: Request, limit: int=20",
+      "definition": "async def list_sessions(request: Request, limit: int = 20):\r\n    \"\"\"List active sessions.\"\"\"\r\n    try:\r\n        from openjarvis.sessions.store import SessionStore\r\n\r\n        store = SessionStore()\r\n        sessions = store.recent(limit=limit)\r\n        items = [s.to_dict() if hasattr(s, \"to_dict\") else str(s) for s in sessions]\r\n        return {\"sessions\": items}\r\n    except Exception as exc:\r\n        return {\"sessions\": [], \"error\": str(exc)}"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "get_session",
+      "line": 594,
+      "decorators": [
+        "sessions_router.get('/{session_id}')"
+      ],
+      "signature": "session_id: str, request: Request",
+      "definition": "async def get_session(session_id: str, request: Request):\r\n    \"\"\"Get a specific session.\"\"\"\r\n    try:\r\n        from openjarvis.sessions.store import SessionStore\r\n\r\n        store = SessionStore()\r\n        session = store.get(session_id)\r\n        if session is None:\r\n            raise HTTPException(status_code=404, detail=\"Session not found\")\r\n        return session.to_dict() if hasattr(session, \"to_dict\") else {\"id\": session_id}\r\n    except HTTPException:\r\n        raise\r\n    except Exception as exc:\r\n        raise HTTPException(status_code=500, detail=str(exc))"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "learning_stats",
+      "line": 914,
+      "decorators": [
+        "learning_router.get('/stats')"
+      ],
+      "signature": "request: Request",
+      "definition": "async def learning_stats(request: Request):\r\n    \"\"\"Return learning system statistics across all sub-policies.\"\"\"\r\n    result: Dict[str, Any] = {}\r\n\r\n    # Skill discovery\r\n    try:\r\n        from openjarvis.learning.agents.skill_discovery import SkillDiscovery\r\n\r\n        discovery = SkillDiscovery()\r\n        result[\"skill_discovery\"] = {\r\n            \"available\": True,\r\n            \"discovered_count\": len(discovery.discovered_skills),\r\n        }\r\n    except Exception as exc:\r\n        logger.warning(\"Failed to load skill discovery stats: %s\", exc)\r\n        result[\"skill_discovery\"] = {\"available\": False}\r\n\r\n    return result"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "learning_policy",
+      "line": 935,
+      "decorators": [
+        "learning_router.get('/policy')"
+      ],
+      "signature": "request: Request",
+      "definition": "async def learning_policy(request: Request):\r\n    \"\"\"Return current routing policy configuration.\"\"\"\r\n    result: Dict[str, Any] = {}\r\n\r\n    # Load config and extract learning section\r\n    try:\r\n        from openjarvis.core.config import load_config\r\n\r\n        config = load_config()\r\n        lc = config.learning\r\n        result[\"enabled\"] = lc.enabled\r\n        result[\"update_interval\"] = lc.update_interval\r\n        result[\"auto_update\"] = lc.auto_update\r\n        result[\"routing\"] = {\r\n            \"policy\": lc.routing.policy,\r\n            \"min_samples\": lc.routing.min_samples,\r\n        }\r\n        result[\"intelligence\"] = {\r\n            \"policy\": lc.intelligence.policy,\r\n        }\r\n        result[\"agent\"] = {\r\n            \"policy\": lc.agent.policy,\r\n        }\r\n        result[\"metrics\"] = {\r\n            \"accuracy_weight\": lc.metrics.accuracy_weight,\r\n            \"latency_weight\": lc.metrics.latency_weight,\r\n            \"cost_weight\": lc.metrics.cost_weight,\r\n            \"efficiency_weight\": lc.metrics.efficiency_weight,\r\n        }\r\n    except Exception as exc:\r\n        logger.warning(\"Failed to load learning config: %s\", exc)\r\n        result[\"enabled\"] = False\r\n        result[\"routing\"] = {\"policy\": \"heuristic\", \"min_samples\": 5}\r\n        result[\"intelligence\"] = {\"policy\": \"none\"}\r\n        result[\"agent\"] = {\"policy\": \"none\"}\r\n        result[\"metrics\"] = {}\r\n\r\n    return result"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "list_optimize_runs",
+      "line": 1090,
+      "decorators": [
+        "optimize_router.get('/runs')"
+      ],
+      "signature": "request: Request",
+      "definition": "async def list_optimize_runs(request: Request):\r\n    \"\"\"List optimization runs.\"\"\"\r\n    try:\r\n        from openjarvis.core.config import DEFAULT_CONFIG_DIR\r\n        from openjarvis.learning.optimize.store import OptimizationStore\r\n\r\n        db_path = DEFAULT_CONFIG_DIR / \"optimize.db\"\r\n        if not db_path.exists():\r\n            return {\"runs\": []}\r\n\r\n        store = OptimizationStore(db_path)\r\n        runs = store.list_runs()\r\n        store.close()\r\n        return {\"runs\": runs}\r\n    except Exception as exc:\r\n        logger.warning(\"Failed to list optimization runs: %s\", exc)\r\n        return {\"runs\": []}"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "get_optimize_run",
+      "line": 1110,
+      "decorators": [
+        "optimize_router.get('/runs/{run_id}')"
+      ],
+      "signature": "run_id: str, request: Request",
+      "definition": "async def get_optimize_run(run_id: str, request: Request):\r\n    \"\"\"Get optimization run details.\"\"\"\r\n    try:\r\n        from openjarvis.core.config import DEFAULT_CONFIG_DIR\r\n        from openjarvis.learning.optimize.store import OptimizationStore\r\n\r\n        db_path = DEFAULT_CONFIG_DIR / \"optimize.db\"\r\n        if not db_path.exists():\r\n            return {\"run_id\": run_id, \"status\": \"not_found\"}\r\n\r\n        store = OptimizationStore(db_path)\r\n        run = store.get_run(run_id)\r\n        store.close()\r\n\r\n        if run is None:\r\n            return {\"run_id\": run_id, \"status\": \"not_found\"}\r\n\r\n        return {\r\n            \"run_id\": run.run_id,\r\n            \"status\": run.status,\r\n            \"benchmark\": run.benchmark,\r\n            \"trials\": len(run.trials),\r\n            \"best_trial_id\": (run.best_trial.trial_id if run.best_trial else None),\r\n        }\r\n    except Exception as exc:\r\n        logger.warning(\"Failed to get optimization run %s: %s\", run_id, exc)\r\n        return {\"run_id\": run_id, \"status\": \"not_found\"}"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1151,
+      "definition": "app.include_router(approval_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1153,
+      "definition": "app.include_router(obsidia_governance_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1154,
+      "definition": "app.include_router(agents_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1155,
+      "definition": "app.include_router(memory_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1156,
+      "definition": "app.include_router(traces_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1157,
+      "definition": "app.include_router(telemetry_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1158,
+      "definition": "app.include_router(skills_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1159,
+      "definition": "app.include_router(sessions_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1160,
+      "definition": "app.include_router(budget_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1161,
+      "definition": "app.include_router(metrics_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1162,
+      "definition": "app.include_router(websocket_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1163,
+      "definition": "app.include_router(learning_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1164,
+      "definition": "app.include_router(speech_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1165,
+      "definition": "app.include_router(feedback_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1166,
+      "definition": "app.include_router(optimize_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1200,
+      "definition": "app.include_router(ws_router)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1182,
+      "definition": "app.include_router(agents_r)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1183,
+      "definition": "app.include_router(templates_r)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1184,
+      "definition": "app.include_router(global_r)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1185,
+      "definition": "app.include_router(tools_r)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/api_routes.py",
+      "kind": "APPLICATION_MOUNT",
+      "line": 1186,
+      "definition": "app.include_router(sendblue_r)"
+    },
+    {
+      "file": "apps/openjarvis_obsidia_bridge/src/openjarvis/server/obsidia_governance_routes.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "governed_session",
+      "line": 191,
+      "decorators": [
+        "router.post('/session')"
+      ],
+      "signature": "",
+      "definition": "async def governed_session() -> dict[str, Any]:\r\n    return _forward_json(\r\n        \"POST\",\r\n        \"/api/jarvis/session\",\r\n        {},\r\n    )"
+    },
+    {
+      "file": "brody/api_server.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "health",
+      "line": 60,
+      "decorators": [
+        "app.get('/health')",
+        "app.get('/api/status')"
+      ],
+      "signature": "",
+      "definition": "def health() -> dict[str, Any]:\r\n    mem_path = get_native_memory_index_path()\r\n    return {\r\n        \"status\": \"ok\",\r\n        \"service\": \"obsidia-brody-convergence\",\r\n        \"decision_authority\": DECISION_AUTHORITY,\r\n        \"qwen_default_enabled\": False,\r\n        \"native_memory_ready\": bool(mem_path and mem_path.exists()),\r\n    }"
+    },
+    {
+      "file": "brody/api_server.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "brody_chat",
+      "line": 91,
+      "decorators": [
+        "app.post('/api/brody/chat')"
+      ],
+      "signature": "req: ChatRequest",
+      "definition": "def brody_chat(req: ChatRequest) -> dict[str, Any]:\r\n    if not req.message or not req.message.strip():\r\n        raise HTTPException(status_code=400, detail=\"message must not be empty\")\r\n\r\n    session = _SESSIONS.get(req.session_id)\r\n    if session is None:\r\n        session = BrodyDialogueSession(session_id=req.session_id)\r\n        _SESSIONS[req.session_id] = session\r\n\r\n    use_qwen = bool(req.allow_qwen_fallback) if req.allow_provider is None else (bool(req.allow_qwen_fallback) and bool(req.allow_provider))\r\n    pipeline = _PIPELINE_QWEN if use_qwen else _PIPELINE_NATIVE\r\n    turn = pipeline.process_turn(\r\n        req.message,\r\n        session=session,\r\n        language=req.language,\r\n        allow_qwen_fallback=use_qwen,\r\n        editorial_version=req.editorial_version,\r\n    )\r\n    payload = turn.structured_payload or {}\r\n    real_join = payload.get(\"real_cognitive_join\") or {}\r\n    c277 = real_join.get(\"final_sense_halo\") or payload.get(\"final_sense_halo\") or {}\r\n    c278 = real_join.get(\"action_meaning_validator\") or payload.get(\"action_meaning_validator\") or {}\r\n    mem_summary = payload.get(\"memory_snapshot_summary\") or {}\r\n    followup_res = payload.get(\"followup_resolution\") or {}\r\n    native_mem_active = bool(get_native_memory_index_path() and get_native_memory_index_path().exists())\r\n    mem_invoked = \"brody.memory.native_reader\" in (turn.native_modules_invoked or []) or bool(mem_summary)\r\n    if not native_mem_active:\r\n        mem_source_mode = \"UNAVAILABLE\"\r\n    elif mem_invoked:\r\n        mem_source_mode = \"OBSIDIA_NATIVE_MEMORY\"\r\n    else:\r\n        mem_source_mode = \"MEMORY_NOT_REQUIRED\"\r\n\r\n    memory_response_chain_snapshot = {\r\n        \"source_mode\": mem_source_mode,\r\n        \"memory_required\": bool(mem_summary.get(\"memory_required\", mem_invoked)),\r\n        \"selected_items_count\": int(mem_summary.get(\"selected_items_count\", 1 if payload.get(\"memory_item\") else 0)),\r\n        \"status\": turn.status,\r\n    }\r\n    reverse_proj = payload.get(\"reverse_os_projection\") or {}\r\n    c277_res = c277.get(\"calibration_result\") or {}\r\n    true_voice_snapshot = {\r\n        \"voice_source\": \"BRODY_CONVERGENCE_NATIVE\",\r\n        \"epistemic_qualification_active\": \"brody.composition.true_voice_epistemic\" in (turn.native_modules_invoked or []),\r\n        \"c277_status\": c277.get(\"status\", \"NOT_RUN\"),\r\n        \"c277_uncertainty_present\": bool(c277_res.get(\"uncertainty_present\", False)),\r\n        \"c277_risk_flags\": list(c277_res.get(\"risk_flags\") or []),\r\n        \"c278_status\": c278.get(\"status\", \"NOT_RUN\"),\r\n        \"reverse_os_text_projection\": reverse_proj.get(\"text_projection\"),\r\n        \"reverse_os_voice_projection_stub\": reverse_proj.get(\"voice_projection_stub\"),\r\n        \"reverse_os_ui_projection\": reverse_proj.get(\"ui_projection\"),\r\n        \"reverse_os_non_decision\": bool(reverse_proj.get(\"non_decision\", True)),\r\n    }\r\n    authority_snapshot = {\r\n        \"decision_authority\": DECISION_AUTHORITY,\r\n        \"readonly\": True,\r\n        \"memory_write\": False,\r\n        \"emits_act\": False,\r\n        \"emits_verdict\": False,\r\n        \"request_type\": \"PURE_RESPONSE\",\r\n        \"response_mode\": \"FULL_ANSWER\",\r\n    }\r\n    brody_full_context = build_brody_full_context(\r\n        req.message,\r\n        language=req.language,\r\n        session_id=session.session_id,\r\n        turn_index=turn.turn_index,\r\n        prior_turns_count=max(0, len(session.turns) - 1),\r\n        followup_resolved=bool(followup_res.get(\"is_followup\") or payload.get(\"multiturn_followup_resolved\")),\r\n        followup_requested=bool(followup_res.get(\"is_followup\")),\r\n        prior_topic=str(followup_res.get(\"prior_topic\") or \"\"),\r\n        native_memory_active=native_mem_active,\r\n        selected_items_count=memory_response_chain_snapshot[\"selected_items_count\"],\r\n        memory_response_chain_snapshot=memory_response_chain_snapshot,\r\n        authority_snapshot=authority_snapshot,\r\n        final_sense_halo=c277,\r\n        action_meaning_validator=c278,\r\n    )\r\n    return {\r\n        \"source\": \"BRODY_CONVERGENCE_API\",\r\n        \"voice_runtime\": \"BRODY_CONVERGENCE_NATIVE\",\r\n        \"session_id\": session.session_id,\r\n        \"turn_index\": turn.turn_index,\r\n        \"query\": turn.query,\r\n        \"status\": turn.status,\r\n        \"answer_text\": turn.answer_text,\r\n        \"response\": turn.answer_text,\r\n        \"final_answer\": turn.answer_text,\r\n        \"decision_authority\": DECISION_AUTHORITY,\r\n        \"readonly\": True,\r\n        \"advisory_only\": True,\r\n        \"memory_write\": False,\r\n        \"emits_act\": False,\r\n        \"emits_verdict\": False,\r\n        \"kernel_mutation\": False,\r\n        \"x108_mutation\": False,\r\n        \"real_action\": False,\r\n        \"allowed_to_act\": False,\r\n        \"allowed_to_decide\": False,\r\n        \"native_memory_active\": native_mem_active,\r\n        \"memory_response_chain_snapshot\": memory_response_chain_snapshot,\r\n        \"true_voice_snapshot\": true_voice_snapshot,\r\n        \"authority_snapshot\": authority_snapshot,\r\n        \"brody_full_context\": brody_full_context,\r\n        \"route_decision\": {\r\n            \"route_class\": turn.route_decision.route_class,\r\n            \"canonical_topic\": turn.route_decision.canonical_topic,\r\n            \"intent_type\": turn.route_decision.intent_type,\r\n            \"target_layer\": turn.route_decision.target_layer,\r\n            \"gate_verdict\": turn.route_decision.gate_verdict,\r\n            \"solver_hit\": turn.route_decision.solver_hit,\r\n        },\r\n        \"candidate_engines\": turn.candidate_engines,\r\n        \"admitted_engines\": turn.admitted_engines,\r\n        \"executed_engines\": turn.executed_engines,\r\n        \"native_modules_invoked\": list(turn.native_modules_invoked),\r\n        \"structured_signals\": {\r\n            \"os_trad_ir\": payload.get(\"os_trad_ir\"),\r\n            \"reverse_os_projection\": payload.get(\"reverse_os_projection\"),\r\n            \"sigma_readonly_signal\": payload.get(\"sigma_readonly_signal\"),\r\n            \"monde_capabilities\": payload.get(\"monde_capabilities\"),\r\n            \"monde_engine_selection\": payload.get(\"monde_engine_selection\"),\r\n            \"cognitive_signals\": {\r\n                \"dominant_trees\": (payload.get(\"cognitive_packet\") or {}).get(\"dominant_trees\", []),\r\n                \"weak_signals\": (payload.get(\"cognitive_packet\") or {}).get(\"weak_signals\", []),\r\n                \"balance_state\": (payload.get(\"cognitive_packet\") or {}).get(\"balance_state\"),\r\n                \"shazam_signature\": (payload.get(\"cognitive_packet\") or {}).get(\"shazam_signature\"),\r\n                \"point_cloud_21d\": (payload.get(\"cognitive_packet\") or {}).get(\"point_cloud_21d\"),\r\n            },\r\n            \"repair_route_status\": payload.get(\"repair_route_status\"),\r\n            \"repair_request\": payload.get(\"repair_request\"),\r\n            \"ltcu_plus_signal\": build_ltcu_plus_signal(\r\n                signal_id=f\"ltcu_{session.session_id}_t{turn.turn_index}\",\r\n                turn_index=turn.turn_index,\r\n                prior_topic=str(followup_res.get(\"prior_topic\") or \"\"),\r\n                current_topic=str(turn.route_decision.canonical_topic or \"\"),\r\n                followup_resolved=bool(followup_res.get(\"is_followup\") or payload.get(\"multiturn_followup_resolved\")),\r\n            ).to_dict(),\r\n            \"sigma_service_bridge\": (\r\n                discover_sigma_capabilities()\r\n                if any(k in req.message.lower() for k in (\"sigma\", \"banque\", \"bank\", \"trading\", \"ecommerce\", \"e-commerce\", \"gps\", \"aviation\"))\r\n                else {\r\n                    \"bridge_version\": \"F65_V6_DISCOVERY\",\r\n                    \"domain_count\": len(SIGMA_DOMAIN_CATALOG),\r\n                    \"canonical_domains\": [d[\"domain\"] for d in SIGMA_DOMAIN_CATALOG],\r\n                    \"capability_state\": \"AVAILABLE_NOT_CONNECTED\",\r\n                    \"decision_authority\": DECISION_AUTHORITY,\r\n                }\r\n            ),\r\n            \"real_cognitive_join\": {\r\n                \"version\": real_join.get(\"version\"),\r\n                \"status\": real_join.get(\"status\"),\r\n                \"lexical_status\": (real_join.get(\"lexical_calibration\") or {}).get(\"status\"),\r\n                \"known_concept_ids\": (real_join.get(\"lexical_calibration\") or {}).get(\"known_concept_ids\", []),\r\n                \"pre_reasoning_readiness\": (real_join.get(\"pre_reasoning_calibration\") or {}).get(\"reasoning_readiness\"),\r\n                \"pre_response_readiness\": (real_join.get(\"pre_response_calibration\") or {}).get(\"response_readiness\"),\r\n                \"pre_action_readiness\": (real_join.get(\"pre_action_calibration\") or {}).get(\"action_candidate_readiness\"),\r\n                \"c277_final_sense_halo_status\": c277.get(\"status\"),\r\n                \"c277_node_signal\": c277.get(\"node_signal\"),\r\n                \"c278_action_meaning_status\": c278.get(\"status\"),\r\n                \"c278_node_signal\": c278.get(\"node_signal\"),\r\n            },\r\n        },\r\n        \"qwen_fallback_used\": turn.is_qwen_recourse,\r\n        \"execution_time_ms\": turn.receipt.execution_time_ms if turn.receipt else None,\r\n        \"receipt_id\": turn.receipt.receipt_id if turn.receipt else None,\r\n    }"
+    },
+    {
+      "file": "brody/api_server.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "get_session",
+      "line": 261,
+      "decorators": [
+        "app.get('/api/brody/session/{session_id}')"
+      ],
+      "signature": "session_id: str",
+      "definition": "def get_session(session_id: str) -> dict[str, Any]:\r\n    session = _SESSIONS.get(session_id)\r\n    if session is None:\r\n        raise HTTPException(status_code=404, detail=\"session not found\")\r\n    snap = session.get_snapshot()\r\n    return {\r\n        \"session_id\": snap.session_id,\r\n        \"total_turns\": snap.total_turns,\r\n        \"native_correct_count\": snap.native_correct_count,\r\n        \"qwen_recourse_count\": snap.qwen_recourse_count,\r\n        \"justified_refusal_count\": snap.justified_refusal_count,\r\n        \"cognitive_ledger\": session.cognitive_ledger,\r\n        \"turns\": [\r\n            {\r\n                \"turn_index\": t.turn_index,\r\n                \"query\": t.query,\r\n                \"status\": t.status,\r\n                \"executed_engines\": t.executed_engines,\r\n                \"qwen_used\": t.is_qwen_recourse,\r\n            }\r\n            for t in session.turns\r\n        ],\r\n    }"
+    },
+    {
+      "file": "brody/api_server.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "interfaces_status",
+      "line": 287,
+      "decorators": [
+        "app.get('/api/interfaces/status')"
+      ],
+      "signature": "",
+      "definition": "def interfaces_status() -> dict[str, Any]:\r\n    from brody.composition.e11_consumer import SCHEMA as E11_SCHEMA\r\n    from brody.composition.studio_contract import build_readonly_draft\r\n\r\n    return {\r\n        \"decision_authority\": DECISION_AUTHORITY,\r\n        \"studio\": {\r\n            \"role\": \"EDITORIAL_COMPOSITION_CLIENT\",\r\n            \"e11_contract_schema\": E11_SCHEMA,\r\n            \"deterministic_draft_available\": callable(build_readonly_draft),\r\n            \"publication_permitted\": False,\r\n        },\r\n        \"jarjar\": {\r\n            \"role\": \"CLIENT_DEVICE_HUD_VOICE\",\r\n            \"backend_target\": \"obsidia-brody-convergence\",\r\n            \"local_device_authority\": \"DEVICE_ONLY_READONLY_TO_KX108\",\r\n        },\r\n    }"
+    },
+    {
+      "file": "brody/api_server.py",
+      "kind": "EXISTING_HTTP_ROUTE",
+      "name": "studio_e11_compose",
+      "line": 316,
+      "decorators": [
+        "app.post('/api/studio/e11/compose')"
+      ],
+      "signature": "req: StudioComposeRequest",
+      "definition": "def studio_e11_compose(req: StudioComposeRequest) -> dict[str, Any]:\r\n    \"\"\"Parcours Studio E11 : demande -> Brody composition -> préparation éditoriale -> approbation humaine requise.\"\"\"\r\n    from brody.composition.e11_consumer import SCHEMA as E11_SCHEMA\r\n    from brody.composition.editorial_cleanup import clean_editorial_draft\r\n    from brody.composition.studio_contract import build_readonly_draft\r\n\r\n    if not req.idea.strip() and not req.source_text.strip():\r\n        raise HTTPException(status_code=400, detail=\"idea or source_text required\")\r\n\r\n    session = _SESSIONS.get(req.session_id)\r\n    if session is None:\r\n        session = BrodyDialogueSession(session_id=req.session_id)\r\n        _SESSIONS[req.session_id] = session\r\n\r\n    pipeline = _PIPELINE_QWEN if req.allow_qwen_fallback else _PIPELINE_NATIVE\r\n    prompt = f\"Rédige un brouillon éditorial {req.network} sur : {req.idea}\".strip()\r\n    turn = pipeline.process_turn(\r\n        prompt,\r\n        session=session,\r\n        language=\"fr\",\r\n        allow_qwen_fallback=req.allow_qwen_fallback,\r\n        editorial_version=\"V2\",\r\n    )\r\n    deterministic_draft = build_readonly_draft(req.idea, req.source_text, network=req.network)\r\n    cleaned_text = clean_editorial_draft(turn.answer_text or deterministic_draft[\"text\"])\r\n    return {\r\n        \"schema\": E11_SCHEMA,\r\n        \"session_id\": session.session_id,\r\n        \"network\": req.network,\r\n        \"brody_status\": turn.status,\r\n        \"composed_text\": cleaned_text,\r\n        \"deterministic_fallback\": deterministic_draft[\"text\"],\r\n        \"human_approval_required\": True,\r\n        \"publication_permitted\": False,\r\n        \"decision_authority\": DECISION_AUTHORITY,\r\n        \"executed_engines\": turn.executed_engines,\r\n        \"qwen_fallback_used\": turn.is_qwen_recourse,\r\n    }"
+    }
+  ],
+  "existing_application_contracts": [
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/learning_application_interface.py",
+      "function": "consume_native_learning_request",
+      "signature": "request",
+      "definition": "def consume_native_learning_request(request):\n\n    if not isinstance(request, dict):\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"REQUEST_MAPPING_REQUIRED\",\n        }\n\n    operation = request.get(\"operation\")\n\n    arguments = request.get(\"arguments\", {})\n\n    if not isinstance(arguments, dict):\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"ARGUMENT_MAPPING_REQUIRED\",\n        }\n\n    operations = {\n\n        \"RUN_GOVERNED_LEARNING_CYCLE\":\n            run_governed_learning_cycle,\n\n        \"INVOKE_NATIVE_LEARNING_PRODUCER\":\n            invoke_native_learning,\n\n        \"RELOAD_GOVERNED_LEARNING_CYCLE\":\n            reload_governed_cycle,\n\n        \"BUILD_EXECUTABLE_EXPERIENCE_CONTEXT\":\n            build_executable_experience_context,\n\n        \"COLLECT_CONTEXTUAL_NEGATIVE_EXPERIENCES\":\n            collect_negative_experiences,\n\n        \"SELECT_PROCEDURAL_EXPERIENCE\":\n            select_procedural_experience,\n\n        \"CONSTRUCT_FROM_PROCEDURAL_EXPERIENCE\":\n            construct_from_procedural_experience,\n\n        \"RUN_EXPERIENCE_CONDITIONED_LEARNING\":\n            run_experience_conditioned_learning,\n\n        \"BUILD_NORMAL_TURN_LEARNING_CONTEXT\":\n            build_normal_turn_learning_context,\n\n        \"CONSUME_TYPED_TURN_LEARNING_REQUEST\":\n            consume_typed_turn_learning_request,\n\n\n    }\n\n    if operation not in operations:\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"UNKNOWN_LEARNING_OPERATION\",\n            \"decision_authority\": \"KX108_ONLY\",\n        }\n\n    try:\n\n        return operations[operation](**arguments)\n\n    except Exception as exc:\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": type(exc).__name__,\n            \"detail\": str(exc)[:2048],\n            \"decision_authority\": \"KX108_ONLY\",\n            \"execution_authorized\": False,\n            \"memory_write\": False,\n            \"method_promotion\": False,\n        }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/obsidure_application_interface.py",
+      "function": "consume_native_obsidure_request",
+      "signature": "request",
+      "definition": "def consume_native_obsidure_request(request):\n\n    if not isinstance(request, dict):\n\n        return {\n\n            \"status\": \"HOLD\",\n\n            \"reason\": \"REQUEST_MAPPING_REQUIRED\",\n        }\n\n    operations = {\n\n        \"BUILD_NATIVE_SEMANTIC_REQUEST\":\n            build_native_semantic_request,\n\n        \"COMPILE_NATIVE_SEMANTIC_REQUEST\":\n            compile_native_semantic_request,\n\n        \"CONSTRUCT_NATIVE_REPAIR_CANDIDATE\":\n            construct_native_repair_candidate,\n\n        \"BUILD_GENERIC_OBSIDURE_CANDIDATE\":\n            build_generic_obsidure_candidate,\n\n        \"DIAGNOSE_STRUCTURAL_REPAIR\":\n            diagnose_structural_repair,\n\n        \"BUILD_REFERENCE_BOUND_REPAIR_REQUEST\":\n            build_reference_bound_repair_request,\n\n        \"CONSTRUCT_REFERENCE_BOUND_REPAIR\":\n            construct_reference_bound_repair,\n\n        \"BUILD_INDEPENDENT_VERIFICATION_REQUEST\":\n            build_independent_verification_request,\n\n        \"RECONCILE_INDEPENDENT_VERIFICATION_RECEIPT\":\n            reconcile_independent_verification_receipt,\n\n        \"RUN_NATIVE_STATIC_VERIFICATION\":\n            run_native_static_verification,\n\n        \"PREPARE_BEHAVIORAL_VERIFICATION\":\n            prepare_behavioral_verification,\n\n        \"RUN_ISOLATED_BEHAVIORAL_VERIFICATION\":\n            run_isolated_behavioral_verification,\n\n        \"CLASSIFY_REPAIR_VERIFICATION\":\n            classify_repair_verification,\n\n        \"RECORD_REPAIR_FEEDBACK\":\n            record_repair_feedback,\n\n        \"PREPARE_NEGATIVE_REPAIR_EXPERIENCE\":\n            prepare_negative_repair_experience,\n\n        \"RUN_NATIVE_REPAIR_FEEDBACK_CYCLE\":\n            run_native_repair_feedback_cycle,\n\n        \"RELOAD_REPAIR_FEEDBACK\":\n            reload_repair_feedback,\n\n        \"PREPARE_NORMAL_TURN_REPAIR_CONTEXT\":\n            prepare_normal_turn_repair_context,\n\n        \"BUILD_UNIFIED_REPAIR_CONTRACT\":\n            build_unified_repair_contract,\n\n        \"RUN_UNIFIED_NATIVE_REPAIR\":\n            run_unified_native_repair,\n\n        \"RELOAD_UNIFIED_REPAIR_CONTEXT\":\n            reload_unified_repair_context,\n\n\n\n\n\n\n    }\n\n    operation = request.get(\"operation\")\n\n    arguments = request.get(\"arguments\", {})\n\n    if operation not in operations:\n\n        return {\n\n            \"status\": \"HOLD\",\n\n            \"reason\": \"UNKNOWN_OBSIDURE_OPERATION\",\n\n            \"decision_authority\": \"KX108_ONLY\",\n        }\n\n    if not isinstance(arguments, dict):\n\n        return {\n\n            \"status\": \"HOLD\",\n\n            \"reason\": \"ARGUMENT_MAPPING_REQUIRED\",\n        }\n\n    try:\n\n        return operations[operation](**arguments)\n\n    except Exception as exc:\n\n        return {\n\n            \"status\": \"HOLD\",\n\n            \"reason\": type(exc).__name__,\n\n            \"detail\": str(exc)[:2048],\n\n            \"decision_authority\": \"KX108_ONLY\",\n\n            \"execution_authorized\": False,\n\n            \"canonical_write\": False,\n\n            \"memory_write\": False,\n\n            \"method_promotion\": False,\n        }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/response_application_interface.py",
+      "function": "consume_native_response_request",
+      "signature": "request",
+      "definition": "def consume_native_response_request(request):\n\n    if not isinstance(request, dict):\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"REQUEST_MAPPING_REQUIRED\",\n        }\n\n    operations = {\n\n        \"BUILD_NATIVE_RESPONSE_CONTEXT\":\n            build_native_response_context,\n\n        \"VALIDATE_NATIVE_RESPONSE_CONTEXT\":\n            validate_native_response_context,\n\n        \"BUILD_NATIVE_SEMANTIC_RESPONSE_PLAN\":\n            build_native_semantic_response_plan,\n\n        \"PREPARE_NATIVE_REALIZATION_INPUTS\":\n            prepare_native_realization_inputs,\n\n        \"EXTRACT_NATIVE_RESPONSE_FRAME\":\n            extract_native_response_frame,\n\n        \"PROJECT_NATIVE_FRAME_RELATIONS\":\n            project_native_frame_relations,\n\n        \"PROJECT_NATIVE_RESPONSE_INTENT\":\n            project_native_response_intent,\n\n        \"BUILD_NATIVE_FRAME_RESPONSE_CONTEXT\":\n            build_native_frame_response_context,\n\n        \"BUILD_FRAME_REFORMULATION_PLAN\":\n            build_frame_reformulation_plan,\n\n        \"ANALYZE_NATIVE_RESPONSE_MORPHOLOGY\":\n            analyze_native_response_morphology,\n\n        \"RESOLVE_NATIVE_FRAME_MORPHOLOGY\":\n            resolve_native_frame_morphology,\n\n        \"BUILD_MORPHOLOGICALLY_RESOLVED_PLAN\":\n            build_morphologically_resolved_plan,\n\n        \"REALIZE_NATIVE_SEMANTIC_PLAN\":\n            realize_native_semantic_plan,\n\n        \"REALIZE_NATIVE_FRAME_RESPONSE\":\n            realize_native_frame_response,\n\n        \"EVALUATE_NATIVE_NOMINAL_CONTRACT\":\n            evaluate_native_nominal_contract,\n\n        \"EVALUATE_NATIVE_JOINT_SUBJECT\":\n            evaluate_native_joint_subject,\n\n        \"EVALUATE_NATIVE_TIME_ASPECT\":\n            evaluate_native_time_aspect,\n\n        \"BUILD_JOINT_NATIVE_MORPHOLOGY_CONTEXT\":\n            build_joint_native_morphology_context,\n\n        \"BUILD_EXTENDED_NATIVE_REALIZATION_CONTEXT\":\n            build_extended_native_realization_context,\n\n        \"VALIDATE_X72_CLAUSE_TREE\":\n            validate_x72_clause_tree,\n\n        \"BUILD_NATIVE_CLAUSE_RESPONSE_PLAN\":\n            build_native_clause_response_plan,\n\n        \"REALIZE_NATIVE_CLAUSE_TREE\":\n            realize_native_clause_tree,\n\n        \"REALIZE_NATIVE_CLAUSE_RESPONSE_PLAN\":\n            realize_native_clause_response_plan,\n\n        \"PREPARE_COMPLEX_NATIVE_FRAME_CONTEXT\":\n            prepare_complex_native_frame_context,\n\n        \"QUALIFY_NATIVE_SURFACE\":\n            qualify_native_surface,\n\n        \"QUALIFY_NATIVE_SEMANTIC_PLAN\":\n            qualify_native_semantic_plan,\n\n        \"QUALIFY_NATIVE_COMPLEX_PLAN\":\n            qualify_native_complex_plan,\n\n        \"SELECT_NATIVE_RESPONSE\":\n            select_native_response,\n\n        \"BUILD_NORMAL_TURN_RESPONSE_SELECTION\":\n            build_normal_turn_response_selection,\n\n        \"OBSERVE_NATIVE_PRECEDENCE\":\n            observe_native_precedence,\n\n        \"BUILD_NATIVE_TURN_EVIDENCE_INVENTORY\":\n            build_native_turn_evidence_inventory,\n\n        \"VALIDATE_FINAL_RESPONSE_CLOSURE\":\n            validate_final_response_closure,\n\n\n\n    }\n\n    operation = request.get(\"operation\")\n\n    arguments = request.get(\"arguments\", {})\n\n    if (\n        operation not in operations\n        or not isinstance(arguments, dict)\n    ):\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"NATIVE_RESPONSE_REQUEST_INVALID\",\n            \"decision_authority\": \"KX108_ONLY\",\n        }\n\n    try:\n\n        return operations[operation](**arguments)\n\n    except Exception as exc:\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": type(exc).__name__,\n            \"detail\": str(exc)[:2048],\n            \"decision_authority\": \"KX108_ONLY\",\n            \"execution_authorized\": False,\n            \"verified_fact\": False,\n            \"memory_write\": False,\n            \"method_promotion\": False,\n        }"
+    }
+  ],
+  "session_persistence_contracts": [
+    {
+      "file": "brody/orchestration/session_orchestrator.py",
+      "class": "BrodyDialogueSession",
+      "definition": "class BrodyDialogueSession:\n    \"\"\"Session de dialogue multi-tours avec mémoire d'état persistante.\"\"\"\n\n    def __init__(self, session_id: Optional[str] = None) -> None:\n        self.session_id = session_id or f\"session_{hashlib.md5(str(time.time()).encode()).hexdigest()[:8]}\"\n        self.turns: list[TurnRecord] = []\n        self.registry = WorkingStateRegistry()\n        self.root_path = BRODY_ROOT\n        self.cognitive_ledger: dict[str, Any] = {\n            \"initial_proofs\": [],\n            \"added_proofs\": [],\n            \"rejected_proofs\": [],\n            \"active_proofs\": [],\n            \"active_relations\": [],\n        }\n        # PWS et continuité de session\n        try:\n            from brody.world.pws_native import pws_initial\n            self.pws_state = pws_initial(observer_id=self.session_id)\n        except Exception:\n            self.pws_state = None\n        try:\n            from brody.memory.continuity import SessionContinuityLedger\n            self.continuity = SessionContinuityLedger()\n        except Exception:\n            self.continuity = None\n\n    def add_turn(self, turn: TurnRecord) -> None:\n        if not turn.candidate_engines and turn.route_decision:\n            turn.candidate_engines = list(turn.route_decision.candidate_engines)\n        if not turn.admitted_engines and turn.route_decision:\n            turn.admitted_engines = list(turn.route_decision.admitted_engines)\n        if not turn.executed_engines:\n            turn.executed_engines = list(turn.native_modules_invoked)\n\n        self.turns.append(turn)\n        # Enregistrement du tour dans le registre d'état B6 (Lot 3)\n        turn_entry = StateEntry(\n            state_id=f\"turn_{turn.turn_index}\",\n            state_type=\"dialogue_turn\",\n            source_ref=\"brody://dialogue/turn_history\",\n            payload={\n                \"query\": turn.query,\n                \"answer\": turn.answer_text,\n                \"status\": turn.status,\n                \"route_class\": turn.route_decision.route_class,\n            },\n            summary=f\"Tour {turn.turn_index} de dialogue\",\n            status=StateStatus.KNOWN,\n            visibility=Visibility.FULL,\n            provenance=(\"multi_turn_history\",),\n        )\n        self.registry.register(turn_entry)\n\n        # Enregistrement des signaux cognitifs P1 dans le registre B6\n        if isinstance(turn.structured_payload, dict) and \"cognitive_packet\" in turn.structured_payload:\n            cog = turn.structured_payload[\"cognitive_packet\"]\n            cog_entry = StateEntry(\n                state_id=f\"turn_{turn.turn_index}_cognition\",\n                state_type=\"cognitive_signals\",\n                source_ref=\"brody://cognition/tree_signals\",\n                payload={\n                    \"dominant_trees\": cog.get(\"dominant_trees\", []),\n                    \"patterns_detected\": cog.get(\"patterns_detected\", []),\n                    \"active_layers\": cog.get(\"active_layers\", []),\n                    \"forbidden_layers\": cog.get(\"forbidden_layers\", []),\n                    \"bio_animal\": cog.get(\"bio_animal_signal\", {}),\n                    \"weak_signals\": cog.get(\"weak_signals\", []),\n                    \"dead_paths\": cog.get(\"dead_paths\", []),\n                },\n                summary=f\"Signaux cognitifs P1 du tour {turn.turn_index}\",\n                status=StateStatus.KNOWN,\n                visibility=Visibility.FULL,\n                provenance=(\"p1_cognitive_pipeline\",),\n            )\n            self.registry.register(cog_entry)\n\n        # Enregistrement dans le ledger de continuité de session (brody.memory.continuity)\n        if self.continuity is not None:\n            try:\n                import datetime as _dt\n                _pkt_id = str((turn.structured_payload or {}).get(\"context_packet_v2\", {}).get(\"packet_id\", f\"turn_{turn.turn_index}\"))\n                self.continuity.record_turn(\n                    user_query=turn.query,\n                    restitution_text=turn.answer_text or \"\",\n                    packet_id=_pkt_id,\n                    status=turn.status,\n                    timestamp=_dt.datetime.now(_dt.timezone.utc).isoformat(),\n                )\n            except Exception as _ce:\n                import logging as _clog\n                _clog.getLogger(__name__).warning(\"continuity.record_turn failed: %s\", _ce)\n\n    def get_snapshot(self) -> DialogueSessionSnapshot:\n        snapshot = DialogueSessionSnapshot(\n            session_id=self.session_id,\n            turns=list(self.turns),\n        )\n        snapshot.compute_metrics()\n        return snapshot"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "function": "build_fractal_checkpoint",
+      "signature": "active_session",
+      "definition": "def build_fractal_checkpoint(active_session):\n\n    session_id = _identifier(\n        getattr(active_session, \"session_id\", None)\n    )\n\n    graph = project_live_session_graph(\n        active_session\n    )\n\n    if graph.get(\"status\") not in {\n        \"LIVE_SESSION_GRAPH_AVAILABLE\",\n        \"EMPTY_SESSION_GRAPH\",\n    }:\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"LIVE_GRAPH_UNAVAILABLE\",\n            \"projection\": graph,\n        }\n\n    links = _validate_links(\n        graph[\"global_links\"]\n    )\n\n    body = {\n        \"schema\": SCHEMA,\n\n        \"origin_session_id\": session_id,\n\n        \"links\": links,\n\n        \"links_sha256\": _digest(links),\n\n        \"session_ledger_sha256\":\n            graph[\"session_ledger_sha256\"],\n\n        \"proof_references\": sorted({\n            link[\"evidence\"]\n            for link in links\n        }),\n\n        \"proof_authenticity_verified\": False,\n\n        \"knowledge_admission\": False,\n\n        \"method_promotion\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n\n        \"execution_authorized\": False,\n    }\n\n    return {\n        \"status\": \"CHECKPOINT_CANDIDATE\",\n\n        \"checkpoint_id\": _digest(body),\n\n        \"body\": body,\n\n        \"disk_write_performed\": False,\n\n        \"automatic_admission\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "function": "validate_checkpoint",
+      "signature": "checkpoint",
+      "definition": "def validate_checkpoint(checkpoint):\n\n    if not isinstance(checkpoint, dict):\n\n        raise TypeError(\"CHECKPOINT_MAPPING_REQUIRED\")\n\n    body = checkpoint.get(\"body\")\n\n    if not isinstance(body, dict):\n\n        raise TypeError(\"CHECKPOINT_BODY_REQUIRED\")\n\n    if body.get(\"schema\") != SCHEMA:\n\n        raise ValueError(\"CHECKPOINT_SCHEMA_INVALID\")\n\n    checkpoint_id = checkpoint.get(\n        \"checkpoint_id\"\n    )\n\n    if _digest(body) != checkpoint_id:\n\n        raise ValueError(\"CHECKPOINT_HASH_INVALID\")\n\n    _identifier(body[\"origin_session_id\"])\n\n    if body.get(\"decision_authority\") != \"KX108_ONLY\":\n\n        raise ValueError(\"CHECKPOINT_AUTHORITY_INVALID\")\n\n    for field in (\n        \"proof_authenticity_verified\",\n        \"knowledge_admission\",\n        \"method_promotion\",\n        \"execution_authorized\",\n    ):\n\n        if body.get(field) is not False:\n\n            raise ValueError(\n                \"CHECKPOINT_BOUNDARY_INVALID:\" + field\n            )\n\n    links = body[\"links\"]\n\n    if _digest(links) != body[\"links_sha256\"]:\n\n        raise ValueError(\"CHECKPOINT_LINK_HASH_INVALID\")\n\n    _validate_links(links)\n\n    expected_refs = sorted({\n        row[\"evidence\"]\n        for row in links\n    })\n\n    if body.get(\"proof_references\") != expected_refs:\n\n        raise ValueError(\"CHECKPOINT_PROVENANCE_INVALID\")\n\n    return deepcopy(body)"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "function": "persist_fractal_checkpoint",
+      "signature": "checkpoint, *, explicit_local_save=False",
+      "definition": "def persist_fractal_checkpoint(\n    checkpoint,\n    *,\n    explicit_local_save=False,\n):\n\n    if explicit_local_save is not True:\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"EXPLICIT_LOCAL_SAVE_REQUIRED\",\n            \"disk_write_performed\": False,\n        }\n\n    body = validate_checkpoint(\n        checkpoint\n    )\n\n    checkpoint_id = checkpoint[\"checkpoint_id\"]\n\n    record = {\n        \"checkpoint_id\": checkpoint_id,\n        \"body\": body,\n    }\n\n    raw = _encode(record)\n\n    if len(raw) > MAX_BYTES:\n\n        raise ValueError(\"CHECKPOINT_SIZE_LIMIT\")\n\n    path = _checkpoint_path(\n        checkpoint_id\n    )\n\n    if path.exists():\n\n        if path.read_bytes() != raw:\n\n            raise ValueError(\n                \"EXISTING_CHECKPOINT_DIVERGENCE\"\n            )\n\n        return {\n            \"status\": \"CHECKPOINT_ALREADY_PRESENT\",\n            \"checkpoint_id\": checkpoint_id,\n            \"disk_write_performed\": False,\n            \"knowledge_admission\": False,\n            \"decision_authority\": \"KX108_ONLY\",\n        }\n\n    path.parent.mkdir(\n        parents=True,\n        exist_ok=True,\n    )\n\n    fd, temporary_name = tempfile.mkstemp(\n        prefix=\".fractal-\",\n        suffix=\".tmp\",\n        dir=path.parent,\n    )\n\n    temporary = Path(temporary_name)\n\n    try:\n\n        with os.fdopen(fd, \"wb\") as stream:\n\n            stream.write(raw)\n\n            stream.flush()\n\n            os.fsync(stream.fileno())\n\n        # Publish immutable content without replacing\n        # an existing checkpoint.\n\n        try:\n\n            os.link(temporary, path)\n\n            written = True\n\n        except FileExistsError:\n\n            if path.read_bytes() != raw:\n\n                raise ValueError(\n                    \"CONCURRENT_CHECKPOINT_DIVERGENCE\"\n                )\n\n            written = False\n\n        return {\n            \"status\": \"CHECKPOINT_PERSISTED\",\n            \"checkpoint_id\": checkpoint_id,\n            \"disk_write_performed\": written,\n            \"knowledge_admission\": False,\n            \"method_promotion\": False,\n            \"decision_authority\": \"KX108_ONLY\",\n        }\n\n    finally:\n\n        if temporary.exists():\n\n            temporary.unlink()"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "function": "reload_fractal_checkpoint",
+      "signature": "checkpoint_id",
+      "definition": "def reload_fractal_checkpoint(checkpoint_id):\n\n    path = _checkpoint_path(checkpoint_id)\n\n    if not path.is_file():\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"CHECKPOINT_NOT_FOUND\",\n        }\n\n    with path.open(\"rb\") as stream:\n\n        raw = stream.read(MAX_BYTES + 1)\n\n    if len(raw) > MAX_BYTES:\n\n        raise ValueError(\"CHECKPOINT_SIZE_LIMIT\")\n\n    record = json.loads(raw)\n\n    body = validate_checkpoint(record)\n\n    if record[\"checkpoint_id\"] != checkpoint_id:\n\n        raise ValueError(\"CHECKPOINT_ID_DIVERGENCE\")\n\n    return {\n        \"status\": \"CHECKPOINT_RELOADED\",\n\n        \"checkpoint_id\": checkpoint_id,\n\n        \"body\": body,\n\n        \"disk_read_performed\": True,\n\n        \"session_ledger_mutated\": False,\n\n        \"knowledge_admission\": False,\n\n        \"proof_authenticity_verified\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "function": "project_checkpoint_continuity",
+      "signature": "active_session, checkpoint_id",
+      "definition": "def project_checkpoint_continuity(\n    active_session,\n    checkpoint_id,\n):\n\n    restored = reload_fractal_checkpoint(\n        checkpoint_id\n    )\n\n    if restored[\"status\"] != \"CHECKPOINT_RELOADED\":\n\n        return restored\n\n    ledger = getattr(\n        active_session,\n        \"cognitive_ledger\",\n        None,\n    )\n\n    if not isinstance(ledger, dict):\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"CURRENT_SESSION_LEDGER_UNAVAILABLE\",\n        }\n\n    before = _digest(ledger)\n\n    active_values = ledger.get(\"active_proofs\", [])\n    rejected_values = ledger.get(\"rejected_proofs\", [])\n\n    for values in (active_values, rejected_values):\n\n        if not isinstance(values, (tuple, list)):\n\n            raise TypeError(\"SESSION_PROOF_LIST_INVALID\")\n\n        if any(not isinstance(value, str) for value in values):\n\n            raise ValueError(\"SESSION_PROOF_REFERENCE_INVALID\")\n\n    active = set(active_values)\n    rejected = set(rejected_values)\n\n    accepted = []\n    held = []\n\n    for row in restored[\"body\"][\"links\"]:\n\n        evidence = row[\"evidence\"]\n\n        if evidence in rejected:\n\n            held.append({\n                \"link\": row,\n                \"reason\": \"CURRENT_SESSION_PROOF_REJECTED\",\n            })\n\n        elif evidence not in active:\n\n            held.append({\n                \"link\": row,\n                \"reason\": \"CURRENT_SESSION_PROOF_NOT_ACTIVE\",\n            })\n\n        else:\n\n            accepted.append(row)\n\n    if before != _digest(\n        active_session.cognitive_ledger\n    ):\n\n        raise RuntimeError(\"SESSION_LEDGER_CHANGED\")\n\n    return {\n        \"schema\": \"F10_FRACTAL_CONTINUITY_CONTEXT_V1\",\n\n        \"status\": \"CONTINUITY_CANDIDATES_AVAILABLE\",\n\n        \"checkpoint_id\": checkpoint_id,\n\n        \"origin_session_id\":\n            restored[\"body\"][\"origin_session_id\"],\n\n        \"current_session_id\":\n            getattr(active_session, \"session_id\", None),\n\n        \"eligible_links\": accepted,\n\n        \"held_links\": held,\n\n        \"eligible_link_count\": len(accepted),\n\n        \"held_link_count\": len(held),\n\n        \"current_proof_references_checked\": True,\n\n        \"proof_authenticity_verified\": False,\n\n        \"session_ledger_mutated\": False,\n\n        \"automatic_relation_admission\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n\n        \"execution_authorized\": False,\n\n        \"memory_write\": False,\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py",
+      "function": "associate_checkpoint",
+      "signature": "active_session, checkpoint_id",
+      "definition": "def associate_checkpoint(\n    active_session,\n    checkpoint_id,\n):\n\n    restored = reload_fractal_checkpoint(\n        checkpoint_id\n    )\n\n    if restored[\"status\"] != \"CHECKPOINT_RELOADED\":\n\n        return restored\n\n    # Process-local association only.\n    # No mutation of the native cognitive ledger.\n\n    active_session.f10_fractal_checkpoint_id = checkpoint_id\n\n    return {\n        \"status\": \"SESSION_CHECKPOINT_ASSOCIATED\",\n        \"checkpoint_id\": checkpoint_id,\n        \"knowledge_admission\": False,\n        \"session_ledger_mutated\": False,\n        \"decision_authority\": \"KX108_ONLY\",\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_stigmergic_memory.py",
+      "function": "build_stigmergic_cycle_record",
+      "signature": "swarm_cycle, active_graph, session_id",
+      "definition": "def build_stigmergic_cycle_record(\n\n    swarm_cycle,\n\n    active_graph,\n\n    session_id,\n):\n\n    if not isinstance(swarm_cycle, dict):\n\n        return _hold(\"LOCAL_SWARM_CYCLE_REQUIRED\")\n\n    if swarm_cycle.get(\"status\") != (\n\n        \"LOCAL_SWARM_EXPLORATION_EXECUTED\"\n    ):\n\n        return _hold(\"LOCAL_SWARM_NOT_EXECUTED\")\n\n    if swarm_cycle.get(\"decision_authority\") != (\n\n        \"KX108_ONLY\"\n    ):\n\n        return _hold(\"SWARM_AUTHORITY_INVALID\")\n\n    if swarm_cycle.get(\"memory_write\") is not False:\n\n        return _hold(\"SWARM_BOUNDARY_INVALID\")\n\n    if swarm_cycle.get(\"execution_authorized\") is not False:\n\n        return _hold(\"SWARM_EXECUTION_BOUNDARY_INVALID\")\n\n    if swarm_cycle.get(\"actor_model\") != (\n\n        \"DETERMINISTIC_LOCAL_WORKERS\"\n    ):\n\n        return _hold(\"LOCAL_WORKER_ORIGIN_REQUIRED\")\n\n    _identifier(session_id)\n\n    if not isinstance(active_graph, dict):\n\n        return _hold(\"ACTIVE_GRAPH_REQUIRED\")\n\n    layer = active_graph.get(\"active_layer\")\n\n    if not isinstance(layer, dict):\n\n        return _hold(\"ACTIVE_LAYER_REQUIRED\")\n\n    known = {\n\n        relation_identity(link): link\n\n        for link in layer.get(\"links\", [])\n\n        if (\n\n            link.get(\"governance\") == \"KX108_ONLY\"\n\n            and link.get(\"type\") not in {\n\n                \"CONFLICT\",\n\n                \"HYPOTHETICAL\",\n            }\n        )\n    }\n\n    events = swarm_cycle.get(\"observation_events\")\n\n    if not isinstance(events, list):\n\n        return _hold(\"OBSERVATION_EVENT_LIST_REQUIRED\")\n\n    if not 1 <= len(events) <= MAX_EVENTS_PER_CYCLE:\n\n        return _hold(\"OBSERVATION_EVENT_BUDGET_INVALID\")\n\n    traces = []\n\n    for key in (\n\n        \"ant_exploration\",\n\n        \"bee_inspection\",\n    ):\n\n        part = swarm_cycle.get(key)\n\n        if not isinstance(part, dict):\n\n            return _hold(\"WORKER_TRACE_UNAVAILABLE\")\n\n        records = part.get(\"traces\")\n\n        if not isinstance(records, list):\n\n            return _hold(\"WORKER_TRACE_LIST_REQUIRED\")\n\n        traces.extend(records)\n\n    trace_index = {}\n\n    for trace in traces:\n\n        if not isinstance(trace, dict):\n\n            return _hold(\"WORKER_TRACE_INVALID\")\n\n        identity = _trace_digest(trace)\n\n        if identity in trace_index:\n\n            return _hold(\"DUPLICATE_WORKER_TRACE\")\n\n        trace_index[identity] = trace\n\n    accepted = []\n\n    seen = set()\n\n    for event in events:\n\n        if not isinstance(event, dict):\n\n            return _hold(\"OBSERVATION_EVENT_INVALID\")\n\n        event_id = _identifier(event.get(\"event_id\"))\n\n        relation_id = _identifier(event.get(\"relation_id\"))\n\n        actor_id = _identifier(event.get(\"actor_id\"))\n\n        evidence_ref = _identifier(event.get(\"evidence_ref\"))\n\n        role = event.get(\"role\")\n\n        if role not in ROLES:\n\n            return _hold(\"OBSERVATION_ROLE_INVALID\")\n\n        if event.get(\"decision_authority\") != (\n\n            \"KX108_ONLY\"\n        ):\n\n            return _hold(\"OBSERVATION_AUTHORITY_INVALID\")\n\n        if event_id in seen:\n\n            return _hold(\"DUPLICATE_EVENT_IN_CYCLE\")\n\n        seen.add(event_id)\n\n        link = known.get(relation_id)\n\n        if link is None:\n\n            return _hold(\"OBSERVATION_RELATION_UNAVAILABLE\")\n\n        if evidence_ref != link[\"evidence\"]:\n\n            return _hold(\"OBSERVATION_PROVENANCE_DIVERGENCE\")\n\n        trace = trace_index.get(event_id)\n\n        if trace is None:\n\n            return _hold(\"EVENT_WITHOUT_MATCHING_TRACE\")\n\n        if trace.get(\"actor_id\") != actor_id:\n\n            return _hold(\"TRACE_ACTOR_DIVERGENCE\")\n\n        if trace.get(\"relation_id\") != relation_id:\n\n            return _hold(\"TRACE_RELATION_DIVERGENCE\")\n\n        if role == \"ANT_EXPLORER\":\n\n            if trace.get(\"operation\") != (\n\n                \"ACTUAL_ADJACENCY_TRAVERSAL\"\n            ):\n\n                return _hold(\"ANT_TRACE_OPERATION_INVALID\")\n\n        else:\n\n            if trace.get(\"operation\") != (\n\n                \"ACTUAL_PROVENANCE_MEMBERSHIP_CHECK\"\n            ):\n\n                return _hold(\"BEE_TRACE_OPERATION_INVALID\")\n\n            if trace.get(\"evidence_ref\") != evidence_ref:\n\n                return _hold(\"BEE_TRACE_PROVENANCE_INVALID\")\n\n            expected = (\n\n                role == \"BEE_FORAGER\"\n            )\n\n            if trace.get(\"reference_active\") is not expected:\n\n                return _hold(\"BEE_ROLE_TRACE_DIVERGENCE\")\n\n            if trace.get(\"reference_rejected\") is not False:\n\n                return _hold(\"REJECTED_PROOF_OBSERVATION\")\n\n        accepted.append({\n\n            \"event\": deepcopy(event),\n\n            \"trace\": deepcopy(trace),\n\n            \"relation\": deepcopy(link),\n        })\n\n    accepted.sort(\n\n        key=lambda row: row[\"event\"][\"event_id\"]\n    )\n\n    body = {\n\n        \"schema\": \"F10_STIGMERGIC_CYCLE_V1\",\n\n        \"session_id\": session_id,\n\n        \"global_map_sha256\":\n\n            active_graph.get(\"global_map_sha256\"),\n\n        \"observations\": accepted,\n\n        \"event_count\": len(accepted),\n\n        \"proof_authenticity_verified\": False,\n\n        \"knowledge_admission\": False,\n\n        \"independent_consensus\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n    }\n\n    if len(_encode(body)) > MAX_PAYLOAD_BYTES:\n\n        return _hold(\"STIGMERGIC_PAYLOAD_TOO_LARGE\")\n\n    return {\n\n        \"status\": \"STIGMERGIC_CYCLE_RECORD_AVAILABLE\",\n\n        \"cycle_id\": _digest(body),\n\n        \"body\": body,\n\n        \"disk_write_performed\": False,\n\n        \"knowledge_admission\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_stigmergic_memory.py",
+      "function": "persist_stigmergic_cycle",
+      "signature": "record, *, explicit_local_save=False",
+      "definition": "def persist_stigmergic_cycle(\n\n    record,\n\n    *,\n\n    explicit_local_save=False,\n):\n\n    if explicit_local_save is not True:\n\n        return _hold(\"EXPLICIT_LOCAL_SAVE_REQUIRED\")\n\n    if record.get(\"status\") != (\n\n        \"STIGMERGIC_CYCLE_RECORD_AVAILABLE\"\n    ):\n\n        return _hold(\"VALID_CYCLE_RECORD_REQUIRED\")\n\n    body = record[\"body\"]\n\n    cycle_id = record[\"cycle_id\"]\n\n    if _digest(body) != cycle_id:\n\n        return _hold(\"CYCLE_HASH_DIVERGENCE\")\n\n    if body.get(\"schema\") != \"F10_STIGMERGIC_CYCLE_V1\":\n\n        return _hold(\"CYCLE_SCHEMA_DIVERGENCE\")\n\n    if body.get(\"decision_authority\") != \"KX108_ONLY\":\n\n        return _hold(\"CYCLE_AUTHORITY_DIVERGENCE\")\n\n    if body.get(\"knowledge_admission\") is not False:\n\n        return _hold(\"CYCLE_ADMISSION_BOUNDARY_INVALID\")\n\n    if body.get(\"independent_consensus\") is not False:\n\n        return _hold(\"CYCLE_CONSENSUS_BOUNDARY_INVALID\")\n\n    if body.get(\"proof_authenticity_verified\") is not False:\n\n        return _hold(\"CYCLE_PROOF_BOUNDARY_INVALID\")\n\n    rows = body[\"observations\"]\n\n    if not isinstance(rows, list):\n\n        return _hold(\"CYCLE_OBSERVATIONS_INVALID\")\n\n    if not 1 <= len(rows) <= MAX_EVENTS_PER_CYCLE:\n\n        return _hold(\"CYCLE_EVENT_BUDGET_INVALID\")\n\n    if body.get(\"event_count\") != len(rows):\n\n        return _hold(\"CYCLE_EVENT_COUNT_DIVERGENCE\")\n\n    raw = _encode(body)\n\n    if len(raw) > MAX_PAYLOAD_BYTES:\n\n        return _hold(\"CYCLE_PAYLOAD_TOO_LARGE\")\n\n    inserted_events = 0\n\n    with closing(_connect_write()) as connection:\n\n        with connection:\n\n            connection.execute(\"BEGIN IMMEDIATE\")\n\n            previous = connection.execute(\n\n                \"SELECT payload FROM cycles WHERE cycle_id=?\",\n\n                (cycle_id,),\n            ).fetchone()\n\n            if previous is not None:\n\n                if previous[0] != raw:\n\n                    raise ValueError(\"EXISTING_CYCLE_DIVERGENCE\")\n\n            else:\n\n                connection.execute(\n\n                    \"\"\"\n\n                    INSERT INTO cycles\n\n                    VALUES (?, ?, ?, ?, ?)\n\n                    \"\"\",\n\n                    (\n\n                        cycle_id,\n\n                        raw,\n\n                        hashlib.sha256(raw).hexdigest(),\n\n                        body[\"session_id\"],\n\n                        len(rows),\n                    ),\n                )\n\n            for row in rows:\n\n                event = row[\"event\"]\n\n                trace = row[\"trace\"]\n\n                link = row[\"relation\"]\n\n                if _trace_digest(trace) != event[\"event_id\"]:\n\n                    raise ValueError(\"EVENT_TRACE_HASH_INVALID\")\n\n                if relation_identity(link) != event[\"relation_id\"]:\n\n                    raise ValueError(\"EVENT_RELATION_HASH_INVALID\")\n\n                payload = _encode(row)\n\n                existing = connection.execute(\n\n                    \"\"\"\n\n                    SELECT payload FROM observations\n\n                    WHERE event_id=?\n\n                    \"\"\",\n\n                    (event[\"event_id\"],),\n                ).fetchone()\n\n                if existing is not None:\n\n                    if existing[0] != payload:\n\n                        raise ValueError(\"EVENT_ID_COLLISION\")\n\n                else:\n\n                    connection.execute(\n\n                        \"\"\"\n\n                        INSERT INTO observations\n\n                        VALUES (?, ?, ?, ?, ?, ?, ?)\n\n                        \"\"\",\n\n                        (\n\n                            event[\"event_id\"],\n\n                            event[\"relation_id\"],\n\n                            event[\"actor_id\"],\n\n                            event[\"role\"],\n\n                            event[\"evidence_ref\"],\n\n                            payload,\n\n                            hashlib.sha256(payload).hexdigest(),\n                        ),\n                    )\n\n                    inserted_events += 1\n\n                connection.execute(\n\n                    \"\"\"\n\n                    INSERT OR IGNORE INTO cycle_events\n\n                    VALUES (?, ?)\n\n                    \"\"\",\n\n                    (\n\n                        cycle_id,\n\n                        event[\"event_id\"],\n                    ),\n                )\n\n    return {\n\n        \"status\": \"STIGMERGIC_CYCLE_PERSISTED\",\n\n        \"cycle_id\": cycle_id,\n\n        \"cycle_event_count\": len(rows),\n\n        \"new_event_count\": inserted_events,\n\n        \"already_present_event_count\":\n\n            len(rows) - inserted_events,\n\n        \"technical_disk_write_performed\": True,\n\n        \"knowledge_admission\": False,\n\n        \"proof_authenticity_verified\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n\n        \"execution_authorized\": False,\n\n        \"memory_write\": False,\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_stigmergic_memory.py",
+      "function": "reload_stigmergic_context",
+      "signature": "active_graph, active_session",
+      "definition": "def reload_stigmergic_context(\n\n    active_graph,\n\n    active_session,\n):\n\n    ledger = getattr(\n\n        active_session,\n\n        \"cognitive_ledger\",\n\n        None,\n    )\n\n    if not isinstance(ledger, dict):\n\n        return _hold(\"SESSION_LEDGER_REQUIRED\")\n\n    before = _digest(ledger)\n\n    active_values = ledger.get(\"active_proofs\", [])\n\n    rejected_values = ledger.get(\"rejected_proofs\", [])\n\n    for values in (active_values, rejected_values):\n\n        if not isinstance(values, (list, tuple)):\n\n            return _hold(\"SESSION_PROOF_LIST_INVALID\")\n\n        if any(\n\n            not isinstance(value, str)\n\n            for value in values\n        ):\n\n            return _hold(\"SESSION_PROOF_REFERENCE_INVALID\")\n\n    active_proofs = set(active_values)\n\n    rejected_proofs = set(rejected_values)\n\n    layer = active_graph.get(\"active_layer\")\n\n    if not isinstance(layer, dict):\n\n        return _hold(\"ACTIVE_LAYER_UNAVAILABLE\")\n\n    known = {}\n\n    for link in layer.get(\"links\", []):\n\n        if link.get(\"governance\") != \"KX108_ONLY\":\n\n            continue\n\n        if link.get(\"type\") in {\n\n            \"CONFLICT\",\n\n            \"HYPOTHETICAL\",\n        }:\n\n            continue\n\n        reference = link[\"evidence\"]\n\n        if reference in rejected_proofs:\n\n            continue\n\n        if reference not in active_proofs:\n\n            continue\n\n        known[relation_identity(link)] = link\n\n    if not known:\n\n        return _hold(\"NO_CURRENTLY_ADMISSIBLE_RELATION\")\n\n    connection = _connect_readonly()\n\n    if connection is None:\n\n        return {\n\n            \"status\": \"NO_PERSISTED_STIGMERGIC_MEMORY\",\n\n            \"observations\": [],\n\n            \"distinct_actor_features\": [],\n\n            \"knowledge_admission\": False,\n        }\n\n    accepted = []\n\n    truncated = False\n\n    with closing(connection):\n\n        for rid in sorted(known):\n\n            remaining = MAX_RELOADED_EVENTS - len(accepted)\n\n            if remaining <= 0:\n\n                truncated = True\n\n                break\n\n            rows = connection.execute(\n\n                \"\"\"\n\n                SELECT payload, payload_sha256\n\n                FROM observations\n\n                WHERE relation_id=?\n\n                ORDER BY event_id\n\n                LIMIT ?\n\n                \"\"\",\n\n                (\n\n                    rid,\n\n                    remaining + 1,\n                ),\n            )\n\n            for index, (raw, digest) in enumerate(rows):\n\n                if index >= remaining:\n\n                    truncated = True\n\n                    break\n\n                if hashlib.sha256(raw).hexdigest() != digest:\n\n                    return _hold(\"PERSISTED_EVENT_HASH_INVALID\")\n\n                row = json.loads(raw)\n\n                event = row[\"event\"]\n\n                trace = row[\"trace\"]\n\n                if _trace_digest(trace) != event[\"event_id\"]:\n\n                    return _hold(\"PERSISTED_TRACE_HASH_INVALID\")\n\n                if relation_identity(row[\"relation\"]) != rid:\n\n                    return _hold(\"PERSISTED_RELATION_HASH_INVALID\")\n\n                if event[\"relation_id\"] != rid:\n\n                    return _hold(\"PERSISTED_EVENT_RELATION_INVALID\")\n\n                if event[\"evidence_ref\"] != known[rid][\"evidence\"]:\n\n                    continue\n\n                if event[\"role\"] not in ROLES:\n\n                    return _hold(\"PERSISTED_EVENT_ROLE_INVALID\")\n\n                accepted.append(event)\n\n    # Deduplicate actor identity across all cycles.\n\n    groups = defaultdict(\n\n        lambda: {\n\n            role: set()\n\n            for role in ROLES\n        }\n    )\n\n    for event in accepted:\n\n        groups[event[\"relation_id\"]][\n\n            event[\"role\"]\n\n        ].add(event[\"actor_id\"])\n\n    features = []\n\n    for rid in sorted(groups):\n\n        actors = groups[rid]\n\n        confirmed = actors[\"BEE_FORAGER\"]\n\n        unconfirmed = (\n\n            actors[\"BEE_OBSERVER_NOT_CONFIRMED\"]\n\n            - confirmed\n        )\n\n        features.append({\n\n            \"relation_id\": rid,\n\n            \"ant_distinct_explorers\":\n\n                len(actors[\"ANT_EXPLORER\"]),\n\n            \"bee_distinct_foragers\":\n\n                len(confirmed),\n\n            \"bee_distinct_observers_not_confirmed\":\n\n                len(unconfirmed),\n\n            \"actor_identity_basis\":\n\n                \"DETERMINISTIC_LOCAL_WORKER_ID\",\n\n            \"independent_confirmation_count\":\n\n                None,\n        })\n\n    if before != _digest(active_session.cognitive_ledger):\n\n        return _hold(\"SESSION_LEDGER_CHANGED_DURING_RELOAD\")\n\n    return {\n\n        \"schema\": \"F10_PERSISTED_STIGMERGIC_CONTEXT_V1\",\n\n        \"status\": (\n\n            \"PERSISTED_STIGMERGIC_CONTEXT_AVAILABLE\"\n\n            if accepted\n\n            else \"NO_MATCHING_PERSISTED_OBSERVATION\"\n        ),\n\n        \"observations\": accepted,\n\n        \"distinct_actor_features\": features,\n\n        \"observation_count\": len(accepted),\n\n        \"relation_count\": len(features),\n\n        \"truncated\": truncated,\n\n        \"current_proof_references_checked\": True,\n\n        \"historical_actor_duplicates_removed\": True,\n\n        \"rejected_relations_activated\": False,\n\n        \"proof_authenticity_verified\": False,\n\n        \"independent_consensus_claimed\": False,\n\n        \"persistent_pheromone_algorithm\": None,\n\n        \"knowledge_admission\": False,\n\n        \"decision_authority\": \"KX108_ONLY\",\n\n        \"execution_authorized\": False,\n\n        \"memory_write\": False,\n    }"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_stigmergic_memory.py",
+      "function": "build_stigmergic_persistence_context",
+      "signature": "activation_context, swarm_cycle, active_session, *, explicit_local_save=False",
+      "definition": "def build_stigmergic_persistence_context(\n\n    activation_context,\n\n    swarm_cycle,\n\n    active_session,\n\n    *,\n\n    explicit_local_save=False,\n):\n\n    try:\n\n        if activation_context.get(\"status\") != (\n\n            \"ACTIVE_FRACTAL_CONTEXT_AVAILABLE\"\n        ):\n\n            return _hold(\"FRACTAL_ACTIVATION_REQUIRED\")\n\n        graph = activation_context[\"active_graph\"]\n\n        previous = reload_stigmergic_context(\n\n            graph,\n\n            active_session,\n        )\n\n        candidate = build_stigmergic_cycle_record(\n\n            swarm_cycle,\n\n            graph,\n\n            getattr(active_session, \"session_id\", None),\n        )\n\n        save = {\n\n            \"status\": \"TECHNICAL_SAVE_NOT_ENABLED\",\n\n            \"disk_write_performed\": False,\n        }\n\n        if (\n\n            explicit_local_save is True\n\n            and candidate.get(\"status\") == (\n\n                \"STIGMERGIC_CYCLE_RECORD_AVAILABLE\"\n            )\n        ):\n\n            save = persist_stigmergic_cycle(\n\n                candidate,\n\n                explicit_local_save=True,\n            )\n\n        return {\n\n            \"schema\": \"F10_STIGMERGIC_PERSISTENCE_CONTEXT_V1\",\n\n            \"status\": \"STIGMERGIC_PERSISTENCE_CONTEXT_BUILT\",\n\n            \"previous_observations\": previous,\n\n            \"current_cycle_candidate\": candidate,\n\n            \"technical_save\": save,\n\n            \"historical_context_available\":\n\n                previous.get(\"status\") == (\n\n                    \"PERSISTED_STIGMERGIC_CONTEXT_AVAILABLE\"\n                ),\n\n            \"automatic_knowledge_admission\": False,\n\n            \"historical_observations_as_new_votes\": False,\n\n            \"decision_authority\": \"KX108_ONLY\",\n\n            \"execution_authorized\": False,\n\n            \"memory_write\": False,\n        }\n\n    except Exception as exc:\n\n        return _hold(\n\n            type(exc).__name__,\n\n            detail=str(exc)[:2048],\n        )"
+    }
+  ],
+  "source_binding_updates": [],
+  "typed_request_forwarding": "HOLD_APPLICATION_SCHEMA_ALIGNMENT",
+  "http_mount_execution_verified": false,
+  "new_http_routes": 0,
+  "new_servers": 0,
+  "new_memory_databases": 0,
+  "fresh_process_rehydration": "PENDING_T10_8F2",
+  "new_application_operations": 0,
+  "total_declared_operations": 307,
+  "functional_execution_verified": false,
+  "external_model_called": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {}
+}

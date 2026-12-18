@@ -1,0 +1,62 @@
+{
+  "brody.linguistic.freedict_phonetics": {
+    "path": "brody\\linguistic\\freedict_phonetics.py",
+    "source_sha256": "1fcb301908b53da054d51fa8bfea6a15676e403a6c92a86f1b872cca1f937799",
+    "definitions": {
+      "extract_freedict_pronunciations": "path, source",
+      "lookup_freedict_pronunciations": "extraction, lemma",
+      "decode_freedict_pronunciation": "record"
+    }
+  },
+  "brody.linguistic.native_phonetics_f9": {
+    "path": "brody\\linguistic\\native_phonetics_f9.py",
+    "source_sha256": "d805f44d40c7dfab9cba0d793ab1326aaf512fb9d9a3515949e723103c1f4b03",
+    "definitions": {
+      "text_to_phonemes": "extraction: dict[str, Any], *, original_text: str, language: str",
+      "phonemes_to_candidates": "extraction: dict[str, Any], *, phonetic_candidate: dict[str, Any], language: str"
+    }
+  },
+  "brody.linguistic.french_grammar": {
+    "path": "brody\\linguistic\\french_grammar.py",
+    "source_sha256": "f2d7119f493747fa23bf391ea73edd54a067e95dea36b6d9b3c96e1e510a770d",
+    "definitions": {
+      "parse_utterance": "raw: str, *, language: str='fr'"
+    }
+  },
+  "brody.linguistic.event_index": {
+    "path": "brody\\linguistic\\event_index.py",
+    "source_sha256": "7e8ded50619ab8fd2d3feaecd0c0161e63a03c0060c2df581aa253272de1c1f0",
+    "definitions": {
+      "build_frame_event_index": "frame: UtteranceFrame"
+    }
+  },
+  "brody.linguistic.event_reference_resolution": {
+    "path": "brody\\linguistic\\event_reference_resolution.py",
+    "source_sha256": "f55d26b6a424cd1ac4136acac9c92ee2b7a9ee5d010c1d71f3961db9c22763d4",
+    "definitions": {
+      "resolve_explicit_event_references": "frame: UtteranceFrame, candidates: Sequence[EventCandidate]"
+    }
+  },
+  "brody.linguistic.meta_event_relations": {
+    "path": "brody\\linguistic\\meta_event_relations.py",
+    "source_sha256": "ec1785649bdc3038abffc83e567e578112d7e025850e3c12c86d9a373d37abe3",
+    "definitions": {
+      "extract_report_event_relations": "frame: UtteranceFrame, event_index: EventIndex",
+      "extract_belief_event_relations": "frame: UtteranceFrame, event_index: EventIndex"
+    }
+  },
+  "brody.linguistic.semantic_closure": {
+    "path": "brody\\linguistic\\semantic_closure.py",
+    "source_sha256": "75febcc79bd61e9a919bf37533f4f39c688701e22fd3635ab00a1dc8cd687022",
+    "definitions": {
+      "semantic_closure": "frame: UtteranceFrame, event_index: EventIndex | None=None"
+    }
+  },
+  "brody.linguistic.ir_projection": {
+    "path": "brody\\linguistic\\ir_projection.py",
+    "source_sha256": "9f564ddfe87626005975b160042bf2efb52fd08a6baa48fd0bc4b69b8bf9441c",
+    "definitions": {
+      "governable_summary": "frame: UtteranceFrame"
+    }
+  }
+}

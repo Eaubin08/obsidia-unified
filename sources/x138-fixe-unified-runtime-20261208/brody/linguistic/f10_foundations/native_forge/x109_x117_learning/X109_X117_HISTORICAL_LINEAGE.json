@@ -1,0 +1,662 @@
+[
+  {
+    "source": "x109_transformations.py",
+    "source_sha256": "a735f8501991d446dfb55024055bf6d6014996caab26a6210263cabfa3552738",
+    "definitions": [
+      {
+        "name": "patch_h1_disable_all_repetition",
+        "kind": "FunctionDef",
+        "ast_sha256": "b5e81351ac69fca85d737748d6dac095ec490923521b785958ce499d8eadc3a3"
+      },
+      {
+        "name": "patch_h2_guard_repetition_after_relative_verb",
+        "kind": "FunctionDef",
+        "ast_sha256": "f9f2738a2c168ecdeac9949c3a53fc22498e4421d02707153533ff2fa3517640"
+      },
+      {
+        "name": "eval_sandbox",
+        "kind": "FunctionDef",
+        "ast_sha256": "10eab8841b73c74cdae1171e640bfcf88df71823b6aec376ffcc81c756d13a71"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "3ffd44ae546a92d810bfb42e33c471479c1d9d8add1710fece8dc20463d77b67"
+      }
+    ]
+  },
+  {
+    "source": "x110_transformations.py",
+    "source_sha256": "a607517ff25ad83438a7d8ed7c347b38bff47368f7cb98293d8d4dbc721ce85c",
+    "definitions": [
+      {
+        "name": "patch_h1_x109_only",
+        "kind": "FunctionDef",
+        "ast_sha256": "b827e3cfb5e6c20a192a4bcee5e9a00156dbc2609f0664b93c35dcb65718d503"
+      },
+      {
+        "name": "patch_h2_mark_rel_member_only",
+        "kind": "FunctionDef",
+        "ast_sha256": "7279ad7ca46d34964ddd9533b5b9682275ef3c62026e509a4f7f4659e435d0bd"
+      },
+      {
+        "name": "patch_e4_right_branching_chained_rel",
+        "kind": "FunctionDef",
+        "ast_sha256": "1433ec98ba209499d3d74f93e10bfb960c373227ca3bc8ba4121b0f98a09a6a7"
+      },
+      {
+        "name": "sigma_audit",
+        "kind": "FunctionDef",
+        "ast_sha256": "4fd686841bd172ceea616af7d5405416d89cbf214da33f4a68d05c04904de293"
+      },
+      {
+        "name": "eval_probe_sandbox",
+        "kind": "FunctionDef",
+        "ast_sha256": "174662e099ccc1d971e064e7eb9e4ad11db5fbfb5d87770b30400577831402cb"
+      },
+      {
+        "name": "score_probe",
+        "kind": "FunctionDef",
+        "ast_sha256": "0ae35ef4ef483e17b2b34c406a637341e4d30477f69c442882d32a33243a2e0d"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "ce493536d856586ee2915c71f3df0075bce76a373c08df88dfc667333977eff4"
+      }
+    ]
+  },
+  {
+    "source": "x113_transformations.py",
+    "source_sha256": "27ed703451aa84955b3592e7073296371a34e73e8b54fa374f1bff80e5a01587",
+    "definitions": [
+      {
+        "name": "patch_fr_qwen_lessons",
+        "kind": "FunctionDef",
+        "ast_sha256": "5a97489d1d30def6103dc90161b1aa23f0ea081f61517efc44aa808aaf1b6be9"
+      },
+      {
+        "name": "patch_en_qwen_lesson",
+        "kind": "FunctionDef",
+        "ast_sha256": "89694f7928c829e5ca73638351bb992660cfa8f88eefcd260fa441352479b1ce"
+      },
+      {
+        "name": "eval_with_x113_lessons",
+        "kind": "FunctionDef",
+        "ast_sha256": "bc32259b062b1eefb4d6966a3ef70d35fdee9f58e92908d69469ad633d457f43"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "4fd7425cd0a80e3e728b63550e54f72b0ff9289160e6959da23c1a1773791383"
+      }
+    ]
+  },
+  {
+    "source": "x114_lesson_compiler.py",
+    "source_sha256": "5d737a4ffd5957f9702363bef2d6c13c3cfee032959660b9fa8bee51cabdd5f5",
+    "definitions": [
+      {
+        "name": "audit_x113",
+        "kind": "FunctionDef",
+        "ast_sha256": "7c22f0b153c8d52e394c0e894e098b7609eff3949fa16f0303afd4b990aee5c3"
+      },
+      {
+        "name": "compile_lesson_from_text",
+        "kind": "FunctionDef",
+        "ast_sha256": "e92a89b7797973da0cdd8f4b605384fee920fde800da26743ac500a94746bbf3"
+      },
+      {
+        "name": "apply_compiled_ops",
+        "kind": "FunctionDef",
+        "ast_sha256": "b53e07887b091008af1ad779ff6810ed81b5bf2028968e41eb74b6f1d2c3bad7"
+      },
+      {
+        "name": "eval_compiled",
+        "kind": "FunctionDef",
+        "ast_sha256": "07e34ece2bb8bf5529ed1f3628d6e3eef6a59165f9ecad28ba4baed4f882c3cd"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "a5a11803459bddc743b0659a44f0e98b7adb32ef8dd84a4fd689dfe4bf583d15"
+      }
+    ]
+  },
+  {
+    "source": "x115_transformations.py",
+    "source_sha256": "ddf5c13ee40a6f4f8d5488ccd2f13133cbdb28b1b2f1a6cfc3daf5a1d3c5bed2",
+    "definitions": [
+      {
+        "name": "patch_en_g1_adapted_agr_guard",
+        "kind": "FunctionDef",
+        "ast_sha256": "efe82c97b5513f5db0942e55aa1fc4f4e56fc1a2d5e9ba948f89768fad625f17"
+      },
+      {
+        "name": "patch_fr_g4_par_guard",
+        "kind": "FunctionDef",
+        "ast_sha256": "6f26b8e553b50f811ec6f73c7b2eb0bcec73ea7f62fba125457de13eaec284e9"
+      },
+      {
+        "name": "patch_fr_p4_qwen_lit",
+        "kind": "FunctionDef",
+        "ast_sha256": "c0bca5849f3962664428f7969fbbee2f0808d9970730dc84befe794e1ddf500d"
+      },
+      {
+        "name": "eval_x115",
+        "kind": "FunctionDef",
+        "ast_sha256": "347f3b8dc3479e094ecded71946f899cde08c20cc13690aae5eeff5c83f65f23"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "614d4fae1645bd41524b2e15b4fd40ff09bd323394e25b84128f7b6d637c4eeb"
+      }
+    ]
+  },
+  {
+    "source": "x116_transformations.py",
+    "source_sha256": "567917eb1e470aa0887015ab07dc637a059fb2ec036af68a4655f8bf647f832c",
+    "definitions": [
+      {
+        "name": "patch_fr_h_a1_naive_lit",
+        "kind": "FunctionDef",
+        "ast_sha256": "e38a52308a95be69835d7a86e97b5c450cb35ce280c4d7498affecc651539acb"
+      },
+      {
+        "name": "patch_fr_h_a2_d4_homograph",
+        "kind": "FunctionDef",
+        "ast_sha256": "a313f991f326fae2d4e08dcad01d79a036d06573226c1553e389f2ce1b6755c5"
+      },
+      {
+        "name": "patch_fr_c6_qwen_dont",
+        "kind": "FunctionDef",
+        "ast_sha256": "7e668593422948e338e348be1058239e2647f52d643784048c2551ddef034d8e"
+      },
+      {
+        "name": "eval_x116",
+        "kind": "FunctionDef",
+        "ast_sha256": "52a847053238ed45c5804ac9f0a368a6fb0ea0d6faafa18187a013378ed2f763"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "dbdcb75d1bd51bdf65befafbdc239bc8eec958064ddad25243a791561deeda50"
+      }
+    ]
+  },
+  {
+    "source": "x116_historical_loop.py",
+    "source_sha256": "3da326be269ff837313b6f573892d8de1a8ad084829d1e82053198ea42d27cc1",
+    "definitions": [
+      {
+        "name": "sha256_file",
+        "kind": "FunctionDef",
+        "ast_sha256": "f63bd812c1b56ee6a368ab2be43828599b0ace865d1838150c6207ff0bc43f7e"
+      },
+      {
+        "name": "build_step_record",
+        "kind": "FunctionDef",
+        "ast_sha256": "8733984b25617cbaea9eb0b1ba3ae527dca2a0b05431f41d94c7d81c3616bff0"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "8040ac86fe3777917638eb9d153722d100bc5c0ef112c99cdd0e197ed4f8ddb0"
+      }
+    ]
+  },
+  {
+    "source": "oracle_scorer_x109.py",
+    "source_sha256": "9379c5b53b02b514a6dba1e211e2f1ff9f9ce10a7eae0a06d32a8623e5da0a2d",
+    "definitions": [
+      {
+        "name": "score_x109_case",
+        "kind": "FunctionDef",
+        "ast_sha256": "22541cd667572085dd8ffa34f17ab46577ac7563d0eb4f8b4658d775a7aa90af"
+      }
+    ]
+  },
+  {
+    "source": "oracle_scorer_x110.py",
+    "source_sha256": "eb55731acc115156197ee2e3d616e3a04f22498b2afb668534d16ee165479f1e",
+    "definitions": [
+      {
+        "name": "score_x110_case",
+        "kind": "FunctionDef",
+        "ast_sha256": "f002199085a85d3c0b60916c05c79d1a55cf362d4f6713060375fa0ac48fefc1"
+      }
+    ]
+  },
+  {
+    "source": "oracle_scorer_x111.py",
+    "source_sha256": "5e8be8fcaa7780c142fdd2499052f96976e5874e3dd260227e2421d967033a46",
+    "definitions": [
+      {
+        "name": "score_x111_case",
+        "kind": "FunctionDef",
+        "ast_sha256": "7391df0379cbbadf07c70b4581bc957702d8d894de160f7d2d6e185eb4c24afc"
+      }
+    ]
+  },
+  {
+    "source": "oracle_scorer_x112.py",
+    "source_sha256": "e4f77d56c84975c77ec671b36996aa5d4dd85e6bbe24be5984e8f351dd1b7093",
+    "definitions": [
+      {
+        "name": "score_x112_case",
+        "kind": "FunctionDef",
+        "ast_sha256": "342eb5cc1cc419f1fd146d82e562617de340e23bc7018ef693aa8d96543d45c9"
+      }
+    ]
+  },
+  {
+    "source": "oracle_scorer_x113.py",
+    "source_sha256": "99dfa1189f50f3ecd0de44d8c96cb8e575a4a1cfbc3d8a494fbe3a9acdba6125",
+    "definitions": [
+      {
+        "name": "score_x113_case",
+        "kind": "FunctionDef",
+        "ast_sha256": "388767403d058dca0d138bc6aebac3dfcd7a50512a9c14ffc24eed285437f0d1"
+      }
+    ]
+  },
+  {
+    "source": "oracle_scorer_x114.py",
+    "source_sha256": "73d0e6ca6ae7ddc5d3f0604ea113ed84dcf46b4dcce18fa65fcdb5a33feaf232",
+    "definitions": [
+      {
+        "name": "score_x114_case",
+        "kind": "FunctionDef",
+        "ast_sha256": "0893db4c7f5ee9c19b74f830f179059e99fa51ecdbe553ae62fe701bb5987a59"
+      }
+    ]
+  },
+  {
+    "source": "oracle_scorer_x115.py",
+    "source_sha256": "de034f886475c5ddbfb6537916431d410e6f4ad13a4e37d8f0f3b5f37bd2cd0b",
+    "definitions": [
+      {
+        "name": "score_x115_case",
+        "kind": "FunctionDef",
+        "ast_sha256": "19edb8eac3619289f614bfc92ab2b60b50222ff000b635f9675c6398f75b594c"
+      }
+    ]
+  },
+  {
+    "source": "oracle_scorer_x116.py",
+    "source_sha256": "0cc596f75728517a15731b863ae1d286e8cc413ddc475ebde99b8eba477ec52d",
+    "definitions": [
+      {
+        "name": "score_x116_case",
+        "kind": "FunctionDef",
+        "ast_sha256": "72ef127a0ca6098000d1c8bdf85c3b30bdae8d130a0633b9738392232008f2bb"
+      }
+    ]
+  },
+  {
+    "source": "oracle_scorer_x117.py",
+    "source_sha256": "88b8ee6b546ff0a0c2ac4db646dd1999d18780534f614dadf26ccc141a27818a",
+    "definitions": [
+      {
+        "name": "score_x117_case",
+        "kind": "FunctionDef",
+        "ast_sha256": "57c89f7dd343919c78864309d60a118410bf4191631d6d0fac2783194edf633a"
+      }
+    ]
+  },
+  {
+    "source": "x109_runner.py",
+    "source_sha256": "06534b02ded80efb9d0bd63a42794be561ccd1c9f334cfa91c8490472767a701",
+    "definitions": [
+      {
+        "name": "verify_x109_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "95b38495db6cde4a30b351f8b34f84f4262a46491d52fcf19afc875082aa7a60"
+      },
+      {
+        "name": "summarize",
+        "kind": "FunctionDef",
+        "ast_sha256": "6c09612169383aab0d3a5a4e7407e3a22e0c5d72f392a06c236b61f6a8362270"
+      },
+      {
+        "name": "eval_cfg",
+        "kind": "FunctionDef",
+        "ast_sha256": "65d0d7091a766ae1512f3eeba4b7a0b393bc9c000dd70058a2847ab2b691fce1"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "0ed5f20d3f37211874795bc6af542a7b5c00995315e251ec0ea5232d468c81bb"
+      }
+    ]
+  },
+  {
+    "source": "x110_runner.py",
+    "source_sha256": "b6e590b8cd9ef61085d733ef6a9684b70a17f270bcf1369eef83ea63f541e025",
+    "definitions": [
+      {
+        "name": "verify_x110_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "bc59253c9e29685f53eca60847ea05ee04dbcd9f421021821944e172b7f2ff29"
+      },
+      {
+        "name": "summarize",
+        "kind": "FunctionDef",
+        "ast_sha256": "6c09612169383aab0d3a5a4e7407e3a22e0c5d72f392a06c236b61f6a8362270"
+      },
+      {
+        "name": "eval_cfg",
+        "kind": "FunctionDef",
+        "ast_sha256": "59496463b186b01bdd52bc17459dd1ee65a9971ee7958d80f748c3f62b17f4f0"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "66b811241d2b07951c0c441f31898b12ecde24d59f316b02fc156084e2bcd9a7"
+      }
+    ]
+  },
+  {
+    "source": "x111_runner.py",
+    "source_sha256": "f6e8d34d362f1d1cb166efbeadf47d755f8e9eacf69ca4db671b8c29a848d095",
+    "definitions": [
+      {
+        "name": "verify_x111_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "11e973b0c097ef5cfe4b4651cc41fed92eb1205df3419123b8d72e63b9d97434"
+      },
+      {
+        "name": "summarize",
+        "kind": "FunctionDef",
+        "ast_sha256": "6c09612169383aab0d3a5a4e7407e3a22e0c5d72f392a06c236b61f6a8362270"
+      },
+      {
+        "name": "eval_cfg",
+        "kind": "FunctionDef",
+        "ast_sha256": "f58870ebbae86829ec243ef99df92f634b8ebbb491ed394ffbd4ca1d6a0f33d4"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "50a662f5abbc1fb4d3f412c9e187363ef7de4517d127d85c821428ee4c11b2be"
+      }
+    ]
+  },
+  {
+    "source": "x112_runner.py",
+    "source_sha256": "b7da49cf264a5ce09ca1b34b3cd0e59be021f14192d8d361ef5ac926ef3aedc6",
+    "definitions": [
+      {
+        "name": "verify_x112_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "b08e9ab87c71abcfeff0e4ad103e156705790c20e887f85728706ce5187cd1d1"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "0c36f43082f8c81d812bffe05d1d2a3f3a318f361af50021c1ff92a7360d0caf"
+      }
+    ]
+  },
+  {
+    "source": "x113_runner.py",
+    "source_sha256": "4a84fcda4c681e9254967703eba5cbcb219e80f1550ea5c60cf723db5fba2a3f",
+    "definitions": [
+      {
+        "name": "verify_x113_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "296b2becc0cdaa42c44a096b82f6b9a4387823069f61484724c0eab45dbe9527"
+      },
+      {
+        "name": "eval_x113_cfg",
+        "kind": "FunctionDef",
+        "ast_sha256": "0541333a42610a9fe35db9aa21e3b32fae7e41b9ba957aca00e1916a36220618"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "dce4ae27e2dbe30b599ddcf1b79bda51997e19a5033fb0808e67c8d11c4a1968"
+      }
+    ]
+  },
+  {
+    "source": "x115_runner.py",
+    "source_sha256": "501ecaaacd838997ed5fd392ce4c7ee2d42b2955330d3e74affb9e811ed6fd82",
+    "definitions": [
+      {
+        "name": "verify_x115_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "4dce51705f23bf7ba5657210c93501b2d871577a48417739fcfebe4a5a69072d"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "15601eff6f770826e4f56ba1135f8e9ec2b33ebb8f2de37593874b539465cadb"
+      }
+    ]
+  },
+  {
+    "source": "x116_runner.py",
+    "source_sha256": "a8af32653fac026c97278e6a3662f125ed9f8afe59c07a5236ea352966988496",
+    "definitions": [
+      {
+        "name": "verify_x116_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "cbca0da3cd2ccfda2066935f0b131e983b2a6a0772c57acbad8741e4244772d1"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "563adf161e17d1f37b8ed31f118f2f66c9db1d96da2dd5a1784714a735526706"
+      }
+    ]
+  },
+  {
+    "source": "x117_runner.py",
+    "source_sha256": "67947e8897a37652412c53c9ce88036979c1cc28e60a75c2fd119dbc3e4a1160",
+    "definitions": [
+      {
+        "name": "verify_x117_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "ab3a857e3e852079856c3b56bf2bbdde3dc236809b847bedd5cf78178313d42c"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "3202baee28bb38ed69f9f84c4312d27ddd37a688cdb63cd45bf43ef6d8faca6c"
+      }
+    ]
+  },
+  {
+    "source": "x112_native_qwen_router.py",
+    "source_sha256": "8aa243fe3b4319497080a887102a10a4cf9f1dc1c16203367bb4124514e87dfa",
+    "definitions": [
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "b9d4874d1e1bcfaf62fa992ae1d3729469f968e573bb038bc010a95cf9579cfa"
+      }
+    ]
+  },
+  {
+    "source": "x115_method_memory.py",
+    "source_sha256": "6ba7f5b34fd16554591e26508235763cfd9fe822e34c20b5518dd2f4f035fbbb",
+    "definitions": [
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "940b65d9716a08145629bf26888291ce8ebeddf3ae96003c0fc29bbb708697dd"
+      }
+    ]
+  },
+  {
+    "source": "x116_method_memory.py",
+    "source_sha256": "7cc747d7f35aa0e1c0778191442f50899d5b18245e2aff5077b93aa76af15044",
+    "definitions": [
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "dce0b85de78152a070d3d65837773c69a77fe9af4ae70d5d08046e1dd536d9a9"
+      }
+    ]
+  },
+  {
+    "source": "autonomous_router.py",
+    "source_sha256": "295e038ca7293cfd365552cab59adedc9eaf3b3e3d082efafa8d152c1b324af3",
+    "definitions": [
+      {
+        "name": "build_initial_candidates",
+        "kind": "FunctionDef",
+        "ast_sha256": "7c3e1d9ee544625eb7b979db942f783e8df5d6df9f84bdde48afff4d0d03b9e8"
+      },
+      {
+        "name": "AutonomousTrajectoryRouter",
+        "kind": "ClassDef",
+        "ast_sha256": "f468f40607461c60deb04ac1188e20d41219cff87cea2ad4f3b31d6dc93be0dc"
+      }
+    ]
+  },
+  {
+    "source": "thermo_adapter.py",
+    "source_sha256": "3cd429ab13e4334d41b7b043b06041c1f844fd3f32095283b561055dbe48f514",
+    "definitions": [
+      {
+        "name": "observe_thermo_readonly",
+        "kind": "FunctionDef",
+        "ast_sha256": "faa550304b0199ecacf2cc2a6980beff74229dfe6657fe47949b5bc9d5e314f8"
+      }
+    ]
+  },
+  {
+    "source": "sigma_f10_adapter.py",
+    "source_sha256": "bc04585976da6d5cea3228f0e0ecb11467a7d96850ea85727672345dee6a64b8",
+    "definitions": [
+      {
+        "name": "build_f10_structural_signal",
+        "kind": "FunctionDef",
+        "ast_sha256": "bc2b659a68112f0abe12d9af65c147ffea0883ca8f969b1ffd9c4fb0315eb40a"
+      },
+      {
+        "name": "evaluate_sigma_f10_advisory",
+        "kind": "FunctionDef",
+        "ast_sha256": "a34aad0a982f3fb3e311c2bb2343ce547c75ba6ef6950c978f00784c3ff2542c"
+      }
+    ]
+  },
+  {
+    "source": "g7_brody_engine.py",
+    "source_sha256": "7a03cf5e99f44c11bf8efe134f5dd7c17499e9bd387493e1e1da615950c316b6",
+    "definitions": [
+      {
+        "name": "derive_oblique_relative_from_ast",
+        "kind": "FunctionDef",
+        "ast_sha256": "9c4373fc43f14368d624e14571941d9c52c91fc12c007815999704c61fe38bd0"
+      },
+      {
+        "name": "check_method_admissibility",
+        "kind": "FunctionDef",
+        "ast_sha256": "cbc82f6b2a16b5e230682b4aa80510501d17246ad3403ca64512cca6bb1b76a3"
+      },
+      {
+        "name": "execute_obsidure_sandbox",
+        "kind": "FunctionDef",
+        "ast_sha256": "cdb62d6f3b026dde3dba03eb9ccf037792d3fadb55a1e87c23d355b8305872ea"
+      }
+    ]
+  },
+  {
+    "source": "g8_world_image_bridge.py",
+    "source_sha256": "0a702aff5cd6770715067a1c7b5e4e90cc8f75dc22f396e1cc805c25a27d9e5f",
+    "definitions": [
+      {
+        "name": "evaluate_hypothesis_with_world_image",
+        "kind": "FunctionDef",
+        "ast_sha256": "d50da888d49e4d55634c24b9007e4beca36df51cc272e2f4add672ca7d21b84f"
+      }
+    ]
+  },
+  {
+    "source": "g10_cognitive_engine.py",
+    "source_sha256": "6240fd29844f0e763274ac17334ec06c14814782514adc32c8ab58d14e9d8b62",
+    "definitions": [
+      {
+        "name": "build_f10_cognitive_memory",
+        "kind": "FunctionDef",
+        "ast_sha256": "565ef75baf22d97c7921a8b9b3427a42beba3990fbd2c7ff91dc72c615ef60d2"
+      },
+      {
+        "name": "run_all_7_intents",
+        "kind": "FunctionDef",
+        "ast_sha256": "3ef84b4378f30f4efc2421121774fed0afe2d703b500bb2512785fd8e2516a48"
+      }
+    ]
+  },
+  {
+    "source": "g18_integrated_harness.py",
+    "source_sha256": "aadc0627007bc67aae5f9f11e2e4e2d535adc2b060d0b411b06e0dde5fed227a",
+    "definitions": [
+      {
+        "name": "load_x115_methods",
+        "kind": "FunctionDef",
+        "ast_sha256": "02a808ba4aa42356d0d9f538dd9a7dac717418d25b0b670e28e5666c790700e1"
+      },
+      {
+        "name": "adapt_method_to_b6_doc",
+        "kind": "FunctionDef",
+        "ast_sha256": "2d1fdc5360003d26b39cab80df912c211c405258341ef92ea4959ff0c90da1ff"
+      },
+      {
+        "name": "run_procedural_memory_adapter_protocol",
+        "kind": "FunctionDef",
+        "ast_sha256": "6cbb01967b4405b8f1cd230f68c4476cc800731df10b03be981841fa95716e80"
+      },
+      {
+        "name": "evaluate_f10_selection",
+        "kind": "FunctionDef",
+        "ast_sha256": "32c79bd536e861cc1d3747c15701ca7d5e9701ef8a45c96a59d97222441a2065"
+      },
+      {
+        "name": "MockTimeEnvelope",
+        "kind": "ClassDef",
+        "ast_sha256": "e648a1b834935211962d5888cf414e64b35c443f8960e20a43fcee7c238ff696"
+      },
+      {
+        "name": "run_world_image_cognition_protocol",
+        "kind": "FunctionDef",
+        "ast_sha256": "95b2192f1f8aec0ba55cce522497132bae3ac7a21c71c5d64ca8c95fdcb16c16"
+      },
+      {
+        "name": "run_subprocess_persistence_protocol",
+        "kind": "FunctionDef",
+        "ast_sha256": "3ff2d5cdba97d3e162c28e779f1ec580abe7f587e627870a4c4dfc1aad34914a"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "0240885b2b35778662c4ef9c3831b56eba2da600e5f3c1405410a90779e040bb"
+      }
+    ]
+  },
+  {
+    "source": "x117_a3_governed_loop.py",
+    "source_sha256": "d54b3ed36bc230bd59b3144121befcefa9c83e471599f51b57057f556bf1158c",
+    "definitions": [
+      {
+        "name": "sha256_str",
+        "kind": "FunctionDef",
+        "ast_sha256": "c6939857ecbd13b664dc76e4d3eefbbd31ba97f811cbed17bd763419b0486488"
+      },
+      {
+        "name": "run_12_step_gate",
+        "kind": "FunctionDef",
+        "ast_sha256": "d022cc3f75fa42c7857b07a2834b88ef842058db609eed743eedea752037fbb8"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "3c0efc395502caf03a150ef2708e2b0eacf922d601526a302c710b4e5c1fdd80"
+      }
+    ]
+  }
+]

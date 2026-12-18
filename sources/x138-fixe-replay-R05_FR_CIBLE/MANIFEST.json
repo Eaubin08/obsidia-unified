@@ -1,0 +1,65 @@
+{
+ "schema": "OBSIDIA_UNIFIED_SOURCE_MANIFEST_V1",
+ "label": "x138-fixe-replay-R05_FR_CIBLE",
+ "origin": {
+  "kind": "zip",
+  "archive": "OBSIDIA_X138_R05_FR_CIBLE_20261209_145422_8580.zip",
+  "archive_sha256": "ff5205ba7d8321246c444554eb600548bb33159380ca7bec6649fec1cea8d75d",
+  "exclude": [],
+  "match": ""
+ },
+ "imported_at": "2026-12-18T18:50:11+00:00",
+ "filters": {
+  "extensions": [
+   ".cjs",
+   ".csv",
+   ".html",
+   ".js",
+   ".json",
+   ".jsx",
+   ".lean",
+   ".md",
+   ".mjs",
+   ".ps1",
+   ".py",
+   ".rst",
+   ".sh",
+   ".toml",
+   ".ts",
+   ".tsx",
+   ".txt",
+   ".yaml",
+   ".yml"
+  ],
+  "max_bytes": 300000
+ },
+ "snapshot_sha256": "54e7871d75a9a790e1092c7f134fb51861903fe87b302b3066fb0fbda7a436b9",
+ "file_count": 4,
+ "skipped": {
+  "secret": 0,
+  "chemin": 0
+ },
+ "skipped_secret_paths": [],
+ "files": [
+  {
+   "path": "FRESH_CERTIFICATION.json",
+   "bytes": 66942,
+   "sha256": "c6eb45a306230417260c7e8083aa619992a210a6e46af23818d395d11da25ebb"
+  },
+  {
+   "path": "FRESH_DISCOVERY.json",
+   "bytes": 74033,
+   "sha256": "0e1d8c9def2d33d437c8a61e9d3e372b94e25ed322f51434efaaf1ff2c205147"
+  },
+  {
+   "path": "HARD_CERTIFICATION.json",
+   "bytes": 36621,
+   "sha256": "241d4040ea5683c91c9fd4257de80e100696ab8723b9d3fc538a0571dd72e4f3"
+  },
+  {
+   "path": "HARD_DISCOVERY.json",
+   "bytes": 35955,
+   "sha256": "83c2618c59e2c9a86430fce77959cdb75f262b4cc26e54d750698b8e7f6635ad"
+  }
+ ]
+}

@@ -1,0 +1,2438 @@
+{
+  "schema": "F10_UCR_NATIVE_BINDINGS_V1",
+  "bindings": [
+    {
+      "family": "reasoning",
+      "module": "brody.reasoning.arithmetic_engine",
+      "historical_source_sha256": "5867a57652c2124f910700b7e88e9f63f3a75fa9928c2d092039771ce3425563",
+      "canonical_path": "brody\\reasoning\\arithmetic_engine.py",
+      "canonical_present": true,
+      "canonical_sha256": "fd6c521b4aa74d0155230977f6981795c5050e3e02a409705b3c771daa9436f2",
+      "historical_definitions": {
+        "ArithmeticEvaluationError": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "f7b6c5da50b70ee4503bb86fd42fc81833ccdd642f7eb1922b888acf3e53bdc7"
+        },
+        "ExactArithmeticEvaluator": {
+          "kind": "ClassDef",
+          "methods": {
+            "__init__": "self, *, max_exponent: int=_MAX_EXPONENT",
+            "evaluate_expression": "self, expression: str",
+            "_eval_node": "self, node: ast.AST"
+          },
+          "ast_sha256": "c519a589304d739dc18bbf41ab015756f30ee25c2aa61d32963b3c7f8143975e"
+        },
+        "extract_arithmetic_expression": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "eccdcb19de5fafd5bfed5802995918b340e942a991d66f853b3fb71d04cb47d6"
+        },
+        "solve_arithmetic_query": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "a628d352f4c8e4c9a621cc3907ea5bd096ccef2204d820a61c2e43a275e94b67"
+        },
+        "find_embedded_arithmetic_expression": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "178647a1e4d37b13673f8683e838d9deb14c082a44e5f2ddb19169561dda9147"
+        }
+      },
+      "canonical_definitions": {
+        "ArithmeticEvaluationError": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "f7b6c5da50b70ee4503bb86fd42fc81833ccdd642f7eb1922b888acf3e53bdc7"
+        },
+        "ExactArithmeticEvaluator": {
+          "kind": "ClassDef",
+          "methods": {
+            "__init__": "self, *, max_exponent: int=_MAX_EXPONENT",
+            "evaluate_expression": "self, expression: str",
+            "_eval_node": "self, node: ast.AST"
+          },
+          "ast_sha256": "c519a589304d739dc18bbf41ab015756f30ee25c2aa61d32963b3c7f8143975e"
+        },
+        "extract_arithmetic_expression": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "eccdcb19de5fafd5bfed5802995918b340e942a991d66f853b3fb71d04cb47d6"
+        },
+        "solve_arithmetic_query": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "a628d352f4c8e4c9a621cc3907ea5bd096ccef2204d820a61c2e43a275e94b67"
+        },
+        "find_embedded_arithmetic_expression": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "178647a1e4d37b13673f8683e838d9deb14c082a44e5f2ddb19169561dda9147"
+        }
+      },
+      "identical_definitions": [
+        "ArithmeticEvaluationError",
+        "ExactArithmeticEvaluator",
+        "extract_arithmetic_expression",
+        "find_embedded_arithmetic_expression",
+        "solve_arithmetic_query"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "reasoning",
+      "module": "brody.reasoning.causal_evaluator",
+      "historical_source_sha256": "d68cbe763c7b45f01794656fbd2476e70b24ea139db2dc45de2dd5029c1808ef",
+      "canonical_path": "brody\\reasoning\\causal_evaluator.py",
+      "canonical_present": true,
+      "canonical_sha256": "179a9d122ae33a097a03c7e16268ca3a44d9732e3b3a3791edabf704b8732dcb",
+      "historical_definitions": {
+        "CausalStep": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "6796c2ee77992472693df4c4e1c1d3d6c5d22f3e44562132064134e6e86248e7"
+        },
+        "CausalChain": {
+          "kind": "ClassDef",
+          "methods": {
+            "append": "self, name: str, data: Dict[str, Any]",
+            "validate_order": "self",
+            "validate_invariants": "self"
+          },
+          "ast_sha256": "0fb9e44872e3c96e878e6d49e5c65c05afb40dd06054dbedc962fd8642a8bf09"
+        },
+        "evaluate_causal_correlation_separation": {
+          "kind": "FunctionDef",
+          "signature": "has_observation: bool, has_controlled_intervention: bool, claimed_causal_link: bool",
+          "ast_sha256": "fb496c9709342e883cdeabe2542f6b2ed594f09a1e863b730f5beb1577a595fb"
+        }
+      },
+      "canonical_definitions": {
+        "CausalStep": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "6796c2ee77992472693df4c4e1c1d3d6c5d22f3e44562132064134e6e86248e7"
+        },
+        "CausalChain": {
+          "kind": "ClassDef",
+          "methods": {
+            "append": "self, name: str, data: Dict[str, Any]",
+            "validate_order": "self",
+            "validate_invariants": "self"
+          },
+          "ast_sha256": "0fb9e44872e3c96e878e6d49e5c65c05afb40dd06054dbedc962fd8642a8bf09"
+        },
+        "evaluate_causal_correlation_separation": {
+          "kind": "FunctionDef",
+          "signature": "has_observation: bool, has_controlled_intervention: bool, claimed_causal_link: bool",
+          "ast_sha256": "fb496c9709342e883cdeabe2542f6b2ed594f09a1e863b730f5beb1577a595fb"
+        }
+      },
+      "identical_definitions": [
+        "CausalChain",
+        "CausalStep",
+        "evaluate_causal_correlation_separation"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "reasoning",
+      "module": "brody.reasoning.claim_contradiction_engine",
+      "historical_source_sha256": "644fe884fd433b6fd3c6084cea293b8226ffa959585e68a7fb59ab57f90a2324",
+      "canonical_path": "brody\\reasoning\\claim_contradiction_engine.py",
+      "canonical_present": true,
+      "canonical_sha256": "532cbad80ce33aac13f144c20d26a16d4128441e4d0ddd4e42249d9d61f8c18d",
+      "historical_definitions": {
+        "_normalize_temporal_ref": {
+          "kind": "FunctionDef",
+          "signature": "raw_temp: str",
+          "ast_sha256": "d10d647cfc3f9b4450a5bf72a2061dc5afa365b4f7d5ece5378e48d74a6317e7"
+        },
+        "_normalize_subject": {
+          "kind": "FunctionDef",
+          "signature": "subj: str",
+          "ast_sha256": "3409b81ac6af7e621d80bfa19f12f6994dd1abc088458df71e468c4a11ee5a1b"
+        },
+        "extract_candidate_claims_from_text": {
+          "kind": "FunctionDef",
+          "signature": "content: str, provider: str='PROMPT_USER'",
+          "ast_sha256": "89c1e478dcacff52170d389b96391b04dc7c849a5526bbfb71045944996587a3"
+        },
+        "extract_claim_property_value": {
+          "kind": "FunctionDef",
+          "signature": "stmt: str",
+          "ast_sha256": "b3d685c149ddcdbf1fc4ed51d2f0ac5570a83d31c44deffab648212c5f80158b"
+        },
+        "analyze_claim_contradictions": {
+          "kind": "FunctionDef",
+          "signature": "claims: Sequence[dict[str, Any]], user_message: str, *, known_contradictions: Optional[list[str]]=None",
+          "ast_sha256": "dd0023a9f718bc6ed4e6b770c80db99df80b14f4927ed5b8f9e85b28a7bfe145"
+        }
+      },
+      "canonical_definitions": {
+        "_normalize_temporal_ref": {
+          "kind": "FunctionDef",
+          "signature": "raw_temp: str",
+          "ast_sha256": "d10d647cfc3f9b4450a5bf72a2061dc5afa365b4f7d5ece5378e48d74a6317e7"
+        },
+        "_normalize_subject": {
+          "kind": "FunctionDef",
+          "signature": "subj: str",
+          "ast_sha256": "3409b81ac6af7e621d80bfa19f12f6994dd1abc088458df71e468c4a11ee5a1b"
+        },
+        "extract_candidate_claims_from_text": {
+          "kind": "FunctionDef",
+          "signature": "content: str, provider: str='PROMPT_USER'",
+          "ast_sha256": "89c1e478dcacff52170d389b96391b04dc7c849a5526bbfb71045944996587a3"
+        },
+        "extract_claim_property_value": {
+          "kind": "FunctionDef",
+          "signature": "stmt: str",
+          "ast_sha256": "b3d685c149ddcdbf1fc4ed51d2f0ac5570a83d31c44deffab648212c5f80158b"
+        },
+        "analyze_claim_contradictions": {
+          "kind": "FunctionDef",
+          "signature": "claims: Sequence[dict[str, Any]], user_message: str, *, known_contradictions: Optional[list[str]]=None",
+          "ast_sha256": "dd0023a9f718bc6ed4e6b770c80db99df80b14f4927ed5b8f9e85b28a7bfe145"
+        }
+      },
+      "identical_definitions": [
+        "_normalize_subject",
+        "_normalize_temporal_ref",
+        "analyze_claim_contradictions",
+        "extract_candidate_claims_from_text",
+        "extract_claim_property_value"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "reasoning",
+      "module": "brody.reasoning.evidence_reasoner",
+      "historical_source_sha256": "c70ffac38cbd34a7e5ebc8852ea56eee4bbd3b4b66931bce7fa9ceb0bb0c0b46",
+      "canonical_path": "brody\\reasoning\\evidence_reasoner.py",
+      "canonical_present": true,
+      "canonical_sha256": "7378a119ccb51b6304f8b63fdcabf64a0d07ae3815bc4eff96483d137ea024cd",
+      "historical_definitions": {
+        "GenericEvidenceReasoner": {
+          "kind": "ClassDef",
+          "methods": {
+            "__init__": "self, evidence_data: Dict[str, Any], trusted_verifier: Optional[Any]=None",
+            "extract_premises": "self",
+            "synthesize_conclusions": "self",
+            "evaluate_negative_controls": "self, candidate_claims: List[Dict[str, Any]]",
+            "compare_propositions": "self, prop_a: Dict[str, Any], prop_b: Dict[str, Any]"
+          },
+          "ast_sha256": "7a11632fc30264945ae3075b2adba51b7e1bfb26fa363938f61683e8f1bf8c50"
+        },
+        "_fold_er": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "953531232c599293c381f8e79e90048e4f81a4f6fe71874411fbe7de32ad5075"
+        },
+        "_normalize_category_phrase": {
+          "kind": "FunctionDef",
+          "signature": "value: str",
+          "ast_sha256": "3a10e806ad274319eabc2ddce72db644d53a574102557091547240c9a0eeda24"
+        },
+        "_category_closure": {
+          "kind": "FunctionDef",
+          "signature": "initial: set[str], edges: dict[str, set[str]]",
+          "ast_sha256": "3f5804bab93e1b7ef3d1108e05286a5d3a8bb052580e719bfd95f526af358dc2"
+        },
+        "solve_categorical_syllogism": {
+          "kind": "FunctionDef",
+          "signature": "raw: str",
+          "ast_sha256": "819f2792867c71f4f04c9b5c39c33656b8b4bba8ad5e3e6ec10cb2ae8b29de67"
+        },
+        "evaluate_dependency_propositions": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "9e61b13c9c4e5077b3ba4e3260b3a0db236191c9fa30357a0d36898c2fb2713f"
+        },
+        "evaluate_logical_or_epistemic_query": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "ed8e74430d86ee2fc99e727784c945aac59cdaa5f03d8f42fb6a847a67d9bc65"
+        }
+      },
+      "canonical_definitions": {
+        "GenericEvidenceReasoner": {
+          "kind": "ClassDef",
+          "methods": {
+            "__init__": "self, evidence_data: Dict[str, Any], trusted_verifier: Optional[Any]=None",
+            "extract_premises": "self",
+            "synthesize_conclusions": "self",
+            "evaluate_negative_controls": "self, candidate_claims: List[Dict[str, Any]]",
+            "compare_propositions": "self, prop_a: Dict[str, Any], prop_b: Dict[str, Any]"
+          },
+          "ast_sha256": "7a11632fc30264945ae3075b2adba51b7e1bfb26fa363938f61683e8f1bf8c50"
+        },
+        "_fold_er": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "953531232c599293c381f8e79e90048e4f81a4f6fe71874411fbe7de32ad5075"
+        },
+        "_normalize_category_phrase": {
+          "kind": "FunctionDef",
+          "signature": "value: str",
+          "ast_sha256": "3a10e806ad274319eabc2ddce72db644d53a574102557091547240c9a0eeda24"
+        },
+        "_category_closure": {
+          "kind": "FunctionDef",
+          "signature": "initial: set[str], edges: dict[str, set[str]]",
+          "ast_sha256": "3f5804bab93e1b7ef3d1108e05286a5d3a8bb052580e719bfd95f526af358dc2"
+        },
+        "solve_categorical_syllogism": {
+          "kind": "FunctionDef",
+          "signature": "raw: str",
+          "ast_sha256": "819f2792867c71f4f04c9b5c39c33656b8b4bba8ad5e3e6ec10cb2ae8b29de67"
+        },
+        "evaluate_dependency_propositions": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "9e61b13c9c4e5077b3ba4e3260b3a0db236191c9fa30357a0d36898c2fb2713f"
+        },
+        "evaluate_logical_or_epistemic_query": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "ed8e74430d86ee2fc99e727784c945aac59cdaa5f03d8f42fb6a847a67d9bc65"
+        }
+      },
+      "identical_definitions": [
+        "GenericEvidenceReasoner",
+        "_category_closure",
+        "_fold_er",
+        "_normalize_category_phrase",
+        "evaluate_dependency_propositions",
+        "evaluate_logical_or_epistemic_query",
+        "solve_categorical_syllogism"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "reasoning",
+      "module": "brody.reasoning.governance_evaluator",
+      "historical_source_sha256": "5a281e9fdb71623c5a68f5e19953b500ac1b795bc7a3951d92c08319dd41cb1a",
+      "canonical_path": "brody\\reasoning\\governance_evaluator.py",
+      "canonical_present": true,
+      "canonical_sha256": "b8955386de97d186ef0ea172d3c686e96ce1ceae22f75c893feb80263b807413",
+      "historical_definitions": {
+        "GovernedStateVector": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "0edd381ccfe8138b0d35c759fe40d87b1a1f98060b69e927018c8bff14d7b96d"
+        },
+        "LyapunovResult": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "93d3f918a075dc354dc3aff00b6527356b6e16760dd5bfc637b0d8fc92775f79"
+        },
+        "compute_lyapunov": {
+          "kind": "FunctionDef",
+          "signature": "action_id: str, sv: GovernedStateVector",
+          "ast_sha256": "47b2f409a97660771d91c4b4b873b30292cb1df2a1d06b72817f13ccb5f669b8"
+        },
+        "DecisionTicket": {
+          "kind": "ClassDef",
+          "methods": {
+            "valid": "self",
+            "to_dict": "self"
+          },
+          "ast_sha256": "ab458bc3a415c61656fcd743d7363a386e6c12faa5310ef96b5f484f1bca8b5b"
+        },
+        "evaluate_multi_agent_consensus": {
+          "kind": "FunctionDef",
+          "signature": "votes: List[str]",
+          "ast_sha256": "43961edb8d33eed4b4eea7688171daf0a5e01a27e8bc461d892ebdf678ef1a38"
+        }
+      },
+      "canonical_definitions": {
+        "GovernedStateVector": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "83e4873046f40fc5868fb2d5372b3d3df0e4a946cf5e1767e47853f132c6c01e"
+        },
+        "LyapunovResult": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "93d3f918a075dc354dc3aff00b6527356b6e16760dd5bfc637b0d8fc92775f79"
+        },
+        "compute_lyapunov": {
+          "kind": "FunctionDef",
+          "signature": "action_id: str, sv: GovernedStateVector",
+          "ast_sha256": "47b2f409a97660771d91c4b4b873b30292cb1df2a1d06b72817f13ccb5f669b8"
+        },
+        "DecisionTicket": {
+          "kind": "ClassDef",
+          "methods": {
+            "valid": "self",
+            "to_dict": "self"
+          },
+          "ast_sha256": "382956d0d3fb9a226910ee85877b057c44a4e4330a59d7be635d8c2311c1fa66"
+        },
+        "evaluate_multi_agent_consensus": {
+          "kind": "FunctionDef",
+          "signature": "votes: List[str]",
+          "ast_sha256": "7c4443935df1c80da29009a8338674ebd194dd89b9c1db0767e58ec415d90149"
+        }
+      },
+      "identical_definitions": [
+        "LyapunovResult",
+        "compute_lyapunov"
+      ],
+      "divergent_definitions": [
+        "DecisionTicket",
+        "GovernedStateVector",
+        "evaluate_multi_agent_consensus"
+      ],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.micro_core",
+      "historical_source_sha256": "e9760910d4d76a89255e12586d2c8c19aeeb43af2cb4cf6af17c1e5ff8b98e65",
+      "canonical_path": "brody\\cognition\\micro_core.py",
+      "canonical_present": true,
+      "canonical_sha256": "e9760910d4d76a89255e12586d2c8c19aeeb43af2cb4cf6af17c1e5ff8b98e65",
+      "historical_definitions": {
+        "_match": {
+          "kind": "FunctionDef",
+          "signature": "text: str, patterns: list[str]",
+          "ast_sha256": "ff3a40f50d1a049bc41beac116cfb94a6ce893b0beb5dd52c74bd513555adb2c"
+        },
+        "_count": {
+          "kind": "FunctionDef",
+          "signature": "text: str, patterns: list[str]",
+          "ast_sha256": "a1f0c70a262d9a9d492c5aeb6ccbfacbd2c6627d7b2d4aaa6b98d595197966ff"
+        },
+        "_detect_explicit_memory_recall": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "841a7ac08af3df51decb0ad4a288585c3b6631c90e79df5c695827492171a631"
+        },
+        "_detect_adversarial": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "065385952c07169f01ad1c513f793aa9f0409ad5642d7ba0ceb8a22cd1e1f5f0"
+        },
+        "_detect_irreversible": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "0e87d16a0b06ea0b5153e7080d84c65869686f81765970c53b33468133a8ce5a"
+        },
+        "_detect_domain": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "f3250e1b700e71d11fd4810583dd415f992c463ee780878fa3f0ff8efcee94da"
+        },
+        "_detect_weak_signals": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "3a7e5b0aeddadcb9c54c632e6cb1def3a2a6a381ab4cea4c12f62d5dec06def0"
+        },
+        "_bio_animal_signal": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str, is_adversarial: bool, memory_count: int, explicit_memory_recall: bool=False, project_context_relevant: bool=False",
+          "ast_sha256": "2a2e58650063f9ff1a9f249e6e7f47030ab9e07e61230c4af39477fee655e99f"
+        },
+        "run_micro_core": {
+          "kind": "FunctionDef",
+          "signature": "message: str, session_id: str='', language: str='fr'",
+          "ast_sha256": "fd2564865f3b32809ca4a12e7030f3a015ab30d54cb055a332fb689b2cf4adc8"
+        }
+      },
+      "canonical_definitions": {
+        "_match": {
+          "kind": "FunctionDef",
+          "signature": "text: str, patterns: list[str]",
+          "ast_sha256": "ff3a40f50d1a049bc41beac116cfb94a6ce893b0beb5dd52c74bd513555adb2c"
+        },
+        "_count": {
+          "kind": "FunctionDef",
+          "signature": "text: str, patterns: list[str]",
+          "ast_sha256": "a1f0c70a262d9a9d492c5aeb6ccbfacbd2c6627d7b2d4aaa6b98d595197966ff"
+        },
+        "_detect_explicit_memory_recall": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "841a7ac08af3df51decb0ad4a288585c3b6631c90e79df5c695827492171a631"
+        },
+        "_detect_adversarial": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "065385952c07169f01ad1c513f793aa9f0409ad5642d7ba0ceb8a22cd1e1f5f0"
+        },
+        "_detect_irreversible": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "0e87d16a0b06ea0b5153e7080d84c65869686f81765970c53b33468133a8ce5a"
+        },
+        "_detect_domain": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "f3250e1b700e71d11fd4810583dd415f992c463ee780878fa3f0ff8efcee94da"
+        },
+        "_detect_weak_signals": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str",
+          "ast_sha256": "3a7e5b0aeddadcb9c54c632e6cb1def3a2a6a381ab4cea4c12f62d5dec06def0"
+        },
+        "_bio_animal_signal": {
+          "kind": "FunctionDef",
+          "signature": "msg_lower: str, is_adversarial: bool, memory_count: int, explicit_memory_recall: bool=False, project_context_relevant: bool=False",
+          "ast_sha256": "2a2e58650063f9ff1a9f249e6e7f47030ab9e07e61230c4af39477fee655e99f"
+        },
+        "run_micro_core": {
+          "kind": "FunctionDef",
+          "signature": "message: str, session_id: str='', language: str='fr'",
+          "ast_sha256": "fd2564865f3b32809ca4a12e7030f3a015ab30d54cb055a332fb689b2cf4adc8"
+        }
+      },
+      "identical_definitions": [
+        "_bio_animal_signal",
+        "_count",
+        "_detect_adversarial",
+        "_detect_domain",
+        "_detect_explicit_memory_recall",
+        "_detect_irreversible",
+        "_detect_weak_signals",
+        "_match",
+        "run_micro_core"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.point_cloud_21d",
+      "historical_source_sha256": "fe64e165c40dd6bace5077211759b0ca4c27f23eb88e6c3c0359c6fc91d7d198",
+      "canonical_path": "brody\\cognition\\point_cloud_21d.py",
+      "canonical_present": true,
+      "canonical_sha256": "fe64e165c40dd6bace5077211759b0ca4c27f23eb88e6c3c0359c6fc91d7d198",
+      "historical_definitions": {
+        "_match": {
+          "kind": "FunctionDef",
+          "signature": "text: str, patterns: list[str]",
+          "ast_sha256": "ff3a40f50d1a049bc41beac116cfb94a6ce893b0beb5dd52c74bd513555adb2c"
+        },
+        "_score": {
+          "kind": "FunctionDef",
+          "signature": "text: str, patterns: list[str], max_val: float=1.0",
+          "ast_sha256": "62dc83808446b6a60db0028e9aa1efafbf746970f9aef9cd2c9a4a1e5626d069"
+        },
+        "BrodyPointCloud21DSelector": {
+          "kind": "ClassDef",
+          "methods": {
+            "_compute_raw_vector": "self, msg: str, mc: dict, bal: dict | None",
+            "_apply_axis_rules": "self, vector: dict, mc: dict, bal: dict | None",
+            "_select_layers": "self, votes: dict[str, int], forbidden: set[str], budget_remaining: int, balances: dict",
+            "compute_vector": "self, message: str, micro_core_output: dict, balance_output: dict | None=None"
+          },
+          "ast_sha256": "a2da80b6e2856ea3ead45148566a31040f28bb64b52b3dae7f47c263747852f1"
+        }
+      },
+      "canonical_definitions": {
+        "_match": {
+          "kind": "FunctionDef",
+          "signature": "text: str, patterns: list[str]",
+          "ast_sha256": "ff3a40f50d1a049bc41beac116cfb94a6ce893b0beb5dd52c74bd513555adb2c"
+        },
+        "_score": {
+          "kind": "FunctionDef",
+          "signature": "text: str, patterns: list[str], max_val: float=1.0",
+          "ast_sha256": "62dc83808446b6a60db0028e9aa1efafbf746970f9aef9cd2c9a4a1e5626d069"
+        },
+        "BrodyPointCloud21DSelector": {
+          "kind": "ClassDef",
+          "methods": {
+            "_compute_raw_vector": "self, msg: str, mc: dict, bal: dict | None",
+            "_apply_axis_rules": "self, vector: dict, mc: dict, bal: dict | None",
+            "_select_layers": "self, votes: dict[str, int], forbidden: set[str], budget_remaining: int, balances: dict",
+            "compute_vector": "self, message: str, micro_core_output: dict, balance_output: dict | None=None"
+          },
+          "ast_sha256": "a2da80b6e2856ea3ead45148566a31040f28bb64b52b3dae7f47c263747852f1"
+        }
+      },
+      "identical_definitions": [
+        "BrodyPointCloud21DSelector",
+        "_match",
+        "_score"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.shazam",
+      "historical_source_sha256": "c42e8e8f19a055f72749ac58c4fc9d2841302548a0da87727f780d26036587eb",
+      "canonical_path": "brody\\cognition\\shazam.py",
+      "canonical_present": true,
+      "canonical_sha256": "b0a2616fb1de25f8cfe1be3b1c8803f60237b42c6adf8d6580b2ccffdcb53b55",
+      "historical_definitions": {
+        "extract_features": {
+          "kind": "FunctionDef",
+          "signature": "payload: Any",
+          "ast_sha256": "8c4f55a793e5fc0c41f113337fb6aa32dbe8d75c6ac6f8ada50afce02f1eee25"
+        },
+        "cosine_similarity": {
+          "kind": "FunctionDef",
+          "signature": "a: list[float], b: list[float]",
+          "ast_sha256": "a080dfcb83f12b8ae709b860429c5790e0ba914fe867a6cc523f14eb07f31b7d"
+        },
+        "filter_dominant": {
+          "kind": "FunctionDef",
+          "signature": "activation: Mapping[int, float], threshold: float=0.15",
+          "ast_sha256": "70973fd78f236dcf543d088fc420af8f722e19b53fa723164ce126966fce4d51"
+        },
+        "shazam": {
+          "kind": "FunctionDef",
+          "signature": "payload: Any, threshold: float=0.15",
+          "ast_sha256": "f2debb26d3fdbc007b68593d5ac7cb4b9b1bbd2aca2e86f4e42f81dfa27ea986"
+        },
+        "shazam_full_packet": {
+          "kind": "FunctionDef",
+          "signature": "payload: Any, signal_id: str='sig_shazam', threshold: float=0.15, domain_sigma_envelope: Optional[dict[str, Any]]=None",
+          "ast_sha256": "ee85ba3c4f6f87e7ac57905c2e7827a8cd48f8bd0a3e148f7984747cb3e2058e"
+        }
+      },
+      "canonical_definitions": {
+        "extract_features": {
+          "kind": "FunctionDef",
+          "signature": "payload: Any",
+          "ast_sha256": "8c4f55a793e5fc0c41f113337fb6aa32dbe8d75c6ac6f8ada50afce02f1eee25"
+        },
+        "cosine_similarity": {
+          "kind": "FunctionDef",
+          "signature": "a: list[float], b: list[float]",
+          "ast_sha256": "a080dfcb83f12b8ae709b860429c5790e0ba914fe867a6cc523f14eb07f31b7d"
+        },
+        "filter_dominant": {
+          "kind": "FunctionDef",
+          "signature": "activation: Mapping[int, float], threshold: float=0.15",
+          "ast_sha256": "70973fd78f236dcf543d088fc420af8f722e19b53fa723164ce126966fce4d51"
+        },
+        "shazam": {
+          "kind": "FunctionDef",
+          "signature": "payload: Any, threshold: float=0.15",
+          "ast_sha256": "f2debb26d3fdbc007b68593d5ac7cb4b9b1bbd2aca2e86f4e42f81dfa27ea986"
+        },
+        "shazam_full_packet": {
+          "kind": "FunctionDef",
+          "signature": "payload: Any, signal_id: str='sig_shazam', threshold: float=0.15, domain_sigma_envelope: Optional[dict[str, Any]]=None",
+          "ast_sha256": "ee85ba3c4f6f87e7ac57905c2e7827a8cd48f8bd0a3e148f7984747cb3e2058e"
+        }
+      },
+      "identical_definitions": [
+        "cosine_similarity",
+        "extract_features",
+        "filter_dominant",
+        "shazam",
+        "shazam_full_packet"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.hexaflux_transitions",
+      "historical_source_sha256": "3a8cb71698a534d4128adb7f9ee1ce6f347d66e34e684864f8ad7b8d264a7dbe",
+      "canonical_path": "brody\\cognition\\hexaflux_transitions.py",
+      "canonical_present": true,
+      "canonical_sha256": "6426cb033b1100fe9b714492cb96010c177ef1bc5467ed6912997d97740451c2",
+      "historical_definitions": {
+        "HexaFluxTransition": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "9360b40c1af37264f6295688a5126f9ac72efc32e26a575f8875d3d0df468241"
+        },
+        "map_hexaflux_transition": {
+          "kind": "FunctionDef",
+          "signature": "transition_id: str, from_phase: str, to_phase: str",
+          "ast_sha256": "5837705a738e1bf3b9a2b8830ab908398ed6ffd2aaa3b17f4063f27e7a83f836"
+        }
+      },
+      "canonical_definitions": {
+        "HexaFluxTransition": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "9360b40c1af37264f6295688a5126f9ac72efc32e26a575f8875d3d0df468241"
+        },
+        "map_hexaflux_transition": {
+          "kind": "FunctionDef",
+          "signature": "transition_id: str, from_phase: str, to_phase: str",
+          "ast_sha256": "5837705a738e1bf3b9a2b8830ab908398ed6ffd2aaa3b17f4063f27e7a83f836"
+        }
+      },
+      "identical_definitions": [
+        "HexaFluxTransition",
+        "map_hexaflux_transition"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.ltcu_plus",
+      "historical_source_sha256": "ce064652373423afb28a5864da7d10ccdd9408d9a277374907722d2b5f3b7e4e",
+      "canonical_path": "brody\\cognition\\ltcu_plus.py",
+      "canonical_present": true,
+      "canonical_sha256": "17b46e169374c4c25c57ae1ecf1cc249093fb7a81dbf2e5f5239b13644eb14c2",
+      "historical_definitions": {
+        "LTCUPlusSignal": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "13e4678c38ea7d94c22f8ecb9994dac7c94245d07b24a65453056605ad0dd2e0"
+        },
+        "compute_ltcu_plus": {
+          "kind": "FunctionDef",
+          "signature": "signal_id: str, context_drift: float, temporal_coherence: float, elapsed_steps: int=1",
+          "ast_sha256": "f0f4af79705b8c37879b9c7edb00a9f5d0fc3e0fc7cf5cf166963d00721808cf"
+        },
+        "build_ltcu_plus_signal": {
+          "kind": "FunctionDef",
+          "signature": "*, signal_id: str, turn_index: int, prior_topic: str='', current_topic: str='', followup_resolved: bool=False",
+          "ast_sha256": "05a4212216e7ed87d0e6e019e5eff551756dd7eeb236d2a0b78f748740fd11dc"
+        }
+      },
+      "canonical_definitions": {
+        "LTCUPlusSignal": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "13e4678c38ea7d94c22f8ecb9994dac7c94245d07b24a65453056605ad0dd2e0"
+        },
+        "compute_ltcu_plus": {
+          "kind": "FunctionDef",
+          "signature": "signal_id: str, context_drift: float, temporal_coherence: float, elapsed_steps: int=1",
+          "ast_sha256": "f0f4af79705b8c37879b9c7edb00a9f5d0fc3e0fc7cf5cf166963d00721808cf"
+        },
+        "build_ltcu_plus_signal": {
+          "kind": "FunctionDef",
+          "signature": "*, signal_id: str, turn_index: int, prior_topic: str='', current_topic: str='', followup_resolved: bool=False",
+          "ast_sha256": "05a4212216e7ed87d0e6e019e5eff551756dd7eeb236d2a0b78f748740fd11dc"
+        }
+      },
+      "identical_definitions": [
+        "LTCUPlusSignal",
+        "build_ltcu_plus_signal",
+        "compute_ltcu_plus"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.balance_engine",
+      "historical_source_sha256": "ad410ab4308622a0492c83d05cbe904729c087e0246e9d60629cdd29063ef5fd",
+      "canonical_path": "brody\\cognition\\balance_engine.py",
+      "canonical_present": true,
+      "canonical_sha256": "ad410ab4308622a0492c83d05cbe904729c087e0246e9d60629cdd29063ef5fd",
+      "historical_definitions": {
+        "BrodyBalanceEngine": {
+          "kind": "ClassDef",
+          "methods": {
+            "_balance_reversibilite": "self, mc: dict",
+            "_balance_risque": "self, mc: dict",
+            "_balance_exponentielle": "self, mc: dict",
+            "_balance_coherence": "self, mc: dict",
+            "_balance_energy_cost": "self, mc: dict",
+            "_balance_bio_terrain": "self, mc: dict",
+            "_balance_memoire": "self, mc: dict",
+            "_balance_causale": "self, mc: dict",
+            "_balance_signal_faible": "self, mc: dict",
+            "_balance_symbolique": "self, mc: dict",
+            "_balance_projection": "self, mc: dict",
+            "_coordinate": "self, balances: list[dict]",
+            "compute_balances": "self, message: str, micro_core_output: dict, point_cloud: dict | None=None"
+          },
+          "ast_sha256": "134bbc7e6dc554c2c90f7d1b77286126788f0ae3f35acb3670ad98a906e88267"
+        }
+      },
+      "canonical_definitions": {
+        "BrodyBalanceEngine": {
+          "kind": "ClassDef",
+          "methods": {
+            "_balance_reversibilite": "self, mc: dict",
+            "_balance_risque": "self, mc: dict",
+            "_balance_exponentielle": "self, mc: dict",
+            "_balance_coherence": "self, mc: dict",
+            "_balance_energy_cost": "self, mc: dict",
+            "_balance_bio_terrain": "self, mc: dict",
+            "_balance_memoire": "self, mc: dict",
+            "_balance_causale": "self, mc: dict",
+            "_balance_signal_faible": "self, mc: dict",
+            "_balance_symbolique": "self, mc: dict",
+            "_balance_projection": "self, mc: dict",
+            "_coordinate": "self, balances: list[dict]",
+            "compute_balances": "self, message: str, micro_core_output: dict, point_cloud: dict | None=None"
+          },
+          "ast_sha256": "134bbc7e6dc554c2c90f7d1b77286126788f0ae3f35acb3670ad98a906e88267"
+        }
+      },
+      "identical_definitions": [
+        "BrodyBalanceEngine"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.real_cognitive_join",
+      "historical_source_sha256": "9b4485b465fcddd463f0ecdf138ba097f1f67cf5ffb09d7c31a0fe12edc98510",
+      "canonical_path": "brody\\cognition\\real_cognitive_join.py",
+      "canonical_present": true,
+      "canonical_sha256": "a5a4ea27419c1e4ee048c4bc1a3cb94351efedd200f9c99bab812874e8717887",
+      "historical_definitions": {
+        "build_pre_turn_cognitive_join": {
+          "kind": "FunctionDef",
+          "signature": "*, user_message: str, language: str, os_trad_ir: dict[str, Any], cognitive_packet: dict[str, Any]",
+          "ast_sha256": "ee0b3464fd4a5f0c12e979ad94bf10ec841a91891572822ae83081ce5cb15c26"
+        },
+        "finalize_post_turn_cognitive_join": {
+          "kind": "FunctionDef",
+          "signature": "*, pre_join: dict[str, Any], candidate_response: str, os_trad_ir: dict[str, Any], sigma_readonly_signal: dict[str, Any], reverse_os_projection: dict[str, Any], monde_engine_selection: dict[str, Any]",
+          "ast_sha256": "acacb0d8f262024613d7c7142128461fe5b40f6f594973c3e8f041e70b08f8a8"
+        }
+      },
+      "canonical_definitions": {
+        "build_pre_turn_cognitive_join": {
+          "kind": "FunctionDef",
+          "signature": "*, user_message: str, language: str, os_trad_ir: dict[str, Any], cognitive_packet: dict[str, Any]",
+          "ast_sha256": "ee0b3464fd4a5f0c12e979ad94bf10ec841a91891572822ae83081ce5cb15c26"
+        },
+        "finalize_post_turn_cognitive_join": {
+          "kind": "FunctionDef",
+          "signature": "*, pre_join: dict[str, Any], candidate_response: str, os_trad_ir: dict[str, Any], sigma_readonly_signal: dict[str, Any], reverse_os_projection: dict[str, Any], monde_engine_selection: dict[str, Any]",
+          "ast_sha256": "acacb0d8f262024613d7c7142128461fe5b40f6f594973c3e8f041e70b08f8a8"
+        }
+      },
+      "identical_definitions": [
+        "build_pre_turn_cognitive_join",
+        "finalize_post_turn_cognitive_join"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.final_sense_halo",
+      "historical_source_sha256": "176f7c4d5a7e6692482daf78d4dc5057ada88e8ca7da8aac6cff478cd97c977e",
+      "canonical_path": "brody\\cognition\\final_sense_halo.py",
+      "canonical_present": true,
+      "canonical_sha256": "2d386775e955230b21fedd9498ef36b01fae0ea66220af8830a844d53bbaef3a",
+      "historical_definitions": {
+        "_uniq_strings": {
+          "kind": "FunctionDef",
+          "signature": "values: Any",
+          "ast_sha256": "0c14231795733378d96758e3caec69e7776a03cde8de364d872be0e7eb5b0b58"
+        },
+        "_dict": {
+          "kind": "FunctionDef",
+          "signature": "value: Any",
+          "ast_sha256": "7ae9d2b4e452d8c180881abc7f9d9d9a5ac14771c12a5ef1f4d73e38718761b2"
+        },
+        "build_final_sense_halo": {
+          "kind": "FunctionDef",
+          "signature": "*, calibration_context: dict[str, Any] | None=None, memory_refs: list[Any] | None=None, symbolic_context: dict[str, Any] | None=None",
+          "ast_sha256": "a8e9b1bba97e44cca95e6a198ffcaf4ac8f10b9ed61df295f4122b99e2c36daa"
+        }
+      },
+      "canonical_definitions": {
+        "_uniq_strings": {
+          "kind": "FunctionDef",
+          "signature": "values: Any",
+          "ast_sha256": "0c14231795733378d96758e3caec69e7776a03cde8de364d872be0e7eb5b0b58"
+        },
+        "_dict": {
+          "kind": "FunctionDef",
+          "signature": "value: Any",
+          "ast_sha256": "7ae9d2b4e452d8c180881abc7f9d9d9a5ac14771c12a5ef1f4d73e38718761b2"
+        },
+        "build_final_sense_halo": {
+          "kind": "FunctionDef",
+          "signature": "*, calibration_context: dict[str, Any] | None=None, memory_refs: list[Any] | None=None, symbolic_context: dict[str, Any] | None=None",
+          "ast_sha256": "a8e9b1bba97e44cca95e6a198ffcaf4ac8f10b9ed61df295f4122b99e2c36daa"
+        }
+      },
+      "identical_definitions": [
+        "_dict",
+        "_uniq_strings",
+        "build_final_sense_halo"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.trees.dominant_trees",
+      "historical_source_sha256": "5a08a1432f5cfa2cac3b60d55cfed7635a98f6b3b83b1acd4c3818c87ba88487",
+      "canonical_path": "brody\\cognition\\trees\\dominant_trees.py",
+      "canonical_present": true,
+      "canonical_sha256": "5a08a1432f5cfa2cac3b60d55cfed7635a98f6b3b83b1acd4c3818c87ba88487",
+      "historical_definitions": {
+        "DominantTreeResult": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "42ad1c64bba7cfbc3f450b3435c3a1175831c5a9ed194a588a1ba118acd4d73e"
+        },
+        "find_dominant_trees": {
+          "kind": "FunctionDef",
+          "signature": "vector: TreeActivationVector, theta: float=DEFAULT_THETA",
+          "ast_sha256": "3569d71b11680432640893bf510dffa18fc070d67ead24b77fdee171a4a4e075"
+        }
+      },
+      "canonical_definitions": {
+        "DominantTreeResult": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "42ad1c64bba7cfbc3f450b3435c3a1175831c5a9ed194a588a1ba118acd4d73e"
+        },
+        "find_dominant_trees": {
+          "kind": "FunctionDef",
+          "signature": "vector: TreeActivationVector, theta: float=DEFAULT_THETA",
+          "ast_sha256": "3569d71b11680432640893bf510dffa18fc070d67ead24b77fdee171a4a4e075"
+        }
+      },
+      "identical_definitions": [
+        "DominantTreeResult",
+        "find_dominant_trees"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.trees.memory_world_mapper",
+      "historical_source_sha256": "2a845bf1e5516f5f634e7e00be41a0759c57ba3e244545dade2ceaaba52a8208",
+      "canonical_path": "brody\\cognition\\trees\\memory_world_mapper.py",
+      "canonical_present": true,
+      "canonical_sha256": "2a845bf1e5516f5f634e7e00be41a0759c57ba3e244545dade2ceaaba52a8208",
+      "historical_definitions": {
+        "MemoryWorldContext": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "f7f0f5673babcff36c89dbdf41e356cdab149c32cb901fe65409744efeef19d2"
+        },
+        "map_memory_world": {
+          "kind": "FunctionDef",
+          "signature": "shazam: ShazamCognitifResult",
+          "ast_sha256": "b92d776b97f47e4be908658afbab839da2f5c62d4a37f060d5fd5b0139a72595"
+        }
+      },
+      "canonical_definitions": {
+        "MemoryWorldContext": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "f7f0f5673babcff36c89dbdf41e356cdab149c32cb901fe65409744efeef19d2"
+        },
+        "map_memory_world": {
+          "kind": "FunctionDef",
+          "signature": "shazam: ShazamCognitifResult",
+          "ast_sha256": "b92d776b97f47e4be908658afbab839da2f5c62d4a37f060d5fd5b0139a72595"
+        }
+      },
+      "identical_definitions": [
+        "MemoryWorldContext",
+        "map_memory_world"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.trees.shazam_cognitif",
+      "historical_source_sha256": "32693af6141fe9617556f5c5b703d7f509aceb7165db0c66cd57b5337a40830f",
+      "canonical_path": "brody\\cognition\\trees\\shazam_cognitif.py",
+      "canonical_present": true,
+      "canonical_sha256": "32693af6141fe9617556f5c5b703d7f509aceb7165db0c66cd57b5337a40830f",
+      "historical_definitions": {
+        "ShazamCognitifResult": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "830502f733399262812df3352dc45d107f80c4c4c965163b72f3b83afcaa43e2"
+        },
+        "shazam_cognitif": {
+          "kind": "FunctionDef",
+          "signature": "vector: TreeActivationVector, theta: float=0.15",
+          "ast_sha256": "9870d072fb08373ad0875db16f80804bc9fa40007e5c24caaf1ee06f55db14e2"
+        }
+      },
+      "canonical_definitions": {
+        "ShazamCognitifResult": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "830502f733399262812df3352dc45d107f80c4c4c965163b72f3b83afcaa43e2"
+        },
+        "shazam_cognitif": {
+          "kind": "FunctionDef",
+          "signature": "vector: TreeActivationVector, theta: float=0.15",
+          "ast_sha256": "9870d072fb08373ad0875db16f80804bc9fa40007e5c24caaf1ee06f55db14e2"
+        }
+      },
+      "identical_definitions": [
+        "ShazamCognitifResult",
+        "shazam_cognitif"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.trees.tree_activation_vector",
+      "historical_source_sha256": "bbed677d404aac548e9b46d9f09b8b134ab4f081092ac2938c57d8b15392fb55",
+      "canonical_path": "brody\\cognition\\trees\\tree_activation_vector.py",
+      "canonical_present": true,
+      "canonical_sha256": "bbed677d404aac548e9b46d9f09b8b134ab4f081092ac2938c57d8b15392fb55",
+      "historical_definitions": {
+        "TreeActivationVector": {
+          "kind": "ClassDef",
+          "methods": {
+            "__post_init__": "self",
+            "to_dict": "self"
+          },
+          "ast_sha256": "53c1f60b4c7383d10accde2d2fb391b8234325a35102af511008dede42fc27f3"
+        },
+        "build_activation_vector": {
+          "kind": "FunctionDef",
+          "signature": "vector_id: str, activations: list[float]",
+          "ast_sha256": "9c1e6bc2b399a9b4ae4a92b4f3df2cb7e7ce047448e9c88ac57258dda210d942"
+        },
+        "uniform_activation": {
+          "kind": "FunctionDef",
+          "signature": "vector_id: str, value: float=0.1",
+          "ast_sha256": "6203981e36870dc036b1f4437035ad0ec791c9490332dab6d5c22cace37dafd2"
+        }
+      },
+      "canonical_definitions": {
+        "TreeActivationVector": {
+          "kind": "ClassDef",
+          "methods": {
+            "__post_init__": "self",
+            "to_dict": "self"
+          },
+          "ast_sha256": "53c1f60b4c7383d10accde2d2fb391b8234325a35102af511008dede42fc27f3"
+        },
+        "build_activation_vector": {
+          "kind": "FunctionDef",
+          "signature": "vector_id: str, activations: list[float]",
+          "ast_sha256": "9c1e6bc2b399a9b4ae4a92b4f3df2cb7e7ce047448e9c88ac57258dda210d942"
+        },
+        "uniform_activation": {
+          "kind": "FunctionDef",
+          "signature": "vector_id: str, value: float=0.1",
+          "ast_sha256": "6203981e36870dc036b1f4437035ad0ec791c9490332dab6d5c22cace37dafd2"
+        }
+      },
+      "identical_definitions": [
+        "TreeActivationVector",
+        "build_activation_vector",
+        "uniform_activation"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.trees.tree_registry",
+      "historical_source_sha256": "26aab27459e0554817d08aaabe2d377f8e8d07696b7b5833d602d9e65f8a9097",
+      "canonical_path": "brody\\cognition\\trees\\tree_registry.py",
+      "canonical_present": true,
+      "canonical_sha256": "26aab27459e0554817d08aaabe2d377f8e8d07696b7b5833d602d9e65f8a9097",
+      "historical_definitions": {
+        "_prov": {
+          "kind": "FunctionDef",
+          "signature": "tree_id: int, source_row_id: int | None=None",
+          "ast_sha256": "b39459474d8d53355dfecd3c6d8e0ef71906fff7fc52746c3d8fda3d263a1f40"
+        },
+        "TreeEntry": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "99492dce61820482fc7e9d5533168461b97639c9941aeee5aaa232c838271e1d"
+        },
+        "get_all_trees": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "0311b372f181c4e9f390480d4138efa95d047ece75ba2397756aa3c901442d4d"
+        },
+        "get_tree_by_id": {
+          "kind": "FunctionDef",
+          "signature": "tree_id: int",
+          "ast_sha256": "d32a9bea4599aa2d50825c35439aa9280227c2f895e43a6618b3f64894ee1ccd"
+        },
+        "get_trees_by_domain": {
+          "kind": "FunctionDef",
+          "signature": "domain: str",
+          "ast_sha256": "0a11c586a5c7889017ff10f39bdb2ec0e440f1afb7157fbe9b57f9fd9a04f808"
+        },
+        "get_tree_provenance": {
+          "kind": "FunctionDef",
+          "signature": "tree_id: int",
+          "ast_sha256": "43758405560e8473c91f16e06a17b2e9c6ec55961f711689044dcc07f62405b9"
+        }
+      },
+      "canonical_definitions": {
+        "_prov": {
+          "kind": "FunctionDef",
+          "signature": "tree_id: int, source_row_id: int | None=None",
+          "ast_sha256": "b39459474d8d53355dfecd3c6d8e0ef71906fff7fc52746c3d8fda3d263a1f40"
+        },
+        "TreeEntry": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "99492dce61820482fc7e9d5533168461b97639c9941aeee5aaa232c838271e1d"
+        },
+        "get_all_trees": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "0311b372f181c4e9f390480d4138efa95d047ece75ba2397756aa3c901442d4d"
+        },
+        "get_tree_by_id": {
+          "kind": "FunctionDef",
+          "signature": "tree_id: int",
+          "ast_sha256": "d32a9bea4599aa2d50825c35439aa9280227c2f895e43a6618b3f64894ee1ccd"
+        },
+        "get_trees_by_domain": {
+          "kind": "FunctionDef",
+          "signature": "domain: str",
+          "ast_sha256": "0a11c586a5c7889017ff10f39bdb2ec0e440f1afb7157fbe9b57f9fd9a04f808"
+        },
+        "get_tree_provenance": {
+          "kind": "FunctionDef",
+          "signature": "tree_id: int",
+          "ast_sha256": "43758405560e8473c91f16e06a17b2e9c6ec55961f711689044dcc07f62405b9"
+        }
+      },
+      "identical_definitions": [
+        "TreeEntry",
+        "_prov",
+        "get_all_trees",
+        "get_tree_by_id",
+        "get_tree_provenance",
+        "get_trees_by_domain"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "cognition",
+      "module": "brody.cognition.trees.tree_signal_packet",
+      "historical_source_sha256": "09a84493737f7c3a0f7d7082dd98f36b738b95629a8f18660af7a344786127ee",
+      "canonical_path": "brody\\cognition\\trees\\tree_signal_packet.py",
+      "canonical_present": true,
+      "canonical_sha256": "587a03e4926a9b14576f1af220f91132c40a02ec0968291c870090841e4e5617",
+      "historical_definitions": {
+        "TreeSignalPacket": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "135b994ebbadf3a4c25a232a2f56dd3c0692ec594c139294795b6fe09d6b2584"
+        },
+        "build_tree_signal_packet": {
+          "kind": "FunctionDef",
+          "signature": "signal_id: str, activations: list[float], *, theta: float=0.15, domain_sigma_envelope: dict[str, Any] | None=None",
+          "ast_sha256": "ffea07b8340caa34d86e203a7f2accce6f4e0d8d75c34ca92c91bec5475bf11c"
+        }
+      },
+      "canonical_definitions": {
+        "TreeSignalPacket": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "135b994ebbadf3a4c25a232a2f56dd3c0692ec594c139294795b6fe09d6b2584"
+        },
+        "build_tree_signal_packet": {
+          "kind": "FunctionDef",
+          "signature": "signal_id: str, activations: list[float], *, theta: float=0.15, domain_sigma_envelope: dict[str, Any] | None=None",
+          "ast_sha256": "ffea07b8340caa34d86e203a7f2accce6f4e0d8d75c34ca92c91bec5475bf11c"
+        }
+      },
+      "identical_definitions": [
+        "TreeSignalPacket",
+        "build_tree_signal_packet"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "memory",
+      "module": "brody.memory.ars_ard",
+      "historical_source_sha256": "3dfb1eee6192ff7a5a96a771df4eb138278e1064fb2db8affde9f74663bafcba",
+      "canonical_path": "brody\\memory\\ars_ard.py",
+      "canonical_present": true,
+      "canonical_sha256": "49e436bffc579ea30fd3f08702a0dfd5fd87ee3a32bc31c63a0a5c574a2e67a6",
+      "historical_definitions": {
+        "validate_and_project_ars_ard": {
+          "kind": "FunctionDef",
+          "signature": "snapshot: Mapping[str, Any]",
+          "ast_sha256": "598f74fc957268fae51dfb1271f106650070764a8f3ef4d511ef8b40fb7efbd1"
+        },
+        "build_candidate_ars_ard_snapshot": {
+          "kind": "FunctionDef",
+          "signature": "temporal_relations: Sequence[Mapping[str, Any]], symbolic_relations: Sequence[Mapping[str, Any]]",
+          "ast_sha256": "bdcf53485c306df48670570ba601b7accc19c18ae97d71cdd29bf63f0287cc40"
+        }
+      },
+      "canonical_definitions": {
+        "validate_and_project_ars_ard": {
+          "kind": "FunctionDef",
+          "signature": "snapshot: Mapping[str, Any]",
+          "ast_sha256": "598f74fc957268fae51dfb1271f106650070764a8f3ef4d511ef8b40fb7efbd1"
+        },
+        "build_candidate_ars_ard_snapshot": {
+          "kind": "FunctionDef",
+          "signature": "temporal_relations: Sequence[Mapping[str, Any]], symbolic_relations: Sequence[Mapping[str, Any]]",
+          "ast_sha256": "bdcf53485c306df48670570ba601b7accc19c18ae97d71cdd29bf63f0287cc40"
+        }
+      },
+      "identical_definitions": [
+        "build_candidate_ars_ard_snapshot",
+        "validate_and_project_ars_ard"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "memory",
+      "module": "brody.memory.continuity",
+      "historical_source_sha256": "67d3fa6a0944dc5dfa285e8795fdd987eee9101c94fb6ea6bece3bfe25d0c749",
+      "canonical_path": "brody\\memory\\continuity.py",
+      "canonical_present": true,
+      "canonical_sha256": "cf0c54551a76d9284c2a48cb3372566a0db5766b1d24cae8bdf77d1e2808d7ea",
+      "historical_definitions": {
+        "DialogueTurn": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "fa534475b91e17414a5c506a184ef82e9b169064c6afe52889bbef7a122c0992"
+        },
+        "SessionContinuityLedger": {
+          "kind": "ClassDef",
+          "methods": {
+            "__init__": "self, session_id: str='default_session'",
+            "record_turn": "self, *, user_query: str, restitution_text: str, packet_id: str, status: str, timestamp: str=''",
+            "list_turns": "self",
+            "to_state_entries": "self, *, max_turns: int=5"
+          },
+          "ast_sha256": "0c62fbb50ab4ee9202223518f8ae41b52a4f31d9c1d35d9873f7367cd59443c1"
+        }
+      },
+      "canonical_definitions": {
+        "DialogueTurn": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self"
+          },
+          "ast_sha256": "fa534475b91e17414a5c506a184ef82e9b169064c6afe52889bbef7a122c0992"
+        },
+        "SessionContinuityLedger": {
+          "kind": "ClassDef",
+          "methods": {
+            "__init__": "self, session_id: str='default_session'",
+            "record_turn": "self, *, user_query: str, restitution_text: str, packet_id: str, status: str, timestamp: str=''",
+            "list_turns": "self",
+            "to_state_entries": "self, *, max_turns: int=5"
+          },
+          "ast_sha256": "0c62fbb50ab4ee9202223518f8ae41b52a4f31d9c1d35d9873f7367cd59443c1"
+        }
+      },
+      "identical_definitions": [
+        "DialogueTurn",
+        "SessionContinuityLedger"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "memory",
+      "module": "brody.memory.fractal",
+      "historical_source_sha256": "fec8d5732e38f978cc0718093e4dd0de0767cb162c82fbf7db40e55c3a4c8bcb",
+      "canonical_path": "brody\\memory\\fractal.py",
+      "canonical_present": true,
+      "canonical_sha256": "f715e52c51a8ad6609604028c898d02508c2a3ea7210e6b04beb81d596c5ceb8",
+      "historical_definitions": {
+        "StructuredFractalLink": {
+          "kind": "ClassDef",
+          "methods": {
+            "__post_init__": "self",
+            "to_dict": "self"
+          },
+          "ast_sha256": "c5e6ca7c5fc8732e504442fa134697c1cf947319822a0f8f1526d7354bcbef51"
+        },
+        "validate_and_filter_fractal_links": {
+          "kind": "FunctionDef",
+          "signature": "candidate_links: Sequence[Mapping[str, Any]], *, require_verified_evidence: bool=True",
+          "ast_sha256": "97135e6b8e8ce9c5a4f3671357ea32dcdf01c63ebec7023ca746d945716dd9e4"
+        }
+      },
+      "canonical_definitions": {
+        "StructuredFractalLink": {
+          "kind": "ClassDef",
+          "methods": {
+            "__post_init__": "self",
+            "to_dict": "self"
+          },
+          "ast_sha256": "c5e6ca7c5fc8732e504442fa134697c1cf947319822a0f8f1526d7354bcbef51"
+        },
+        "validate_and_filter_fractal_links": {
+          "kind": "FunctionDef",
+          "signature": "candidate_links: Sequence[Mapping[str, Any]], *, require_verified_evidence: bool=True",
+          "ast_sha256": "97135e6b8e8ce9c5a4f3671357ea32dcdf01c63ebec7023ca746d945716dd9e4"
+        }
+      },
+      "identical_definitions": [
+        "StructuredFractalLink",
+        "validate_and_filter_fractal_links"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "memory",
+      "module": "brody.memory.memzum",
+      "historical_source_sha256": "60acd82a94b4f1670b2e5b7299c671fa30bfaad0e4e407ff65bfeef6581886b6",
+      "canonical_path": "brody\\memory\\memzum.py",
+      "canonical_present": true,
+      "canonical_sha256": "60acd82a94b4f1670b2e5b7299c671fa30bfaad0e4e407ff65bfeef6581886b6",
+      "historical_definitions": {
+        "_axis13_memory": {
+          "kind": "FunctionDef",
+          "signature": "point_cloud: dict[str, Any]",
+          "ast_sha256": "8d42a14862e17caaf32ecb01b702d3b0958875efa96e290db9f7f4a007b99359"
+        },
+        "_memory_relevance_signal": {
+          "kind": "FunctionDef",
+          "signature": "micro_core: dict[str, Any]",
+          "ast_sha256": "0bad30a4a5a83f555bfaad1649b21eec04f1eb950291b705f2d242efd09aad42"
+        },
+        "_memory_balance_tension": {
+          "kind": "FunctionDef",
+          "signature": "balance_output: dict[str, Any]",
+          "ast_sha256": "27fd27036b94feb92d1108a24f882f753348d86526e4c298dacddb7769ccc6eb"
+        },
+        "evaluate_memzum_activation": {
+          "kind": "FunctionDef",
+          "signature": "*, micro_core: dict[str, Any] | None=None, balance_output: dict[str, Any] | None=None, point_cloud: dict[str, Any] | None=None",
+          "ast_sha256": "938f419322485690b7ba36ac292582dbf76553fcb1b615f24c8d2d98c4ba1ffe"
+        }
+      },
+      "canonical_definitions": {
+        "_axis13_memory": {
+          "kind": "FunctionDef",
+          "signature": "point_cloud: dict[str, Any]",
+          "ast_sha256": "8d42a14862e17caaf32ecb01b702d3b0958875efa96e290db9f7f4a007b99359"
+        },
+        "_memory_relevance_signal": {
+          "kind": "FunctionDef",
+          "signature": "micro_core: dict[str, Any]",
+          "ast_sha256": "0bad30a4a5a83f555bfaad1649b21eec04f1eb950291b705f2d242efd09aad42"
+        },
+        "_memory_balance_tension": {
+          "kind": "FunctionDef",
+          "signature": "balance_output: dict[str, Any]",
+          "ast_sha256": "27fd27036b94feb92d1108a24f882f753348d86526e4c298dacddb7769ccc6eb"
+        },
+        "evaluate_memzum_activation": {
+          "kind": "FunctionDef",
+          "signature": "*, micro_core: dict[str, Any] | None=None, balance_output: dict[str, Any] | None=None, point_cloud: dict[str, Any] | None=None",
+          "ast_sha256": "938f419322485690b7ba36ac292582dbf76553fcb1b615f24c8d2d98c4ba1ffe"
+        }
+      },
+      "identical_definitions": [
+        "_axis13_memory",
+        "_memory_balance_tension",
+        "_memory_relevance_signal",
+        "evaluate_memzum_activation"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "memory",
+      "module": "brody.memory.native_reader",
+      "historical_source_sha256": "d917c9a3da7926377d6074e4ee085c770c89dd74516a0a7a84f0a3540d529510",
+      "canonical_path": "brody\\memory\\native_reader.py",
+      "canonical_present": true,
+      "canonical_sha256": "06276aa6cef88b050f502bf56891c3caa8b507f2965b85c816fa4e6564dcc9fc",
+      "historical_definitions": {
+        "get_native_memory_index_path": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "6e19572c30dc69226fde66981d75b951daf662195949839430be5b8550565fbd"
+        },
+        "_fold_text": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "393d4efff1d75c5972076132097e4eb3d2bdb95d5420ee05233b438a4ffd2bcf"
+        },
+        "_normalize_query": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "47e5f41030028a8fb16b953cda2745621fe819221c2af2db505ab280d2468941"
+        },
+        "_strip_intake_header": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "809e914c6d6f02cb767e8ea4ea2d499d381d2043d95393fc9d8cc9d85de6a4ba"
+        },
+        "_safe_excerpt": {
+          "kind": "FunctionDef",
+          "signature": "text: str, max_chars: int=1800",
+          "ast_sha256": "02a6f52942dc0b54f57f1243f87d2debe9da4883c3e1272e63250762ffdff6cb"
+        },
+        "_validate_record": {
+          "kind": "FunctionDef",
+          "signature": "record: dict[str, Any], *, ordinal: int",
+          "ast_sha256": "0ef14b38cbdb2fefdbf98bedd360c8bcd87c8d7b651ff6541a88b94078bc4210"
+        },
+        "_build_distributed_record": {
+          "kind": "FunctionDef",
+          "signature": "*, native_id: str, title: str, source_ref: str, text_excerpt: str, tags: list[str]",
+          "ast_sha256": "4e70b41bdfdc02d87be736cdc0118947f1ad240d64ef32dedea98f65fef83af3"
+        },
+        "_load_distributed_readonly_records": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "e6b00ee3a260672b7dbbb3e25fa6f8dd49e927d332bda58b5ed3a54e98f4f84d"
+        },
+        "load_native_memory_index": {
+          "kind": "FunctionDef",
+          "signature": "index_path: str | Path | None=None",
+          "ast_sha256": "7203b2ee7be91247c025e65b8401eacbf776a263e20c4f8af79a9e83deab67f0"
+        },
+        "_extract_query_tokens": {
+          "kind": "FunctionDef",
+          "signature": "q_folded: str",
+          "ast_sha256": "cc272091a15be32a9e5b99ad1a70a15eb846530f8063d33f1dd243618c976361"
+        },
+        "_score_record": {
+          "kind": "FunctionDef",
+          "signature": "*, q_norm: str, q_underscore: str, record: dict[str, Any]",
+          "ast_sha256": "0e2c5a689499db49c22421b547c30f66043bf965389c477030308dc6b455dd17"
+        },
+        "query_native_memory": {
+          "kind": "FunctionDef",
+          "signature": "query: str, records: Iterable[dict[str, Any]] | None=None, *, limit: int=8",
+          "ast_sha256": "8c7b644b276234eeb336ea1c204283306d07e62734488d3f7391f6933f4fbee5"
+        },
+        "build_native_memory_retrieval_snapshot": {
+          "kind": "FunctionDef",
+          "signature": "query: str, *, memory_required: bool, limit: int=8, index_path: str | Path | None=None",
+          "ast_sha256": "de13fadb497b360c2d0b299bb6d1239d1447233af84589c7f33ec000fed72013"
+        }
+      },
+      "canonical_definitions": {
+        "get_native_memory_index_path": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "6e19572c30dc69226fde66981d75b951daf662195949839430be5b8550565fbd"
+        },
+        "_fold_text": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "393d4efff1d75c5972076132097e4eb3d2bdb95d5420ee05233b438a4ffd2bcf"
+        },
+        "_normalize_query": {
+          "kind": "FunctionDef",
+          "signature": "query: str",
+          "ast_sha256": "47e5f41030028a8fb16b953cda2745621fe819221c2af2db505ab280d2468941"
+        },
+        "_strip_intake_header": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "809e914c6d6f02cb767e8ea4ea2d499d381d2043d95393fc9d8cc9d85de6a4ba"
+        },
+        "_safe_excerpt": {
+          "kind": "FunctionDef",
+          "signature": "text: str, max_chars: int=1800",
+          "ast_sha256": "02a6f52942dc0b54f57f1243f87d2debe9da4883c3e1272e63250762ffdff6cb"
+        },
+        "_validate_record": {
+          "kind": "FunctionDef",
+          "signature": "record: dict[str, Any], *, ordinal: int",
+          "ast_sha256": "0ef14b38cbdb2fefdbf98bedd360c8bcd87c8d7b651ff6541a88b94078bc4210"
+        },
+        "_build_distributed_record": {
+          "kind": "FunctionDef",
+          "signature": "*, native_id: str, title: str, source_ref: str, text_excerpt: str, tags: list[str]",
+          "ast_sha256": "4e70b41bdfdc02d87be736cdc0118947f1ad240d64ef32dedea98f65fef83af3"
+        },
+        "_load_distributed_readonly_records": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "e6b00ee3a260672b7dbbb3e25fa6f8dd49e927d332bda58b5ed3a54e98f4f84d"
+        },
+        "load_native_memory_index": {
+          "kind": "FunctionDef",
+          "signature": "index_path: str | Path | None=None",
+          "ast_sha256": "7203b2ee7be91247c025e65b8401eacbf776a263e20c4f8af79a9e83deab67f0"
+        },
+        "_extract_query_tokens": {
+          "kind": "FunctionDef",
+          "signature": "q_folded: str",
+          "ast_sha256": "cc272091a15be32a9e5b99ad1a70a15eb846530f8063d33f1dd243618c976361"
+        },
+        "_score_record": {
+          "kind": "FunctionDef",
+          "signature": "*, q_norm: str, q_underscore: str, record: dict[str, Any]",
+          "ast_sha256": "0e2c5a689499db49c22421b547c30f66043bf965389c477030308dc6b455dd17"
+        },
+        "query_native_memory": {
+          "kind": "FunctionDef",
+          "signature": "query: str, records: Iterable[dict[str, Any]] | None=None, *, limit: int=8",
+          "ast_sha256": "8c7b644b276234eeb336ea1c204283306d07e62734488d3f7391f6933f4fbee5"
+        },
+        "build_native_memory_retrieval_snapshot": {
+          "kind": "FunctionDef",
+          "signature": "query: str, *, memory_required: bool, limit: int=8, index_path: str | Path | None=None",
+          "ast_sha256": "de13fadb497b360c2d0b299bb6d1239d1447233af84589c7f33ec000fed72013"
+        }
+      },
+      "identical_definitions": [
+        "_build_distributed_record",
+        "_extract_query_tokens",
+        "_fold_text",
+        "_load_distributed_readonly_records",
+        "_normalize_query",
+        "_safe_excerpt",
+        "_score_record",
+        "_strip_intake_header",
+        "_validate_record",
+        "build_native_memory_retrieval_snapshot",
+        "get_native_memory_index_path",
+        "load_native_memory_index",
+        "query_native_memory"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "memory",
+      "module": "brody.memory.srl",
+      "historical_source_sha256": "9d569efbc30520dfec4b95da4738d411e1bc779bb6a98f7192980c018eafda07",
+      "canonical_path": "brody\\memory\\srl.py",
+      "canonical_present": true,
+      "canonical_sha256": "22a3b4444f647b7cdd91f96dd7ca94f9a300d34e0066650a340fe3b1878520f0",
+      "historical_definitions": {
+        "canonical_zone": {
+          "kind": "FunctionDef",
+          "signature": "raw_zone: str",
+          "ast_sha256": "982b901660dea8ea246de6613ed41f4cb0edebbd0e09f7cfbc257f04434b665e"
+        },
+        "is_active_session_candidate": {
+          "kind": "FunctionDef",
+          "signature": "zone: str",
+          "ast_sha256": "9b89fdbde5f47601900547a3d76eeec7f1eca27b589b9be7f6920200a0d3042e"
+        },
+        "is_alert_zone": {
+          "kind": "FunctionDef",
+          "signature": "zone: str",
+          "ast_sha256": "abd48f83acb271cd0a9e38576b4c050146f7cda11f4bf05578ebf80fb2ac7917"
+        },
+        "validate_srl_boundary": {
+          "kind": "FunctionDef",
+          "signature": "boundary: Mapping[str, Any]",
+          "ast_sha256": "12d340309b0d959f1a3172d4a424de1ab12ce6aea378a3fcb2fa0eb04e65d269"
+        }
+      },
+      "canonical_definitions": {
+        "canonical_zone": {
+          "kind": "FunctionDef",
+          "signature": "raw_zone: str",
+          "ast_sha256": "982b901660dea8ea246de6613ed41f4cb0edebbd0e09f7cfbc257f04434b665e"
+        },
+        "is_active_session_candidate": {
+          "kind": "FunctionDef",
+          "signature": "zone: str",
+          "ast_sha256": "9b89fdbde5f47601900547a3d76eeec7f1eca27b589b9be7f6920200a0d3042e"
+        },
+        "is_alert_zone": {
+          "kind": "FunctionDef",
+          "signature": "zone: str",
+          "ast_sha256": "abd48f83acb271cd0a9e38576b4c050146f7cda11f4bf05578ebf80fb2ac7917"
+        },
+        "validate_srl_boundary": {
+          "kind": "FunctionDef",
+          "signature": "boundary: Mapping[str, Any]",
+          "ast_sha256": "12d340309b0d959f1a3172d4a424de1ab12ce6aea378a3fcb2fa0eb04e65d269"
+        }
+      },
+      "identical_definitions": [
+        "canonical_zone",
+        "is_active_session_candidate",
+        "is_alert_zone",
+        "validate_srl_boundary"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "memory",
+      "module": "brody.memory.sufficiency",
+      "historical_source_sha256": "5449a873a068ef65cb0dd3febbef5d6dcf68dfc89cd7a7e855cada3ee2a3e94c",
+      "canonical_path": "brody\\memory\\sufficiency.py",
+      "canonical_present": true,
+      "canonical_sha256": "e16fb5d8bf497fe75e9bd90635d739270bc43028146af771f4d6e380396e6541",
+      "historical_definitions": {
+        "evaluate_information_sufficiency": {
+          "kind": "FunctionDef",
+          "signature": "context: ContextPacket, *, min_evidence_items: int=1",
+          "ast_sha256": "509a7b40074ece37030899a480a4ab7bfc7beaefb04a1f0b8bd35e4aa2e691f0"
+        }
+      },
+      "canonical_definitions": {
+        "evaluate_information_sufficiency": {
+          "kind": "FunctionDef",
+          "signature": "context: ContextPacket, *, min_evidence_items: int=1",
+          "ast_sha256": "509a7b40074ece37030899a480a4ab7bfc7beaefb04a1f0b8bd35e4aa2e691f0"
+        }
+      },
+      "identical_definitions": [
+        "evaluate_information_sufficiency"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "memory",
+      "module": "brody.memory.swarm",
+      "historical_source_sha256": "0ff76049d64b15f08d4d664991a894ebbc7fb86a8f25e735d28405f58c12a41a",
+      "canonical_path": "brody\\memory\\swarm.py",
+      "canonical_present": true,
+      "canonical_sha256": "b149fc843b6064de6f3c9e286c812e78540326495a432f4378098a562d90b1ff",
+      "historical_definitions": {
+        "validate_and_project_swarm": {
+          "kind": "FunctionDef",
+          "signature": "snapshot: Mapping[str, Any]",
+          "ast_sha256": "1a00f2eb4a3676525757a305cb2b961130f05ad8030d6322272ad84d33fd9fcf"
+        },
+        "build_candidate_swarm_snapshot": {
+          "kind": "FunctionDef",
+          "signature": "candidates: Sequence[Mapping[str, Any]], *, evidence_events: int=10",
+          "ast_sha256": "83e9f95e75116de5699873ab78eb1bf16541f5d6b4c32ed5cde58f15dca6226e"
+        }
+      },
+      "canonical_definitions": {
+        "validate_and_project_swarm": {
+          "kind": "FunctionDef",
+          "signature": "snapshot: Mapping[str, Any]",
+          "ast_sha256": "1a00f2eb4a3676525757a305cb2b961130f05ad8030d6322272ad84d33fd9fcf"
+        },
+        "build_candidate_swarm_snapshot": {
+          "kind": "FunctionDef",
+          "signature": "candidates: Sequence[Mapping[str, Any]], *, evidence_events: int=10",
+          "ast_sha256": "83e9f95e75116de5699873ab78eb1bf16541f5d6b4c32ed5cde58f15dca6226e"
+        }
+      },
+      "identical_definitions": [
+        "build_candidate_swarm_snapshot",
+        "validate_and_project_swarm"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "ir",
+      "module": "brody.ir.hanzi_canon",
+      "historical_source_sha256": "df68799501210d3b58bb9e3309600a187664db04236c3597a831a3c350d0e91e",
+      "canonical_path": "brody\\ir\\hanzi_canon.py",
+      "canonical_present": true,
+      "canonical_sha256": "bdf1e0263bdc232a3233052e7fb92b5be6058bde93eca27983af3b852d08d609",
+      "historical_definitions": {
+        "classify_symbolic_identifiers": {
+          "kind": "FunctionDef",
+          "signature": "query: str, reference_text: str=''",
+          "ast_sha256": "2171229396990c50386e5d1ce92f384c6582ef7fbf493d0b0e007343c2344e2a"
+        },
+        "_fold": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "8055f28aff030b8d5dd3ed083c79fb89b5430ccc9a4a270707ea0a881ac74a0f"
+        },
+        "load_hanzi_canon": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "a0c9dc7a2101ee0c14b1b2bd2687ad356338dda42d05ab9f7b78aadd39c4c24b"
+        },
+        "get_hanzi_canon_summary": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "3fd7af48c3ad982577c77006c5eb9adf1fd96405a0f30bf5043a6f081d2835f1"
+        },
+        "lookup_hanzi_concepts": {
+          "kind": "FunctionDef",
+          "signature": "text: str, *, max_matches: int=6",
+          "ast_sha256": "1655f9c5753a584a9f1b3f5a40a90b4b691e337235a81bb1f5878b7a6fdfcca2"
+        }
+      },
+      "canonical_definitions": {
+        "classify_symbolic_identifiers": {
+          "kind": "FunctionDef",
+          "signature": "query: str, reference_text: str=''",
+          "ast_sha256": "2171229396990c50386e5d1ce92f384c6582ef7fbf493d0b0e007343c2344e2a"
+        },
+        "_fold": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "8055f28aff030b8d5dd3ed083c79fb89b5430ccc9a4a270707ea0a881ac74a0f"
+        },
+        "load_hanzi_canon": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "a0c9dc7a2101ee0c14b1b2bd2687ad356338dda42d05ab9f7b78aadd39c4c24b"
+        },
+        "get_hanzi_canon_summary": {
+          "kind": "FunctionDef",
+          "signature": "",
+          "ast_sha256": "3fd7af48c3ad982577c77006c5eb9adf1fd96405a0f30bf5043a6f081d2835f1"
+        },
+        "lookup_hanzi_concepts": {
+          "kind": "FunctionDef",
+          "signature": "text: str, *, max_matches: int=6",
+          "ast_sha256": "1655f9c5753a584a9f1b3f5a40a90b4b691e337235a81bb1f5878b7a6fdfcca2"
+        }
+      },
+      "identical_definitions": [
+        "_fold",
+        "classify_symbolic_identifiers",
+        "get_hanzi_canon_summary",
+        "load_hanzi_canon",
+        "lookup_hanzi_concepts"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "ir",
+      "module": "brody.ir.obsidia_os0_ir",
+      "historical_source_sha256": "a6b400df61c5feba3fda7fe61b999894a8f5bf13fe708467ee58dd1205495a85",
+      "canonical_path": "brody\\ir\\obsidia_os0_ir.py",
+      "canonical_present": true,
+      "canonical_sha256": "3a2a4b45aa6f32063ae7b867a4fad093fd040ca392fd8a890ebb85aef6bb9771",
+      "historical_definitions": {
+        "VALUE": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "d02cd9cdb82b6581e54255b674613288dcd487f029d07c98b59c695273a9b98b"
+        },
+        "STATE": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "a839271e227e370c42aff40214e5b2641594978c7d7c282dc7202253dc1a4766"
+        },
+        "READ": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "a3f3ee542121ab1ff57fdccac234463caaeebee7d1af681bc66f4715ac089af9"
+        },
+        "WRITE": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "b55bcc0204c0bce7add8f5a16e9fedca156fa5b0e2730ff4c9b367e5c7c3fedd"
+        },
+        "FLOW": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "e8921485d8e47fbfebb35c6e6902d07da0cbe0a3192581f330c7316f8167a6f1"
+        },
+        "COND": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "0a4f9471432c83e513efedd7a532798da8b2e17c59ef5f660a34f91f5a35f4e7"
+        },
+        "LOOP": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "70d2ab6820d81c4c27e3c0d470ec32a6229df1b77dbbc7244214b30ad90fa7eb"
+        },
+        "CALL": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "4dca79610a0bfd5e6a1708e666048586234c34682087639347f2bfdf569bc6c3"
+        },
+        "RETURN": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "0163f1f95dbd02b95a505425112f2b8344bb20fff8dfd5f64af7450f957e9d67"
+        },
+        "EVENT": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "6ef23935c864c56a2c174971c224ef07d3ac867db2ea064e935ae1f8a5b378d2"
+        },
+        "TIME": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "b031da1ff9039b0f82dd02e7111d7b6c4df2dbbf600ec6932b3b92b3448b8a03"
+        },
+        "ERROR": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "52a0abab0592b8e1da2a7131f251070a391d327192ccb10a9dc4d6c018c70ea6"
+        },
+        "text_to_event": {
+          "kind": "FunctionDef",
+          "signature": "text: str, t: int=0",
+          "ast_sha256": "68a55709e2d50fe3695630f14c0881d650f4119d40c592a19a7a5f14b3469678"
+        },
+        "serialize_os0_node": {
+          "kind": "FunctionDef",
+          "signature": "node: Any",
+          "ast_sha256": "76de94828ca97eae1a1391eef4969c64c2d9f96c8378773685f430e26acda233"
+        },
+        "utterance_to_os0_flow": {
+          "kind": "FunctionDef",
+          "signature": "text: str, *, intent: str, flags: list[str], turn_t: int=0",
+          "ast_sha256": "ece946c6dc2da72e59a89a340e897db803c59fe3101a08168a0ea0747a21696c"
+        },
+        "extract_os0_primitive_names": {
+          "kind": "FunctionDef",
+          "signature": "flow: FLOW",
+          "ast_sha256": "8fdaf69505f44047c3af0bf7762a03c200283c1b4ded696b38ecec4a2892dbc7"
+        },
+        "inspect_os0_ast": {
+          "kind": "FunctionDef",
+          "signature": "flow_node: Any",
+          "ast_sha256": "dc44b9d4757b2af58f97852168755405865d4747ab8b6bc79e9c10b10862383a"
+        }
+      },
+      "canonical_definitions": {
+        "VALUE": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "d02cd9cdb82b6581e54255b674613288dcd487f029d07c98b59c695273a9b98b"
+        },
+        "STATE": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "a839271e227e370c42aff40214e5b2641594978c7d7c282dc7202253dc1a4766"
+        },
+        "READ": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "a3f3ee542121ab1ff57fdccac234463caaeebee7d1af681bc66f4715ac089af9"
+        },
+        "WRITE": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "b55bcc0204c0bce7add8f5a16e9fedca156fa5b0e2730ff4c9b367e5c7c3fedd"
+        },
+        "FLOW": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "e8921485d8e47fbfebb35c6e6902d07da0cbe0a3192581f330c7316f8167a6f1"
+        },
+        "COND": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "0a4f9471432c83e513efedd7a532798da8b2e17c59ef5f660a34f91f5a35f4e7"
+        },
+        "LOOP": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "70d2ab6820d81c4c27e3c0d470ec32a6229df1b77dbbc7244214b30ad90fa7eb"
+        },
+        "CALL": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "4dca79610a0bfd5e6a1708e666048586234c34682087639347f2bfdf569bc6c3"
+        },
+        "RETURN": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "0163f1f95dbd02b95a505425112f2b8344bb20fff8dfd5f64af7450f957e9d67"
+        },
+        "EVENT": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "6ef23935c864c56a2c174971c224ef07d3ac867db2ea064e935ae1f8a5b378d2"
+        },
+        "TIME": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "b031da1ff9039b0f82dd02e7111d7b6c4df2dbbf600ec6932b3b92b3448b8a03"
+        },
+        "ERROR": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "52a0abab0592b8e1da2a7131f251070a391d327192ccb10a9dc4d6c018c70ea6"
+        },
+        "text_to_event": {
+          "kind": "FunctionDef",
+          "signature": "text: str, t: int=0",
+          "ast_sha256": "68a55709e2d50fe3695630f14c0881d650f4119d40c592a19a7a5f14b3469678"
+        },
+        "serialize_os0_node": {
+          "kind": "FunctionDef",
+          "signature": "node: Any",
+          "ast_sha256": "76de94828ca97eae1a1391eef4969c64c2d9f96c8378773685f430e26acda233"
+        },
+        "utterance_to_os0_flow": {
+          "kind": "FunctionDef",
+          "signature": "text: str, *, intent: str, flags: list[str], turn_t: int=0",
+          "ast_sha256": "ece946c6dc2da72e59a89a340e897db803c59fe3101a08168a0ea0747a21696c"
+        },
+        "extract_os0_primitive_names": {
+          "kind": "FunctionDef",
+          "signature": "flow: FLOW",
+          "ast_sha256": "8fdaf69505f44047c3af0bf7762a03c200283c1b4ded696b38ecec4a2892dbc7"
+        },
+        "inspect_os0_ast": {
+          "kind": "FunctionDef",
+          "signature": "flow_node: Any",
+          "ast_sha256": "dc44b9d4757b2af58f97852168755405865d4747ab8b6bc79e9c10b10862383a"
+        }
+      },
+      "identical_definitions": [
+        "CALL",
+        "COND",
+        "ERROR",
+        "EVENT",
+        "FLOW",
+        "LOOP",
+        "READ",
+        "RETURN",
+        "STATE",
+        "TIME",
+        "VALUE",
+        "WRITE",
+        "extract_os0_primitive_names",
+        "inspect_os0_ast",
+        "serialize_os0_node",
+        "text_to_event",
+        "utterance_to_os0_flow"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "ir",
+      "module": "brody.ir.os_trad_ir",
+      "historical_source_sha256": "d3950fb8531303da7494489836b8403baa0afa8caa4624494e748205544d5cc8",
+      "canonical_path": "brody\\ir\\os_trad_ir.py",
+      "canonical_present": true,
+      "canonical_sha256": "94edefa4e6fc37e6305d8a0dbfcf74d60876acce6b44e429afd8879924055d9f",
+      "historical_definitions": {
+        "detect_language": {
+          "kind": "FunctionDef",
+          "signature": "text: str, requested_language: str='auto'",
+          "ast_sha256": "e7903b78110ef1b9cf6cc06a8e8a73d29ff9ab69fe047013239d56061ef28886"
+        },
+        "extract_risk_flags": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "040f799382a9fd98642d96d7ca640d047deca4c7a4061305bf946b576c0e2aff"
+        },
+        "extract_intent": {
+          "kind": "FunctionDef",
+          "signature": "text: str, flags: list[str]",
+          "ast_sha256": "3bd2a99c123abcff6253e2fa673c0cedb485219f9f652ca3843d24f828017976"
+        },
+        "extract_alphabet_units": {
+          "kind": "FunctionDef",
+          "signature": "text: str, detected_language: str, flags: list[str]",
+          "ast_sha256": "ed17b69b242ddcc912e530ee7f9fdeb9b76cc64f6e9c1137cac9d84217c457cf"
+        },
+        "extract_constraints": {
+          "kind": "FunctionDef",
+          "signature": "flags: list[str]",
+          "ast_sha256": "6a29f88c6da844ea00f065f4999e4f73c4c461f90ecd0d124f27e3fc97b70d80"
+        },
+        "encode_sigma_ir_primitives": {
+          "kind": "FunctionDef",
+          "signature": "text: str, intent: str, flags: list[str]",
+          "ast_sha256": "2535b51697482439f7591abc4f60f6b9d0524a04406453e0a7f77242304c51f8"
+        },
+        "decode_sigma_ir_to_summary": {
+          "kind": "FunctionDef",
+          "signature": "tokens: list[dict[str, str]]",
+          "ast_sha256": "7388dea05f9b1f6f553a5de9446edb496ddbce2784af4cab209531bc24f579ed"
+        },
+        "compile_os_trad_ir": {
+          "kind": "FunctionDef",
+          "signature": "text: str, language: str='auto'",
+          "ast_sha256": "c8df192080b9f2d5e797bed3262d40790de3d027efd54ae1021b2446c030ec64"
+        }
+      },
+      "canonical_definitions": {
+        "detect_language": {
+          "kind": "FunctionDef",
+          "signature": "text: str, requested_language: str='auto'",
+          "ast_sha256": "e7903b78110ef1b9cf6cc06a8e8a73d29ff9ab69fe047013239d56061ef28886"
+        },
+        "extract_risk_flags": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "040f799382a9fd98642d96d7ca640d047deca4c7a4061305bf946b576c0e2aff"
+        },
+        "extract_intent": {
+          "kind": "FunctionDef",
+          "signature": "text: str, flags: list[str]",
+          "ast_sha256": "3bd2a99c123abcff6253e2fa673c0cedb485219f9f652ca3843d24f828017976"
+        },
+        "extract_alphabet_units": {
+          "kind": "FunctionDef",
+          "signature": "text: str, detected_language: str, flags: list[str]",
+          "ast_sha256": "ed17b69b242ddcc912e530ee7f9fdeb9b76cc64f6e9c1137cac9d84217c457cf"
+        },
+        "extract_constraints": {
+          "kind": "FunctionDef",
+          "signature": "flags: list[str]",
+          "ast_sha256": "6a29f88c6da844ea00f065f4999e4f73c4c461f90ecd0d124f27e3fc97b70d80"
+        },
+        "encode_sigma_ir_primitives": {
+          "kind": "FunctionDef",
+          "signature": "text: str, intent: str, flags: list[str]",
+          "ast_sha256": "2535b51697482439f7591abc4f60f6b9d0524a04406453e0a7f77242304c51f8"
+        },
+        "decode_sigma_ir_to_summary": {
+          "kind": "FunctionDef",
+          "signature": "tokens: list[dict[str, str]]",
+          "ast_sha256": "7388dea05f9b1f6f553a5de9446edb496ddbce2784af4cab209531bc24f579ed"
+        },
+        "compile_os_trad_ir": {
+          "kind": "FunctionDef",
+          "signature": "text: str, language: str='auto'",
+          "ast_sha256": "c8df192080b9f2d5e797bed3262d40790de3d027efd54ae1021b2446c030ec64"
+        }
+      },
+      "identical_definitions": [
+        "compile_os_trad_ir",
+        "decode_sigma_ir_to_summary",
+        "detect_language",
+        "encode_sigma_ir_primitives",
+        "extract_alphabet_units",
+        "extract_constraints",
+        "extract_intent",
+        "extract_risk_flags"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "ir",
+      "module": "brody.ir.reverse_os",
+      "historical_source_sha256": "d30474f9b42212784ba2f8b57c23f4d063f2cf8c89b4dbfe4bf4ca9ce6ce6a2e",
+      "canonical_path": "brody\\ir\\reverse_os.py",
+      "canonical_present": true,
+      "canonical_sha256": "72c2edbdd91ad99a39011c3636b96eb4d8f1829575fbed3bbb307bbd29ed1061",
+      "historical_definitions": {
+        "project": {
+          "kind": "FunctionDef",
+          "signature": "flow: dict[str, Any]",
+          "ast_sha256": "8ba80de8f5c42b9281ca9ad134df248ff36ba9c45d2f390f12c9bd1c7e05b960"
+        }
+      },
+      "canonical_definitions": {
+        "project": {
+          "kind": "FunctionDef",
+          "signature": "flow: dict[str, Any]",
+          "ast_sha256": "8ba80de8f5c42b9281ca9ad134df248ff36ba9c45d2f390f12c9bd1c7e05b960"
+        }
+      },
+      "identical_definitions": [
+        "project"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "context",
+      "module": "brody.context.context_assembly",
+      "historical_source_sha256": "e5e27dcadd2d56f3470dae34c7371a9f78dfff353790b020518c8c3412cc663d",
+      "canonical_path": "brody\\context\\context_assembly.py",
+      "canonical_present": true,
+      "canonical_sha256": "e5e27dcadd2d56f3470dae34c7371a9f78dfff353790b020518c8c3412cc663d",
+      "historical_definitions": {
+        "ContextPacket": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self",
+            "to_json": "self"
+          },
+          "ast_sha256": "aeef216f65e48a0297fbec08b8aa2cc8747404f96ab5ae9bb8778d6563ffb43a"
+        },
+        "_plain": {
+          "kind": "FunctionDef",
+          "signature": "value: Any",
+          "ast_sha256": "8cb806e562d5412f254521745e4aebaaaa12c0048bc334bc46f3d3f2667aa7f8"
+        },
+        "_freeze": {
+          "kind": "FunctionDef",
+          "signature": "value: Any",
+          "ast_sha256": "9ccd1011c848e07ecab7798bc8643e9db9a03cc70c453451192faf76eb0faa15"
+        },
+        "assemble_context": {
+          "kind": "FunctionDef",
+          "signature": "query: str, registry, *, instructions: tuple[Instruction, ...]=DEFAULT_INSTRUCTIONS, capability_matrix: Mapping[str, Any] | None=None, capability_level: DisclosureLevel=DisclosureLevel.CATEGORY, memory_entries: Iterable[StateEntry]=()",
+          "ast_sha256": "95908bc5e690ee27345c306d701ad5261db728064c75aa0aa3f9297484f87a04"
+        }
+      },
+      "canonical_definitions": {
+        "ContextPacket": {
+          "kind": "ClassDef",
+          "methods": {
+            "to_dict": "self",
+            "to_json": "self"
+          },
+          "ast_sha256": "aeef216f65e48a0297fbec08b8aa2cc8747404f96ab5ae9bb8778d6563ffb43a"
+        },
+        "_plain": {
+          "kind": "FunctionDef",
+          "signature": "value: Any",
+          "ast_sha256": "8cb806e562d5412f254521745e4aebaaaa12c0048bc334bc46f3d3f2667aa7f8"
+        },
+        "_freeze": {
+          "kind": "FunctionDef",
+          "signature": "value: Any",
+          "ast_sha256": "9ccd1011c848e07ecab7798bc8643e9db9a03cc70c453451192faf76eb0faa15"
+        },
+        "assemble_context": {
+          "kind": "FunctionDef",
+          "signature": "query: str, registry, *, instructions: tuple[Instruction, ...]=DEFAULT_INSTRUCTIONS, capability_matrix: Mapping[str, Any] | None=None, capability_level: DisclosureLevel=DisclosureLevel.CATEGORY, memory_entries: Iterable[StateEntry]=()",
+          "ast_sha256": "95908bc5e690ee27345c306d701ad5261db728064c75aa0aa3f9297484f87a04"
+        }
+      },
+      "identical_definitions": [
+        "ContextPacket",
+        "_freeze",
+        "_plain",
+        "assemble_context"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "context",
+      "module": "brody.context.registry",
+      "historical_source_sha256": "a0f784805e2fe9c8b86c9907abaf622dbc9c77739dd09d2923ccef086c70f257",
+      "canonical_path": "brody\\context\\registry.py",
+      "canonical_present": true,
+      "canonical_sha256": "a0f784805e2fe9c8b86c9907abaf622dbc9c77739dd09d2923ccef086c70f257",
+      "historical_definitions": {
+        "DuplicateStateError": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "13c4f5604f6d3204a1d1d1c3c3f4349264891ddfd2b0503054d1992d969b173e"
+        },
+        "WorkingStateRegistry": {
+          "kind": "ClassDef",
+          "methods": {
+            "__init__": "self",
+            "register": "self, entry: StateEntry",
+            "get": "self, state_id: str",
+            "list_entries": "self",
+            "snapshot": "self"
+          },
+          "ast_sha256": "d55eb649fedcc66537e4eafd714d963ca613c8af137479ceb0ec7e345680743e"
+        }
+      },
+      "canonical_definitions": {
+        "DuplicateStateError": {
+          "kind": "ClassDef",
+          "methods": {},
+          "ast_sha256": "13c4f5604f6d3204a1d1d1c3c3f4349264891ddfd2b0503054d1992d969b173e"
+        },
+        "WorkingStateRegistry": {
+          "kind": "ClassDef",
+          "methods": {
+            "__init__": "self",
+            "register": "self, entry: StateEntry",
+            "get": "self, state_id: str",
+            "list_entries": "self",
+            "snapshot": "self"
+          },
+          "ast_sha256": "d55eb649fedcc66537e4eafd714d963ca613c8af137479ceb0ec7e345680743e"
+        }
+      },
+      "identical_definitions": [
+        "DuplicateStateError",
+        "WorkingStateRegistry"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "context",
+      "module": "brody.context.sens_adapter",
+      "historical_source_sha256": "4dbdc689bbddeaae075d0814156c3407ba03012be79638a473b881796457ed70",
+      "canonical_path": "brody\\context\\sens_adapter.py",
+      "canonical_present": true,
+      "canonical_sha256": "2b5af7f564e4282478b7c52615c65d22593ed8197e35570a897109810c958ba8",
+      "historical_definitions": {
+        "serialize_frame": {
+          "kind": "FunctionDef",
+          "signature": "value: Any",
+          "ast_sha256": "dfe58a6d5c49e3712ff7cee745afca9c729f2de9dd3b1ee5541c20657c07f977"
+        },
+        "_source_bound_ambiguity_markers": {
+          "kind": "FunctionDef",
+          "signature": "raw: str, semantic_frame: dict[str, Any]",
+          "ast_sha256": "113bf748ec90747aabd9fee0d1714c1f0c7962feb86aaa2292f43e6ec1b5ed7a"
+        },
+        "sens_state_entries": {
+          "kind": "FunctionDef",
+          "signature": "text: str, state_id: str='sens:frame', *, context=None, previous_contextual=None, language: str='fr'",
+          "ast_sha256": "2917a2477ac85dd4c487e058a8573b67bde090d5b3236f5ecf0c56a64a46fbdc"
+        },
+        "contextual_sens_entry": {
+          "kind": "FunctionDef",
+          "signature": "frame, *, context=None, previous=None, state_id='sens:contextual'",
+          "ast_sha256": "f806aa83f689df75f9da603a7855e748233d821918e1b912f605248a7847ee24"
+        }
+      },
+      "canonical_definitions": {
+        "serialize_frame": {
+          "kind": "FunctionDef",
+          "signature": "value: Any",
+          "ast_sha256": "dfe58a6d5c49e3712ff7cee745afca9c729f2de9dd3b1ee5541c20657c07f977"
+        },
+        "_source_bound_ambiguity_markers": {
+          "kind": "FunctionDef",
+          "signature": "raw: str, semantic_frame: dict[str, Any]",
+          "ast_sha256": "7e542dd8a84b67b80a3e1286177781f72c6f76b4bc8afd97fa904f810548939b"
+        },
+        "sens_state_entries": {
+          "kind": "FunctionDef",
+          "signature": "text: str, state_id: str='sens:frame', *, context=None, previous_contextual=None, language: str='fr'",
+          "ast_sha256": "6711b007e57a5019b84e95183b27a72b22a27a8e03a7d32adde512375054ae3a"
+        },
+        "contextual_sens_entry": {
+          "kind": "FunctionDef",
+          "signature": "frame, *, context=None, previous=None, state_id='sens:contextual'",
+          "ast_sha256": "680b28cbbec84e95003fd044a0df38d88f599ce01bf16089efd118df69d4202b"
+        }
+      },
+      "identical_definitions": [
+        "serialize_frame"
+      ],
+      "divergent_definitions": [
+        "_source_bound_ambiguity_markers",
+        "contextual_sens_entry",
+        "sens_state_entries"
+      ],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "context",
+      "module": "brody.context.memory_adapter",
+      "historical_source_sha256": "7ed5cc1f44871d1343c5514315913930927c7a48ce663337546645f0b641e015",
+      "canonical_path": "brody\\context\\memory_adapter.py",
+      "canonical_present": true,
+      "canonical_sha256": "7ed5cc1f44871d1343c5514315913930927c7a48ce663337546645f0b641e015",
+      "historical_definitions": {
+        "native_memory_state_entries": {
+          "kind": "FunctionDef",
+          "signature": "snapshot: Mapping[str, Any]",
+          "ast_sha256": "90d01452bc1d90b676c5450da240f55d1c8de3a43e447b8d83779d41db847afa"
+        }
+      },
+      "canonical_definitions": {
+        "native_memory_state_entries": {
+          "kind": "FunctionDef",
+          "signature": "snapshot: Mapping[str, Any]",
+          "ast_sha256": "90d01452bc1d90b676c5450da240f55d1c8de3a43e447b8d83779d41db847afa"
+        }
+      },
+      "identical_definitions": [
+        "native_memory_state_entries"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    },
+    {
+      "family": "context",
+      "module": "brody.context.session_followup",
+      "historical_source_sha256": "977b999426268d0e75dd52d4741769abc8c79ddb3d3e035108aa8f7ef21227f6",
+      "canonical_path": "brody\\context\\session_followup.py",
+      "canonical_present": true,
+      "canonical_sha256": "f62ab7d3977c07dad70373ff7c4e97a5d2ad33fa00d41b353fa6e3d9af1c7990",
+      "historical_definitions": {
+        "_fold_accents": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "db8decd16431b3b2386152b2101e9ddfd3e0e90ecfd004707f03fa9b2538162f"
+        },
+        "resolve_session_followup": {
+          "kind": "FunctionDef",
+          "signature": "current_message: str, prior_turns: Sequence[Any]",
+          "ast_sha256": "179050f8039682c6913b1e03a0e0f05d933b8cfa69571e89940646193fe2f693"
+        }
+      },
+      "canonical_definitions": {
+        "_fold_accents": {
+          "kind": "FunctionDef",
+          "signature": "text: str",
+          "ast_sha256": "db8decd16431b3b2386152b2101e9ddfd3e0e90ecfd004707f03fa9b2538162f"
+        },
+        "resolve_session_followup": {
+          "kind": "FunctionDef",
+          "signature": "current_message: str, prior_turns: Sequence[Any]",
+          "ast_sha256": "179050f8039682c6913b1e03a0e0f05d933b8cfa69571e89940646193fe2f693"
+        }
+      },
+      "identical_definitions": [
+        "_fold_accents",
+        "resolve_session_followup"
+      ],
+      "divergent_definitions": [],
+      "missing_definitions": [],
+      "binding_status": "CANONICAL_PRESENT",
+      "functional_validation": "DEFERRED",
+      "canonical_overwritten": false
+    }
+  ],
+  "historical_reports": {
+    "UCR10_REPORT.md": "f2e24de505ef5870166e368b45192f71843ed15d671359ad4a08113397667698",
+    "UCR10_COMPLEMENTARY_VERIFICATION_REPORT.md": "a09eb252dd0bc7be45aa26bdf5c280761a96e2937296afb837b9861e743a957b",
+    "UCR10_HISTORICAL_CERTIFICATION_REPORT.md": "414a5ef64cc556540e7c91c6bf3febd3f286bfc7583f311101638ae755c5baf3",
+    "UCR11C_REPORT.md": "4e5918b1bb19ef45edf06d3f5180e7757099bbe10aaa34a4aa5c72323156b809",
+    "UCR11C_CLAIM_CORRECTIONS.md": "eff5ce5f73501cf8944bcf06100a6cfd203b50d85a4841bd4eee0a7259d52de0",
+    "UCR11C_GLOBAL_SCOREBOARD.md": "afc8378b1be44a7bba4973ab7ba1193410a0021835c4b0e3ad6e36886008ad51",
+    "UCR12_REPORT.md": "1998b37ac53e7c75f1fbf22d389f6d300d07826eba909dd5d79e27a577d481e8",
+    "UCR12_SCORE_CORRECTIONS.md": "bb7d93e1ff669b0c03c5c27a118e74bce69df1b66734f806de09efc065d39209"
+  },
+  "decision_authority": "KX108_ONLY"
+}

@@ -1,0 +1,93 @@
+{
+  "pass": "T10_7D",
+  "existing_response_organs": {
+    "native_response_evidence_context.py": {
+      "sha256": "430ae5f57c617e1b3e66ee0e0e3f9f73a3bd4c3bfcf7b130d1e3c7f8796f848d",
+      "functions": {
+        "validate_native_response_context": "context"
+      }
+    },
+    "native_semantic_response_planning.py": {
+      "sha256": "f9a7738c3c26902c88ef2d3d79627c5248db4dedca76a688bbe72c67035ffbff",
+      "functions": {
+        "prepare_native_realization_inputs": "response_context, semantic_plan"
+      }
+    },
+    "native_frame_response_planning.py": {
+      "sha256": "325296547262b76764bf9dd47c2c2ca2eb0c2fa44d360764724f526edb70f151",
+      "functions": {
+        "build_native_frame_response_context": "text, language"
+      }
+    },
+    "native_morphological_realization.py": {
+      "sha256": "020e2430c0b58b26607773057c7cd3be66fc516a52cdf59cd1dcab700de1b71f",
+      "functions": {
+        "realize_native_frame_response": "frame_context",
+        "realize_native_semantic_plan": "response_context, semantic_plan"
+      }
+    },
+    "native_joint_morphological_realization.py": {
+      "sha256": "351f37030f6e0555773a97f79d4319a3edf29f9749a13bd78a2699264ff78aef",
+      "functions": {
+        "build_joint_native_morphology_context": "frame_context, *, native_analysis=None, nominal_contracts=None, temporal_contracts=None"
+      }
+    },
+    "native_complex_clause_realization.py": {
+      "sha256": "d6317b586c12f553757cf71855e9a10697bf346d19907bdcc842f956259fb05b",
+      "functions": {
+        "prepare_complex_native_frame_context": "frame_context, joint_morphology=None",
+        "realize_native_clause_response_plan": "response_context, semantic_plan, clause_plan"
+      }
+    }
+  },
+  "epistemic_surface_qualification": "IMPLEMENTED",
+  "simple_and_complex_native_qualification": "CONNECTED_IN_CODE",
+  "native_response_selection": "IMPLEMENTED_EXPLICIT_REFORMULATION",
+  "native_answer_sufficiency_distinction": "IMPLEMENTED",
+  "normal_turn_response_selection": "CONNECTED_OBSERVATIONAL",
+  "peripheral_consultation_eligibility": "IMPLEMENTED",
+  "existing_qwen_fallback_sites": [
+    {
+      "line": 8512,
+      "call": "self.qwen_fallback.consult(raw_query, preselected_context={'query': raw_query, 'session_id': active_session.session_id, 'sufficiency': sufficiency})",
+      "enclosing_if_tests": [
+        "is_insufficient",
+        "allow_qwen_fallback and self.qwen_fallback.enabled"
+      ]
+    },
+    {
+      "line": 8803,
+      "call": "self.qwen_fallback.consult(raw_query, preselected_context={'query': raw_query, 'session_id': active_session.session_id, 'candidate_doc': selected_item.get('title')})",
+      "enclosing_if_tests": [
+        "direct_grounded is not None",
+        "has_overlap",
+        "grounded is not None",
+        "allow_qwen_fallback and self.qwen_fallback.enabled"
+      ]
+    }
+  ],
+  "existing_qwen_execution_gates_modified": false,
+  "automatic_native_response_intent": "PENDING",
+  "automatic_native_factual_sufficiency": "PENDING",
+  "automatic_native_answer_selection": "PENDING",
+  "post_turn_cognitive_closure": "PENDING",
+  "local_native_response_operations": 29,
+  "local_obsidure_application_operations": 21,
+  "local_learning_application_operations": 10,
+  "declared_operations": 244,
+  "native_response_generated_by_installer": false,
+  "existing_answer_production_modified": false,
+  "external_model_called": false,
+  "verified_fact_admission": false,
+  "functional_execution_verified": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/NATIVE_RESPONSE_PRECEDENCE_POLICY.json": "ba819910184be85fe640cd7a9d3929a0316b9f7e0308e33a787b27c0eab47412",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_response_precedence.py": "653a4b95e7a0d6553ac90c584645e008b8585c31e5f2af08af53a9ae6b562574",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/response_application_interface.py": "14c9ba492c398fdab14160effbcb5bb1b053bb0b7e3f7872ae9578be9a328879",
+    "brody/orchestration/session_orchestrator.py": "a5a1f2849295a70c83f0eff13b9085298047c37ecfb2cf3b0f253840f4456302"
+  }
+}

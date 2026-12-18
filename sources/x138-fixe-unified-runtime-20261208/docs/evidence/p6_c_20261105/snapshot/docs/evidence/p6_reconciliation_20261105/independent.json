@@ -1,0 +1,22 @@
+{
+  "reviewer": "independent risk-reviewer agent",
+  "exit_code": 0,
+  "checks": {
+    "all_alternatives_retained": "PASS",
+    "conditional_partition_not_rhyme": "PASS",
+    "long_schwa_stays_open": "PASS",
+    "malformed_rejected": "PASS",
+    "native_p5_preserved": "PASS",
+    "open_context": "PASS",
+    "partial_coverage": "PASS",
+    "real_documentary_usage_only": "PASS"
+  },
+  "guard": {
+    "network": 0,
+    "private_reads": 0,
+    "sqlite_readonly": 2,
+    "subprocess": 0,
+    "writes": 0
+  },
+  "preliminary_probe": "Interrupted by overly strict probe SQLite URI guard; corrected exact readonly URI acceptance, then exit 0. No P6 source failure."
+}

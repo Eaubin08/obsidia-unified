@@ -1,0 +1,48 @@
+{
+  "run_id": "20260712_131358_live",
+  "timestamp": "2026-07-12T11:18:04.611009+00:00",
+  "git_commit": "d4265d87aa98b5b897554cc8f754284fdfbb83f4",
+  "api_key_present": true,
+  "api_key_value": "REDACTED",
+  "base_url_host": "api.fireworks.ai",
+  "allowed_models_env": "not set (default fallback ladder)",
+  "models_actually_called": [
+    "accounts/fireworks/models/deepseek-v4-pro",
+    "accounts/fireworks/models/glm-5p1",
+    "accounts/fireworks/models/gpt-oss-120b"
+  ],
+  "task_set_hash": "41054b5ef89a8a7baad11a9d977700e77d9c61d771c1112737de097d301fb989",
+  "direct_arm": "estimate-only via TRACK1_LIVE_SKIP_DIRECT (profile comparison scope = obsidia arm)",
+  "profiles": {
+    "A": {
+      "calls": 9,
+      "total_tokens": 4261,
+      "mean_tokens": 473,
+      "truncated_flags": 6,
+      "no_final_content": 0
+    },
+    "B": {
+      "calls": 9,
+      "total_tokens": 2550,
+      "mean_tokens": 283,
+      "truncated_flags": 7,
+      "no_final_content": 1
+    },
+    "C": {
+      "calls": 9,
+      "total_tokens": 2467,
+      "mean_tokens": 274,
+      "truncated_flags": 7,
+      "no_final_content": 1
+    }
+  },
+  "identical_task_set_across_profiles": true,
+  "routes_changed_across_profiles": 0,
+  "false_local_closures": 0,
+  "historical_reference": {
+    "A_baseline": 4265,
+    "B_compact": 2650,
+    "C_p5d": 2438
+  },
+  "live_answer_quality": "FAIL \u2014 truncation flags on 6-7/9 calls in EVERY profile (incl. original-budget baseline A); one no-final-content answer; several answers open with meta-reasoning preambles despite compact system prompts. Model-behavior issue (reasoning tokens), not a P5D regression."
+}

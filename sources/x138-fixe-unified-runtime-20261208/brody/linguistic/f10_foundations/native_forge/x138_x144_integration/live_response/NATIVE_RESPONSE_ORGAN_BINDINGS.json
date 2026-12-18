@@ -1,0 +1,109 @@
+{
+  "schema": "F10_NATIVE_RESPONSE_ORGAN_BINDINGS_V1",
+  "native_organs": {
+    "brody/cognition/real_cognitive_join.py": {
+      "sha256": "a5a4ea27419c1e4ee048c4bc1a3cb94351efedd200f9c99bab812874e8717887",
+      "functions": {
+        "build_pre_turn_cognitive_join": "*, user_message: str, language: str, os_trad_ir: dict[str, Any], cognitive_packet: dict[str, Any]",
+        "finalize_post_turn_cognitive_join": "*, pre_join: dict[str, Any], candidate_response: str, os_trad_ir: dict[str, Any], sigma_readonly_signal: dict[str, Any], reverse_os_projection: dict[str, Any], monde_engine_selection: dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/x144_native_producer_runtime.py": {
+      "sha256": "95c77296f7acafeb169a1c18c67e937939383402ef15c0d508bef3d33f6cc1fb",
+      "functions": {
+        "_sha": "raw",
+        "_digest": "value",
+        "_root": "",
+        "_resolve": "module_name, function_name",
+        "_plain": "value, depth=0",
+        "_envelope": "operation, payload",
+        "_hold": "operation, reason, **payload",
+        "_surface": "text, language",
+        "_check_boundaries": "value",
+        "x144_native_phonetic_projection": "text, language, extraction",
+        "_parse": "text, language",
+        "x144_native_semantic_closure": "text, language",
+        "x144_native_semantic_ir": "text, language"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/x144_semantic_phonetic_chain.py": {
+      "sha256": "8cb9a392bbb669c53b79a00572acb312286d4c4f234ebb16791215257e7ef934",
+      "functions": {
+        "_sha": "raw",
+        "_file_sha": "path",
+        "_root": "",
+        "_resolve": "module_name, name",
+        "_invoke": "module, name, *args, **kwargs",
+        "_resolve_corpus": "corpus_path=None",
+        "_extract_cached": "path_string, source_hash",
+        "_extraction": "corpus_path=None",
+        "x144_freedict_native_extraction": "corpus_path=None",
+        "x144_native_phonetic_roundtrip": "lemma, language='fr', corpus_path=None, candidate_budget=8",
+        "x144_native_event_semantic_chain": "text, language='fr'"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_bridge.py": {
+      "sha256": "44b3417e6e54bdbafab6d6bfeb2e0d04063cfdf2e0c6072f5798ed34c208dfa6",
+      "functions": {
+        "_language": "language",
+        "_text": "value, label, maximum=65536",
+        "_envelope": "operation, payload",
+        "x60_realize_relation": "subject, verb_lemma, obj='', mood='indicative', tense='present', aspect='simple', is_pronominal=False, polarity='affirmative', person='3', number='sg', gender='masc', language='fr'",
+        "_validate_tree": "tree",
+        "x60_realize_clause_tree": "tree, language",
+        "x60_analyze_lexical_text": "text, language, include_senses=True"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_clause_realization.py": {
+      "sha256": "ed1d101550d8a8090d6d8c3f4e158070c39d59a04e48205b6f64bac8258babd1",
+      "functions": {
+        "realize_clause_tree": "tree: dict, *, language: str"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_lexical_text.py": {
+      "sha256": "f590a7ea7e0969eff0921f8a59e195ed7efa4cf8ce83cb9b3bac4b711df6850d",
+      "functions": {
+        "_units": "text, language",
+        "_english_closed_form": "word",
+        "analyze_lexical_text": "text: str, *, language: str, include_senses: bool"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_realization.py": {
+      "sha256": "7cd8565dbc631ce8f6ea980833efe94f94e0faad9483c0bf3e32f7d4f2ea9842",
+      "functions": {
+        "_english_be_form": "tense: str, person: str, number: str",
+        "_apply_french_elision": "prefix: str, following_word: str",
+        "realize_semantic_relation": "subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr'"
+      }
+    }
+  },
+  "normal_turn_payload_fields": {
+    "f10_x144_semantic_context": "_f10_x144_semantic_context",
+    "f10_normal_turn_repair": "_f10_repair_context",
+    "f10_normal_turn_learning": "_f10_learning_context",
+    "f10_native_evidence": "f10_native_evidence",
+    "linguistic_target": "ling_target",
+    "f10_cognitive_context": "(_native_proc_trace or {}).get('f10_cognitive_context') if isinstance(_native_proc_trace, dict) else None",
+    "r11_selection": "(_native_proc_trace or {}).get('r11_selection') if isinstance(_native_proc_trace, dict) else None",
+    "surface_act": "frame.surface_act",
+    "deciphered_status": "deciphered.get('status')",
+    "cognitive_packet": "cognitive_packet"
+  },
+  "turn_engine_result_fields": [
+    "brody.math.scientific_callable_bridge",
+    "brody.memory.ars_ard",
+    "brody.memory.fractal",
+    "brody.memory.native_reader",
+    "brody.monde.world_bridge",
+    "brody.reasoning.claim_contradiction_engine",
+    "f10_memory_continuity",
+    "f10_memory_native_cognitive_join",
+    "f10_normal_turn_learning",
+    "f10_normal_turn_repair",
+    "f10_x144_semantic_context",
+    "ucr06.multimodal_fusion"
+  ],
+  "decision_authority": "KX108_ONLY",
+  "automatic_fact_admission": false,
+  "external_model_required": false
+}

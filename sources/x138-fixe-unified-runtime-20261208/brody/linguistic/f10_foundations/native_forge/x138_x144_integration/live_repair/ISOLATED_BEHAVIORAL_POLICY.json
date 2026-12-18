@@ -1,0 +1,28 @@
+{
+  "schema": "F10_ISOLATED_BEHAVIORAL_POLICY_V1",
+  "supported_backends": [
+    "docker",
+    "podman"
+  ],
+  "default_backend": null,
+  "trusted_local_image_required": true,
+  "image_digest_required": true,
+  "automatic_image_download": false,
+  "oracle_explicitly_configured": true,
+  "oracle_selected_by_candidate": false,
+  "canonical_repository_mounted": false,
+  "host_credentials_mounted": false,
+  "network_enabled": false,
+  "privileged_container": false,
+  "read_only_container_root": true,
+  "candidate_input_read_only": true,
+  "memory_limit_mb": 512,
+  "cpu_limit": 1,
+  "process_limit": 64,
+  "maximum_timeout_seconds": 180,
+  "maximum_case_count": 64,
+  "maximum_dependency_bytes": 16777216,
+  "container_isolation_certified": false,
+  "automatic_candidate_application": false,
+  "decision_authority": "KX108_ONLY"
+}

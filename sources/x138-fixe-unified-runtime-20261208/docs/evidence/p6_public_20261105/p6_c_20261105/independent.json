@@ -1,0 +1,28 @@
+{
+  "reviewer": "independent risk-reviewer agent",
+  "exit_code": 0,
+  "checks": {
+    "complete_exact_persisted_rows": {
+      "legacy_each": 20,
+      "raw_fields_exact": true,
+      "recovered": {
+        "break": 75,
+        "run": 57
+      }
+    },
+    "critical_inputs_unchanged": "PASS",
+    "invalid_request_rejected": "PASS",
+    "optional_projection_only": "PASS",
+    "reproducible_dossier_not_original_source": "PASS",
+    "stored_membership_provenance": "PASS"
+  },
+  "dossier_sha256": "7f4b5d1bf926e03b4c4477256449e588494596ef8376746f8bab26799cd531e0",
+  "guard": {
+    "network": 0,
+    "private_reads": 0,
+    "sqlite_readonly": 5,
+    "subprocess": 0,
+    "writes": 0
+  },
+  "preliminary_attempt": "Probe syntax error before execution; no source defect."
+}

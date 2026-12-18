@@ -1,0 +1,1432 @@
+{
+  "schema": "OBSIDIA_SCIENTIFIC_BINDINGS_V1",
+  "catalog": {
+    "brody.math.omega_space.project_state_to_omega": {
+      "callable_path": "brody.math.omega_space.project_state_to_omega",
+      "module": "brody.math.omega_space",
+      "symbol": "project_state_to_omega",
+      "signature": "state: Any, C_star: float=0.6",
+      "source_path": "brody/math/omega_space.py",
+      "source_sha256": "313462a3826db714f7b29d1e0be805d8f61493d0b0b817d96eb19a1cc2e1f2b7",
+      "function_sha256": "db9999fe01e05c6dcb97259fe98daca3352ae6c1cf746dcda738d971d014af15",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.math.phi_graph.build_phi_graph": {
+      "callable_path": "brody.math.phi_graph.build_phi_graph",
+      "module": "brody.math.phi_graph",
+      "symbol": "build_phi_graph",
+      "signature": "concepts: List[str], support_pairs: Optional[List[tuple[str, str, float]]]=None, contradiction_pairs: Optional[List[tuple[str, str, float]]]=None",
+      "source_path": "brody/math/phi_graph.py",
+      "source_sha256": "893832d6092130e821075ae34ea602940e4bdcc019a34583c6fcfed6ef7e9006",
+      "function_sha256": "7aa223f28fc4158b4797e3dd398e1b8b8e7e094b5b242eeb1e7345856161a98b",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.math.obsidia_system.build_quintuplet": {
+      "callable_path": "brody.math.obsidia_system.build_quintuplet",
+      "module": "brody.math.obsidia_system",
+      "symbol": "build_quintuplet",
+      "signature": "state: ObsidiaState, phi_tension: float=0.0, phi_sigma: float=1.0",
+      "source_path": "brody/math/obsidia_system.py",
+      "source_sha256": "baf026d61a4a210ef3d7b7c8b72f2e3eca1c7cea09483ab34c4a7245805430d8",
+      "function_sha256": "753f195296ce388d03f4d388dd7709bb1d8023bbbb469fe370cbbce6c96ed7c0",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.math.drift_classifier.classify_drift": {
+      "callable_path": "brody.math.drift_classifier.classify_drift",
+      "module": "brody.math.drift_classifier",
+      "symbol": "classify_drift",
+      "signature": "delta: float",
+      "source_path": "brody/math/drift_classifier.py",
+      "source_sha256": "ca3c3e7d548af77ee0a61091bfbde95cd50f3e84a7e0091f665c8ee197ccde9d",
+      "function_sha256": "da84e2fdcb56c07e6fc28c73c087a2e3f6b283ea2bcedbe53be40a4a707a768d",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.math.drift_classifier.decision_allowed": {
+      "callable_path": "brody.math.drift_classifier.decision_allowed",
+      "module": "brody.math.drift_classifier",
+      "symbol": "decision_allowed",
+      "signature": "drift: DriftClass",
+      "source_path": "brody/math/drift_classifier.py",
+      "source_sha256": "ca3c3e7d548af77ee0a61091bfbde95cd50f3e84a7e0091f665c8ee197ccde9d",
+      "function_sha256": "c878eaf46c7b5b2460c557efdb4f04e274ff441e193a2808be0d7e416d6011a6",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.math.drift_classifier.omega_distance": {
+      "callable_path": "brody.math.drift_classifier.omega_distance",
+      "module": "brody.math.drift_classifier",
+      "symbol": "omega_distance",
+      "signature": "omega_a: Sequence[float], omega_b: Sequence[float]",
+      "source_path": "brody/math/drift_classifier.py",
+      "source_sha256": "ca3c3e7d548af77ee0a61091bfbde95cd50f3e84a7e0091f665c8ee197ccde9d",
+      "function_sha256": "ea95b78b8c29da3f5e6e9147d77bdabb06916c0279a3ff7ecd671ce3edad6121",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.math.governed_state.build_state_vector": {
+      "callable_path": "brody.math.governed_state.build_state_vector",
+      "module": "brody.math.governed_state",
+      "symbol": "build_state_vector",
+      "signature": "packet: Any, action: Any",
+      "source_path": "brody/math/governed_state.py",
+      "source_sha256": "02ec7cf8290165b4543c9d196431dbc516e18ca87d0de56f40883308f9219540",
+      "function_sha256": "fd7c30c254b404a723f838daea8995773c42153045e076b4da9707cafd913a26",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.math.lyapunov.compute_lyapunov": {
+      "callable_path": "brody.math.lyapunov.compute_lyapunov",
+      "module": "brody.math.lyapunov",
+      "symbol": "compute_lyapunov",
+      "signature": "action_id: str, sv: GovernedStateVector",
+      "source_path": "brody/math/lyapunov.py",
+      "source_sha256": "4d9a90d62923cf0be24082d179bfb4b7e84187062d6140e9405f201788dd92b9",
+      "function_sha256": "249c00ed39512580717b5fbbd9e5913382fddeac5a5d2fc2bd879ffff260e9b7",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.math.ist.classify_intent": {
+      "callable_path": "brody.math.ist.classify_intent",
+      "module": "brody.math.ist",
+      "symbol": "classify_intent",
+      "signature": "text: str",
+      "source_path": "brody/math/ist.py",
+      "source_sha256": "ee8922b773f52f52ae1deaddfc32bc25d9d2cb53e4a1aa4782e39c04f22b1431",
+      "function_sha256": "7a05ca50cf92612a721ec0853fbcf70f80772a1c80ead3e3c8a1188d9ba80b6d",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.math.decision_ticket.create_ticket": {
+      "callable_path": "brody.math.decision_ticket.create_ticket",
+      "module": "brody.math.decision_ticket",
+      "symbol": "create_ticket",
+      "signature": "action: str, reason: str, s_ref: Dict[str, Any], sigma: float, sigma_threshold: float=0.5, tau_remaining: float=1.0, invariants: bool=True",
+      "source_path": "brody/math/decision_ticket.py",
+      "source_sha256": "00f7a2768fdbdcbbe0d0f1a04d036af649a58a68f824da3c9f51b69746172770",
+      "function_sha256": "68cceb7222fa7e8304cffeae7b267bc11fb92d2083fd685985c483967c9d230c",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.reasoning.governance_evaluator.compute_lyapunov": {
+      "callable_path": "brody.reasoning.governance_evaluator.compute_lyapunov",
+      "module": "brody.reasoning.governance_evaluator",
+      "symbol": "compute_lyapunov",
+      "signature": "action_id: str, sv: GovernedStateVector",
+      "source_path": "brody/reasoning/governance_evaluator.py",
+      "source_sha256": "b8955386de97d186ef0ea172d3c686e96ce1ceae22f75c893feb80263b807413",
+      "function_sha256": "7c2492bf8fa0a3a978c06e64e62273a278e6012b6d1a7fb60a60bf28d256bbf4",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.reasoning.governance_evaluator.evaluate_multi_agent_consensus": {
+      "callable_path": "brody.reasoning.governance_evaluator.evaluate_multi_agent_consensus",
+      "module": "brody.reasoning.governance_evaluator",
+      "symbol": "evaluate_multi_agent_consensus",
+      "signature": "votes: List[str]",
+      "source_path": "brody/reasoning/governance_evaluator.py",
+      "source_sha256": "b8955386de97d186ef0ea172d3c686e96ce1ceae22f75c893feb80263b807413",
+      "function_sha256": "3a2e54f7428f4be472a859ccf97f7b3d1e11fcf408099ba06798199029219d7c",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.cognition.shazam.extract_features": {
+      "callable_path": "brody.cognition.shazam.extract_features",
+      "module": "brody.cognition.shazam",
+      "symbol": "extract_features",
+      "signature": "payload: Any",
+      "source_path": "brody/cognition/shazam.py",
+      "source_sha256": "b0a2616fb1de25f8cfe1be3b1c8803f60237b42c6adf8d6580b2ccffdcb53b55",
+      "function_sha256": "21fdaa97bd1485e75a90e8575a2ac281a652ffaf217e0e59ebaebb77c55ecbc8",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.cognition.shazam.cosine_similarity": {
+      "callable_path": "brody.cognition.shazam.cosine_similarity",
+      "module": "brody.cognition.shazam",
+      "symbol": "cosine_similarity",
+      "signature": "a: list[float], b: list[float]",
+      "source_path": "brody/cognition/shazam.py",
+      "source_sha256": "b0a2616fb1de25f8cfe1be3b1c8803f60237b42c6adf8d6580b2ccffdcb53b55",
+      "function_sha256": "28b0d9b8ad35b8294e49770faa62a6c739265a5c0e4ea8d91646fd5f1dd1365f",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.cognition.shazam.filter_dominant": {
+      "callable_path": "brody.cognition.shazam.filter_dominant",
+      "module": "brody.cognition.shazam",
+      "symbol": "filter_dominant",
+      "signature": "activation: Mapping[int, float], threshold: float=0.15",
+      "source_path": "brody/cognition/shazam.py",
+      "source_sha256": "b0a2616fb1de25f8cfe1be3b1c8803f60237b42c6adf8d6580b2ccffdcb53b55",
+      "function_sha256": "71c8e903e691e0894376922ec9a1ec22beb56d0c53e28a0213a2855ce85aa76c",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.cognition.shazam.shazam": {
+      "callable_path": "brody.cognition.shazam.shazam",
+      "module": "brody.cognition.shazam",
+      "symbol": "shazam",
+      "signature": "payload: Any, threshold: float=0.15",
+      "source_path": "brody/cognition/shazam.py",
+      "source_sha256": "b0a2616fb1de25f8cfe1be3b1c8803f60237b42c6adf8d6580b2ccffdcb53b55",
+      "function_sha256": "da1dea978b79f5a30344a64e13a4cb0f1eddac742ea15f8c68caf220c2c73e6d",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.cognition.shazam.shazam_full_packet": {
+      "callable_path": "brody.cognition.shazam.shazam_full_packet",
+      "module": "brody.cognition.shazam",
+      "symbol": "shazam_full_packet",
+      "signature": "payload: Any, signal_id: str='sig_shazam', threshold: float=0.15, domain_sigma_envelope: Optional[dict[str, Any]]=None",
+      "source_path": "brody/cognition/shazam.py",
+      "source_sha256": "b0a2616fb1de25f8cfe1be3b1c8803f60237b42c6adf8d6580b2ccffdcb53b55",
+      "function_sha256": "2cde735aba864dfa53f0e54b898256a2433bd9bf4df22abf0e48a8350dd5f7bb",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.graph.cognitive_graph.build_cognitive_graph": {
+      "callable_path": "brody.graph.cognitive_graph.build_cognitive_graph",
+      "module": "brody.graph.cognitive_graph",
+      "symbol": "build_cognitive_graph",
+      "signature": "tree_activation: dict[int, float], *, theta: float=0.15, fractal_links: Sequence[Any] | None=None",
+      "source_path": "brody/graph/cognitive_graph.py",
+      "source_sha256": "ff516510002529a34c6bd110556288fcd00d57da16fea057006e94a2e9e3231c",
+      "function_sha256": "e2a00fd38d1c787a2b444f7b2a3634764ed53da1de2a621f087f242d37fb3dd8",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.graph.cognitive_graph.query_cognitive_graph": {
+      "callable_path": "brody.graph.cognitive_graph.query_cognitive_graph",
+      "module": "brody.graph.cognitive_graph",
+      "symbol": "query_cognitive_graph",
+      "signature": "snapshot: CognitiveGraphSnapshot, *, source_id: str | None=None, min_strength: float=0.0, link_type: str | None=None",
+      "source_path": "brody/graph/cognitive_graph.py",
+      "source_sha256": "ff516510002529a34c6bd110556288fcd00d57da16fea057006e94a2e9e3231c",
+      "function_sha256": "c581a0dc72d1ab09b7031d554e4ca3fcae61438e0772f4649042acde9d8244dd",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.graph.relational.build_p2g_snapshot": {
+      "callable_path": "brody.graph.relational.build_p2g_snapshot",
+      "module": "brody.graph.relational",
+      "symbol": "build_p2g_snapshot",
+      "signature": "relations: Sequence[dict[str, Any]]",
+      "source_path": "brody/graph/relational.py",
+      "source_sha256": "844a03bab0507fa5c657ee879c4a74379a5f146a4822da647f046da7a3778e82",
+      "function_sha256": "37c30033afd9ee6822a7df59f7060e75b692dd682687b5bc84481fd69652a11c",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.graph.relational.propose_relational_activation": {
+      "callable_path": "brody.graph.relational.propose_relational_activation",
+      "module": "brody.graph.relational",
+      "symbol": "propose_relational_activation",
+      "signature": "graph_snapshot: dict[str, Any], *, requested_domain: str | None=None",
+      "source_path": "brody/graph/relational.py",
+      "source_sha256": "844a03bab0507fa5c657ee879c4a74379a5f146a4822da647f046da7a3778e82",
+      "function_sha256": "973d2d07afd9ca525aa346e735bcd91f37d59374ff472dcf3d89c0e7dc7ff8e6",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.linguistic.grammar_methods.gm01_kwarg_propagation": {
+      "callable_path": "brody.linguistic.grammar_methods.gm01_kwarg_propagation",
+      "module": "brody.linguistic.grammar_methods",
+      "symbol": "gm01_kwarg_propagation",
+      "signature": "text: str, *, allow_ambiguous_number: bool=False, in_subject: bool=False, language: str='en'",
+      "source_path": "brody/linguistic/grammar_methods.py",
+      "source_sha256": "9dba2d36b8f829d6b6dcb8f4264b1d28adfa1e29906a8ff92811ca73193cc49e",
+      "function_sha256": "f6872109b0c9939b5cf9895c9c0e73042f844d06f44ea333ad34c791919d9288",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.linguistic.grammar_methods.gm02_disjunctive_guard_extension": {
+      "callable_path": "brody.linguistic.grammar_methods.gm02_disjunctive_guard_extension",
+      "module": "brody.linguistic.grammar_methods",
+      "symbol": "gm02_disjunctive_guard_extension",
+      "signature": "token: str, *, guard_type: str='whitelist', extend_with: Optional[str]=None, language: str='fr'",
+      "source_path": "brody/linguistic/grammar_methods.py",
+      "source_sha256": "9dba2d36b8f829d6b6dcb8f4264b1d28adfa1e29906a8ff92811ca73193cc49e",
+      "function_sha256": "e5f7e3fda19f80b7e43955b5f9386d9452957a7c11aa43d170593fc1db995bdc",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.linguistic.grammar_methods.gm03_mood_set_relaxation": {
+      "callable_path": "brody.linguistic.grammar_methods.gm03_mood_set_relaxation",
+      "module": "brody.linguistic.grammar_methods",
+      "symbol": "gm03_mood_set_relaxation",
+      "signature": "verb_mood: str, *, language: str='en', allowed_moods: Optional[set]=None",
+      "source_path": "brody/linguistic/grammar_methods.py",
+      "source_sha256": "9dba2d36b8f829d6b6dcb8f4264b1d28adfa1e29906a8ff92811ca73193cc49e",
+      "function_sha256": "02a196a29404c30c968c7fcbb14df29e38e1f41d8fdd58363639d3ebc7d2650b",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.linguistic.grammar_methods.gm04_negative_agreement_guard": {
+      "callable_path": "brody.linguistic.grammar_methods.gm04_negative_agreement_guard",
+      "module": "brody.linguistic.grammar_methods",
+      "symbol": "gm04_negative_agreement_guard",
+      "signature": "subject_number: str, verb_form: str, *, language: str='fr', passive_par: bool=False, has_subject: bool=True",
+      "source_path": "brody/linguistic/grammar_methods.py",
+      "source_sha256": "9dba2d36b8f829d6b6dcb8f4264b1d28adfa1e29906a8ff92811ca73193cc49e",
+      "function_sha256": "ac6dff75dee5e6a07565722ccdebbf6604c164983df1460cd05d83ef50eb0cc2",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.linguistic.grammar_methods.gm05_stack_relative_bracketing": {
+      "callable_path": "brody.linguistic.grammar_methods.gm05_stack_relative_bracketing",
+      "module": "brody.linguistic.grammar_methods",
+      "symbol": "gm05_stack_relative_bracketing",
+      "signature": "text: str, *, language: str='fr', relative_markers: Optional[List[str]]=None",
+      "source_path": "brody/linguistic/grammar_methods.py",
+      "source_sha256": "9dba2d36b8f829d6b6dcb8f4264b1d28adfa1e29906a8ff92811ca73193cc49e",
+      "function_sha256": "442f90e0aa39d64e063a21a8986a58b93c91472fefb521a046bee0bf9c06e117",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.linguistic.grammar_methods.gm06_ambiguity_kx108_preservation": {
+      "callable_path": "brody.linguistic.grammar_methods.gm06_ambiguity_kx108_preservation",
+      "module": "brody.linguistic.grammar_methods",
+      "symbol": "gm06_ambiguity_kx108_preservation",
+      "signature": "attachment_candidates: List[str], *, evidence_sufficient: bool=False",
+      "source_path": "brody/linguistic/grammar_methods.py",
+      "source_sha256": "9dba2d36b8f829d6b6dcb8f4264b1d28adfa1e29906a8ff92811ca73193cc49e",
+      "function_sha256": "4e03187ca8c4fd6198d3498e3af6e22bf431046e011d62104ee6bfcc9447f80a",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.linguistic.grammar_methods.get_grammar_method": {
+      "callable_path": "brody.linguistic.grammar_methods.get_grammar_method",
+      "module": "brody.linguistic.grammar_methods",
+      "symbol": "get_grammar_method",
+      "signature": "method_id: str",
+      "source_path": "brody/linguistic/grammar_methods.py",
+      "source_sha256": "9dba2d36b8f829d6b6dcb8f4264b1d28adfa1e29906a8ff92811ca73193cc49e",
+      "function_sha256": "37a769c146a57e3f16baf2ca531583d5b446cf531908d9a715a49108106bdc21",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.linguistic.grammar_methods.list_grammar_methods": {
+      "callable_path": "brody.linguistic.grammar_methods.list_grammar_methods",
+      "module": "brody.linguistic.grammar_methods",
+      "symbol": "list_grammar_methods",
+      "signature": "",
+      "source_path": "brody/linguistic/grammar_methods.py",
+      "source_sha256": "9dba2d36b8f829d6b6dcb8f4264b1d28adfa1e29906a8ff92811ca73193cc49e",
+      "function_sha256": "caa2dff805858faffcd5ee9f429a8047a0c5ebbb8fd3b7927d57f24212a9f89b",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.learning.method_selection.select_methods_for_context": {
+      "callable_path": "brody.learning.method_selection.select_methods_for_context",
+      "module": "brody.learning.method_selection",
+      "symbol": "select_methods_for_context",
+      "signature": "context: SelectionContext, method_pool: Optional[List[Dict[str, Any]]]=None",
+      "source_path": "brody/learning/method_selection.py",
+      "source_sha256": "33d5c50e00027ff75c9cce1c1829b28460d6eb6e930866546cc8ba521e2023d5",
+      "function_sha256": "aca4379542413e06d2c0f48060df4396e759b5bd97f37e2b0ae40039c6ec0bc3",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.learning.method_selection.selection_self_check": {
+      "callable_path": "brody.learning.method_selection.selection_self_check",
+      "module": "brody.learning.method_selection",
+      "symbol": "selection_self_check",
+      "signature": "",
+      "source_path": "brody/learning/method_selection.py",
+      "source_sha256": "33d5c50e00027ff75c9cce1c1829b28460d6eb6e930866546cc8ba521e2023d5",
+      "function_sha256": "48dda2d601cfa177203a2dd7223105c4a08fc1da7f3a493cf629f7ab6d2de32c",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.learning.generalization.derive_parametric_guard": {
+      "callable_path": "brody.learning.generalization.derive_parametric_guard",
+      "module": "brody.learning.generalization",
+      "symbol": "derive_parametric_guard",
+      "signature": "parent_method_id: str, parent_source: str, target_source: str, *, op_kind: str='EXTEND_DISJUNCTIVE_GUARD', identifier_bindings: Optional[Dict[str, str]]=None",
+      "source_path": "brody/learning/generalization.py",
+      "source_sha256": "1b3b0c6e81fcd7dc541de5504772f9acc9618f38f536b562aab50f5052097c2e",
+      "function_sha256": "a642b82453b5bf3f13f3335beda95d542b5373948469bfff0ff65e87c00dfe94",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.learning.generalization.generalization_self_check": {
+      "callable_path": "brody.learning.generalization.generalization_self_check",
+      "module": "brody.learning.generalization",
+      "symbol": "generalization_self_check",
+      "signature": "",
+      "source_path": "brody/learning/generalization.py",
+      "source_sha256": "1b3b0c6e81fcd7dc541de5504772f9acc9618f38f536b562aab50f5052097c2e",
+      "function_sha256": "e8c039dc3d5093b69e3c77722d9e96e6c128f99f33596867959bafe8c0f6bbdb",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.learning.derivation_discovery.discover_derivations": {
+      "callable_path": "brody.learning.derivation_discovery.discover_derivations",
+      "module": "brody.learning.derivation_discovery",
+      "symbol": "discover_derivations",
+      "signature": "request_id: str, parent_method_id: str, parent_source: str, target_source: str, *, op_kind: str='EXTEND_DISJUNCTIVE_GUARD', bounds: int=8",
+      "source_path": "brody/learning/derivation_discovery.py",
+      "source_sha256": "7b25351d28efcb34313bd621808397ceae2ed58a748bd19d29fd9c1e34ac50e4",
+      "function_sha256": "57204e163c7b1880add2a62c8fadf1ea6e7654b8f51eb96f6984417e4bacedeb",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.learning.derivation_discovery.discovery_self_check": {
+      "callable_path": "brody.learning.derivation_discovery.discovery_self_check",
+      "module": "brody.learning.derivation_discovery",
+      "symbol": "discovery_self_check",
+      "signature": "",
+      "source_path": "brody/learning/derivation_discovery.py",
+      "source_sha256": "7b25351d28efcb34313bd621808397ceae2ed58a748bd19d29fd9c1e34ac50e4",
+      "function_sha256": "b847382b3d6e259045708f3c9fc9b0adfdee3234852a5762f9cf7d3b065f83c2",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.learning.hypothesis_generation.generate_hypotheses": {
+      "callable_path": "brody.learning.hypothesis_generation.generate_hypotheses",
+      "module": "brody.learning.hypothesis_generation",
+      "symbol": "generate_hypotheses",
+      "signature": "request_id: str, parent_method_id: str, parent_op: Dict[str, Any], target_source: str, *, bounds: int=8",
+      "source_path": "brody/learning/hypothesis_generation.py",
+      "source_sha256": "094607594901b82dfdb900abc5a3fbe49f4cb153e28731121d86b2cb1fabf83d",
+      "function_sha256": "721224200c7e299d06c408cb17b8e45fee67d74be269f1a61897d901802ec0c4",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.learning.hypothesis_generation.hypothesis_engine_self_check": {
+      "callable_path": "brody.learning.hypothesis_generation.hypothesis_engine_self_check",
+      "module": "brody.learning.hypothesis_generation",
+      "symbol": "hypothesis_engine_self_check",
+      "signature": "",
+      "source_path": "brody/learning/hypothesis_generation.py",
+      "source_sha256": "094607594901b82dfdb900abc5a3fbe49f4cb153e28731121d86b2cb1fabf83d",
+      "function_sha256": "a805ae73b8a630dee9d199d6ab8fbe9efefd1aee05b098dfaac2b91ea3d45d5a",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.adapters.R25_RUN.sha": {
+      "callable_path": "brody.adapters.R25_RUN.sha",
+      "module": "brody.adapters.R25_RUN",
+      "symbol": "sha",
+      "signature": "path: Path",
+      "source_path": "brody/adapters/R25_RUN.py",
+      "source_sha256": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+      "function_sha256": "35b5b3454a88d2449f46f4dc3ad36a7e13b940072403c2b416b4dbef88e39ae5",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.adapters.R25_RUN.transform_agent": {
+      "callable_path": "brody.adapters.R25_RUN.transform_agent",
+      "module": "brody.adapters.R25_RUN",
+      "symbol": "transform_agent",
+      "signature": "graph: dict",
+      "source_path": "brody/adapters/R25_RUN.py",
+      "source_sha256": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+      "function_sha256": "eff2fce126947a1aa99efaf07ddee4e47db721817ef7bf2c28289e0fd071662b",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.adapters.R25_RUN.main": {
+      "callable_path": "brody.adapters.R25_RUN.main",
+      "module": "brody.adapters.R25_RUN",
+      "symbol": "main",
+      "signature": "",
+      "source_path": "brody/adapters/R25_RUN.py",
+      "source_sha256": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+      "function_sha256": "53326d7c3f1274f1772c2d27fdf921921519b50601555328f82f8407f78bbd2a",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.adapters.x120_procedural_adapter.passive_scope": {
+      "callable_path": "brody.adapters.x120_procedural_adapter.passive_scope",
+      "module": "brody.adapters.x120_procedural_adapter",
+      "symbol": "passive_scope",
+      "signature": "graph: dict",
+      "source_path": "brody/adapters/x120_procedural_adapter.py",
+      "source_sha256": "a1fd9572cbd641e007af68135b85f791aa6936b6143a954ead883f836d5234d0",
+      "function_sha256": "e375da2f789d56fd19f01600ea7b845a757215daffd1f65e8f6e26f13b166d6f",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "brody.adapters.x120_procedural_adapter.derived_scope": {
+      "callable_path": "brody.adapters.x120_procedural_adapter.derived_scope",
+      "module": "brody.adapters.x120_procedural_adapter",
+      "symbol": "derived_scope",
+      "signature": "graph: dict",
+      "source_path": "brody/adapters/x120_procedural_adapter.py",
+      "source_sha256": "a1fd9572cbd641e007af68135b85f791aa6936b6143a954ead883f836d5234d0",
+      "function_sha256": "8276c20c36e3a36104abb36755e93369d8a695f0038968e227329738d378a159",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.french_grammar.parse_utterance": {
+      "callable_path": "app.semantic.lattice.french_grammar.parse_utterance",
+      "module": "app.semantic.lattice.french_grammar",
+      "symbol": "parse_utterance",
+      "signature": "raw: str, *, language: str='fr'",
+      "source_path": "app/semantic/lattice/french_grammar.py",
+      "source_sha256": "90552cbe40385e79214a5565bd0c9769c5f50120f6b5939efcd6576d9b97242e",
+      "function_sha256": "18c9edbe13649e8348db24ec80e20f16486ba4ed76520a546631dffd7e76c782",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.french_grammar.project_editorial_brief": {
+      "callable_path": "app.semantic.lattice.french_grammar.project_editorial_brief",
+      "module": "app.semantic.lattice.french_grammar",
+      "symbol": "project_editorial_brief",
+      "signature": "frame",
+      "source_path": "app/semantic/lattice/french_grammar.py",
+      "source_sha256": "90552cbe40385e79214a5565bd0c9769c5f50120f6b5939efcd6576d9b97242e",
+      "function_sha256": "bb09f77c01d44f55a8af67bfb0a8541208f3f55fd5b2373dc077289292c2667f",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.french_grammar.requested_explanation_question_binding": {
+      "callable_path": "app.semantic.lattice.french_grammar.requested_explanation_question_binding",
+      "module": "app.semantic.lattice.french_grammar",
+      "symbol": "requested_explanation_question_binding",
+      "signature": "raw, units, governor",
+      "source_path": "app/semantic/lattice/french_grammar.py",
+      "source_sha256": "90552cbe40385e79214a5565bd0c9769c5f50120f6b5939efcd6576d9b97242e",
+      "function_sha256": "187d01c3d5b81468a64496666bf59231ba0d6f5e33cb25ec826b51e1007136b8",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.structural_deciphering.decipher_frame": {
+      "callable_path": "app.semantic.lattice.structural_deciphering.decipher_frame",
+      "module": "app.semantic.lattice.structural_deciphering",
+      "symbol": "decipher_frame",
+      "signature": "frame, *, communication=None",
+      "source_path": "app/semantic/lattice/structural_deciphering.py",
+      "source_sha256": "ad5d6aedca3275b97f1c8d35b5b662eb510fc9b9bf152798352769a283ca9031",
+      "function_sha256": "919f741568438aa4ddb7a7c62e4b75f5dd206e27728e30bcc5eb09d0b1809dbd",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.structural_deciphering.decipher_dialogue": {
+      "callable_path": "app.semantic.lattice.structural_deciphering.decipher_dialogue",
+      "module": "app.semantic.lattice.structural_deciphering",
+      "symbol": "decipher_dialogue",
+      "signature": "dialogue",
+      "source_path": "app/semantic/lattice/structural_deciphering.py",
+      "source_sha256": "ad5d6aedca3275b97f1c8d35b5b662eb510fc9b9bf152798352769a283ca9031",
+      "function_sha256": "c1f7d3e4ec8d019838ab44c393360cc8562ea0ac3e63315a636489a38fa43801",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.language_flow_projection.project_temporal_flows": {
+      "callable_path": "app.semantic.lattice.language_flow_projection.project_temporal_flows",
+      "module": "app.semantic.lattice.language_flow_projection",
+      "symbol": "project_temporal_flows",
+      "signature": "frame: UtteranceFrame",
+      "source_path": "app/semantic/lattice/language_flow_projection.py",
+      "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+      "function_sha256": "e38565a7cbca72f8caa021d0c5dc76db4a80d9087b2c4e4c81a24bc05dca596f",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.language_flow_projection.project_causal_flows": {
+      "callable_path": "app.semantic.lattice.language_flow_projection.project_causal_flows",
+      "module": "app.semantic.lattice.language_flow_projection",
+      "symbol": "project_causal_flows",
+      "signature": "frame: UtteranceFrame",
+      "source_path": "app/semantic/lattice/language_flow_projection.py",
+      "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+      "function_sha256": "80afe9bd8ab814b9abc4fee4208ff9e3a61da9eb3df518a225344acd752e182c",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.language_flow_projection.project_epistemic_flows": {
+      "callable_path": "app.semantic.lattice.language_flow_projection.project_epistemic_flows",
+      "module": "app.semantic.lattice.language_flow_projection",
+      "symbol": "project_epistemic_flows",
+      "signature": "frame: UtteranceFrame",
+      "source_path": "app/semantic/lattice/language_flow_projection.py",
+      "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+      "function_sha256": "0417d7519a96cd91b17c462548f797e8e074498714f305f1457fb3fceac5af6d",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.language_flow_projection.project_governance_flows": {
+      "callable_path": "app.semantic.lattice.language_flow_projection.project_governance_flows",
+      "module": "app.semantic.lattice.language_flow_projection",
+      "symbol": "project_governance_flows",
+      "signature": "frame: UtteranceFrame",
+      "source_path": "app/semantic/lattice/language_flow_projection.py",
+      "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+      "function_sha256": "d8fb2328ef32b4b0b3c40853c312877d740b4360e26cbec6d61ad0e0235534b5",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.language_flow_projection.project_ordered_flows": {
+      "callable_path": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+      "module": "app.semantic.lattice.language_flow_projection",
+      "symbol": "project_ordered_flows",
+      "signature": "frame: UtteranceFrame",
+      "source_path": "app/semantic/lattice/language_flow_projection.py",
+      "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+      "function_sha256": "d953c5ad1474e9040425c7fe4e8d11dde8196de48e94409e670eda6ba36513e8",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    },
+    "app.semantic.lattice.native_realization.realize_semantic_relation": {
+      "callable_path": "app.semantic.lattice.native_realization.realize_semantic_relation",
+      "module": "app.semantic.lattice.native_realization",
+      "symbol": "realize_semantic_relation",
+      "signature": "subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr'",
+      "source_path": "app/semantic/lattice/native_realization.py",
+      "source_sha256": "822cb30a04942a5ef9658a3cbd47422aea42fdad7391dc51cd97bcce698b8a6d",
+      "function_sha256": "ca167dd25ad9e1dac0140bfde47678004d151107017dca2225c55ba77bf06868",
+      "status": "SOURCE_RESOLVED",
+      "runtime_verified": false,
+      "execution_authorized": false
+    }
+  },
+  "bindings": [
+    {
+      "method_id": "R28-PASSIVE-SCOPE-ANNOTATION-001",
+      "historical_callable": "R28_RUN.passive_scope",
+      "resolved_callable": "brody.adapters.x120_procedural_adapter.passive_scope",
+      "registry_sha256": "4dd32b3cc8e4aeac2bb557e75763127f20b82564bb4538a6bf4eda79bfb355e6",
+      "historical_contract": {
+        "callable": "R28_RUN.passive_scope",
+        "method_id": "R28-PASSIVE-SCOPE-ANNOTATION-001",
+        "operation": "COMPOSE",
+        "preconditions": [
+          "AGENT relation exists",
+          "one VP"
+        ],
+        "provenance": "CODEX_ASSISTED"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R31_CONTRACT_COMPATIBILITY_20261128/R28_METHOD_CONTRACTS.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "brody.adapters.x120_procedural_adapter.passive_scope",
+        "module": "brody.adapters.x120_procedural_adapter",
+        "symbol": "passive_scope",
+        "signature": "graph: dict",
+        "source_path": "brody/adapters/x120_procedural_adapter.py",
+        "source_sha256": "a1fd9572cbd641e007af68135b85f791aa6936b6143a954ead883f836d5234d0",
+        "function_sha256": "e375da2f789d56fd19f01600ea7b845a757215daffd1f65e8f6e26f13b166d6f",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "R25-PASSIVE-AGENT-PROJECTION-001",
+      "historical_callable": "R25_RUN.transform_agent",
+      "resolved_callable": "brody.adapters.R25_RUN.transform_agent",
+      "registry_sha256": "4dd32b3cc8e4aeac2bb557e75763127f20b82564bb4538a6bf4eda79bfb355e6",
+      "historical_contract": {
+        "callable": "R25_RUN.transform_agent",
+        "method_id": "R25-PASSIVE-AGENT-PROJECTION-001",
+        "operation": "REUSE",
+        "provenance": "CODEX_ASSISTED"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R31_CONTRACT_COMPATIBILITY_20261128/R28_METHOD_CONTRACTS.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "brody.adapters.R25_RUN.transform_agent",
+        "module": "brody.adapters.R25_RUN",
+        "symbol": "transform_agent",
+        "signature": "graph: dict",
+        "source_path": "brody/adapters/R25_RUN.py",
+        "source_sha256": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+        "function_sha256": "eff2fce126947a1aa99efaf07ddee4e47db721817ef7bf2c28289e0fd071662b",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "R28-PASSIVE-SCOPE-ANNOTATION-001",
+      "historical_callable": "R28_RUN.passive_scope",
+      "resolved_callable": "brody.adapters.x120_procedural_adapter.passive_scope",
+      "registry_sha256": "5cb90e4eaa3574effe73cc03e7e82e472761f60c8be06088b27c7e650bf1f136",
+      "historical_contract": {
+        "callable": "R28_RUN.passive_scope",
+        "method_id": "R28-PASSIVE-SCOPE-ANNOTATION-001",
+        "operation": "COMPOSE",
+        "preconditions": [
+          "AGENT relation exists",
+          "one VP"
+        ],
+        "provenance": "CODEX_ASSISTED",
+        "source_audit": "F10_G14_R31_CONTRACT_COMPATIBILITY_20261128",
+        "source_file": "R28_METHOD_CONTRACTS.jsonl"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x124-ucr11c-preuves-natives-post-agy/UCR11C_METHOD_REGISTRY_RECOVERY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "brody.adapters.x120_procedural_adapter.passive_scope",
+        "module": "brody.adapters.x120_procedural_adapter",
+        "symbol": "passive_scope",
+        "signature": "graph: dict",
+        "source_path": "brody/adapters/x120_procedural_adapter.py",
+        "source_sha256": "a1fd9572cbd641e007af68135b85f791aa6936b6143a954ead883f836d5234d0",
+        "function_sha256": "e375da2f789d56fd19f01600ea7b845a757215daffd1f65e8f6e26f13b166d6f",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "R25-PASSIVE-AGENT-PROJECTION-001",
+      "historical_callable": "R25_RUN.transform_agent",
+      "resolved_callable": "brody.adapters.R25_RUN.transform_agent",
+      "registry_sha256": "5cb90e4eaa3574effe73cc03e7e82e472761f60c8be06088b27c7e650bf1f136",
+      "historical_contract": {
+        "callable": "R25_RUN.transform_agent",
+        "method_id": "R25-PASSIVE-AGENT-PROJECTION-001",
+        "operation": "REUSE",
+        "provenance": "CODEX_ASSISTED",
+        "source_audit": "F10_G14_R31_CONTRACT_COMPATIBILITY_20261128",
+        "source_file": "R28_METHOD_CONTRACTS.jsonl"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x124-ucr11c-preuves-natives-post-agy/UCR11C_METHOD_REGISTRY_RECOVERY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "brody.adapters.R25_RUN.transform_agent",
+        "module": "brody.adapters.R25_RUN",
+        "symbol": "transform_agent",
+        "signature": "graph: dict",
+        "source_path": "brody/adapters/R25_RUN.py",
+        "source_sha256": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+        "function_sha256": "eff2fce126947a1aa99efaf07ddee4e47db721817ef7bf2c28289e0fd071662b",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-REALIZE-RELATION",
+      "historical_callable": "app.semantic.lattice.native_realization.realize_semantic_relation",
+      "resolved_callable": "app.semantic.lattice.native_realization.realize_semantic_relation",
+      "registry_sha256": "5cb90e4eaa3574effe73cc03e7e82e472761f60c8be06088b27c7e650bf1f136",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.native_realization.realize_semantic_relation",
+        "method_id": "LING-REALIZE-RELATION",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "8afde9135e93a3ae9c82101696496a6c47243911af894848929fd94ee87d0a9c",
+        "validation_status": "EXECUTABLE",
+        "source_audit": "F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127",
+        "source_file": "R23_NATIVE_METHOD_REGISTRY.jsonl"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x124-ucr11c-preuves-natives-post-agy/UCR11C_METHOD_REGISTRY_RECOVERY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.native_realization.realize_semantic_relation",
+        "module": "app.semantic.lattice.native_realization",
+        "symbol": "realize_semantic_relation",
+        "signature": "subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr'",
+        "source_path": "app/semantic/lattice/native_realization.py",
+        "source_sha256": "822cb30a04942a5ef9658a3cbd47422aea42fdad7391dc51cd97bcce698b8a6d",
+        "function_sha256": "ca167dd25ad9e1dac0140bfde47678004d151107017dca2225c55ba77bf06868",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-PROJECT-FLOWS",
+      "historical_callable": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+      "resolved_callable": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+      "registry_sha256": "5cb90e4eaa3574effe73cc03e7e82e472761f60c8be06088b27c7e650bf1f136",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+        "method_id": "LING-PROJECT-FLOWS",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+        "validation_status": "EXECUTABLE",
+        "source_audit": "F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127",
+        "source_file": "R23_NATIVE_METHOD_REGISTRY.jsonl"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x124-ucr11c-preuves-natives-post-agy/UCR11C_METHOD_REGISTRY_RECOVERY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+        "module": "app.semantic.lattice.language_flow_projection",
+        "symbol": "project_ordered_flows",
+        "signature": "frame: UtteranceFrame",
+        "source_path": "app/semantic/lattice/language_flow_projection.py",
+        "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+        "function_sha256": "d953c5ad1474e9040425c7fe4e8d11dde8196de48e94409e670eda6ba36513e8",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "MATCH",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-DECIPHER-FRAME",
+      "historical_callable": "app.semantic.lattice.structural_deciphering.decipher_frame",
+      "resolved_callable": "app.semantic.lattice.structural_deciphering.decipher_frame",
+      "registry_sha256": "5cb90e4eaa3574effe73cc03e7e82e472761f60c8be06088b27c7e650bf1f136",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.structural_deciphering.decipher_frame",
+        "method_id": "LING-DECIPHER-FRAME",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "ad5d6aedca3275b97f1c8d35b5b662eb510fc9b9bf152798352769a283ca9031",
+        "validation_status": "EXECUTABLE",
+        "source_audit": "F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127",
+        "source_file": "R23_NATIVE_METHOD_REGISTRY.jsonl"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x124-ucr11c-preuves-natives-post-agy/UCR11C_METHOD_REGISTRY_RECOVERY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.structural_deciphering.decipher_frame",
+        "module": "app.semantic.lattice.structural_deciphering",
+        "symbol": "decipher_frame",
+        "signature": "frame, *, communication=None",
+        "source_path": "app/semantic/lattice/structural_deciphering.py",
+        "source_sha256": "ad5d6aedca3275b97f1c8d35b5b662eb510fc9b9bf152798352769a283ca9031",
+        "function_sha256": "919f741568438aa4ddb7a7c62e4b75f5dd206e27728e30bcc5eb09d0b1809dbd",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "MATCH",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-PARSE-UTTERANCE",
+      "historical_callable": "app.semantic.lattice.french_grammar.parse_utterance",
+      "resolved_callable": "app.semantic.lattice.french_grammar.parse_utterance",
+      "registry_sha256": "5cb90e4eaa3574effe73cc03e7e82e472761f60c8be06088b27c7e650bf1f136",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.french_grammar.parse_utterance",
+        "method_id": "LING-PARSE-UTTERANCE",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "10e559ff8a819a08918910c32a1c7ac8253fd89c74be54021ae09b51d07df9ef",
+        "validation_status": "EXECUTABLE",
+        "source_audit": "F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127",
+        "source_file": "R23_NATIVE_METHOD_REGISTRY.jsonl"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x124-ucr11c-preuves-natives-post-agy/UCR11C_METHOD_REGISTRY_RECOVERY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.french_grammar.parse_utterance",
+        "module": "app.semantic.lattice.french_grammar",
+        "symbol": "parse_utterance",
+        "signature": "raw: str, *, language: str='fr'",
+        "source_path": "app/semantic/lattice/french_grammar.py",
+        "source_sha256": "90552cbe40385e79214a5565bd0c9769c5f50120f6b5939efcd6576d9b97242e",
+        "function_sha256": "18c9edbe13649e8348db24ec80e20f16486ba4ed76520a546631dffd7e76c782",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-REALIZE-RELATION",
+      "historical_callable": "app.semantic.lattice.native_realization.realize_semantic_relation",
+      "resolved_callable": "app.semantic.lattice.native_realization.realize_semantic_relation",
+      "registry_sha256": "5d6595fe27dc96543642fe689ebc62b1d58b9766e6082be92a8caf9a9e70f15f",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.native_realization.realize_semantic_relation",
+        "method_id": "LING-REALIZE-RELATION",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "8afde9135e93a3ae9c82101696496a6c47243911af894848929fd94ee87d0a9c",
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_NATIVE_METHOD_REGISTRY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.native_realization.realize_semantic_relation",
+        "module": "app.semantic.lattice.native_realization",
+        "symbol": "realize_semantic_relation",
+        "signature": "subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr'",
+        "source_path": "app/semantic/lattice/native_realization.py",
+        "source_sha256": "822cb30a04942a5ef9658a3cbd47422aea42fdad7391dc51cd97bcce698b8a6d",
+        "function_sha256": "ca167dd25ad9e1dac0140bfde47678004d151107017dca2225c55ba77bf06868",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-PROJECT-FLOWS",
+      "historical_callable": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+      "resolved_callable": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+      "registry_sha256": "5d6595fe27dc96543642fe689ebc62b1d58b9766e6082be92a8caf9a9e70f15f",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+        "method_id": "LING-PROJECT-FLOWS",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_NATIVE_METHOD_REGISTRY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+        "module": "app.semantic.lattice.language_flow_projection",
+        "symbol": "project_ordered_flows",
+        "signature": "frame: UtteranceFrame",
+        "source_path": "app/semantic/lattice/language_flow_projection.py",
+        "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+        "function_sha256": "d953c5ad1474e9040425c7fe4e8d11dde8196de48e94409e670eda6ba36513e8",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "MATCH",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-DECIPHER-FRAME",
+      "historical_callable": "app.semantic.lattice.structural_deciphering.decipher_frame",
+      "resolved_callable": "app.semantic.lattice.structural_deciphering.decipher_frame",
+      "registry_sha256": "5d6595fe27dc96543642fe689ebc62b1d58b9766e6082be92a8caf9a9e70f15f",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.structural_deciphering.decipher_frame",
+        "method_id": "LING-DECIPHER-FRAME",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "ad5d6aedca3275b97f1c8d35b5b662eb510fc9b9bf152798352769a283ca9031",
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_NATIVE_METHOD_REGISTRY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.structural_deciphering.decipher_frame",
+        "module": "app.semantic.lattice.structural_deciphering",
+        "symbol": "decipher_frame",
+        "signature": "frame, *, communication=None",
+        "source_path": "app/semantic/lattice/structural_deciphering.py",
+        "source_sha256": "ad5d6aedca3275b97f1c8d35b5b662eb510fc9b9bf152798352769a283ca9031",
+        "function_sha256": "919f741568438aa4ddb7a7c62e4b75f5dd206e27728e30bcc5eb09d0b1809dbd",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "MATCH",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-PARSE-UTTERANCE",
+      "historical_callable": "app.semantic.lattice.french_grammar.parse_utterance",
+      "resolved_callable": "app.semantic.lattice.french_grammar.parse_utterance",
+      "registry_sha256": "5d6595fe27dc96543642fe689ebc62b1d58b9766e6082be92a8caf9a9e70f15f",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.french_grammar.parse_utterance",
+        "method_id": "LING-PARSE-UTTERANCE",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "10e559ff8a819a08918910c32a1c7ac8253fd89c74be54021ae09b51d07df9ef",
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_NATIVE_METHOD_REGISTRY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.french_grammar.parse_utterance",
+        "module": "app.semantic.lattice.french_grammar",
+        "symbol": "parse_utterance",
+        "signature": "raw: str, *, language: str='fr'",
+        "source_path": "app/semantic/lattice/french_grammar.py",
+        "source_sha256": "90552cbe40385e79214a5565bd0c9769c5f50120f6b5939efcd6576d9b97242e",
+        "function_sha256": "18c9edbe13649e8348db24ec80e20f16486ba4ed76520a546631dffd7e76c782",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-REALIZE-RELATION",
+      "historical_callable": "app.semantic.lattice.native_realization.realize_semantic_relation",
+      "resolved_callable": "app.semantic.lattice.native_realization.realize_semantic_relation",
+      "registry_sha256": "adb8475f578c48e2d327381e52818e5ee17f4614fa184a05fcceca89365dfa5b",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.native_realization.realize_semantic_relation",
+        "effects": [
+          "no_action"
+        ],
+        "genealogy": [],
+        "input_schema": "semantic_relation",
+        "invariants": [
+          "source-bound realization"
+        ],
+        "language": "fr/en",
+        "method_id": "LING-REALIZE-RELATION",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "output_schema": "realized_text",
+        "preconditions": [
+          "explicit subject/verb relation"
+        ],
+        "signature": "(subject: 'str', verb_lemma: 'str', obj: 'str' = '', *, mood: 'str' = 'indicative', tense: 'str' = 'present', aspect: 'str' = 'simple', is_pronominal: 'bool' = False, polarity: 'str' = 'affirmative', person: 'str' = '3', number: 'str' = 'sg', gender: 'str' = 'masc', lang: 'str' = 'fr') -> 'dict[str, Any]'",
+        "source_sha256": "8afde9135e93a3ae9c82101696496a6c47243911af894848929fd94ee87d0a9c",
+        "supported_relations": [
+          "subject",
+          "predicate",
+          "object"
+        ],
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_METHOD_CONTRACTS.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.native_realization.realize_semantic_relation",
+        "module": "app.semantic.lattice.native_realization",
+        "symbol": "realize_semantic_relation",
+        "signature": "subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr'",
+        "source_path": "app/semantic/lattice/native_realization.py",
+        "source_sha256": "822cb30a04942a5ef9658a3cbd47422aea42fdad7391dc51cd97bcce698b8a6d",
+        "function_sha256": "ca167dd25ad9e1dac0140bfde47678004d151107017dca2225c55ba77bf06868",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-PROJECT-FLOWS",
+      "historical_callable": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+      "resolved_callable": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+      "registry_sha256": "adb8475f578c48e2d327381e52818e5ee17f4614fa184a05fcceca89365dfa5b",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+        "effects": [
+          "read_only"
+        ],
+        "genealogy": [],
+        "input_schema": "UtteranceFrame",
+        "invariants": [
+          "family projections remain separate"
+        ],
+        "language": "frame",
+        "method_id": "LING-PROJECT-FLOWS",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "output_schema": "ordered_flows",
+        "preconditions": [
+          "UtteranceFrame"
+        ],
+        "signature": "(frame: 'UtteranceFrame') -> 'tuple[OrderedMeaningFlow, ...]'",
+        "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+        "supported_relations": [
+          "temporal",
+          "causal",
+          "epistemic",
+          "governance"
+        ],
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_METHOD_CONTRACTS.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.language_flow_projection.project_ordered_flows",
+        "module": "app.semantic.lattice.language_flow_projection",
+        "symbol": "project_ordered_flows",
+        "signature": "frame: UtteranceFrame",
+        "source_path": "app/semantic/lattice/language_flow_projection.py",
+        "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+        "function_sha256": "d953c5ad1474e9040425c7fe4e8d11dde8196de48e94409e670eda6ba36513e8",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "MATCH",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-DECIPHER-FRAME",
+      "historical_callable": "app.semantic.lattice.structural_deciphering.decipher_frame",
+      "resolved_callable": "app.semantic.lattice.structural_deciphering.decipher_frame",
+      "registry_sha256": "adb8475f578c48e2d327381e52818e5ee17f4614fa184a05fcceca89365dfa5b",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.structural_deciphering.decipher_frame",
+        "effects": [
+          "read_only"
+        ],
+        "genealogy": [],
+        "input_schema": "UtteranceFrame",
+        "invariants": [
+          "source identity preserved",
+          "boundary checked"
+        ],
+        "language": "frame",
+        "method_id": "LING-DECIPHER-FRAME",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "output_schema": "structural_graph",
+        "preconditions": [
+          "UtteranceFrame",
+          "BRODY_STRUCTURAL_LANGUAGE_V0"
+        ],
+        "signature": "(frame, *, communication=None)",
+        "source_sha256": "ad5d6aedca3275b97f1c8d35b5b662eb510fc9b9bf152798352769a283ca9031",
+        "supported_relations": [
+          "groups",
+          "dependencies",
+          "constraints"
+        ],
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_METHOD_CONTRACTS.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.structural_deciphering.decipher_frame",
+        "module": "app.semantic.lattice.structural_deciphering",
+        "symbol": "decipher_frame",
+        "signature": "frame, *, communication=None",
+        "source_path": "app/semantic/lattice/structural_deciphering.py",
+        "source_sha256": "ad5d6aedca3275b97f1c8d35b5b662eb510fc9b9bf152798352769a283ca9031",
+        "function_sha256": "919f741568438aa4ddb7a7c62e4b75f5dd206e27728e30bcc5eb09d0b1809dbd",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "MATCH",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "LING-PARSE-UTTERANCE",
+      "historical_callable": "app.semantic.lattice.french_grammar.parse_utterance",
+      "resolved_callable": "app.semantic.lattice.french_grammar.parse_utterance",
+      "registry_sha256": "adb8475f578c48e2d327381e52818e5ee17f4614fa184a05fcceca89365dfa5b",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.french_grammar.parse_utterance",
+        "effects": [
+          "memory_write=False"
+        ],
+        "genealogy": [],
+        "input_schema": "raw_text+language",
+        "invariants": [
+          "source spans preserved",
+          "source hash preserved"
+        ],
+        "language": "fr/en",
+        "method_id": "LING-PARSE-UTTERANCE",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "output_schema": "UtteranceFrame",
+        "preconditions": [
+          "language in {fr,en}"
+        ],
+        "signature": "(raw: 'str', *, language: 'str' = 'fr') -> 'UtteranceFrame'",
+        "source_sha256": "10e559ff8a819a08918910c32a1c7ac8253fd89c74be54021ae09b51d07df9ef",
+        "supported_relations": [
+          "units",
+          "structural_analysis"
+        ],
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_METHOD_CONTRACTS.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "app.semantic.lattice.french_grammar.parse_utterance",
+        "module": "app.semantic.lattice.french_grammar",
+        "symbol": "parse_utterance",
+        "signature": "raw: str, *, language: str='fr'",
+        "source_path": "app/semantic/lattice/french_grammar.py",
+        "source_sha256": "90552cbe40385e79214a5565bd0c9769c5f50120f6b5939efcd6576d9b97242e",
+        "function_sha256": "18c9edbe13649e8348db24ec80e20f16486ba4ed76520a546631dffd7e76c782",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "DIFFERENT_OR_UNESTABLISHED",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    },
+    {
+      "method_id": "R25-PASSIVE-AGENT-PROJECTION-001",
+      "historical_callable": "R25_RUN.transform_agent",
+      "resolved_callable": "brody.adapters.R25_RUN.transform_agent",
+      "registry_sha256": "d074f085475b3e0451416bd2bda30b0aafb7efc5cbc2a1afd05d1c2442de85f3",
+      "historical_contract": {
+        "callable_path": "R25_RUN.transform_agent",
+        "method_id": "R25-PASSIVE-AGENT-PROJECTION-001",
+        "provenance": "CODEX_ASSISTED",
+        "source_sha256": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+        "status": "CANDIDATE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x134-ucr21-certification-appariee/R25_GRAMMAR_METHOD_REGISTRY.jsonl",
+        "RECUPERATION_NATIVE/LOT_12__577_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x133-ucr20-certification-quantitative/R25_GRAMMAR_METHOD_REGISTRY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "local_source": {
+        "callable_path": "brody.adapters.R25_RUN.transform_agent",
+        "module": "brody.adapters.R25_RUN",
+        "symbol": "transform_agent",
+        "signature": "graph: dict",
+        "source_path": "brody/adapters/R25_RUN.py",
+        "source_sha256": "821d092df3535ca76025060e3e81d007ef6f3af6a9bd40304a03eb5f45d67eb9",
+        "function_sha256": "eff2fce126947a1aa99efaf07ddee4e47db721817ef7bf2c28289e0fd071662b",
+        "status": "SOURCE_RESOLVED",
+        "runtime_verified": false,
+        "execution_authorized": false
+      },
+      "historical_hash_status": "MATCH",
+      "status": "HOLD_HISTORICAL_CONTRACT_DIVERGENCE"
+    }
+  ],
+  "unresolved": [
+    {
+      "method_id": "F8-BUILD-GRAMMAR-ADVISORY",
+      "historical_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "resolved_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "registry_sha256": "5cb90e4eaa3574effe73cc03e7e82e472761f60c8be06088b27c7e650bf1f136",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+        "method_id": "F8-BUILD-GRAMMAR-ADVISORY",
+        "provenance": "HISTORICAL_BRODY_TRANSFORMATION",
+        "source_sha256": "22741d61d96068f36422c50753f249a6b009eadbc89aa89ecc469363acce4a26",
+        "status": "ADVISORY_ONLY",
+        "source_audit": "F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127",
+        "source_file": "R24_GRAMMAR_METHOD_REGISTRY.jsonl"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x124-ucr11c-preuves-natives-post-agy/UCR11C_METHOD_REGISTRY_RECOVERY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "status": "HOLD_NATIVE_CALLABLE_UNRESOLVED"
+    },
+    {
+      "method_id": "LING-CORRECTION-ADVISORY",
+      "historical_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "resolved_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "registry_sha256": "5cb90e4eaa3574effe73cc03e7e82e472761f60c8be06088b27c7e650bf1f136",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+        "method_id": "LING-CORRECTION-ADVISORY",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "22741d61d96068f36422c50753f249a6b009eadbc89aa89ecc469363acce4a26",
+        "validation_status": "EXECUTABLE",
+        "source_audit": "F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127",
+        "source_file": "R23_NATIVE_METHOD_REGISTRY.jsonl"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody-f10x29-isolated-20261121/x124-ucr11c-preuves-natives-post-agy/UCR11C_METHOD_REGISTRY_RECOVERY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "status": "HOLD_NATIVE_CALLABLE_UNRESOLVED"
+    },
+    {
+      "method_id": "LING-CORRECTION-ADVISORY",
+      "historical_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "resolved_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "registry_sha256": "5d6595fe27dc96543642fe689ebc62b1d58b9766e6082be92a8caf9a9e70f15f",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+        "method_id": "LING-CORRECTION-ADVISORY",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "source_sha256": "22741d61d96068f36422c50753f249a6b009eadbc89aa89ecc469363acce4a26",
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_NATIVE_METHOD_REGISTRY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "status": "HOLD_NATIVE_CALLABLE_UNRESOLVED"
+    },
+    {
+      "method_id": "LING-CORRECTION-ADVISORY",
+      "historical_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "resolved_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "registry_sha256": "adb8475f578c48e2d327381e52818e5ee17f4614fa184a05fcceca89365dfa5b",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+        "effects": [
+          "memory_write=False",
+          "no_apply"
+        ],
+        "genealogy": [],
+        "input_schema": "raw_text+language",
+        "invariants": [
+          "applied=False",
+          "KX108_ONLY"
+        ],
+        "language": "fr/en",
+        "method_id": "LING-CORRECTION-ADVISORY",
+        "origin": "HISTORICAL_BRODY_COMPONENT",
+        "output_schema": "consultative_advisory",
+        "preconditions": [
+          "supported language"
+        ],
+        "signature": "(original_text: 'str', *, language: 'str') -> 'dict[str, Any]'",
+        "source_sha256": "22741d61d96068f36422c50753f249a6b009eadbc89aa89ecc469363acce4a26",
+        "supported_relations": [
+          "correction proposals",
+          "uncertainties"
+        ],
+        "validation_status": "EXECUTABLE"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R23_METHOD_CONTRACTS.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "status": "HOLD_NATIVE_CALLABLE_UNRESOLVED"
+    },
+    {
+      "method_id": "F8-BUILD-GRAMMAR-ADVISORY",
+      "historical_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "resolved_callable": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+      "registry_sha256": "d97e9d5cf4ff64853885f31e1ba05682e8981fba69d8df26fe6d88aa98232e26",
+      "historical_contract": {
+        "callable_path": "app.semantic.lattice.native_grammar_correction.build_grammar_correction_advisory",
+        "method_id": "F8-BUILD-GRAMMAR-ADVISORY",
+        "provenance": "HISTORICAL_BRODY_TRANSFORMATION",
+        "source_sha256": "22741d61d96068f36422c50753f249a6b009eadbc89aa89ecc469363acce4a26",
+        "status": "ADVISORY_ONLY"
+      },
+      "historical_source_refs": [
+        "RECUPERATION_NATIVE/LOT_10__433_SOURCES_RECUPEREES/OBSIDIA_RAPATRIEMENT_TOTAL_20261130_144644/SOURCE/obsidia-brody/_local_audits/F10_G14_R24_NATIVE_GRAMMAR_REPAIR_20261127/R24_GRAMMAR_METHOD_REGISTRY.jsonl"
+      ],
+      "advisory_only": true,
+      "decision_authority": "KX108_ONLY",
+      "execution_authorized": false,
+      "status": "HOLD_NATIVE_CALLABLE_UNRESOLVED"
+    }
+  ],
+  "missing_modules": [
+    "app.semantic.lattice.native_grammar_correction"
+  ],
+  "runtime_execution_proven": false,
+  "automatic_promotion": false,
+  "decision_authority": "KX108_ONLY"
+}

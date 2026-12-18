@@ -1,0 +1,423 @@
+[
+  {
+    "source": "X100_SYNTHESIS_ENGINE.py",
+    "source_sha256": "e587a48ed6f0740a5a11afe21e776f6e851429195c33e10744e8cc22f7771eba",
+    "definitions": [
+      {
+        "name": "canonical_signature",
+        "kind": "FunctionDef",
+        "ast_sha256": "d88582517d9aed867a06fc65ace8756d524704dabbcf4d02ab6727720eeea112",
+        "signature": "transformation: Dict[str, Any]"
+      },
+      {
+        "name": "build_and_seal_initial_catalog",
+        "kind": "FunctionDef",
+        "ast_sha256": "c23fe5be616f2416062cffb63334849f6d6a7d86757df0f71db85583811e28c6",
+        "signature": "seal_path: Path"
+      },
+      {
+        "name": "eval_batch_in_profiles",
+        "kind": "FunctionDef",
+        "ast_sha256": "83e3ac9254ac4c5c12679902886b4e45b6a8eda838090861bd1dfe930cd56403",
+        "signature": "cases: List[Dict[str, Any]], profiles: Dict[str, Path]"
+      },
+      {
+        "name": "diagnose_first_fault",
+        "kind": "FunctionDef",
+        "ast_sha256": "de5c428d2c8dab2c50bec0347e608ec32d224a719bfa3fc7c14cc850931ac9b7",
+        "signature": "case: Dict[str, Any], obs: Dict[str, Any]"
+      },
+      {
+        "name": "SynthesisBounds",
+        "kind": "ClassDef",
+        "ast_sha256": "096d20008339208f7cbd5cff2c6d0c6900b6686f0cfcdb1e233a5fdb00b70fed",
+        "methods": []
+      },
+      {
+        "name": "X100SynthesisEngine",
+        "kind": "ClassDef",
+        "ast_sha256": "bb5d99af951b98c1793b6a14cfb881cc67496c5f42520a3759e0a4a69190084f",
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, initial_catalog: List[Dict[str, Any]], bounds: SynthesisBounds | None=None"
+          },
+          {
+            "name": "_test_candidate_in_sandbox",
+            "signature": "self, case: Dict[str, Any], neg_controls: List[Dict[str, Any]], c0_neg_verdicts: Dict[str, str], profile_dir: Path, ops: List[Dict[str, Any]], score_fn: Any"
+          },
+          {
+            "name": "synthesize_for_cluster",
+            "signature": "self, case: Dict[str, Any], diag: Dict[str, Any], profile_dir: Path, neg_controls: List[Dict[str, Any]], c0_neg_verdicts: Dict[str, str], score_fn: Any"
+          }
+        ]
+      }
+    ],
+    "legacy_launcher_executed": false
+  },
+  {
+    "source": "x101_lessons.py",
+    "source_sha256": "fa96f0bd6f2d7e799366fcfb78e103f1fc5037e8ff52be40ff9458a5576e12b9",
+    "definitions": [
+      {
+        "name": "build_16_lessons",
+        "kind": "FunctionDef",
+        "ast_sha256": "3efc643519f3557e18ae90539493bb7a8ad22bec65edcd565a4d24140ff82906",
+        "signature": ""
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "fbb87d466b95bc75faaa01d77b572cb7215c0da992c2575a66cafbee3ba90ba0",
+        "signature": ""
+      }
+    ],
+    "legacy_launcher_executed": false
+  },
+  {
+    "source": "x102_runner.py",
+    "source_sha256": "95930a314acfa1e00d53b2fcbc86c4dd17323cdb2a41c89f4a4db35d8b837aa5",
+    "definitions": [
+      {
+        "name": "verify_x102_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "0733e250af84d195deccc7a8d5ed682aeee7dacea225efb910e9074a3fbf9273",
+        "signature": ""
+      },
+      {
+        "name": "apply_x102_op",
+        "kind": "FunctionDef",
+        "ast_sha256": "5206eac8d683cf478ef2fbf0684abae10b98b512fb9d4ca8591b3bf0c10ecb55",
+        "signature": "source: str, op: Dict[str, Any]"
+      },
+      {
+        "name": "prepare_profiles",
+        "kind": "FunctionDef",
+        "ast_sha256": "866409c50cbb204f79d87b75c7176c350ec4b7ec271a8ea4f78d318368be3333",
+        "signature": "tmp_root: Path"
+      },
+      {
+        "name": "apply_ops",
+        "kind": "FunctionDef",
+        "ast_sha256": "0569cd8fbd969ad0ee2c739d64b75191bc42bbc128ece2e8418e735c3fa18ada",
+        "signature": "profiles: Dict[str, Path], ops: List[Dict[str, Any]], out_dir: Path"
+      },
+      {
+        "name": "summarize",
+        "kind": "FunctionDef",
+        "ast_sha256": "82f2e0d9b04f1a68f7671e8aedc1e07a186b363997c173f27d088f3d8ae7c8bf",
+        "signature": "label: str, scored: List[Dict[str, Any]], wall_s: float, cpu_s: float, peak_kb: float"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "143ebb4d03424292a145382fad8ae9c3cb3c531aa87f786b0164144a04a02e60",
+        "signature": ""
+      }
+    ],
+    "legacy_launcher_executed": false
+  },
+  {
+    "source": "x103_orchestrator.py",
+    "source_sha256": "ee5c8aa623acf4d02f09594277f93bc79c03f14d01c61295dd8c8cff65e11aec",
+    "definitions": [
+      {
+        "name": "_load_scorer",
+        "kind": "FunctionDef",
+        "ast_sha256": "5f3ef7bcca27f07155c3c9b0468196826dc90c286f99bc06de68f051ec0f35a1",
+        "signature": "path: Path, name: str, fn_name: str"
+      },
+      {
+        "name": "_save_ckpt",
+        "kind": "FunctionDef",
+        "ast_sha256": "9b776adbfc24ad5c437099544555ba35bccad5b6fa3919276c653c9b8344cd48",
+        "signature": "name: str, payload: Any"
+      },
+      {
+        "name": "verify_hard_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "5cf31735df7878b20f051d63bd6d86c7cee93b6a2b11fe7537f31931034690ad",
+        "signature": ""
+      },
+      {
+        "name": "apply_x103_op",
+        "kind": "FunctionDef",
+        "ast_sha256": "b1424bbdc998e2d9d5898cefbbf002198f0d9738033941a45cd31666e2640c4e",
+        "signature": "source: str, op: Dict[str, Any]"
+      },
+      {
+        "name": "prepare_profiles",
+        "kind": "FunctionDef",
+        "ast_sha256": "866409c50cbb204f79d87b75c7176c350ec4b7ec271a8ea4f78d318368be3333",
+        "signature": "tmp_root: Path"
+      },
+      {
+        "name": "apply_ops",
+        "kind": "FunctionDef",
+        "ast_sha256": "8f05f49727b4fcbe145ff60991ee527ae2d28ea64da2fcfc2f2636083bbe2820",
+        "signature": "profiles: Dict[str, Path], ops: List[Dict[str, Any]], out_dir: Path"
+      },
+      {
+        "name": "summarize",
+        "kind": "FunctionDef",
+        "ast_sha256": "2644ead73a16372b7cffa4c3fbeb594d9acdd01927ffd2bf71cadd1472dc868f",
+        "signature": "label: str, scored: List[Dict[str, Any]], wall_s: float, cpu_s: float, peak_kb: float"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "a4f770cff86a0fbb7fcd9abfff82e15ece95f4f5dbfec6f75a35c2694550d2b4",
+        "signature": ""
+      }
+    ],
+    "legacy_launcher_executed": false
+  },
+  {
+    "source": "x104_orchestrator.py",
+    "source_sha256": "a1db225ae2b7bebf31702e1e098fea5bbe7724eac5367da998ca3017208658f5",
+    "definitions": [
+      {
+        "name": "apply_x103_op",
+        "kind": "FunctionDef",
+        "ast_sha256": "b1424bbdc998e2d9d5898cefbbf002198f0d9738033941a45cd31666e2640c4e",
+        "signature": "source: str, op: Dict[str, Any]"
+      },
+      {
+        "name": "prepare_profiles",
+        "kind": "FunctionDef",
+        "ast_sha256": "866409c50cbb204f79d87b75c7176c350ec4b7ec271a8ea4f78d318368be3333",
+        "signature": "tmp_root: Path"
+      },
+      {
+        "name": "verify_x104_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "25bd84a4f124c16b5126056cca2fbe4a866552893b123c6416a4b918e8e1c4a7",
+        "signature": ""
+      },
+      {
+        "name": "apply_ops",
+        "kind": "FunctionDef",
+        "ast_sha256": "8f05f49727b4fcbe145ff60991ee527ae2d28ea64da2fcfc2f2636083bbe2820",
+        "signature": "profiles: Dict[str, Path], ops: List[Dict[str, Any]], out_dir: Path"
+      },
+      {
+        "name": "summarize",
+        "kind": "FunctionDef",
+        "ast_sha256": "82f2e0d9b04f1a68f7671e8aedc1e07a186b363997c173f27d088f3d8ae7c8bf",
+        "signature": "label: str, scored: List[Dict[str, Any]], wall_s: float, cpu_s: float, peak_kb: float"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "a0641ac25d0f257341594cfb463d30eacadde1ce17241e18422e2b4426da507b",
+        "signature": ""
+      }
+    ],
+    "legacy_launcher_executed": false
+  },
+  {
+    "source": "x105_supervisor.py",
+    "source_sha256": "8092e4fe2f9f735e850106e7f85079b9103c92f25cf53198432286b71b517eba",
+    "definitions": [
+      {
+        "name": "atomic_write_json",
+        "kind": "FunctionDef",
+        "ast_sha256": "fac7b1484613bf7a33362e96f7886a7961585e6ff271256bf36ae7be75632155",
+        "signature": "path: Path, payload: Dict[str, Any]"
+      },
+      {
+        "name": "check_resources",
+        "kind": "FunctionDef",
+        "ast_sha256": "50f26ddc50d33fec16f3322f8af3b98e1702340eb126f9b68d4a690dbfe95f40",
+        "signature": "min_disk_gb: float=1.0"
+      },
+      {
+        "name": "apply_x105_op",
+        "kind": "FunctionDef",
+        "ast_sha256": "2ba4d1dbd170ac297e02a9e524f6bdf381c265dec266fefe6c7b983293e20149",
+        "signature": "source: str, op: Dict[str, Any]"
+      },
+      {
+        "name": "prepare_stabilized_profiles",
+        "kind": "FunctionDef",
+        "ast_sha256": "cff655d893a5f87ec7d14c852bba34d4e72f545ff387f2f1d3312a594e8a0670",
+        "signature": "tmp_root: Path, ops: List[Dict[str, Any]]"
+      },
+      {
+        "name": "run_worker_batch",
+        "kind": "FunctionDef",
+        "ast_sha256": "824289b49b57a736294313d05c89710bcdd3c8daaca19838a48f17ba20927d45",
+        "signature": "cases: List[Dict[str, Any]], profiles: Dict[str, Path], timeout_s: int=120"
+      },
+      {
+        "name": "build_wave_cases",
+        "kind": "FunctionDef",
+        "ast_sha256": "68851da4608685b9ed9486d388b35b47f93e8bd4fc8deb6103b732513b326258",
+        "signature": "phase: str, wave_idx: int"
+      },
+      {
+        "name": "run_supervisor",
+        "kind": "FunctionDef",
+        "ast_sha256": "95422fc2a32ad19080a6d1319cece794fdeb2d16c281de7df0bf1b6149d3f395",
+        "signature": "phase_a_sec: float, max_sec: float, ckpt_sec: float, resume: bool, sim_clock: bool"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "c2c27e08ce2a704c40df34684077e95dbf20458e4111eeac3542a9dc3700a9b6",
+        "signature": ""
+      }
+    ],
+    "legacy_launcher_executed": false
+  },
+  {
+    "source": "x106_learning_supervisor.py",
+    "source_sha256": "7f676d413dd395dc2acfb5a00ace31e552faaa270ebc57cda377e360c646d98d",
+    "definitions": [
+      {
+        "name": "apply_x106_op",
+        "kind": "FunctionDef",
+        "ast_sha256": "bb5c8123abc65e2b7e44714e98d108021c333059a69e85a978b2f2fcf803ee8d",
+        "signature": "source: str, op: Dict[str, Any]"
+      },
+      {
+        "name": "X106LearningSupervisor",
+        "kind": "ClassDef",
+        "ast_sha256": "2f431b6160672046d2f3456f94ab02747ea7e5a83e65a06dbaec73b9559fe5e9",
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, initial_ops: List[Dict[str, Any]] | None=None, engine_version: str='x106_v1'"
+          },
+          {
+            "name": "_signature",
+            "signature": "self, obs: Dict[str, Any]"
+          },
+          {
+            "name": "_sigma_verify",
+            "signature": "self, case: Dict[str, Any], diag: Dict[str, Any]"
+          },
+          {
+            "name": "run_wave",
+            "signature": "self, wave_id: int, cases: List[Dict[str, Any]], base_profiles: Dict[str, Path], score_fn: Any, allow_synthesis: bool=True, allow_teacher_ops: List[Dict[str, Any]] | None=None"
+          }
+        ]
+      }
+    ],
+    "legacy_launcher_executed": false
+  },
+  {
+    "source": "x107_discovery_education.py",
+    "source_sha256": "7120a08f0a8497d2f7ff8596dc9d9f24db1c00fb6d81473ec318cbc574ab2921",
+    "definitions": [
+      {
+        "name": "eval_french_sandbox",
+        "kind": "FunctionDef",
+        "ast_sha256": "a4a42f9220df688ae6cf0824af72f7d2c3de26500d01c7ea763aaa2e35537ec2",
+        "signature": "fg_patch_fn: Any, cases: List[Dict[str, Any]], tag: str"
+      },
+      {
+        "name": "score_probe",
+        "kind": "FunctionDef",
+        "ast_sha256": "2c7e5fcfe388f868541747f364c11075d7ede863a7f80e1bf8e08f6152d79a08",
+        "signature": "cases: List[Dict[str, Any]], obs_list: List[Dict[str, Any]]"
+      },
+      {
+        "name": "patch_noop",
+        "kind": "FunctionDef",
+        "ast_sha256": "05dcbebc9386f96d5ed441590570b399f03a3e3c6a333fb81f5b9ec689bcfd5a",
+        "signature": "txt: str"
+      },
+      {
+        "name": "patch_preserve_verbless_que",
+        "kind": "FunctionDef",
+        "ast_sha256": "ee430cc6a3a5250b1aa15ae573fa5882bd5da912b6d678c5e7356d271845032f",
+        "signature": "txt: str"
+      },
+      {
+        "name": "patch_flat_split_without_binding",
+        "kind": "FunctionDef",
+        "ast_sha256": "fbef5637ff92585bf199c30950b05218ac17f3a2d06ce12f0c587139ad7a18a1",
+        "signature": "txt: str"
+      },
+      {
+        "name": "patch_e4_nested_relative_stack_and_object_gap",
+        "kind": "FunctionDef",
+        "ast_sha256": "e3452499acd11a82f1b97d4e71573b12abc655138a2e789c1fa20a5a21d519c3",
+        "signature": "txt: str"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "e5434b3622e5b48950ecdb4fa884db915bd63e0248c8aff4e2c61d36b07b87cc",
+        "signature": ""
+      }
+    ],
+    "legacy_launcher_executed": false
+  },
+  {
+    "source": "x108_reconcile.py",
+    "source_sha256": "36ad9e4a2faed4da011111b08f502b1780383adf16a7947933b5479b0694e486",
+    "definitions": [
+      {
+        "name": "eval_detailed_fr",
+        "kind": "FunctionDef",
+        "ast_sha256": "36e43c0f2594e2ce320d3b7cb2ae55ae992746e2b232df722c0e7844df85e9dd",
+        "signature": "cases: List[Dict[str, Any]], tag: str"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "945ff4a65ba13ab53853ea1544ef8eecf1929ebb6ef3b830f76a55d6ede2bd3c",
+        "signature": ""
+      }
+    ],
+    "legacy_launcher_executed": false
+  },
+  {
+    "source": "x108_runner.py",
+    "source_sha256": "6bf8ef15927817c9727cef44d6fd71fe56e6b1224979c18f9acbc3236a297312",
+    "definitions": [
+      {
+        "name": "BrodyE4Internalizer",
+        "kind": "ClassDef",
+        "ast_sha256": "574ab16810fb6348a45162f4880484e04e3ea961b992693a2b7ba70b3cc0fbfc",
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, ledger_path: Path"
+          },
+          {
+            "name": "inspect_and_reconstruct",
+            "signature": "self, fg_source: str"
+          }
+        ]
+      },
+      {
+        "name": "verify_x108_seal",
+        "kind": "FunctionDef",
+        "ast_sha256": "71e144dc503fbf46565b8b042029a474873f5820cfcc1988e967c021089b8be0",
+        "signature": ""
+      },
+      {
+        "name": "summarize",
+        "kind": "FunctionDef",
+        "ast_sha256": "6c09612169383aab0d3a5a4e7407e3a22e0c5d72f392a06c236b61f6a8362270",
+        "signature": "label: str, scored: List[Dict[str, Any]], wall_s: float, cpu_s: float, peak_kb: float"
+      },
+      {
+        "name": "eval_cfg",
+        "kind": "FunctionDef",
+        "ast_sha256": "c03df756db7053dc63690b79371c019dbef2f6837dc511abcc0930f69adb16b2",
+        "signature": "cases: List[Dict[str, Any]], bp: Dict[str, Path], en_ops: List[Dict[str, Any]], fr_mode: str, internalizer: BrodyE4Internalizer | None, out_dir: Path"
+      },
+      {
+        "name": "main",
+        "kind": "FunctionDef",
+        "ast_sha256": "631b5964a27a1d09e973fb57e4cf442472c4e9388bb74317a0fd395108961bfe",
+        "signature": ""
+      }
+    ],
+    "legacy_launcher_executed": false
+  }
+]

@@ -1,0 +1,5144 @@
+{
+  "schema_name": "OBSIDIA_COGNITIVE_CONVERGENCE_MASTER_REGISTRY",
+  "schema_version": "1.0.0",
+  "last_verified_head": "3ce425fe97ef7b35fae876b6997dd36016d7e6ae",
+  "canonical_rule": "Register rediscovered cognitive/semantic/knowledge blocks immediately, preserve uncertainty, and never invent a runtime hook.",
+  "status_enum": [
+    "ACTIVE_CONNECTED",
+    "ACTIVE_PARTIAL",
+    "BLOCKED_BY_DEPENDENCY",
+    "BLOCKED_BY_GOVERNANCE",
+    "BLOCKED_BY_PROOF",
+    "DOCUMENTED_NOT_RUNTIME",
+    "LEGACY_PARALLEL",
+    "PARTIAL_NEEDS_RECONCILIATION",
+    "QUARANTINED",
+    "READY_TO_WIRE",
+    "SOURCE_FOUND_IMPLEMENTATION_UNKNOWN",
+    "SUPERSEDED",
+    "UNKNOWN"
+  ],
+  "component_type_enum": [
+    "ADAPTER",
+    "CAPABILITY",
+    "COGNITIVE_SIGNAL",
+    "DOCUMENTED_CONCEPT",
+    "GOVERNANCE_SIGNAL",
+    "KNOWLEDGE_INDEX",
+    "LANGUAGE_LAYER",
+    "LEGACY",
+    "MEMORY",
+    "METACOGNITION",
+    "OTHER",
+    "OUTPUT_LAYER",
+    "PROVENANCE",
+    "SCIENCE_REASONING",
+    "SEMANTIC_LAYER",
+    "SOURCE_ROUTING",
+    "TOOLING",
+    "WORLD_MODEL"
+  ],
+  "evidence_strength_enum": [
+    "AUDIT_PROVEN",
+    "CODE_AND_TEST_PROVEN",
+    "CODE_PROVEN",
+    "DOCUMENTED_ONLY",
+    "DOC_AND_CODE_CORRELATED",
+    "HISTORICAL_ONLY",
+    "UNVERIFIED"
+  ],
+  "validation": {
+    "duplicate_ids": [],
+    "ambiguous_duplicate_aliases": {},
+    "note": "Duplicate aliases are avoided except where aliases intentionally remain inside one canonical entry.",
+    "v5_signal_dedup": {
+      "V5_RUNTIME_PATCH_REQUIRED": false,
+      "C1_PROJECTION_REQUIRED": false,
+      "NEW_C1_HOOKS_PROVEN": 0,
+      "DISTINCT_MATERIAL_SIGNAL_REQUIRING_NEW_HOOK": 0,
+      "classifications": {
+        "symbolic_signal": "ALREADY_ABSORBED",
+        "fractal_signal": "ALREADY_ABSORBED",
+        "temporal_signal": "ALREADY_ABSORBED",
+        "prediction_signal": "ALREADY_ABSORBED",
+        "weak_signal_path": "ALREADY_ABSORBED",
+        "symbolic_fractal_memory": "HISTORICAL/SUPERSEDED"
+      },
+      "rules": {
+        "knowledge_is_not_memory": true,
+        "memory_is_not_cognition": true,
+        "KX108_ONLY": true,
+        "memory_write": false,
+        "emits_act": false,
+        "kernel_mutation": false,
+        "no_new_C1_projection": true,
+        "no_native_memory_modification": true,
+        "no_memzum_modification": true
+      }
+    }
+  },
+  "local_discovery_files_found": [
+    "current repo: _source_discovery/* cognitive/source/proof reports",
+    "current repo: _source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1",
+    "current repo: periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1",
+    "current repo: periphery/OBSIDIA_V4_STRUCTURED_FULL"
+  ],
+  "entries": [
+    {
+      "id": "c1_cognitive_join",
+      "canonical_name": "C1 cognitive join",
+      "aliases": [
+        "C1",
+        "real cognitive join",
+        "governed C1"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [
+        "SEMANTIC_LAYER",
+        "PROVENANCE"
+      ],
+      "summary": "Governed readonly join that folds micro-core, Native Memory, tree/source projections, Reverse OS and IR candidate into ContextPacketV2.",
+      "role": "Central cognitive projection spine before final selection.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": "apps/obsidia_api/routes/brody.py -> run_real_cognitive_join",
+      "already_audited": true,
+      "audit_refs": [
+        "OBSIDIA_C1_BACKEND_COGNITIVE_SPINE_V1",
+        "OBSIDIA_DEEP_COGNITIVE_CONVERGENCE_V1",
+        "OBSIDIA_DEEP_COGNITIVE_CONVERGENCE_V2",
+        "OBSIDIA_DEEP_COGNITIVE_CONVERGENCE_V3AB"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_real_cognitive_join.py",
+        "apps/obsidia_api/routes/brody.py"
+      ],
+      "test_locations": [
+        "tests/api/test_brody_real_cognitive_join_v1.py",
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "ContextPacketV2",
+        "brody_full_context",
+        "V1.4.12A final answer adapter"
+      ],
+      "current_inputs": [
+        "micro_core",
+        "Native Memory",
+        "TreeSignalPacket",
+        "source_pack_context",
+        "reverse_os_projection"
+      ],
+      "current_outputs": [
+        "context_packet_v2",
+        "ir_candidate",
+        "governed_cognitive_projection"
+      ],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "run_real_cognitive_join(...)",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep frozen; update this registry when new projections are added.",
+      "notes": []
+    },
+    {
+      "id": "context_packet_v2",
+      "canonical_name": "ContextPacketV2",
+      "aliases": [
+        "context packet",
+        "C1 ContextPacketV2"
+      ],
+      "component_type": "PROVENANCE",
+      "secondary_types": [],
+      "summary": "Bounded packet of context_items, unknowns, contradictions, risk_flags and source_refs emitted by C1.",
+      "role": "Compact evidence spine consumed downstream without authority.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V1",
+        "V2",
+        "V3AB"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_real_cognitive_join.py"
+      ],
+      "test_locations": [
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "routes/brody.py",
+        "V1.4.12A",
+        "brody_full_context"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "context_items",
+        "source_refs",
+        "unknowns",
+        "contradictions",
+        "risk_flags"
+      ],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items / source_refs",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Preserve compactness; add only symbolic markers or bounded refs.",
+      "notes": []
+    },
+    {
+      "id": "ir_candidate",
+      "canonical_name": "IR candidate",
+      "aliases": [
+        "ir_candidate",
+        "reverse_os ir candidate"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Intermediate readonly candidate derived from Reverse OS / C1 context for response shaping.",
+      "role": "Carries unknowns, contradictions, risk and semantic projection without authority.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_real_cognitive_join.py",
+        "apps/obsidia_api/routes/brody.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "brody_full_context",
+        "V1.4.12A",
+        "True Voice"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "governed_cognitive_projection.ir_candidate",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep readonly; do not promote raw IR into final authority.",
+      "notes": []
+    },
+    {
+      "id": "micro_core",
+      "canonical_name": "Brody cognitive micro-core",
+      "aliases": [
+        "micro-core",
+        "MICRO_CORE"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Implemented readonly component in apps/obsidia_api/brody_cognitive_micro_core.py.",
+      "role": "Supplies bounded signal to the governed cognitive spine.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_cognitive_micro_core.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_cognitive_join_native_memory_c2b_m4b2a.py",
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "run_micro_core",
+      "current_consumers": [
+        "C1 cognitive join",
+        "ContextPacketV2"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep frozen and update tests when changing projection shape.",
+      "notes": []
+    },
+    {
+      "id": "balance_engine",
+      "canonical_name": "Balance engine",
+      "aliases": [
+        "balance",
+        "balance engine"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Implemented readonly component in apps/obsidia_api/brody_balance_engine.py.",
+      "role": "Supplies bounded signal to the governed cognitive spine.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_balance_engine.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_cognitive_join_native_memory_c2b_m4b2a.py",
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "BrodyBalanceEngine.compute_balances",
+      "current_consumers": [
+        "C1 cognitive join",
+        "ContextPacketV2"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep frozen and update tests when changing projection shape.",
+      "notes": []
+    },
+    {
+      "id": "point_cloud_21d",
+      "canonical_name": "21D point cloud",
+      "aliases": [
+        "21D",
+        "point cloud",
+        "POINT_CLOUD_21D"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Implemented readonly component in apps/obsidia_api/brody_point_cloud_21d_selector.py.",
+      "role": "Supplies bounded signal to the governed cognitive spine.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_point_cloud_21d_selector.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_cognitive_join_native_memory_c2b_m4b2a.py",
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "BrodyPointCloud21DSelector.compute_vector",
+      "current_consumers": [
+        "C1 cognitive join",
+        "ContextPacketV2"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep frozen and update tests when changing projection shape.",
+      "notes": []
+    },
+    {
+      "id": "memzum",
+      "canonical_name": "MEMZUM activation",
+      "aliases": [
+        "MEMZUM",
+        "memory need gate"
+      ],
+      "component_type": "MEMORY",
+      "secondary_types": [],
+      "summary": "Implemented readonly component in apps/obsidia_api/brody_memzum_activation_adapter.py.",
+      "role": "Supplies bounded signal to the governed cognitive spine.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_memzum_activation_adapter.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_cognitive_join_native_memory_c2b_m4b2a.py",
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "evaluate_memzum_activation",
+      "current_consumers": [
+        "C1 cognitive join",
+        "ContextPacketV2"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep frozen and update tests when changing projection shape.",
+      "notes": []
+    },
+    {
+      "id": "native_memory",
+      "canonical_name": "Native Memory",
+      "aliases": [
+        "Obsidia Native Memory",
+        "Native Memory retrieval"
+      ],
+      "component_type": "MEMORY",
+      "secondary_types": [],
+      "summary": "Implemented readonly component in apps/obsidia_api/brody_obsidia_native_memory.py.",
+      "role": "Supplies bounded signal to the governed cognitive spine.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_obsidia_native_memory.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_cognitive_join_native_memory_c2b_m4b2a.py",
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "build_native_memory_retrieval_snapshot",
+      "current_consumers": [
+        "C1 cognitive join",
+        "ContextPacketV2"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "C1 optional precomputed input",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "decision authority",
+        "KX108 authority",
+        "kernel mutation",
+        "autonomous promotion"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep frozen and update tests when changing projection shape.",
+      "notes": []
+    },
+    {
+      "id": "tree_signal_packet",
+      "canonical_name": "TreeSignalPacket",
+      "aliases": [
+        "TreeSignalPacket",
+        "tree signal"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Implemented readonly component in apps/obsidia_api/brody_tree_signal_packet.py.",
+      "role": "Supplies bounded signal to the governed cognitive spine.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_tree_signal_packet.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_cognitive_join_native_memory_c2b_m4b2a.py",
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "build_tree_signal_packet",
+      "current_consumers": [
+        "C1 cognitive join",
+        "ContextPacketV2"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep frozen and update tests when changing projection shape.",
+      "notes": []
+    },
+    {
+      "id": "tree_policy",
+      "canonical_name": "Tree policy snapshot",
+      "aliases": [
+        "tree policy",
+        "dominant tree policy"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Implemented readonly component in apps/obsidia_api/brody_tree_policy_adapter.py.",
+      "role": "Supplies bounded signal to the governed cognitive spine.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_tree_policy_adapter.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_cognitive_join_native_memory_c2b_m4b2a.py",
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "build_tree_policy_snapshot",
+      "current_consumers": [
+        "C1 cognitive join",
+        "ContextPacketV2"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep frozen and update tests when changing projection shape.",
+      "notes": []
+    },
+    {
+      "id": "mmonde_34d",
+      "canonical_name": "MMONDE / 34D cognitive trees",
+      "aliases": [
+        "MMONDE",
+        "34D",
+        "34 arbres",
+        "cognitive trees"
+      ],
+      "component_type": "WORLD_MODEL",
+      "secondary_types": [
+        "COGNITIVE_SIGNAL"
+      ],
+      "summary": "34-dimensional tree state represented by tree packet and historical MMONDE corpus.",
+      "role": "Provides symbolic/world topology as readonly context, not fact authority.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_tree_signal_packet.py",
+        "periphery/cognitive_trees/tree_activation_vector.py",
+        "periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/"
+      ],
+      "test_locations": [
+        "tests/api/test_brody_real_cognitive_join_v1.py",
+        "tests/periphery/test_tree_activation_vector.py"
+      ],
+      "documentation_locations": [
+        "periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/00_REGISTRY_CANON_DOC.md"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "C1 cognitive join",
+        "ContextPacketV2"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "fact authority",
+        "raw C1 cognitive state",
+        "Native Memory records",
+        "KX108 authority"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Do not expand raw tree corpus into C1; preserve compact markers.",
+      "notes": []
+    },
+    {
+      "id": "dominant_trees",
+      "canonical_name": "Dominant trees",
+      "aliases": [
+        "top trees",
+        "dominant tree filter"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Readonly reduction selecting prominent 34D tree signals.",
+      "role": "Prevents full tree overload and gives C1 compact dominant-state markers.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/cognitive_trees/dominant_trees.py",
+        "periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/05_SHAZAM_COGNITIF/dominant_tree_filter.py"
+      ],
+      "test_locations": [
+        "tests/periphery/test_dominant_trees_threshold.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "C1 cognitive join"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep selection bounded.",
+      "notes": []
+    },
+    {
+      "id": "shazam_cognitif",
+      "canonical_name": "Shazam Cognitif",
+      "aliases": [
+        "Shazam",
+        "Shazam cognitive",
+        "spectral hash"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Similarity/spectral matching layer for cognitive tree context.",
+      "role": "Readonly matching signal beside 34D tree context.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/cognitive_trees/shazam_cognitif.py",
+        "periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/05_SHAZAM_COGNITIF/shazam_cognitif.py"
+      ],
+      "test_locations": [
+        "tests/periphery/test_shazam_cognitif_context_only.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "C1 cognitive join",
+        "TreeSignalPacket"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "decision authority",
+        "fact authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep context-only; never allow Shazam to decide.",
+      "notes": []
+    },
+    {
+      "id": "memory_world_mapper",
+      "canonical_name": "memory_world_mapper",
+      "aliases": [
+        "memory/world tree context",
+        "memory world mapper"
+      ],
+      "component_type": "WORLD_MODEL",
+      "secondary_types": [],
+      "summary": "Readonly bridge between memory-like context and tree/world taxonomy.",
+      "role": "Adds world/tree context markers without writing memory.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/cognitive_trees/memory_world_mapper.py",
+        "periphery/context/memory_cognitive_bridge.py"
+      ],
+      "test_locations": [
+        "tests/periphery/test_memory_world_mapper_domain_contract.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "C1 cognitive join"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "ContextPacketV2.context_items",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "Native Memory writes",
+        "decision authority",
+        "KX108 authority"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep separated from Native Memory records.",
+      "notes": []
+    },
+    {
+      "id": "source_registry",
+      "canonical_name": "Source registry",
+      "aliases": [
+        "source_file_registry",
+        "runtime_wiring/source_registry"
+      ],
+      "component_type": "KNOWLEDGE_INDEX",
+      "secondary_types": [
+        "KNOWLEDGE_INDEX",
+        "PROVENANCE"
+      ],
+      "summary": "Readonly registry of indexed source-pack files and adapter targets.",
+      "role": "Records available source families without executing source files.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "runtime_wiring/source_registry/source_file_registry.json",
+        "runtime_wiring/source_registry/registry_loader.py",
+        "runtime_wiring/source_registry/adapter_target_map.py"
+      ],
+      "test_locations": [
+        "tests/test_source_registry_p9b.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "source runtime",
+        "source-pack routing"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "SOURCE_ROUTING",
+      "target_hook": "runtime_wiring.source_registry.registry_loader",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw C1 cognitive state",
+        "Native Memory records",
+        "KX108 authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep readonly; do not register source files as runtime modules.",
+      "notes": []
+    },
+    {
+      "id": "source_pack_routing",
+      "canonical_name": "source-pack routing",
+      "aliases": [
+        "source routing",
+        "source selection",
+        "Brody source context bridge"
+      ],
+      "component_type": "SOURCE_ROUTING",
+      "secondary_types": [
+        "KNOWLEDGE_INDEX",
+        "PROVENANCE"
+      ],
+      "summary": "Governed selection, hydration and compact projection of source-pack provenance into C1 and full context into True Voice.",
+      "role": "Provides advisory source context while excluding raw content from C1.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "runtime_wiring/source_runtime/brody_source_context_bridge.py",
+        "runtime_wiring/source_runtime/source_family_selector.py",
+        "apps/obsidia_api/brody_real_cognitive_join.py",
+        "apps/obsidia_api/routes/brody.py"
+      ],
+      "test_locations": [
+        "tests/api/test_brody_source_pack_context_p27.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py",
+        "tests/test_source_family_selector_p28.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "C1 cognitive join",
+        "ContextPacketV2",
+        "True Voice"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "source_routing_signal_snapshot",
+        "source_refs",
+        "source_pack_context"
+      ],
+      "connection_state": "connected",
+      "target_layer": "C1 / True Voice",
+      "target_hook": "C1 optional precomputed input; ContextPacketV2.source_refs; True Voice source_pack_context",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw C1 cognitive state",
+        "Native Memory records",
+        "KX108 authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep raw source content out of C1; extend tests for new families.",
+      "notes": []
+    },
+    {
+      "id": "atlas",
+      "canonical_name": "ATLAS",
+      "aliases": [
+        "Atlas",
+        "branchable atlas",
+        "ATLAS source family"
+      ],
+      "component_type": "KNOWLEDGE_INDEX",
+      "secondary_types": [
+        "KNOWLEDGE_INDEX",
+        "PROVENANCE"
+      ],
+      "summary": "Large readonly source family/corpus indexed through source registry and source packs.",
+      "role": "Knowledge source and provenance corpus; not memory and not authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "_source_discovery/F06_ATLAS_IMPORT_AUDIT_20260602_160052/",
+        "_source_packs/OBSIDIA_UNIFIED_IMPLEMENTATION_BACKLOG_RICH_NO_DUPES_V1/"
+      ],
+      "code_locations": [
+        "runtime_wiring/source_runtime/source_family_selector.py",
+        "runtime_wiring/source_registry/source_file_registry.json"
+      ],
+      "test_locations": [
+        "tests/test_source_family_selector_p28.py",
+        "tests/test_runtime_wiring_p8c.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "source-pack routing"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "SOURCE_ROUTING",
+      "target_hook": "source-pack routing -> C1 compact projection",
+      "target_hook_status": "PROVEN_FOR_COMPACT_PROJECTION",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw C1 cognitive state",
+        "Native Memory records",
+        "KX108 authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOC_AND_CODE_CORRELATED",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit any new ATLAS family before allowing it into source routing.",
+      "notes": []
+    },
+    {
+      "id": "branches",
+      "canonical_name": "Branches",
+      "aliases": [
+        "branches",
+        "source branches",
+        "branchable atlas branches"
+      ],
+      "component_type": "KNOWLEDGE_INDEX",
+      "secondary_types": [
+        "KNOWLEDGE_INDEX",
+        "PROVENANCE"
+      ],
+      "summary": "Traced child grouping inside source/ATLAS-style corpora, not independent runtime modules by default.",
+      "role": "Groups knowledge material for discovery and future audit.",
+      "status": "SOURCE_FOUND_IMPLEMENTATION_UNKNOWN",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "periphery/OBSIDIA_V4_STRUCTURED_FULL/",
+        "periphery/pepites_search_algo/"
+      ],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [
+        "periphery/OBSIDIA_V4_STRUCTURED_FULL/00_SOURCES/home/ubuntu/DocB_Mapping_17Blocs_161Pepites.md"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": "SOURCE_ROUTING",
+      "target_reason": "May become selectable provenance after per-family audit.",
+      "required_audit": "Prove each child is a bounded source family rather than a document label.",
+      "blockers": [
+        "No per-child runtime contract proven"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw C1 cognitive state",
+        "Native Memory records",
+        "KX108 authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOCUMENTED_ONLY",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Register child only when it has distinct code or audited adapter target.",
+      "notes": []
+    },
+    {
+      "id": "subbranches",
+      "canonical_name": "Subbranches",
+      "aliases": [
+        "subbranches",
+        "source subfamilies"
+      ],
+      "component_type": "KNOWLEDGE_INDEX",
+      "secondary_types": [
+        "KNOWLEDGE_INDEX",
+        "PROVENANCE"
+      ],
+      "summary": "Traced child grouping inside source/ATLAS-style corpora, not independent runtime modules by default.",
+      "role": "Groups knowledge material for discovery and future audit.",
+      "status": "SOURCE_FOUND_IMPLEMENTATION_UNKNOWN",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "periphery/OBSIDIA_V4_STRUCTURED_FULL/",
+        "periphery/pepites_search_algo/"
+      ],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [
+        "periphery/OBSIDIA_V4_STRUCTURED_FULL/00_SOURCES/home/ubuntu/DocB_Mapping_17Blocs_161Pepites.md"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": "SOURCE_ROUTING",
+      "target_reason": "May become selectable provenance after per-family audit.",
+      "required_audit": "Prove each child is a bounded source family rather than a document label.",
+      "blockers": [
+        "No per-child runtime contract proven"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw C1 cognitive state",
+        "Native Memory records",
+        "KX108 authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOCUMENTED_ONLY",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Register child only when it has distinct code or audited adapter target.",
+      "notes": []
+    },
+    {
+      "id": "pepites",
+      "canonical_name": "Pepites",
+      "aliases": [
+        "pepites",
+        "161 pepites",
+        "pepite corpus"
+      ],
+      "component_type": "KNOWLEDGE_INDEX",
+      "secondary_types": [
+        "KNOWLEDGE_INDEX",
+        "PROVENANCE"
+      ],
+      "summary": "Traced child grouping inside source/ATLAS-style corpora, not independent runtime modules by default.",
+      "role": "Groups knowledge material for discovery and future audit.",
+      "status": "SOURCE_FOUND_IMPLEMENTATION_UNKNOWN",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "periphery/OBSIDIA_V4_STRUCTURED_FULL/",
+        "periphery/pepites_search_algo/"
+      ],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [
+        "periphery/OBSIDIA_V4_STRUCTURED_FULL/00_SOURCES/home/ubuntu/DocB_Mapping_17Blocs_161Pepites.md"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": "SOURCE_ROUTING",
+      "target_reason": "May become selectable provenance after per-family audit.",
+      "required_audit": "Prove each child is a bounded source family rather than a document label.",
+      "blockers": [
+        "No per-child runtime contract proven"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw C1 cognitive state",
+        "Native Memory records",
+        "KX108 authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOCUMENTED_ONLY",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Register child only when it has distinct code or audited adapter target.",
+      "notes": []
+    },
+    {
+      "id": "capability_routing",
+      "canonical_name": "Capability routing",
+      "aliases": [
+        "capability router",
+        "capability path router"
+      ],
+      "component_type": "CAPABILITY",
+      "secondary_types": [],
+      "summary": "Readonly route classifier connecting user intent, source families and capability paths.",
+      "role": "Chooses advisory capability paths without provider or authority promotion.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "runtime_wiring/source_runtime/capability_path_router.py",
+        "runtime_wiring/source_runtime/capability_taxonomy.py",
+        "runtime_wiring/source_runtime/adapter_capability_map.py"
+      ],
+      "test_locations": [
+        "tests/test_runtime_inventory_graph_p37.py",
+        "tests/test_capability_path_router_p36.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "source runtime",
+        "workbench preview"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "SOURCE_ROUTING",
+      "target_hook": "capability router",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep advisory; do not use as authorization.",
+      "notes": []
+    },
+    {
+      "id": "capability_registry",
+      "canonical_name": "Capability registry",
+      "aliases": [
+        "capability taxonomy",
+        "adapter capability map"
+      ],
+      "component_type": "CAPABILITY",
+      "secondary_types": [],
+      "summary": "Taxonomy and adapter mapping used by source runtime inventory.",
+      "role": "Provides routeable labels for audit and UI/runtime previews.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "runtime_wiring/source_runtime/capability_taxonomy.py",
+        "runtime_wiring/source_runtime/adapter_capability_map.py"
+      ],
+      "test_locations": [
+        "tests/test_runtime_inventory_graph_p37.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "capability routing"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "SOURCE_ROUTING",
+      "target_hook": "capability taxonomy",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit for duplicate labels before expansion.",
+      "notes": []
+    },
+    {
+      "id": "semantic_query_router",
+      "canonical_name": "semantic query/router",
+      "aliases": [
+        "semantic query router",
+        "semantic router"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Tracked semantic/language component with evidence in apps/obsidia_api/brody_semantic_query_router.py.",
+      "role": "Prepares or routes meaning before response formation.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_semantic_query_router.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_semantic_query_router_fastpath.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "build_semantic_query",
+      "current_consumers": [
+        "Brody route",
+        "C1 cognitive join"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "semantic_query_snapshot"
+      ],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "C1",
+      "target_hook": "run_real_cognitive_join(precomputed_semantic_query=semantic_query_snapshot)",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "Keep the existing Brody route -> C1 semantic-query binding. Do not create a second semantic-query path.",
+      "notes": [
+        "V4-A proved that routes/brody.py builds semantic_query_snapshot and passes the same snapshot to C1 as precomputed_semantic_query."
+      ]
+    },
+    {
+      "id": "semantic_plan",
+      "canonical_name": "semantic plan",
+      "aliases": [
+        "semantic plan",
+        "Brody semantic plan"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Tracked semantic/language component with evidence in apps/obsidia_api/brody_semantic_plan.py.",
+      "role": "Prepares or routes meaning before response formation.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "V4A_AUDITED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_semantic_plan.py",
+        "periphery/tests/test_brody_semantic_plan.py"
+      ],
+      "test_locations": [
+        "periphery/tests/test_brody_semantic_plan.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "build_brody_semantic_plan",
+      "current_consumers": [
+        "Obsidure native engineering consumer"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "semantic_plan"
+      ],
+      "connection_state": "partial",
+      "target_layer": "Obsidure engineering/build path",
+      "target_hook": "obsidure_native_engineering_consumer -> semantic_plan",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "C1 as an unproven duplicate semantic layer",
+        "KX108 authority",
+        "direct ACT emission",
+        "kernel mutation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "Keep semantic_plan on the Obsidure engineering/build path. Do not inject it into C1 without new runtime evidence.",
+      "notes": [
+        "V4-A found runtime semantic_plan usage in brody_semantic_plan.py and obsidure_native_engineering_consumer.py, not in the normal Brody -> C1 response path."
+      ]
+    },
+    {
+      "id": "semantic_representation",
+      "canonical_name": "semantic representation",
+      "aliases": [
+        "symbolic representation"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Tracked semantic/language component with evidence in periphery/language/language_router.py.",
+      "role": "Prepares or routes meaning before response formation.",
+      "status": "PARTIAL_NEEDS_RECONCILIATION",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/"
+      ],
+      "code_locations": [
+        "periphery/language/language_router.py",
+        "periphery/semantic_mapper.py"
+      ],
+      "test_locations": [
+        "tests/test_reverse_os_pre_reasoning_c265_c274_e2e.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody pipeline"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": "V4-A did not prove a distinct semantic_representation runtime stage on the normal Brody -> C1 path.",
+      "required_audit": "Determine whether this is a historical/parallel abstraction already covered by semantic_query + Reverse OS + C265-C274.",
+      "blockers": [
+        "No distinct normal-path runtime stage proven"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [
+        "ssr"
+      ],
+      "do_not_connect_to": [
+        "C1 until distinct material contribution is proven",
+        "KX108 authority",
+        "canonical C1 path without distinct material-effect proof",
+        "direct ACT emission",
+        "kernel mutation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOC_AND_CODE_CORRELATED",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "Historical/parallel identity audit only. Not a blocker for the canonical Brody -> C1 -> response path.",
+      "notes": [
+        "SSR / Semantic Signal Representation remains a separate historical/documented entry until runtime equivalence with semantic_representation is proven.",
+        "V4 established that the canonical runtime path does not require a distinct semantic_representation stage: semantic_query, canonical intent, Reverse OS/IR and C265-C278 already cover the proven runtime continuity. Keep this identity unresolved until a distinct material contribution is demonstrated."
+      ]
+    },
+    {
+      "id": "intention",
+      "canonical_name": "canonical intent",
+      "aliases": [
+        "canonical intent",
+        "intent",
+        "intention signal"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Tracked semantic/language component with evidence in apps/obsidia_api/brody_capabilities_intent.py.",
+      "role": "Prepares or routes meaning before response formation.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "V4A_AUDITED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/routes/brody.py",
+        "apps/obsidia_api/brody_v1_4_12a_final_answer_adapter.py",
+        "apps/obsidia_api/brody_real_cognitive_join.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_pre_reasoning_adapter.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "_detect_intent",
+      "current_consumers": [
+        "Brody route",
+        "C1 cognitive join",
+        "V1.4.12A"
+      ],
+      "current_inputs": [
+        "user message"
+      ],
+      "current_outputs": [
+        "intent"
+      ],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "run_real_cognitive_join(precomputed_intent=intent)",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [
+        "brody_capabilities_intent"
+      ],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "Preserve the canonical _detect_intent -> C1 path and keep it separate from specialized capability-query recognition.",
+      "notes": [
+        "V4-A proved that routes/brody.py computes intent via _detect_intent and passes it to C1 as precomputed_intent."
+      ]
+    },
+    {
+      "id": "cognitive_layer_router",
+      "canonical_name": "Cognitive Layer Router",
+      "aliases": [
+        "cognitive layer router",
+        "layer router"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Tracked semantic/language component with evidence in runtime_wiring/source_runtime/capability_path_router.py.",
+      "role": "Prepares or routes meaning before response formation.",
+      "status": "SOURCE_FOUND_IMPLEMENTATION_UNKNOWN",
+      "current_generation": "current",
+      "current_code_status": "IDENTITY_NOT_RUNTIME_PROVEN",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "runtime_wiring/source_runtime/capability_path_router.py",
+        "apps/obsidia_api/brody_cognitive_modules_adapter.py"
+      ],
+      "test_locations": [
+        "tests/test_runtime_inventory_graph_p37.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": "V4-A found zero runtime occurrences and zero tests under the Cognitive Layer Router identity. Candidate files represent other routing mechanisms and must not be treated as proof of this component.",
+      "required_audit": "Determine whether Cognitive Layer Router is only a historical name/alias for capability_path_router or brody_cognitive_modules_adapter, or whether a distinct implementation exists elsewhere.",
+      "blockers": [
+        "No distinct runtime symbol/caller proven",
+        "No test under this component identity"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [
+        "capability_path_router",
+        "brody_cognitive_modules_adapter"
+      ],
+      "do_not_connect_to": [
+        "C1 until distinct runtime identity is proven",
+        "KX108 authority",
+        "direct ACT emission",
+        "kernel mutation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "AUDIT_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "Identity archaeology only; determine whether this historical name maps to an existing router. Do not wire into C1.",
+      "notes": [
+        "V4 closure: zero distinct runtime caller/test was proven under this component identity. It is not required by the current canonical semantic continuity path."
+      ]
+    },
+    {
+      "id": "cic",
+      "canonical_name": "CIC / cognitive invariants",
+      "aliases": [
+        "CIC",
+        "cognitive invariants"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Tracked semantic/language component with evidence in apps/obsidia_api/brody_cic_context_adapter.py.",
+      "role": "Prepares or routes meaning before response formation.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "V4A_AUDITED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_cic_context_adapter.py",
+        "tests/test_cic_brody_readonly_binding_v0.py"
+      ],
+      "test_locations": [
+        "tests/test_cic_brody_readonly_binding_v0.py",
+        "tests/test_cic_memory_not_sovereign.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "build_brody_cic_packet / inject_cic_into_runtime_packet",
+      "current_consumers": [
+        "Brody readonly response payload/debug surface"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "cic_readonly_context",
+        "cic_runtime_binding"
+      ],
+      "connection_state": "partial",
+      "target_layer": "Brody readonly payload",
+      "target_hook": "_brody_attach_cic_readonly_context_v0 -> cic_readonly_context",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "C1 merely because CIC exists",
+        "KX108 authority",
+        "direct ACT emission",
+        "kernel mutation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "Preserve readonly/debug binding. No C1 promotion without new material-effect evidence.",
+      "notes": [
+        "V4 closure: current CIC binding is explicitly readonly/debug. No evidence justifies promotion into C1.",
+        "V4-A route evidence labels the current CIC attachment Display/debug-only CIC binding."
+      ]
+    },
+    {
+      "id": "c265",
+      "canonical_name": "C265 sense to symbolic integration",
+      "aliases": [
+        "C265",
+        "lexical calibration"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Semantic continuity stage evidenced by periphery/language/pre_reasoning_calibrator.py and targeted tests.",
+      "role": "Readonly continuity/calibration stage; never a sovereign decision.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "V4_SEMANTIC_CONTINUITY_CLOSED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY",
+        "V4-B_REGISTRY_RECONCILIATION",
+        "V4-C_PRE_REASONING_C1_TRANSPORT",
+        "V4-D_C274_UNIQUE_INFORMATION",
+        "V4-E_SYMBOLIC_ALIGNMENT_DEDUP",
+        "V4-F_C265_UNIQUE_DATA",
+        "V4-G_KNOWN_CONCEPT_IDS_MATERIAL_EFFECT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/language/pre_reasoning_calibrator.py",
+        "periphery/language/lexical_calibrator.py"
+      ],
+      "test_locations": [
+        "tests/test_pre_reasoning_calibrator_c265_c274.py",
+        "tests/test_reverse_os_pre_reasoning_c265_c274_e2e.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody real response pipeline"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "pre_reasoning_snapshot.C265"
+      ],
+      "connection_state": "connected",
+      "target_layer": "Brody response pipeline",
+      "target_hook": "pre_reasoning_snapshot.C265",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "direct ACT emission",
+        "downstream validator bypass",
+        "duplicate direct C1 computation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "V4 CLOSED. Preserve the current proven pipeline hook; do not rewire or duplicate into C1.",
+      "notes": [
+        "V4 closure: known_concept_ids and lexical provenance are local semantic/context evidence. known_concept_ids has no material control effect on reasoning_mode and requires no C1 projection."
+      ]
+    },
+    {
+      "id": "c266",
+      "canonical_name": "C266 symbolic alignment",
+      "aliases": [
+        "C266",
+        "symbolic alignment"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Semantic continuity stage evidenced by periphery/language/pre_reasoning_calibrator.py and targeted tests.",
+      "role": "Readonly continuity/calibration stage; never a sovereign decision.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "V4_SEMANTIC_CONTINUITY_CLOSED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY",
+        "V4-B_REGISTRY_RECONCILIATION",
+        "V4-C_PRE_REASONING_C1_TRANSPORT",
+        "V4-D_C274_UNIQUE_INFORMATION",
+        "V4-E_SYMBOLIC_ALIGNMENT_DEDUP",
+        "V4-F_C265_UNIQUE_DATA",
+        "V4-G_KNOWN_CONCEPT_IDS_MATERIAL_EFFECT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/language/pre_reasoning_calibrator.py"
+      ],
+      "test_locations": [
+        "tests/test_pre_reasoning_calibrator_c265_c274.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody real response pipeline"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "pre_reasoning_snapshot.C266"
+      ],
+      "connection_state": "connected",
+      "target_layer": "Brody response pipeline",
+      "target_hook": "pre_reasoning_snapshot.C266",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "direct ACT emission",
+        "downstream validator bypass",
+        "duplicate direct C1 computation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "V4 CLOSED. Preserve the current proven pipeline hook; do not rewire or duplicate into C1.",
+      "notes": [
+        "V4 closure: symbolic_alignment is derived from unresolved unknown state (PARTIAL vs ALIGNED). It is useful locally but does not justify a duplicate C1 projection."
+      ]
+    },
+    {
+      "id": "c273",
+      "canonical_name": "C273 divergence detection",
+      "aliases": [
+        "C273",
+        "divergence detection"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Semantic continuity stage evidenced by periphery/language/pre_reasoning_calibrator.py and targeted tests.",
+      "role": "Readonly continuity/calibration stage; never a sovereign decision.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "V4_SEMANTIC_CONTINUITY_CLOSED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY",
+        "V4-B_REGISTRY_RECONCILIATION",
+        "V4-C_PRE_REASONING_C1_TRANSPORT",
+        "V4-D_C274_UNIQUE_INFORMATION",
+        "V4-E_SYMBOLIC_ALIGNMENT_DEDUP",
+        "V4-F_C265_UNIQUE_DATA",
+        "V4-G_KNOWN_CONCEPT_IDS_MATERIAL_EFFECT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/language/pre_reasoning_calibrator.py"
+      ],
+      "test_locations": [
+        "tests/test_pre_reasoning_calibrator_c265_c274.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody real response pipeline"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "pre_reasoning_snapshot.C273"
+      ],
+      "connection_state": "connected",
+      "target_layer": "Brody response pipeline",
+      "target_hook": "pre_reasoning_snapshot.C273",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "direct ACT emission",
+        "downstream validator bypass",
+        "duplicate direct C1 computation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "V4 CLOSED. Preserve the current proven pipeline hook; do not rewire or duplicate into C1.",
+      "notes": [
+        "V4 closure: divergence is built from unresolved lexical/IR unknowns. C1 already carries unknowns/contradictions/risk channels; no duplicate C1 computation is required."
+      ]
+    },
+    {
+      "id": "c274",
+      "canonical_name": "C274 pre-reasoning calibration",
+      "aliases": [
+        "C274",
+        "pre-reasoning calibration"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Semantic continuity stage evidenced by periphery/language/pre_reasoning_calibrator.py and targeted tests.",
+      "role": "Readonly continuity/calibration stage; never a sovereign decision.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "V4_SEMANTIC_CONTINUITY_CLOSED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY",
+        "V4-B_REGISTRY_RECONCILIATION",
+        "V4-C_PRE_REASONING_C1_TRANSPORT",
+        "V4-D_C274_UNIQUE_INFORMATION",
+        "V4-E_SYMBOLIC_ALIGNMENT_DEDUP",
+        "V4-F_C265_UNIQUE_DATA",
+        "V4-G_KNOWN_CONCEPT_IDS_MATERIAL_EFFECT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/language/pre_reasoning_calibrator.py",
+        "apps/obsidia_api/brody_pre_reasoning_adapter.py"
+      ],
+      "test_locations": [
+        "tests/test_pre_reasoning_calibrator_c265_c274.py",
+        "tests/test_brody_pre_reasoning_adapter.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody real response pipeline"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "pre_reasoning_snapshot.C274"
+      ],
+      "connection_state": "connected",
+      "target_layer": "Brody response pipeline",
+      "target_hook": "pre_reasoning_snapshot.C274",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "direct ACT emission",
+        "downstream validator bypass",
+        "duplicate direct C1 computation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "V4 CLOSED. Preserve the current proven pipeline hook; do not rewire or duplicate into C1.",
+      "notes": [
+        "V4 closure: reasoning_readiness is derived from unknowns and contradictions. CALIBRATED_WITH_UNCERTAINTY therefore adds no irreducible C1 information."
+      ]
+    },
+    {
+      "id": "c275",
+      "canonical_name": "C275 pre-response calibration",
+      "aliases": [
+        "C275"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Semantic continuity stage evidenced by periphery/language/pre_response_calibrator.py and targeted tests.",
+      "role": "Readonly continuity/calibration stage; never a sovereign decision.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "V4_SEMANTIC_CONTINUITY_CLOSED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY",
+        "V4-B_REGISTRY_RECONCILIATION",
+        "V4-C_PRE_REASONING_C1_TRANSPORT",
+        "V4-D_C274_UNIQUE_INFORMATION",
+        "V4-E_SYMBOLIC_ALIGNMENT_DEDUP",
+        "V4-F_C265_UNIQUE_DATA",
+        "V4-G_KNOWN_CONCEPT_IDS_MATERIAL_EFFECT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/language/pre_response_calibrator.py",
+        "apps/obsidia_api/brody_real_response_pipeline.py"
+      ],
+      "test_locations": [
+        "tests/test_pre_response_calibrator_c275.py",
+        "tests/test_brody_real_response_c275_integration.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody real response pipeline"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "real_response_pipeline.c275"
+      ],
+      "connection_state": "connected",
+      "target_layer": "Brody response pipeline",
+      "target_hook": "real_response_pipeline.c275",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "direct ACT emission",
+        "downstream validator bypass",
+        "duplicate direct C1 computation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "V4 CLOSED. Preserve the current proven pipeline hook; do not rewire or duplicate into C1.",
+      "notes": [
+        "V4 closure: pre-response calibration remains on the proven response pipeline and consumes the bounded pre-reasoning state. No direct C1 projection is required."
+      ]
+    },
+    {
+      "id": "c276",
+      "canonical_name": "C276 pre-action calibration",
+      "aliases": [
+        "C276"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Semantic continuity stage evidenced by periphery/language/pre_action_calibrator.py and targeted tests.",
+      "role": "Readonly continuity/calibration stage; never a sovereign decision.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "V4_SEMANTIC_CONTINUITY_CLOSED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY",
+        "V4-B_REGISTRY_RECONCILIATION",
+        "V4-C_PRE_REASONING_C1_TRANSPORT",
+        "V4-D_C274_UNIQUE_INFORMATION",
+        "V4-E_SYMBOLIC_ALIGNMENT_DEDUP",
+        "V4-F_C265_UNIQUE_DATA",
+        "V4-G_KNOWN_CONCEPT_IDS_MATERIAL_EFFECT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/language/pre_action_calibrator.py",
+        "apps/obsidia_api/brody_real_response_pipeline.py"
+      ],
+      "test_locations": [
+        "tests/test_pre_action_calibrator_c276.py",
+        "tests/test_brody_real_response_c276_integration.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody real response pipeline"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "real_response_pipeline.c276"
+      ],
+      "connection_state": "connected",
+      "target_layer": "Brody response pipeline",
+      "target_hook": "real_response_pipeline.c276",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "direct ACT emission",
+        "downstream validator bypass",
+        "duplicate direct C1 computation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "V4 CLOSED. Preserve the current proven pipeline hook; do not rewire or duplicate into C1.",
+      "notes": [
+        "V4 closure: pre-action calibration remains advisory and candidate-only. It does not authorize execution and must remain separated from KX108/Binder authority."
+      ]
+    },
+    {
+      "id": "c277",
+      "canonical_name": "C277 final sense halo",
+      "aliases": [
+        "C277",
+        "final sense halo"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Semantic continuity stage evidenced by periphery/language/final_sense_halo.py and targeted tests.",
+      "role": "Readonly continuity/calibration stage; never a sovereign decision.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "V4_SEMANTIC_CONTINUITY_CLOSED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY",
+        "V4-B_REGISTRY_RECONCILIATION",
+        "V4-C_PRE_REASONING_C1_TRANSPORT",
+        "V4-D_C274_UNIQUE_INFORMATION",
+        "V4-E_SYMBOLIC_ALIGNMENT_DEDUP",
+        "V4-F_C265_UNIQUE_DATA",
+        "V4-G_KNOWN_CONCEPT_IDS_MATERIAL_EFFECT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/language/final_sense_halo.py",
+        "apps/obsidia_api/brody_real_response_pipeline.py"
+      ],
+      "test_locations": [
+        "tests/test_final_sense_halo_c277.py",
+        "tests/test_brody_real_response_c277_integration.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody real response pipeline"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "real_response_pipeline.c277"
+      ],
+      "connection_state": "connected",
+      "target_layer": "Brody response pipeline",
+      "target_hook": "real_response_pipeline.c277",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "direct ACT emission",
+        "downstream validator bypass",
+        "duplicate direct C1 computation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "V4 CLOSED. Preserve the current proven pipeline hook; do not rewire or duplicate into C1.",
+      "notes": [
+        "V4 closure: final sense halo consolidates C274/C275/C276 for downstream semantic continuity. Its existing pipeline location is intentional."
+      ]
+    },
+    {
+      "id": "c278",
+      "canonical_name": "C278 action meaning validator",
+      "aliases": [
+        "C278",
+        "action meaning validator"
+      ],
+      "component_type": "SEMANTIC_LAYER",
+      "secondary_types": [],
+      "summary": "Semantic continuity stage evidenced by periphery/language/action_meaning_validator.py and targeted tests.",
+      "role": "Readonly continuity/calibration stage; never a sovereign decision.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "V4_SEMANTIC_CONTINUITY_CLOSED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY",
+        "V4-B_REGISTRY_RECONCILIATION",
+        "V4-C_PRE_REASONING_C1_TRANSPORT",
+        "V4-D_C274_UNIQUE_INFORMATION",
+        "V4-E_SYMBOLIC_ALIGNMENT_DEDUP",
+        "V4-F_C265_UNIQUE_DATA",
+        "V4-G_KNOWN_CONCEPT_IDS_MATERIAL_EFFECT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/language/action_meaning_validator.py",
+        "apps/obsidia_api/brody_real_response_pipeline.py"
+      ],
+      "test_locations": [
+        "tests/test_action_meaning_validator_c278.py",
+        "tests/test_brody_real_response_c278_integration.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody real response pipeline"
+      ],
+      "current_inputs": [],
+      "current_outputs": [
+        "real_response_pipeline.c278"
+      ],
+      "connection_state": "connected",
+      "target_layer": "Brody response pipeline",
+      "target_hook": "real_response_pipeline.c278",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "direct ACT emission",
+        "downstream validator bypass",
+        "duplicate direct C1 computation",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "V4 CLOSED. Preserve the current proven pipeline hook; do not rewire or duplicate into C1.",
+      "notes": [
+        "V4 closure: action/proposal meaning validation is an existing semantic-continuity gate used by response/Obsidure paths. It must not become decision authority."
+      ]
+    },
+    {
+      "id": "reverse_os",
+      "canonical_name": "Reverse OS",
+      "aliases": [
+        "Reverse OS",
+        "OS Reverse",
+        "reverse_os"
+      ],
+      "component_type": "LANGUAGE_LAYER",
+      "secondary_types": [],
+      "summary": "Language/symbolic component separated from authority and memory.",
+      "role": "Transforms or constrains expression of meaning.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/"
+      ],
+      "code_locations": [
+        "apps/obsidia_api/brody_existing_reverse_os_bridge.py",
+        "apps/obsidia_api/routes/os_trad_ir_reverse.py"
+      ],
+      "test_locations": [
+        "tests/test_reverse_os_interlanguage_runtime_extension_p35.py",
+        "tests/test_reverse_os_pre_reasoning_c265_c274_e2e.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "C1 / output layer"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "C1 / output layer",
+      "target_hook": "reverse_os_projection / ir_candidate",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "decision authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOC_AND_CODE_CORRELATED",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep separated from KX108 authority; audit exact hook before wiring.",
+      "notes": []
+    },
+    {
+      "id": "os_trad",
+      "canonical_name": "OS Trad",
+      "aliases": [
+        "OS_TRAD",
+        "OS translation layer"
+      ],
+      "component_type": "LANGUAGE_LAYER",
+      "secondary_types": [],
+      "summary": "Language/symbolic component separated from authority and memory.",
+      "role": "Transforms or constrains expression of meaning.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/os_adapters/os_trad_adapter.py",
+        "apps/obsidia_api/routes/os_trad_ir_reverse.py",
+        "runtime_wiring/source_runtime/os_trad_reverse_index.py"
+      ],
+      "test_locations": [
+        "tests/test_os_trad_reverse_source_family_p32.py",
+        "tests/test_p65_os_adapters_unlock_bus_registry.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "source routing / output layer"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "source routing / output layer",
+      "target_hook": "OS_TRAD_REVERSE_OS source family",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "decision authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep separated from KX108 authority; audit exact hook before wiring.",
+      "notes": []
+    },
+    {
+      "id": "ssr",
+      "canonical_name": "SSR",
+      "aliases": [
+        "SSR",
+        "Semantic Signal Representation"
+      ],
+      "component_type": "LANGUAGE_LAYER",
+      "secondary_types": [],
+      "summary": "Language/symbolic component separated from authority and memory.",
+      "role": "Transforms or constrains expression of meaning.",
+      "status": "DOCUMENTED_NOT_RUNTIME",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/evidence/interlanguage_transduction_v1.md"
+      ],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/evidence/interlanguage_transduction_v1.md"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": "Runtime implementation and compact hook audit required.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "decision authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOCUMENTED_ONLY",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "Keep as documented provenance. Do not create runtime SSR solely to satisfy historical architecture documents.",
+      "notes": [
+        "V4 closure: no runtime SSR stage is required to complete the current semantic path."
+      ]
+    },
+    {
+      "id": "lu_mh",
+      "canonical_name": "LU-MH",
+      "aliases": [
+        "Langage Universel Machine-Humain",
+        "LU-MH"
+      ],
+      "component_type": "LANGUAGE_LAYER",
+      "secondary_types": [],
+      "summary": "Language/symbolic component separated from authority and memory.",
+      "role": "Transforms or constrains expression of meaning.",
+      "status": "DOCUMENTED_NOT_RUNTIME",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/evidence/architecture_narrative_reverse_os.txt"
+      ],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/evidence/architecture_narrative_reverse_os.txt"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": "Runtime implementation and compact hook audit required.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "decision authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOCUMENTED_ONLY",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep separated from KX108 authority; audit exact hook before wiring.",
+      "notes": []
+    },
+    {
+      "id": "clavage",
+      "canonical_name": "Clavage",
+      "aliases": [
+        "Agent Clavage",
+        "CLAVAGE_BLOCK"
+      ],
+      "component_type": "LANGUAGE_LAYER",
+      "secondary_types": [],
+      "summary": "Language/symbolic component separated from authority and memory.",
+      "role": "Transforms or constrains expression of meaning.",
+      "status": "DOCUMENTED_NOT_RUNTIME",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/evidence/architecture_protocoles_os_cognitif.txt"
+      ],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/evidence/architecture_protocoles_os_cognitif.txt"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": "Runtime implementation and compact hook audit required.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "decision authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOCUMENTED_ONLY",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep separated from KX108 authority; audit exact hook before wiring.",
+      "notes": []
+    },
+    {
+      "id": "verbatia",
+      "canonical_name": "VERBATIA",
+      "aliases": [
+        "Verbatia"
+      ],
+      "component_type": "LANGUAGE_LAYER",
+      "secondary_types": [],
+      "summary": "Language/symbolic component separated from authority and memory.",
+      "role": "Transforms or constrains expression of meaning.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_cognitive_modules_adapter.py",
+        "apps/obsidia_api/brody_true_voice_adapter.py"
+      ],
+      "test_locations": [],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "True Voice"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": "True Voice",
+      "target_reason": null,
+      "required_audit": "Runtime implementation and compact hook audit required.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "decision authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep separated from KX108 authority; audit exact hook before wiring.",
+      "notes": []
+    },
+    {
+      "id": "oban",
+      "canonical_name": "OBAN",
+      "aliases": [
+        "OBAN",
+        "anti-regression block"
+      ],
+      "component_type": "LANGUAGE_LAYER",
+      "secondary_types": [],
+      "summary": "Language/symbolic component separated from authority and memory.",
+      "role": "Transforms or constrains expression of meaning.",
+      "status": "DOCUMENTED_NOT_RUNTIME",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/evidence/architecture_protocoles_os_cognitif.txt"
+      ],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [
+        "_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/evidence/architecture_protocoles_os_cognitif.txt"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": "Runtime implementation and compact hook audit required.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "decision authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOCUMENTED_ONLY",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep separated from KX108 authority; audit exact hook before wiring.",
+      "notes": []
+    },
+    {
+      "id": "rave",
+      "canonical_name": "RAVE",
+      "aliases": [
+        "RAVE"
+      ],
+      "component_type": "LANGUAGE_LAYER",
+      "secondary_types": [],
+      "summary": "Language/symbolic component separated from authority and memory.",
+      "role": "Transforms or constrains expression of meaning.",
+      "status": "UNKNOWN",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": "Runtime implementation and compact hook audit required.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "decision authority",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "UNVERIFIED",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep separated from KX108 authority; audit exact hook before wiring.",
+      "notes": []
+    },
+    {
+      "id": "symbolic_signal",
+      "canonical_name": "symbolic signal",
+      "aliases": [
+        "symbolic",
+        "symbolique"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Runtime symbolic signal is produced by the micro-core and already absorbed through Balance / 21D into compact C1 context.",
+      "role": "Absorbed cognitive signal; not a standalone C1 projection.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "implemented_absorbed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": "brody_cognitive_micro_core.symbolic_signal -> brody_balance_engine._balance_symbolique / brody_point_cloud_21d_selector symbolic axis -> ContextPacketV2 compact deep context",
+      "already_audited": true,
+      "audit_refs": [
+        "V5_SIGNAL_DEDUP_AUDIT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_cognitive_micro_core.py",
+        "apps/obsidia_api/brody_balance_engine.py",
+        "periphery/timeverse.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_response_pre_reasoning_causal.py",
+        "tests/periphery/test_timeverse.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "apps/obsidia_api/brody_cognitive_micro_core.py -> symbolic_signal",
+      "current_consumers": [
+        "brody_balance_engine._balance_symbolique",
+        "brody_point_cloud_21d_selector symbolic axis/layer",
+        "brody_real_cognitive_join compact ContextPacketV2 deep context"
+      ],
+      "current_inputs": [
+        "user message symbolic-pattern match"
+      ],
+      "current_outputs": [
+        "symbolic_density",
+        "symbolic_layer_recommended",
+        "balance_symbolique",
+        "symbolic_layer vote"
+      ],
+      "connection_state": "absorbed_by_existing_compact_cognitive_path",
+      "target_layer": "micro_core -> balance / 21D -> compact C1 context",
+      "target_hook": "existing compact cognitive projection only; no dedicated C1 hook",
+      "target_hook_status": "ABSORBED_NO_DEDICATED_C1_HOOK",
+      "target_layer_candidate": null,
+      "target_reason": "V5 closed this signal as already absorbed by the active Micro-core -> Balance / 21D -> compact C1 ContextPacketV2 path. A dedicated C1 projection would duplicate existing material.",
+      "required_audit": "CLOSED_BY_V5_SIGNAL_DEDUP_AUDIT",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [
+        "micro_core",
+        "balance_engine",
+        "point_cloud_21d"
+      ],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission",
+        "dedicated duplicate C1 projection",
+        "raw signal promotion into C1"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "RUNTIME_CODE_AND_CONSUMER_CORRELATED",
+      "last_verified_head": "3ce425fe97ef7b35fae876b6997dd36016d7e6ae",
+      "next_action": "Keep absorbed in the existing compact path. Do not add a dedicated C1 projection without new distinct material evidence.",
+      "notes": [
+        "V5_RUNTIME_PATCH_REQUIRED=FALSE",
+        "C1_PROJECTION_REQUIRED=FALSE"
+      ]
+    },
+    {
+      "id": "fractal_signal",
+      "canonical_name": "fractal signal",
+      "aliases": [
+        "fractal",
+        "fractal semantic structures"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Runtime fractal signal exists in the micro-core and is already consumed by 21D fractal-layer selection before compact C1 context.",
+      "role": "Absorbed cognitive signal; not a standalone C1 projection.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "implemented_absorbed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": "brody_cognitive_micro_core.fractal_signal -> brody_point_cloud_21d_selector fractal axis/layer -> ContextPacketV2 compact deep context",
+      "already_audited": true,
+      "audit_refs": [
+        "V5_SIGNAL_DEDUP_AUDIT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_cognitive_micro_core.py",
+        "apps/obsidia_api/brody_balance_engine.py",
+        "periphery/timeverse.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_response_pre_reasoning_causal.py",
+        "tests/periphery/test_timeverse.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "apps/obsidia_api/brody_cognitive_micro_core.py -> fractal_signal",
+      "current_consumers": [
+        "brody_point_cloud_21d_selector fractal axis/layer",
+        "brody_real_cognitive_join compact ContextPacketV2 deep context"
+      ],
+      "current_inputs": [
+        "user message fractal-pattern match"
+      ],
+      "current_outputs": [
+        "fractal_pattern_detected",
+        "fractal_scale",
+        "fractal_layer vote"
+      ],
+      "connection_state": "absorbed_by_existing_compact_cognitive_path",
+      "target_layer": "micro_core -> balance / 21D -> compact C1 context",
+      "target_hook": "existing compact cognitive projection only; no dedicated C1 hook",
+      "target_hook_status": "ABSORBED_NO_DEDICATED_C1_HOOK",
+      "target_layer_candidate": null,
+      "target_reason": "V5 closed this signal as already absorbed by the active Micro-core -> Balance / 21D -> compact C1 ContextPacketV2 path. A dedicated C1 projection would duplicate existing material.",
+      "required_audit": "CLOSED_BY_V5_SIGNAL_DEDUP_AUDIT",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [
+        "micro_core",
+        "point_cloud_21d",
+        "weak_signal_path"
+      ],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission",
+        "dedicated duplicate C1 projection",
+        "raw signal promotion into C1"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "RUNTIME_CODE_AND_CONSUMER_CORRELATED",
+      "last_verified_head": "3ce425fe97ef7b35fae876b6997dd36016d7e6ae",
+      "next_action": "Keep absorbed in the existing compact path. Do not add a dedicated C1 projection without new distinct material evidence.",
+      "notes": [
+        "V5_RUNTIME_PATCH_REQUIRED=FALSE",
+        "C1_PROJECTION_REQUIRED=FALSE"
+      ]
+    },
+    {
+      "id": "temporal_signal",
+      "canonical_name": "temporal signal / temporal_detected",
+      "aliases": [
+        "temporal",
+        "time signal",
+        "temporal_detected"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Runtime temporal signal is the micro-core temporal_detected field and is already consumed by the 21D temporal axis/layer.",
+      "role": "Absorbed cognitive signal; not a standalone C1 projection.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "implemented_absorbed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": "brody_cognitive_micro_core.temporal_detected -> brody_point_cloud_21d_selector temporal axis/layer -> ContextPacketV2 compact deep context",
+      "already_audited": true,
+      "audit_refs": [
+        "V5_SIGNAL_DEDUP_AUDIT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_cognitive_micro_core.py",
+        "apps/obsidia_api/brody_balance_engine.py",
+        "periphery/timeverse.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_response_pre_reasoning_causal.py",
+        "tests/periphery/test_timeverse.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "apps/obsidia_api/brody_cognitive_micro_core.py -> temporal_detected",
+      "current_consumers": [
+        "brody_point_cloud_21d_selector temporal axis/layer",
+        "brody_real_cognitive_join compact ContextPacketV2 deep context"
+      ],
+      "current_inputs": [
+        "user message temporal-pattern match"
+      ],
+      "current_outputs": [
+        "temporal_detected",
+        "temporal_layer vote"
+      ],
+      "connection_state": "absorbed_by_existing_compact_cognitive_path",
+      "target_layer": "micro_core -> balance / 21D -> compact C1 context",
+      "target_hook": "existing compact cognitive projection only; no dedicated C1 hook",
+      "target_hook_status": "ABSORBED_NO_DEDICATED_C1_HOOK",
+      "target_layer_candidate": null,
+      "target_reason": "V5 closed this signal as already absorbed by the active Micro-core -> Balance / 21D -> compact C1 ContextPacketV2 path. A dedicated C1 projection would duplicate existing material.",
+      "required_audit": "CLOSED_BY_V5_SIGNAL_DEDUP_AUDIT",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [
+        "micro_core",
+        "point_cloud_21d"
+      ],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission",
+        "dedicated duplicate C1 projection",
+        "raw signal promotion into C1"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "RUNTIME_CODE_AND_CONSUMER_CORRELATED",
+      "last_verified_head": "3ce425fe97ef7b35fae876b6997dd36016d7e6ae",
+      "next_action": "Keep absorbed in the existing compact path. Do not add a dedicated C1 projection without new distinct material evidence.",
+      "notes": [
+        "V5_RUNTIME_PATCH_REQUIRED=FALSE",
+        "C1_PROJECTION_REQUIRED=FALSE"
+      ]
+    },
+    {
+      "id": "prediction_signal",
+      "canonical_name": "projection_not_prediction_signal",
+      "aliases": [
+        "prediction",
+        "forecast signal",
+        "projection_not_prediction_signal",
+        "prediction claim"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Historical prediction_signal naming is superseded by the active projection_not_prediction_signal mechanism; no second prediction signal should be created.",
+      "role": "Alias/overlap entry for the active projection-not-prediction guard.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "implemented_absorbed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": "brody_cognitive_micro_core.projection_not_prediction_signal -> brody_balance_engine._balance_projection / brody_point_cloud_21d_selector projection axis -> C1 risk flag MICRO_CORE:PREDICTION_CLAIM",
+      "already_audited": true,
+      "audit_refs": [
+        "V5_SIGNAL_DEDUP_AUDIT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_cognitive_micro_core.py",
+        "apps/obsidia_api/brody_balance_engine.py",
+        "periphery/timeverse.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_response_pre_reasoning_causal.py",
+        "tests/periphery/test_timeverse.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "apps/obsidia_api/brody_cognitive_micro_core.py -> projection_not_prediction_signal",
+      "current_consumers": [
+        "brody_balance_engine._balance_projection",
+        "brody_point_cloud_21d_selector projection axis/layer",
+        "brody_real_cognitive_join._micro_context risk flag MICRO_CORE:PREDICTION_CLAIM"
+      ],
+      "current_inputs": [
+        "user message projection/prediction-pattern match"
+      ],
+      "current_outputs": [
+        "is_prediction_claim",
+        "projection_allowed",
+        "projection_detected",
+        "MICRO_CORE:PREDICTION_CLAIM"
+      ],
+      "connection_state": "absorbed_by_existing_compact_cognitive_path",
+      "target_layer": "micro_core -> balance / 21D -> compact C1 context",
+      "target_hook": "existing compact cognitive projection only; no dedicated C1 hook",
+      "target_hook_status": "ABSORBED_NO_DEDICATED_C1_HOOK",
+      "target_layer_candidate": null,
+      "target_reason": "V5 closed this signal as already absorbed by the active Micro-core -> Balance / 21D -> compact C1 ContextPacketV2 path. A dedicated C1 projection would duplicate existing material.",
+      "required_audit": "CLOSED_BY_V5_SIGNAL_DEDUP_AUDIT",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [
+        "projection_not_prediction_signal"
+      ],
+      "overlaps_with": [
+        "projection_not_prediction_signal",
+        "micro_core",
+        "balance_engine",
+        "point_cloud_21d"
+      ],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission",
+        "dedicated duplicate C1 projection",
+        "raw signal promotion into C1",
+        "second prediction_signal component"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "RUNTIME_CODE_AND_CONSUMER_CORRELATED",
+      "last_verified_head": "3ce425fe97ef7b35fae876b6997dd36016d7e6ae",
+      "next_action": "Use projection_not_prediction_signal as the canonical runtime mechanism. Do not create a second prediction_signal component or C1 hook.",
+      "notes": [
+        "V5_RUNTIME_PATCH_REQUIRED=FALSE",
+        "C1_PROJECTION_REQUIRED=FALSE"
+      ]
+    },
+    {
+      "id": "weak_signal_path",
+      "canonical_name": "weak-signal path",
+      "aliases": [
+        "weak signal",
+        "signal faible"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Weak-signal path is produced as bio_animal_signal.weak_signal_detection and already consumed by Balance plus 21D weak-layer voting.",
+      "role": "Absorbed cognitive signal path; not a standalone C1 projection.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "implemented_absorbed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": "bio_animal_signal.weak_signal_detection -> brody_balance_engine._balance_signal_faible / brody_point_cloud_21d_selector weak-layer voting -> ContextPacketV2 compact deep context",
+      "already_audited": true,
+      "audit_refs": [
+        "V5_SIGNAL_DEDUP_AUDIT"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_cognitive_micro_core.py",
+        "apps/obsidia_api/brody_balance_engine.py",
+        "periphery/timeverse.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_response_pre_reasoning_causal.py",
+        "tests/periphery/test_timeverse.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "apps/obsidia_api/brody_cognitive_micro_core.py -> bio_animal_signal.weak_signal_detection",
+      "current_consumers": [
+        "brody_balance_engine._balance_signal_faible",
+        "brody_point_cloud_21d_selector weak-layer voting",
+        "brody_real_cognitive_join compact ContextPacketV2 deep context"
+      ],
+      "current_inputs": [
+        "_WEAK_SIGNAL_MAP token matches"
+      ],
+      "current_outputs": [
+        "weak_signal_detection",
+        "weak_layers_detected",
+        "weak-layer active layer votes"
+      ],
+      "connection_state": "absorbed_by_existing_compact_cognitive_path",
+      "target_layer": "micro_core -> balance / 21D -> compact C1 context",
+      "target_hook": "existing compact cognitive projection only; no dedicated C1 hook",
+      "target_hook_status": "ABSORBED_NO_DEDICATED_C1_HOOK",
+      "target_layer_candidate": null,
+      "target_reason": "V5 closed this signal as already absorbed by the active Micro-core -> Balance / 21D -> compact C1 ContextPacketV2 path. A dedicated C1 projection would duplicate existing material.",
+      "required_audit": "CLOSED_BY_V5_SIGNAL_DEDUP_AUDIT",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [
+        "micro_core",
+        "balance_engine",
+        "point_cloud_21d"
+      ],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission",
+        "dedicated duplicate C1 projection",
+        "raw signal promotion into C1"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "RUNTIME_CODE_AND_CONSUMER_CORRELATED",
+      "last_verified_head": "3ce425fe97ef7b35fae876b6997dd36016d7e6ae",
+      "next_action": "Keep absorbed in the existing compact path. Do not add a dedicated C1 projection without new distinct material evidence.",
+      "notes": [
+        "V5_RUNTIME_PATCH_REQUIRED=FALSE",
+        "C1_PROJECTION_REQUIRED=FALSE"
+      ]
+    },
+    {
+      "id": "symbolic_fractal_memory",
+      "canonical_name": "symbolic/fractal memory (historical)",
+      "aliases": [
+        "symbolic memory",
+        "fractal memory"
+      ],
+      "component_type": "DOCUMENTED_CONCEPT",
+      "secondary_types": [],
+      "summary": "Historical umbrella concept superseded by Native Memory as canonical memory, MEMZUM as memory gate, and separate symbolic/fractal cognitive signals.",
+      "role": "Historical/provenance concept only; not an active runtime memory.",
+      "status": "SUPERSEDED",
+      "current_generation": "historical",
+      "current_code_status": "no_active_runtime_memory",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": true,
+      "audit_refs": [
+        "V5_SIGNAL_DEDUP_AUDIT"
+      ],
+      "source_locations": [],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "historical_superseded_not_runtime_memory",
+      "target_layer": "NONE_DOCUMENT_ONLY",
+      "target_hook": "NONE_DOCUMENT_ONLY",
+      "target_hook_status": "NO_RUNTIME_HOOK_SUPERSEDED",
+      "target_layer_candidate": null,
+      "target_reason": "V5 found no active symbolic_fractal_memory runtime. Native Memory remains the canonical memory target; MEMZUM remains the memory gate; symbolic and fractal remain separate cognitive signals.",
+      "required_audit": "CLOSED_BY_V5_SIGNAL_DEDUP_AUDIT",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [
+        "native_memory",
+        "memzum",
+        "symbolic_signal",
+        "fractal_signal"
+      ],
+      "overlaps_with": [
+        "symbolic_signal",
+        "fractal_signal",
+        "native_memory",
+        "memzum"
+      ],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission",
+        "runtime memory authority",
+        "Native Memory replacement",
+        "MEMZUM modification",
+        "dedicated C1 projection"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "AUDIT_CLASSIFICATION",
+      "last_verified_head": "3ce425fe97ef7b35fae876b6997dd36016d7e6ae",
+      "next_action": "Keep only as historical/migration provenance. Do not create a runtime memory authority, Native Memory bridge, MEMZUM modification, or C1 projection from this name.",
+      "notes": [
+        "NOT_RUNTIME_MEMORY",
+        "NATIVE_MEMORY_CANONICAL",
+        "MEMZUM_MEMORY_GATE",
+        "symbolic/fractal remain separate cognitive signals"
+      ]
+    },
+    {
+      "id": "sigma",
+      "canonical_name": "Sigma",
+      "aliases": [
+        "Sigma",
+        "Sigma orchestration"
+      ],
+      "component_type": "GOVERNANCE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "sigma/",
+        "apps/obsidia_api/bus/sigma_bridge.py"
+      ],
+      "test_locations": [
+        "sigma/tests/test_sigma_pipeline.py",
+        "tests/non_sovereignty/test_sigma_cannot_bypass_x108.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Sigma/meta input"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "Sigma/meta input",
+      "target_hook": "Sigma/meta input",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "sigma_monitor",
+      "canonical_name": "Sigma Monitor",
+      "aliases": [
+        "Sigma Monitor",
+        "ObsidiaSigmaMonitor"
+      ],
+      "component_type": "METACOGNITION",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "sigma/sigma_monitor.py",
+        "apps/obsidia_api/routes/sigma_monitoring.py"
+      ],
+      "test_locations": [
+        "sigma/tests/test_sigma_monitor.py",
+        "tests/api/test_f63_sigma_monitoring_endpoints_readonly.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Sigma/meta input"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "Sigma/meta input",
+      "target_hook": "Sigma/meta input",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "proof_of_governance",
+      "canonical_name": "ProofOfGovernance",
+      "aliases": [
+        "PoG",
+        "Proof of Governance"
+      ],
+      "component_type": "GOVERNANCE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/math_core/proof_of_governance.py"
+      ],
+      "test_locations": [
+        "tests/periphery/test_proof_of_governance.py"
+      ],
+      "documentation_locations": [
+        "periphery/lean_sandbox/Proof_of_Governance.lean"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Sigma/meta input"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "Sigma/meta input",
+      "target_hook": "Sigma/meta input",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "lyapunov",
+      "canonical_name": "Lyapunov",
+      "aliases": [
+        "Lyapunov",
+        "P107"
+      ],
+      "component_type": "SCIENCE_REASONING",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "BLOCKED_BY_PROOF",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/math_core/lyapunov.py"
+      ],
+      "test_locations": [
+        "tests/periphery/test_lyapunov_governance_function.py"
+      ],
+      "documentation_locations": [
+        "periphery/lean_sandbox/P107_LyapunovDeltaEpsilon.lean",
+        "_source_discovery/OBSIDIA_P107_P161_FORMAL_TARGET_AUDIT_V1/P107_LYAPUNOV_STATUS.md"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": "Evidence shows a conceptual or partial route, but no exact C1 hook is frozen.",
+      "required_audit": "Proof/runtime boundary audit required before wiring.",
+      "blockers": [
+        "formal proof gap"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "AUDIT_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "data_purity",
+      "canonical_name": "Data Purity",
+      "aliases": [
+        "data purity",
+        "purity agent"
+      ],
+      "component_type": "GOVERNANCE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/data_purity_agent.py",
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "test_locations": [
+        "tests/api/test_brody_real_cognitive_join_v1.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "C1"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "C1",
+      "target_hook": "C1",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "thermodynamics",
+      "canonical_name": "thermodynamics",
+      "aliases": [
+        "thermo",
+        "thermodynamics signal"
+      ],
+      "component_type": "SCIENCE_REASONING",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_thermodynamics_signal.py",
+        "apps/obsidia_api/brody_thermo_coherence_time_unified.py",
+        "periphery/energy_thermo.py"
+      ],
+      "test_locations": [
+        "tests/periphery/test_energy_thermo.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody readonly observer"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "Brody readonly observer",
+      "target_hook": "Brody readonly observer",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "shannon",
+      "canonical_name": "Shannon",
+      "aliases": [
+        "Shannon entropy",
+        "entropy"
+      ],
+      "component_type": "SCIENCE_REASONING",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "DOCUMENTED_NOT_RUNTIME",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [
+        "_source_discovery/OBSIDIA_NPL_PACK_AUDIO_ENTROPY_AUDIT_V1/"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": "Evidence shows a conceptual or partial route, but no exact C1 hook is frozen.",
+      "required_audit": "Proof/runtime boundary audit required before wiring.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "AUDIT_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "negentropy",
+      "canonical_name": "negentropy",
+      "aliases": [
+        "negentropy"
+      ],
+      "component_type": "SCIENCE_REASONING",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "DOCUMENTED_NOT_RUNTIME",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [
+        "_source_discovery/OBSIDIA_NPL_PACK_AUDIO_ENTROPY_AUDIT_V1/"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": "Evidence shows a conceptual or partial route, but no exact C1 hook is frozen.",
+      "required_audit": "Proof/runtime boundary audit required before wiring.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "AUDIT_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "flux_energy",
+      "canonical_name": "flux / energy",
+      "aliases": [
+        "flux",
+        "energy",
+        "energie"
+      ],
+      "component_type": "SCIENCE_REASONING",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_balance_engine.py",
+        "apps/obsidia_api/brody_thermo_coherence_time_unified.py"
+      ],
+      "test_locations": [
+        "tests/periphery/test_energy_thermo.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody readonly observer"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "Brody readonly observer",
+      "target_hook": "Brody readonly observer",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "timeverse",
+      "canonical_name": "Timeverse",
+      "aliases": [
+        "Timeverse",
+        "time shadow"
+      ],
+      "component_type": "WORLD_MODEL",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/timeverse.py",
+        "apps/obsidia_api/brody_thermo_coherence_time_unified.py"
+      ],
+      "test_locations": [
+        "tests/periphery/test_timeverse.py",
+        "tests/non_sovereignty/test_timeverse_cannot_authorize.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody readonly observer"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "Brody readonly observer",
+      "target_hook": "Brody readonly observer",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "causal_dynamics",
+      "canonical_name": "causal dynamics",
+      "aliases": [
+        "causal",
+        "causal signal"
+      ],
+      "component_type": "COGNITIVE_SIGNAL",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_balance_engine.py",
+        "tests/test_brody_real_response_pre_reasoning_causal.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_real_response_pre_reasoning_causal.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "C1 candidate"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "C1 candidate",
+      "target_hook": "C1 candidate",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "world_model",
+      "canonical_name": "world model",
+      "aliases": [
+        "world model"
+      ],
+      "component_type": "WORLD_MODEL",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/world_calls/",
+        "apps/obsidia_api/routes/worldcalls.py"
+      ],
+      "test_locations": [
+        "tests/periphery/test_world_call_classifier.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "domain adapter / world calls"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "domain adapter / world calls",
+      "target_hook": "domain adapter / world calls",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "physical_world_model",
+      "canonical_name": "physical world model",
+      "aliases": [
+        "physical world",
+        "world action"
+      ],
+      "component_type": "WORLD_MODEL",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/world_calls/world_action_bus.py",
+        "periphery/world_calls/world_executor_dryrun.py"
+      ],
+      "test_locations": [
+        "tests/non_sovereignty/test_world_action_no_real_act_v4.py",
+        "tests/periphery/test_world_action_gateway.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "world action dry-run"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "world action dry-run",
+      "target_hook": "world action dry-run",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "peripheral_mesh",
+      "canonical_name": "Peripheral Mesh",
+      "aliases": [
+        "periphery",
+        "peripheral mesh"
+      ],
+      "component_type": "ADAPTER",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/",
+        "apps/obsidia_api/"
+      ],
+      "test_locations": [
+        "tests/periphery/"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Brody/Sigma/domain adapters"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "Brody/Sigma/domain adapters",
+      "target_hook": "Brody/Sigma/domain adapters",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "DOC_AND_CODE_CORRELATED",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "oie",
+      "canonical_name": "OIE",
+      "aliases": [
+        "OIE",
+        "Obsidia Internal Economy"
+      ],
+      "component_type": "SCIENCE_REASONING",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "tests/test_oie_obsidia_vs_gemini_power_v0_7.py"
+      ],
+      "test_locations": [
+        "tests/test_oie_obsidia_vs_gemini_power_v0_7.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "diagnostic only"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "diagnostic only",
+      "target_hook": "diagnostic only",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "aig_cmai",
+      "canonical_name": "AIG / CMAI",
+      "aliases": [
+        "AIG",
+        "CMAI"
+      ],
+      "component_type": "DOCUMENTED_CONCEPT",
+      "secondary_types": [],
+      "summary": "Meta/science/governance component registered from current code, tests, or source-discovery reports.",
+      "role": "Provides readonly signal, diagnostic, or governance context; not sovereign authority.",
+      "status": "UNKNOWN",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": false,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [],
+      "test_locations": [],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": null,
+      "target_reason": "Evidence shows a conceptual or partial route, but no exact C1 hook is frozen.",
+      "required_audit": "Proof/runtime boundary audit required before wiring.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "kernel mutation",
+        "memory write",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "UNVERIFIED",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Audit exact consumer and prove non-sovereign compact payload before any new C1 wiring.",
+      "notes": []
+    },
+    {
+      "id": "brody_full_context",
+      "canonical_name": "Brody full context",
+      "aliases": [
+        "brody_full_context",
+        "full Brody context"
+      ],
+      "component_type": "OUTPUT_LAYER",
+      "secondary_types": [],
+      "summary": "Surface or adapter component with current boundary evidence.",
+      "role": "Consumes governed context or exposes readonly surface; never grants sovereign authority.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/routes/brody.py",
+        "apps/obsidia_api/brody_full_runtime_reconnect.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "True Voice"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "True Voice",
+      "target_hook": "brody_full_context",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep boundary readonly and update registry after any dependency/provenance audit.",
+      "notes": []
+    },
+    {
+      "id": "true_voice",
+      "canonical_name": "True Voice",
+      "aliases": [
+        "True Voice",
+        "LLM Obsidien"
+      ],
+      "component_type": "OUTPUT_LAYER",
+      "secondary_types": [],
+      "summary": "Surface or adapter component with current boundary evidence.",
+      "role": "Consumes governed context or exposes readonly surface; never grants sovereign authority.",
+      "status": "ACTIVE_CONNECTED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_true_voice_adapter.py",
+        "apps/obsidia_api/routes/brody.py"
+      ],
+      "test_locations": [
+        "tests/api/test_brody_source_pack_context_p27.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "final answer"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "connected",
+      "target_layer": "final answer",
+      "target_hook": "true_voice_snapshot",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep boundary readonly and update registry after any dependency/provenance audit.",
+      "notes": []
+    },
+    {
+      "id": "qwen_local_evidence",
+      "canonical_name": "Qwen local evidence path",
+      "aliases": [
+        "Qwen",
+        "Qwen local"
+      ],
+      "component_type": "ADAPTER",
+      "secondary_types": [],
+      "summary": "Surface or adapter component with current boundary evidence.",
+      "role": "Consumes governed context or exposes readonly surface; never grants sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "tests/cli/test_obsidia_qwen_local_evidence_v0.py",
+        "apps/obsidia_api/routes/brody.py"
+      ],
+      "test_locations": [
+        "tests/cli/test_obsidia_qwen_local_evidence_v0.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "evidence path"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": "evidence path",
+      "target_reason": null,
+      "required_audit": "Resolve exact hook or dependency before wiring.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "decision authority",
+        "direct Binder authority",
+        "raw final answer promotion",
+        "KX108 authority"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep boundary readonly and update registry after any dependency/provenance audit.",
+      "notes": []
+    },
+    {
+      "id": "openjarvis",
+      "canonical_name": "OpenJarvis/Jarvis cognitive surface",
+      "aliases": [
+        "OpenJarvis",
+        "Jarvis",
+        "Jarvis cognitive surface"
+      ],
+      "component_type": "ADAPTER",
+      "secondary_types": [],
+      "summary": "Surface or adapter component with current boundary evidence.",
+      "role": "Consumes governed context or exposes readonly surface; never grants sovereign authority.",
+      "status": "BLOCKED_BY_DEPENDENCY",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "tests/cli/test_openjarvis_cognitive_pilot_v0.py",
+        "tests/test_stack_launcher_v0.py"
+      ],
+      "test_locations": [
+        "tests/cli/test_openjarvis_cognitive_pilot_v0.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "CLI/surface"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": "CLI/surface",
+      "target_reason": null,
+      "required_audit": "Resolve exact hook or dependency before wiring.",
+      "blockers": [
+        "missing openjarvis package in current environment"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "decision authority",
+        "direct Binder authority",
+        "raw final answer promotion",
+        "KX108 authority"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep boundary readonly and update registry after any dependency/provenance audit.",
+      "notes": []
+    },
+    {
+      "id": "obsidure",
+      "canonical_name": "Obsidure cognitive/code boundary",
+      "aliases": [
+        "Obsidure",
+        "Obsidure native"
+      ],
+      "component_type": "ADAPTER",
+      "secondary_types": [],
+      "summary": "Surface or adapter component with current boundary evidence.",
+      "role": "Consumes governed context or exposes readonly surface; never grants sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "periphery/agents/agent_obsidure.py",
+        "scripts/obsidure_cli.py",
+        "periphery/agents/obsidure_native_semantic_compiler.py"
+      ],
+      "test_locations": [
+        "tests/test_obsidure_boundary_strategy_regression.py",
+        "periphery/tests/test_obsidure_native_semantic_compiler.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "code proposal/apply boundary"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": "code proposal/apply boundary",
+      "target_reason": null,
+      "required_audit": "Resolve exact hook or dependency before wiring.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "KX108 authority",
+        "unapproved code write",
+        "direct ACT emission",
+        "memory write"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep boundary readonly and update registry after any dependency/provenance audit.",
+      "notes": []
+    },
+    {
+      "id": "domain_adapters",
+      "canonical_name": "domain adapters",
+      "aliases": [
+        "domain adapters",
+        "bank/gps/ecom/trading adapters"
+      ],
+      "component_type": "ADAPTER",
+      "secondary_types": [],
+      "summary": "Surface or adapter component with current boundary evidence.",
+      "role": "Consumes governed context or exposes readonly surface; never grants sovereign authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "sigma/domains/",
+        "apps/obsidia_api/brody_domain_raccord_adapter.py"
+      ],
+      "test_locations": [
+        "tests/integration/test_sigma_bridge_bank.py",
+        "tests/integration/test_sigma_bridge_gps.py"
+      ],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "Sigma/domain context"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": null,
+      "target_hook": null,
+      "target_hook_status": "UNRESOLVED",
+      "target_layer_candidate": "Sigma/domain context",
+      "target_reason": null,
+      "required_audit": "Resolve exact hook or dependency before wiring.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "raw final answer promotion",
+        "KX108 authority",
+        "memory write",
+        "direct ACT emission",
+        "kernel mutation"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep boundary readonly and update registry after any dependency/provenance audit.",
+      "notes": []
+    },
+    {
+      "id": "graphiti",
+      "canonical_name": "Graphiti residual memory layer",
+      "aliases": [
+        "Graphiti",
+        "graphiti"
+      ],
+      "component_type": "LEGACY",
+      "secondary_types": [],
+      "summary": "Surface or adapter component with current boundary evidence.",
+      "role": "Consumes governed context or exposes readonly surface; never grants sovereign authority.",
+      "status": "SUPERSEDED",
+      "current_generation": "current",
+      "current_code_status": "not_assessed",
+      "implementation_exists": true,
+      "runtime_reachable": false,
+      "current_runtime_path": null,
+      "already_audited": false,
+      "audit_refs": [],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_graphiti_guard.py",
+        "sigma/graphiti_readonly_bridge.py"
+      ],
+      "test_locations": [
+        "tests/test_brody_graphiti_out_of_cognitive_core_c2b_m3a.py",
+        "tests/test_brody_route_no_graphiti_guard_c2b_m4d1b_a.py"
+      ],
+      "documentation_locations": [
+        "docs/architecture/F70_GRAPHITI_BRODY_MEMORY_DEEP_AUDIT.md"
+      ],
+      "historical_locations": [],
+      "producer": null,
+      "current_consumers": [
+        "NONE_DOCUMENT_ONLY"
+      ],
+      "current_inputs": [],
+      "current_outputs": [],
+      "connection_state": "partial_or_unresolved",
+      "target_layer": "NONE_DOCUMENT_ONLY",
+      "target_hook": "NONE_DOCUMENT_ONLY",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": null,
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [
+        "native_memory"
+      ],
+      "overlaps_with": [],
+      "do_not_connect_to": [
+        "Native Memory",
+        "C1 memory read",
+        "memory write",
+        "decision authority",
+        "runtime fallback"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_AND_TEST_PROVEN",
+      "last_verified_head": "0b230112afeb317b8f8f279c00c664a9c2bc6830",
+      "next_action": "Keep boundary readonly and update registry after any dependency/provenance audit.",
+      "notes": []
+    },
+    {
+      "id": "brody_capabilities_intent",
+      "canonical_name": "Brody capabilities intent",
+      "aliases": [
+        "Brody capabilities intent",
+        "capabilities intent",
+        "capability query intent"
+      ],
+      "component_type": "CAPABILITY",
+      "secondary_types": [
+        "SEMANTIC_LAYER"
+      ],
+      "summary": "Specialized Brody capability-query recognition/response path. Distinct from the canonical _detect_intent value passed into C1.",
+      "role": "Recognizes capability-oriented Brody requests without becoming the canonical cognitive intent or decision authority.",
+      "status": "ACTIVE_PARTIAL",
+      "current_generation": "current",
+      "current_code_status": "V4A_AUDITED",
+      "implementation_exists": true,
+      "runtime_reachable": true,
+      "current_runtime_path": "apps/obsidia_api/routes/brody.py -> brody_capabilities_intent",
+      "already_audited": true,
+      "audit_refs": [
+        "V4-A_SEMANTIC_CONTINUITY"
+      ],
+      "source_locations": [],
+      "code_locations": [
+        "apps/obsidia_api/brody_capabilities_intent.py",
+        "apps/obsidia_api/routes/brody.py"
+      ],
+      "test_locations": [],
+      "documentation_locations": [],
+      "historical_locations": [],
+      "producer": "is_brody_capabilities_query / build_brody_capabilities_response",
+      "current_consumers": [
+        "Brody capability response path"
+      ],
+      "current_inputs": [
+        "user message"
+      ],
+      "current_outputs": [
+        "capability-query classification / response"
+      ],
+      "connection_state": "partial",
+      "target_layer": "Brody capability response path",
+      "target_hook": "is_brody_capabilities_query / build_brody_capabilities_response",
+      "target_hook_status": "PROVEN",
+      "target_layer_candidate": null,
+      "target_reason": null,
+      "required_audit": "Add dedicated integration-test evidence if this path is later promoted from ACTIVE_PARTIAL.",
+      "blockers": [],
+      "dependencies": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "overlaps_with": [
+        "intention"
+      ],
+      "do_not_connect_to": [
+        "canonical C1 intent slot as a duplicate classifier",
+        "KX108 authority",
+        "direct ACT emission"
+      ],
+      "authority": "KX108_ONLY",
+      "readonly": true,
+      "memory_write": false,
+      "emits_act": false,
+      "kernel_mutation": false,
+      "evidence_strength": "CODE_PROVEN",
+      "last_verified_head": "b6c0f4be5f9dc336ebfcb6c15b8295b7f4f68da6",
+      "next_action": "Keep distinct from canonical intent. Do not route this specialized classifier into C1 as a second intent.",
+      "notes": [
+        "V4-A separated specialized capability-query intent from the canonical _detect_intent path."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "schema": "F10_NATIVE_OBSIDURE_VERIFIER_BINDINGS_V1",
+  "verifier_path": "periphery/agents/obsidure_repair_bridge.py",
+  "verifier_sha256": "fdfbc9b7c10a3039d31d72a871d0473b87b46cbf922918f669f07e2d10fb72a8",
+  "historical_verifier_sha256": "fdfbc9b7c10a3039d31d72a871d0473b87b46cbf922918f669f07e2d10fb72a8",
+  "repair_contract_path": "periphery/agents/obsidure_repair_contract.py",
+  "repair_contract_sha256": "1dbb49eea44d8b02e5c7a5ee988a232fcd43fd461f65c0a0a711b24b9e129ba3",
+  "functions": {
+    "_compile_candidate": "sandbox_file: Path, rel: str",
+    "_run_declared_tests": "tests: List[str], sandbox_root: Path, timeout: int, repo_root: Optional[Path]=None",
+    "cleanup_repair_sandbox": "verdict: RepairVerdict, repo_root: Optional[Path]=None",
+    "test_repair_proposal": "proposal: RepairProposal, request: Optional[RepairRequest]=None, sandbox_root: Optional[Path]=None, run_tests: bool=True, test_timeout: int=180, repo_root: Optional[Path]=None"
+  },
+  "class_contracts": {
+    "FailureMode": [
+      {
+        "name": "ALL",
+        "annotation": "Tuple[str, ...]"
+      }
+    ],
+    "ErrorContextRecord": [
+      {
+        "name": "attempt",
+        "annotation": "int"
+      },
+      {
+        "name": "error_type",
+        "annotation": "str"
+      },
+      {
+        "name": "raw_details",
+        "annotation": "str"
+      },
+      {
+        "name": "target_path",
+        "annotation": "str"
+      },
+      {
+        "name": "build_stderr",
+        "annotation": "str"
+      },
+      {
+        "name": "first_error_line",
+        "annotation": "str"
+      },
+      {
+        "name": "violated_keywords",
+        "annotation": "List[str]"
+      },
+      {
+        "name": "mutation_directive",
+        "annotation": "str"
+      },
+      {
+        "name": "recommended_strategy",
+        "annotation": "str"
+      }
+    ],
+    "RepairCandidateFile": [
+      {
+        "name": "path",
+        "annotation": "str"
+      },
+      {
+        "name": "full_content",
+        "annotation": "str"
+      },
+      {
+        "name": "change_kind",
+        "annotation": "str"
+      },
+      {
+        "name": "base_sha256",
+        "annotation": "str"
+      },
+      {
+        "name": "rationale",
+        "annotation": "str"
+      }
+    ],
+    "RepairRequest": [
+      {
+        "name": "request_id",
+        "annotation": "str"
+      },
+      {
+        "name": "created_at",
+        "annotation": "str"
+      },
+      {
+        "name": "origin",
+        "annotation": "str"
+      },
+      {
+        "name": "objective",
+        "annotation": "str"
+      },
+      {
+        "name": "failure_mode",
+        "annotation": "str"
+      },
+      {
+        "name": "summary",
+        "annotation": "str"
+      },
+      {
+        "name": "error_contexts",
+        "annotation": "List[ErrorContextRecord]"
+      },
+      {
+        "name": "repo_targets",
+        "annotation": "List[str]"
+      },
+      {
+        "name": "target_excerpts",
+        "annotation": "Dict[str, str]"
+      },
+      {
+        "name": "attempts_spent",
+        "annotation": "int"
+      },
+      {
+        "name": "sandbox_dir",
+        "annotation": "str"
+      },
+      {
+        "name": "tests_hint",
+        "annotation": "List[str]"
+      },
+      {
+        "name": "boundary",
+        "annotation": "Dict[str, Any]"
+      }
+    ],
+    "RepairProposal": [
+      {
+        "name": "proposal_id",
+        "annotation": "str"
+      },
+      {
+        "name": "request_id",
+        "annotation": "str"
+      },
+      {
+        "name": "engine",
+        "annotation": "str"
+      },
+      {
+        "name": "created_at",
+        "annotation": "str"
+      },
+      {
+        "name": "rationale",
+        "annotation": "str"
+      },
+      {
+        "name": "candidate_files",
+        "annotation": "List[RepairCandidateFile]"
+      },
+      {
+        "name": "tests_to_run",
+        "annotation": "List[str]"
+      },
+      {
+        "name": "confidence",
+        "annotation": "str"
+      },
+      {
+        "name": "boundary",
+        "annotation": "Dict[str, Any]"
+      }
+    ],
+    "RepairVerdict": [
+      {
+        "name": "verdict_id",
+        "annotation": "str"
+      },
+      {
+        "name": "request_id",
+        "annotation": "str"
+      },
+      {
+        "name": "proposal_id",
+        "annotation": "str"
+      },
+      {
+        "name": "status",
+        "annotation": "str"
+      },
+      {
+        "name": "created_at",
+        "annotation": "str"
+      },
+      {
+        "name": "errors",
+        "annotation": "List[Dict[str, Any]]"
+      },
+      {
+        "name": "compiled_files",
+        "annotation": "List[str]"
+      },
+      {
+        "name": "sandbox_dir",
+        "annotation": "str"
+      },
+      {
+        "name": "tests_executed",
+        "annotation": "List[Dict[str, Any]]"
+      },
+      {
+        "name": "resume_objective",
+        "annotation": "str"
+      },
+      {
+        "name": "tested_artifacts",
+        "annotation": "List[Dict[str, Any]]"
+      },
+      {
+        "name": "boundary",
+        "annotation": "Dict[str, Any]"
+      }
+    ]
+  },
+  "native_full_label_is_confinement_proof": false,
+  "decision_authority": "KX108_ONLY"
+}

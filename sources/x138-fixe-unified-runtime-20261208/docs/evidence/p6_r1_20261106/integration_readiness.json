@@ -1,0 +1,85 @@
+{
+  "decision": "Use the versioned official Lexique 4.00 package as the single primary candidate for a separately authorized P6-R2 phonetic/morphological adapter, subject to acquisition authorization and exact archive inspection. Keep FreeDict as existing bilingual lexical fallback. Do not activate LeXiK operationally in R2 because it is the P6-V/V2 evaluation reference. Do not enable multiple pronunciation providers until a source priority/conflict contract is separately approved.",
+  "candidates": [
+    {
+      "resource_id": "lexique_4_00",
+      "classification": "READY_WITH_CONDITIONS",
+      "coverage": "Official documentation describes 190,000 French word forms with phonological representations, lemmas and morphological structure.",
+      "compatibility": ["MORPHOLOGICAL_MAPPING_REQUIRED", "PHONETIC_MAPPING_REQUIRED", "ADAPTER_REQUIRED"],
+      "conditions": [
+        "R2 must explicitly authorize download and record exact version, archive SHA-256, license notice and fields.",
+        "Inspect exact phonetic encoding; do not assume IPA based on the term phonological representation.",
+        "Prove how form, lemma, POS and variant identifiers map to P1/P6-I without resolving ambiguity by first-match selection.",
+        "Keep source rows in an optional sidecar; do not alter lexicon.db or pinned P5 corpus.",
+        "Create a fresh independent evaluation reference not drawn from LeXiK or its source families for the properties being scored."
+      ],
+      "why_selected": "Provides a versioned official source with phonological and morphological data; its exact 4.00 archive is not present in the current evaluation references, avoiding direct reuse of LeXiK evaluation rows. This is a candidate choice, not a claim of compatibility already proven."
+    },
+    {
+      "resource_id": "freedict_fra_eng",
+      "classification": "READY_WITH_CONDITIONS",
+      "coverage": "Existing verified sidecar: 8,249 unique casefolded forms; 8,039 with pronunciations; 212 dictionary entries without a pronunciation.",
+      "compatibility": ["ADAPTER_REQUIRED", "PHONETIC_MAPPING_REQUIRED"],
+      "conditions": [
+        "Keep current P6-E behavior and source provenance.",
+        "Edition-level notation and origin remain partially documented; preserve raw strings and unresolved segments.",
+        "Use as a fallback only under explicit provider precedence, not as a competing authoritative pronunciation source."
+      ],
+      "why_not_primary": "Smaller bilingual dictionary and legacy edition; pronunciation convention is not fully established at the edition level."
+    },
+    {
+      "resource_id": "morphalou_3_1",
+      "classification": "REQUIRES_SOURCE_RECOVERY",
+      "coverage": "Morphology already operational in canonical SQLite, but exact pinned raw archive is absent and no canonical phonetic columns exist.",
+      "compatibility": ["MORPHOLOGICAL_MAPPING_REQUIRED", "UNKNOWN phonetic field availability for exact pinned archive"],
+      "conditions": [
+        "Only recover exact manifest-pinned version in a later authorized pass.",
+        "Inspect source CSV fields and licenses before assuming its reported phonetic subsets are present in this exact archive.",
+        "Do not reimport or migrate canonical SQLite in R2 without separate approval."
+      ],
+      "why_not_primary": "Cannot establish exact source phonetic fields or usable archive from current local evidence."
+    },
+    {
+      "resource_id": "lexik_1_0_eval",
+      "classification": "BLOCKED",
+      "coverage": "Rich published IPA, syllabification, morphology and provenance; local checked artifact does not match full release totals.",
+      "compatibility": ["ADAPTER_REQUIRED", "PHONETIC_MAPPING_REQUIRED", "MORPHOLOGICAL_MAPPING_REQUIRED"],
+      "conditions": [
+        "Remain DIAGNOSTIC_REFERENCES / HELD_OUT_EVALUATION_REFERENCES; no operational consumption in R1/R2 unless evaluation contamination is explicitly retired and a new independent benchmark is established.",
+        "The local file's row count differs from official full release; obtain and verify a clean exact release only under separate authorization if ever reconsidered.",
+        "Its IPA format has nontrivial liaison, variant and context notation."
+      ],
+      "why_blocked": "Prior P6-V/V2 evaluation used this resource family, so operational use would contaminate its held-out status; local data identity is also incomplete/mismatched."
+    },
+    {
+      "resource_id": "lexique_3_83",
+      "classification": "READY_WITH_CONDITIONS",
+      "coverage": "Official README describes about 140,000 forms, phonemic representations, syllabification, lemmas and grammatical fields.",
+      "compatibility": ["ADAPTER_REQUIRED", "PHONETIC_MAPPING_REQUIRED", "MORPHOLOGICAL_MAPPING_REQUIRED"],
+      "conditions": [
+        "Lexique3 phonological code requires an explicit mapping; no direct P6-F compatibility established.",
+        "Older edition than Lexique4; R2 should not ingest both unless conflict policy is separately justified.",
+        "Verify exact archive bytes and version-specific license before use."
+      ],
+      "why_not_primary": "Lexique4 is the more current versioned candidate and documents the required phonological and morphological fields; do not combine releases by default."
+    }
+  ],
+  "operational_vs_evaluation_boundary": {
+    "operational_resources": ["FreeDict pinned TEI sidecar", "Morphalou/UniMorph morphology already normalized in canonical corpus"],
+    "development_resources": ["local code and synthetic fixtures, not corpus truth"],
+    "diagnostic_references": ["LeXiK local P6-V/V2 detailed references"],
+    "held_out_evaluation_references": ["LeXiK P6-V/V2 held-out samples; no rows emitted in R1 public evidence"]
+  },
+  "required_r2_tests": [
+    "archive identity/version/SHA and license notice",
+    "count and field coverage recomputation from exact bytes",
+    "case/diacritic/Unicode normalization and homograph preservation",
+    "P1 surface and lemma candidate alignment without forced selection",
+    "phonetic notation parsing, unknown symbols and variants",
+    "provenance propagation through P6-F/G/H",
+    "provider precedence and conflict retention with existing FreeDict",
+    "read-only corpus and manifest integrity",
+    "new independent evaluation source, separated from LeXiK and Lexique4-derived reference data"
+  ],
+  "no_integration_performed_in_r1": true
+}

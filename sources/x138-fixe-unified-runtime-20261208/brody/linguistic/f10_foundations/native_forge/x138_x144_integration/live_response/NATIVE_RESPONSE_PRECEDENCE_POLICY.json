@@ -1,0 +1,23 @@
+{
+  "schema": "F10_NATIVE_RESPONSE_PRECEDENCE_POLICY_V1",
+  "native_first": true,
+  "native_availability_equals_sufficiency": false,
+  "grammatical_validity_equals_semantic_truth": false,
+  "reformulation_equals_factual_answer": false,
+  "unverified_user_assertion_as_world_fact": false,
+  "automatic_external_model_invocation": false,
+  "epistemic_surface_qualification_required": true,
+  "supported_qualification_modes": [
+    "USER_ATTRIBUTED",
+    "STRUCTURAL_OBSERVATION",
+    "HYPOTHETICAL",
+    "EXPLICITLY_UNVERIFIED"
+  ],
+  "selection_modes": [
+    "NATIVE_SUFFICIENT",
+    "NATIVE_CANDIDATE_ONLY",
+    "NATIVE_UNRESOLVED",
+    "PERIPHERAL_CONSULTATION_ELIGIBLE"
+  ],
+  "decision_authority": "KX108_ONLY"
+}

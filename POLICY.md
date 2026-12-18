@@ -27,3 +27,6 @@ Ce dépôt est **local et privé**. Il rassemble le travail d'Obsidia pour le re
 
 ## Reprise après un travail en amont
 Si une source change dans le dépôt d'origine, on réimporte un nouvel instantané (nouveau dossier daté). Le registre garde l'empreinte d'origine de chaque capacité : un écart signale « l'amont a changé », sans jamais écraser `capabilities/`.
+
+## Comparer des sources : fins de ligne
+Les paquets venus d'une machine Windows sont en CRLF, ceux de GitHub en LF. Deux fichiers au contenu identique ont alors des empreintes différentes. Avant de conclure qu'un fichier a changé, **comparer après normalisation des fins de ligne** (CRLF vers LF). Le manifeste garde l'empreinte des octets exacts.

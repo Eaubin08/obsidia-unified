@@ -1,0 +1,92 @@
+{
+  "pass": "T09C_C03_4B_4",
+  "sources": {
+    "en_before": "f98c7c41666936bfa44a6f9902831403e78ef1fdd16ff092177419af5c64fdb6",
+    "en_after": "70e9abc112ebf4792fa3fcb263ed5d49a2d8ea5125f9deea3dba35e621411725",
+    "fr_before": "8a3537812ef17cceba9c23a5f97ea3c0275f3dda21e445e6b64c0af451e2c086",
+    "fr_after": "fc0c0663cf5415d190013f6cbd3d944cc0595f8d92f7a227c36f25fc64de8689",
+    "diagnosis": "97f4c9064c723e7b8be36bb176a42f5ecf1011c8085f2fe5b4fc4123772d12f7",
+    "trace": "68e0ba2777b39861566f5f4c564e05c7dc70d55ce60fb9100d84cdc84db48707"
+  },
+  "producer_status": {
+    "en": {
+      "status": "HOLD_CONTEXT_DIVERGENCE",
+      "conflicts": [
+        {
+          "old_start": 1491,
+          "old_matches": 0,
+          "new_matches": 0
+        },
+        {
+          "old_start": 1521,
+          "old_matches": 0,
+          "new_matches": 0
+        },
+        {
+          "old_start": 1589,
+          "old_matches": 0,
+          "new_matches": 0
+        },
+        {
+          "old_start": 1664,
+          "old_matches": 0,
+          "new_matches": 0
+        }
+      ],
+      "applied": 0,
+      "present": 0
+    },
+    "fr": {
+      "status": "HOLD_CONTEXT_DIVERGENCE",
+      "conflicts": [
+        {
+          "old_start": 2353,
+          "old_matches": 0,
+          "new_matches": 0
+        },
+        {
+          "old_start": 2651,
+          "old_matches": 0,
+          "new_matches": 0
+        },
+        {
+          "old_start": 2702,
+          "old_matches": 0,
+          "new_matches": 0
+        },
+        {
+          "old_start": 6230,
+          "old_matches": 0,
+          "new_matches": 0
+        },
+        {
+          "old_start": 6636,
+          "old_matches": 0,
+          "new_matches": 0
+        },
+        {
+          "old_start": 7012,
+          "old_matches": 0,
+          "new_matches": 0
+        }
+      ],
+      "applied": 0,
+      "present": 0
+    }
+  },
+  "operations": [
+    "X54_SEGMENTATION_TRACE",
+    "X57_PASSIVE_DIAGNOSTICS"
+  ],
+  "declared_operations": 61,
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x54_x57_en.patch": "a8cdffa3dae39907d289112d689fe7e27d0758b7a848447a52a7530d9e653a6f",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x54_x57_fr.patch": "f50b997ce9119dc5fe47f5afe03989cb13f15ddd34fd2d0cb5bf58177c609027",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x57_diagnostics.py": "33202454b8ffae635dd946e7f59e24b1bc1f5ee72b356c15811412587c801a4c",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x54_trace.py": "c9fa230847625094ff0dd6ea930d0f69a2ead9ad843574ea797d58580d99fe23",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x50_x60_scientific\\x54_x57_native_bridge.py": "fdc142531832edf5af5838ed3ba902c0409d7a53713ccb02a234120ecfe1f1d2",
+    "brody\\learning\\native_grammar_construction.py": "5f6206b4f23578bfa52729cc9d7bf7a58a3aa9b7348666d4503eeccde8e1b14a"
+  },
+  "functional_validation": "DEFERRED",
+  "freeze": "HOLD"
+}

@@ -156,3 +156,19 @@ def test_three_way_merge_keeps_crlf_and_merges_independent_changes(tmp_path):
     res = tw.try_merge("base", "ours", "theirs", "m.py", root)
     assert res["conflicts"] == 0 and res["syntax"].startswith("syntaxe") and b"return 10" in res["raw"] and b"return 20" in res["raw"]
     assert res["raw"].count(b"\r\n") == 5 and b"\r\r" not in res["raw"]   # pas de doublement des fins de ligne
+
+
+def test_import_zip_reads_in_memory_strips_single_root_and_rejects_bad_entries(tmp_path):
+    import zipfile
+    archive = tmp_path / "paquet.zip"
+    with zipfile.ZipFile(archive, "w") as z:
+        z.writestr("racine/pkg/a.py", "def a():\n    return 1\n")
+        z.writestr("racine/README.md", "# Titre\nDoc.")
+        z.writestr("racine/../evasion.py", "x = 1\n")
+        z.writestr("racine/.venv/v.py", "v = 1\n")
+        z.writestr("racine/leak.py", f"T = '{FAKE}'\n")
+        z.writestr("racine/image.png", b"\x89PNG")
+    m = imp.import_zip(archive, "z", tmp_path / "sources")
+    assert sorted(f["path"] for f in m["files"]) == ["README.md", "pkg/a.py"]
+    assert m["skipped"]["secret"] == 1 and m["origin"]["kind"] == "zip" and len(m["origin"]["archive_sha256"]) == 64
+    assert not (tmp_path / "evasion.py").exists()

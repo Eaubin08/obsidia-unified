@@ -1,0 +1,72 @@
+{
+  "schema": "F10_GENERIC_NATIVE_OBSIDURE_BINDINGS_V1",
+  "native_organs": {
+    "obsidure_native_semantic_compiler": {
+      "path": "periphery/agents/obsidure_native_semantic_compiler.py",
+      "sha256": "88fe2092161ecacd7386758f070e00da4755b93074a8102c92b7add522237325",
+      "definitions": [
+        "SemanticOperation",
+        "compile_semantic_operations"
+      ]
+    },
+    "obsidure_native_decomposer": {
+      "path": "periphery/agents/obsidure_native_decomposer.py",
+      "sha256": "6e9da1b16e37d9b6c801dfe141670c2785ff90d0be2d78f015766407d87c12ad",
+      "definitions": [
+        "NativeDelta",
+        "compile_native_deltas_to_plan"
+      ]
+    },
+    "obsidure_native_repair_proposal": {
+      "path": "periphery/agents/obsidure_native_repair_proposal.py",
+      "sha256": "2a14a0f491c5e1a981674d7387803dd5593abadea466f4898d291889b33123f3",
+      "definitions": [
+        "build_native_repair_proposal"
+      ]
+    },
+    "obsidure_repair_contract": {
+      "path": "periphery/agents/obsidure_repair_contract.py",
+      "sha256": "1dbb49eea44d8b02e5c7a5ee988a232fcd43fd461f65c0a0a711b24b9e129ba3",
+      "definitions": [
+        "ErrorContextRecord",
+        "RepairProposal",
+        "RepairRequest",
+        "is_protected_repair_path",
+        "validate_repair_proposal"
+      ]
+    },
+    "obsidure_native_plan": {
+      "path": "periphery/agents/obsidure_native_plan.py",
+      "sha256": "53d43112fd9042a72ea663e490d9a0fb9d21902d98cbb3175954738e25aad468",
+      "definitions": [
+        "NativePlan",
+        "NativePlanStep"
+      ]
+    },
+    "obsidure_native_program_executor": {
+      "path": "periphery/agents/obsidure_native_program_executor.py",
+      "sha256": "c111e93ce1cf16c137973a156177d66243214fc633e01e86153ed4dc47b1f546",
+      "definitions": [
+        "execute_native_plan"
+      ]
+    }
+  },
+  "semantic_operations": [
+    "CREATE_MODULE",
+    "IMPORT_FROM",
+    "ADD_CLASS",
+    "ADD_FIELD",
+    "MODIFY_FIELD",
+    "ADD_METHOD",
+    "MODIFY_METHOD",
+    "ADD_FUNCTION",
+    "MODIFY_FUNCTION"
+  ],
+  "historical_reference": "X95_G14_R19",
+  "historical_compiler_sha256": "88fe2092161ecacd7386758f070e00da4755b93074a8102c92b7add522237325",
+  "historical_decomposer_sha256": "6e9da1b16e37d9b6c801dfe141670c2785ff90d0be2d78f015766407d87c12ad",
+  "historical_proposal_builder_sha256": "2a14a0f491c5e1a981674d7387803dd5593abadea466f4898d291889b33123f3",
+  "decision_authority": "KX108_ONLY",
+  "automatic_application": false,
+  "external_model_required": false
+}

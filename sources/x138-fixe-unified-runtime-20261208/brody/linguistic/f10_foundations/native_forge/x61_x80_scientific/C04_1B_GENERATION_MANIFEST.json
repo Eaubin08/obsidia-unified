@@ -1,0 +1,59 @@
+{
+  "pass": "T09C_C04_1B",
+  "operations": [
+    "X62_BLOCKED_CONTRACT_REQUIREMENTS",
+    "X62_COMPLETE_GENERATION",
+    "X62_GENERATION_CONTRACT_EVALUATE"
+  ],
+  "declared_operation_count": 78,
+  "original_blocked_contract_sha256": "c4f0a0101381f8689a8efab0fab1a1e51e727ffa6d5a755fba9adfad1ee5d199",
+  "blocked_family_requirements": {
+    "pronouns_coreference": [
+      "event_reference_resolution.resolve_explicit_event_references",
+      "antecedent_entity_ids;admissible_antecedents;discourse_inputs"
+    ],
+    "grammatical_ambiguity": [
+      "french_grammar.parse_utterance / english_grammar.parse_english_utterance",
+      "exhaustive_admissible_readings;context_conditions"
+    ],
+    "idioms": [
+      "expressive_structures.project_expressive_structures",
+      "independent_occurrence_spans_and_idiomatic_senses;literal_contrasts"
+    ],
+    "discourse_context": [
+      "expressive_structures.project_expressive_structures",
+      "previous_turns;turn_roles;discourse_state;expected_reference_continuity"
+    ]
+  },
+  "recursive_clause_realizer": "INSTALLED",
+  "tense_dispatch": [
+    "present",
+    "past",
+    "imperfect"
+  ],
+  "aspect_dispatch": [
+    "simple",
+    "progressive",
+    "perfect"
+  ],
+  "connectors": [
+    "and",
+    "but",
+    "because",
+    "when"
+  ],
+  "native_leaf_realizer": "X60",
+  "independent_generation_oracle": "X62",
+  "full_generation_certification": "HOLD",
+  "producer_parameter_coverage": "UNVERIFIED",
+  "historical_campaigns_executed": 0,
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x62_blocked_requirements.py": "b2a8d04cf97d8a9f4090d3c69940940befaabea8f45bb4dcf72d2e503f9d0b4c",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x62_complete_realizer.py": "474e20c7496d29efc7a8f50a90d2423105ee36b10a256ec7b061469a70d978bc",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x62_complete_runtime.py": "b1f25e35f2ddff38e06a8d1a03c77ad6d65bee3601f0341db9ab0d4185c29d69",
+    "brody\\learning\\native_grammar_construction.py": "f6752b04e5603d83c6b022e2d2658ff52c1595a01438ca4d627b2e61c766fc30"
+  },
+  "functional_validation": "DEFERRED",
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD"
+}

@@ -1,0 +1,23 @@
+{
+  "mission": "NATIVE_MEMORY_M3_INTERSESSION_V1",
+  "freeze": "HOLD",
+  "authority": "KX108_ONLY",
+  "direct_apply": false,
+  "base_worktree": "codex/native-memory-m1-v2",
+  "base_commit": "816d1ac3eca7e3f23ee54ea718176aec6ec4ad9b",
+  "files": [
+    {
+      "path": "apps/obsidia_api/brody_native_memory_intersession_m3.py",
+      "sha256": "8de5d792a48d85ce77bf281211083479d79b97f02d1f9f0a5b2022f8b1e3d312",
+      "action": "CREATE"
+    },
+    {
+      "path": "tests/test_obsidia_native_memory_intersession_m3.py",
+      "sha256": "9c138ee029c54bc0ee7edceda70f56ba21f1a5877d213ddc29c98a71ab2300aa",
+      "action": "CREATE"
+    }
+  ],
+  "patch_sha256": "c02308fc731dd2e7943433e234bcda94dac1e6ccdeed9910363cf467c001a6f9",
+  "local_targeted_tests": "11_PASS",
+  "historical_m1_m2": "12_PASS_USER_PROVIDED_NOT_RERUN_LOCAL"
+}

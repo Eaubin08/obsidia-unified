@@ -1,0 +1,33 @@
+{
+  "mission": "NATIVE_MEMORY_M3_RUNTIME_INTEGRATION_V1",
+  "authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "direct_apply": false,
+  "patch_sha256": "ef895cdb56c3934cf80b2661a9e8d94264eb7836d2ae0a6880d941e3641dfe44",
+  "files": [
+    {
+      "path": "apps/obsidia_api/brody_native_memory_intersession_m3.py",
+      "action": "CREATE",
+      "preimage_sha256": null,
+      "candidate_sha256": "8de5d792a48d85ce77bf281211083479d79b97f02d1f9f0a5b2022f8b1e3d312"
+    },
+    {
+      "path": "apps/obsidia_api/brody_session_memory_runtime.py",
+      "action": "MODIFY",
+      "preimage_sha256": "92a89ffba2b7045fdf04ca8ebd8301972635068f371823b743f742df85482821",
+      "candidate_sha256": "fbd9139ef3941a28bddffe34296408768ad9f62be8dd3b807b44e8f676ac971e"
+    },
+    {
+      "path": "tests/test_obsidia_native_memory_intersession_m3.py",
+      "action": "CREATE",
+      "preimage_sha256": null,
+      "candidate_sha256": "cd6af90b466ce3e3308c44908e3c26ede81eab3763e484b803f32b910225dcec"
+    },
+    {
+      "path": "tests/test_obsidia_native_memory_m3_runtime_integration.py",
+      "action": "CREATE",
+      "preimage_sha256": null,
+      "candidate_sha256": "751aec5ed17536b04c2260567597663a1a8b9a2aa5f66683570d1818a85bcbf8"
+    }
+  ]
+}

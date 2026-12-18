@@ -1,0 +1,86 @@
+{
+  "schema": "F10_NATIVE_SEMANTIC_RESPONSE_PLAN_CONTRACT_V1",
+  "native_producers": {
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_realization.py": {
+      "sha256": "7cd8565dbc631ce8f6ea980833efe94f94e0faad9483c0bf3e32f7d4f2ea9842",
+      "functions": {
+        "realize_semantic_relation": "subject: str, verb_lemma: str, obj: str='', *, mood: str='indicative', tense: str='present', aspect: str='simple', is_pronominal: bool=False, polarity: str='affirmative', person: str='3', number: str='sg', gender: str='masc', lang: str='fr'"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_clause_realization.py": {
+      "sha256": "ed1d101550d8a8090d6d8c3f4e158070c39d59a04e48205b6f64bac8258babd1",
+      "functions": {
+        "realize_clause_tree": "tree: dict, *, language: str"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/x144_native_producer_runtime.py": {
+      "sha256": "95c77296f7acafeb169a1c18c67e937939383402ef15c0d508bef3d33f6cc1fb",
+      "functions": {
+        "x144_native_semantic_closure": "text, language",
+        "x144_native_semantic_ir": "text, language"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/x144_semantic_phonetic_chain.py": {
+      "sha256": "8cb9a392bbb669c53b79a00572acb312286d4c4f234ebb16791215257e7ef934",
+      "functions": {
+        "x144_native_event_semantic_chain": "text, language='fr'"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_response_evidence_context.py": {
+      "sha256": "1157dc7299ae48fa0a2a83165d933446e2f33e207c0cbb35ab95d478d2e82c5c",
+      "functions": {
+        "build_native_response_context": "user_text, language, *, linguistic_evidence=None, cognitive_packet=None, memory_context=None, semantic_context=None, learning_context=None, repair_context=None, engine_results=None",
+        "validate_native_response_context": "context"
+      }
+    }
+  },
+  "native_semantic_return_contracts": [
+    {
+      "producer": "x144_native_semantic_closure",
+      "line": 404,
+      "return_expression": "_envelope(operation, {'status': 'NATIVE_SEMANTIC_RESULT_RETURNED', 'source_text': text, 'language': language, 'source_sha256': _sha(text.encode('utf-8')), 'native_semantic_closure': native_result, 'native_semantic_closure_sha256': _digest(native_result), 'native_parser_invoked': True, 'historical_semantic_closure_invoked': True, 'event_relations_preserved': True, 'external_model_called': False, 'semantic_truth_certified': False, 'independent_oracle_supplied': False})"
+    },
+    {
+      "producer": "x144_native_semantic_ir",
+      "line": 485,
+      "return_expression": "_envelope(operation, {'status': 'NATIVE_SEMANTIC_IR_RETURNED', 'source_text': text, 'source_sha256': _sha(text.encode('utf-8')), 'language': language, 'native_ir': native_ir, 'native_ir_sha256': _digest(native_ir), 'native_semantic_closure': native_closure, 'native_semantic_closure_sha256': _digest(native_closure), 'shared_native_frame': True, 'native_parser_invoked': True, 'native_ir_projection_invoked': True, 'native_semantic_closure_invoked': True, 'semantic_certainty_injected': False, 'normal_turn_consumer': 'PENDING', 'independent_semantic_validation': False})"
+    },
+    {
+      "producer": "x144_native_event_semantic_chain",
+      "line": 838,
+      "return_expression": "_envelope(operation, payload)"
+    }
+  ],
+  "response_intents": [
+    "REFORMULATION",
+    "EXPLANATION",
+    "DESCRIPTION",
+    "COMPARISON",
+    "CLARIFICATION",
+    "FACTUAL_ANSWER"
+  ],
+  "epistemic_modes": [
+    "USER_ATTRIBUTED",
+    "STRUCTURAL_OBSERVATION",
+    "HYPOTHETICAL",
+    "UNRESOLVED",
+    "EXPLICITLY_UNVERIFIED"
+  ],
+  "relation_fields": [
+    "subject",
+    "verb_lemma",
+    "obj",
+    "mood",
+    "tense",
+    "aspect",
+    "is_pronominal",
+    "polarity",
+    "person",
+    "number",
+    "gender"
+  ],
+  "relation_origin_required": true,
+  "automatic_fact_admission": false,
+  "native_realization_required": true,
+  "decision_authority": "KX108_ONLY"
+}

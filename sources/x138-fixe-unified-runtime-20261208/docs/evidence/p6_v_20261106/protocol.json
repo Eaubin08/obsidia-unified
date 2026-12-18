@@ -1,0 +1,45 @@
+{
+  "schema": "BRODY_P6_V_PROTOCOL_V1",
+  "protocol_version": "1.0",
+  "fixed_before_final_scoring": true,
+  "runner": "tools/evaluate_brody_p6_v.py",
+  "sample": {
+    "reference": "LeXiK 1.0 forms and row-level pronunciation provenance",
+    "requested_unique_surfaces": 250,
+    "selection": "lowest SHA-256(surface.casefold()) ranks among rows satisfying the fixed filters",
+    "filters": [
+      "LeXiK pronunciation confidence A",
+      "at least two distinct provenance source labels for each pronunciation row",
+      "UPOS in NOUN, VERB, ADJ, ADV",
+      "one orthographic token without spaces, apostrophes or punctuation",
+      "plain documented IPA phoneme sequence with syllable dots only"
+    ],
+    "excluded": ["confidence G model predictions", "contextual liaison/variant markup", "unknown symbols", "proper names"]
+  },
+  "measures": {
+    "lexical": "FreeDict exact-casefold surface coverage and unresolved/ambiguous binding counts",
+    "morphology": "P1 lemma-candidate intersection with LeXiK lemmas; candidate precision and per-word hit reported separately",
+    "pronunciation": "decoded FreeDict phone-sequence exact match against all eligible LeXiK A analyses for the surface; each emitted variant scored",
+    "decoding": "complete versus partial/unresolved P6-F decoding on covered FreeDict pronunciation records",
+    "syllabification": "P6-G supported boundary sets compared with LeXiK's documented syllable-dot policy, only where phoneme sequences exactly match",
+    "metric": "not evaluated without an independently licensed line-level scansion set",
+    "rhyme": "terminal sound tail comparison reported separately; poetic rhyme classification not evaluated",
+    "expressive": "semantic figurative interpretation not evaluated; no independent licensed French reference set found",
+    "traceability": "token span, source id/hash, entry and variant references plus sampled end-to-end consultative projection checks"
+  },
+  "ablations": {
+    "A": "structural no-resource availability baseline; zero external lexical predictions are expected, but a separate pipeline execution was not performed",
+    "B": "measured sample through P1 plus pinned FreeDict P6-E/F/G/I",
+    "C": "not available: P6-I API exposes no switch for other corpus resources",
+    "D": "LeXiK rows report reference availability only; not counted as Brody capability",
+    "causal_limit": "A/B is a descriptive resource-availability contrast, not a controlled paired causal ablation of pipeline execution"
+  },
+  "contamination_controls": [
+    "No producer code, rules, or expected test outcomes changed for P6-V.",
+    "Raw LeXiK data are kept in a dedicated local evaluation directory and excluded from publication.",
+    "FreeDict is the Brody input, never the phonetic reference.",
+    "LeXiK confidence G outputs are excluded; only confidence A multi-source rows are eligible.",
+    "No metric or rhyme score is inferred from an unlicensed or unverified source."
+  ],
+  "reproduction": "Download LeXiK 1.0 files from the exact URLs and verify the listed SHA-256 values in sources_manifest.json; provide the local verified FreeDict TEI and source manifest as CLI arguments."
+}

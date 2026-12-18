@@ -1,0 +1,56 @@
+{
+  "pass": "T10_6C3",
+  "existing_verification_dependencies": {
+    "native_verifier_runtime.py": {
+      "sha256": "8b15bcc9bdae745488424c5e5827e2a1867bf86b2d2d6547fd552b43d02af408",
+      "functions": {
+        "prepare_behavioral_verification": "construction, oracle_contract",
+        "run_native_static_verification": "construction"
+      }
+    },
+    "independent_verification_contract.py": {
+      "sha256": "c78e93f7f96a1646816e3b378d26d49fd91a7ae2024ee648d323705fd8a35388",
+      "functions": {
+        "build_independent_verification_request": "construction, oracle_contract",
+        "reconcile_independent_verification_receipt": "request, receipt"
+      }
+    },
+    "generic_native_obsidure.py": {
+      "sha256": "d42703f04471a3d665522251dea4b298fac1d01bd33fadde9a8de8c4a3682585",
+      "functions": {
+        "snapshot_target": "target"
+      }
+    }
+  },
+  "isolated_behavioral_adapter": "IMPLEMENTED",
+  "local_container_backend": "CONFIGURATION_REQUIRED",
+  "docker_client_present": true,
+  "podman_client_present": false,
+  "pinned_local_image": "CONFIGURATION_REQUIRED",
+  "independent_oracle_bundle": "CONFIGURATION_REQUIRED",
+  "baseline_candidate_separation": "IMPLEMENTED",
+  "behavioral_red_green_comparison": "IMPLEMENTED",
+  "canonical_repository_mounted": false,
+  "automatic_image_download": false,
+  "candidate_import_origin_verification": "PENDING",
+  "oracle_independence_certification": "PENDING",
+  "execution_receipt_authentication": "PENDING",
+  "container_isolation_certification": "PENDING",
+  "candidate_executed_by_installer": false,
+  "behavioral_verification_performed": false,
+  "native_verifier_source_modified": false,
+  "local_obsidure_application_operations": 12,
+  "declared_operations": 244,
+  "learning_feedback_connection": "PENDING",
+  "candidate_source_applied": false,
+  "functional_execution_verified": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/ISOLATED_BEHAVIORAL_POLICY.json": "18f809628d23761a7fba0b83bda5a210ad12390993e1b0731caed550c3440ad8",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/isolated_behavioral_verification.py": "eecb29e025e0fb67da34ca00b6f5198ceb384cf42d611907171d1f6103f31afb",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/obsidure_application_interface.py": "6171cfa72ded7df5a746e540080c0bcbfc9f20358df95cc91c9e1a24643d1747"
+  }
+}

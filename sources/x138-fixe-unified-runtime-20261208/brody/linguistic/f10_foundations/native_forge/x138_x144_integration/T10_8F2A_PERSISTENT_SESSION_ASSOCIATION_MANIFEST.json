@@ -1,0 +1,96 @@
+{
+  "pass": "T10_8F2A",
+  "corrections": [
+    "PERSISTENT_SESSION_CHECKPOINT_IDENTITY",
+    "IMMUTABLE_SESSION_ASSOCIATION_CHAIN",
+    "EXISTING_FRACTAL_CHECKPOINT_STORAGE_REUSED",
+    "SESSION_ASSOCIATION_RELOAD",
+    "EXPLICIT_TECHNICAL_CHECKPOINT_PERSISTENCE",
+    "LIVE_SESSION_CHECKPOINT_REFERENCE_REHYDRATION",
+    "CANONICAL_SESSION_CONSTRUCTOR_RELOAD_CONNECTION",
+    "EXPLICIT_SESSION_CHECKPOINT_SAVE_CONNECTED"
+  ],
+  "native_checkpoint_contracts": [
+    {
+      "function": "build_fractal_checkpoint",
+      "signature": "active_session"
+    },
+    {
+      "function": "validate_checkpoint",
+      "signature": "checkpoint"
+    },
+    {
+      "function": "persist_fractal_checkpoint",
+      "signature": "checkpoint, *, explicit_local_save=False"
+    },
+    {
+      "function": "reload_fractal_checkpoint",
+      "signature": "checkpoint_id"
+    },
+    {
+      "function": "project_checkpoint_continuity",
+      "signature": "active_session, checkpoint_id"
+    },
+    {
+      "function": "associate_checkpoint",
+      "signature": "active_session, checkpoint_id"
+    }
+  ],
+  "canonical_session_state": [
+    {
+      "name": "__init__",
+      "signature": "self, session_id: Optional[str]=None",
+      "definition": "def __init__(self, session_id: Optional[str] = None) -> None:\n        self.session_id = session_id or f\"session_{hashlib.md5(str(time.time()).encode()).hexdigest()[:8]}\"\n        self.turns: list[TurnRecord] = []\n        self.registry = WorkingStateRegistry()\n        self.root_path = BRODY_ROOT\n        self.cognitive_ledger: dict[str, Any] = {\n            \"initial_proofs\": [],\n            \"added_proofs\": [],\n            \"rejected_proofs\": [],\n            \"active_proofs\": [],\n            \"active_relations\": [],\n        }\n        # PWS et continuité de session\n        try:\n            from brody.world.pws_native import pws_initial\n            self.pws_state = pws_initial(observer_id=self.session_id)\n        except Exception:\n            self.pws_state = None\n        try:\n            from brody.memory.continuity import SessionContinuityLedger\n            self.continuity = SessionContinuityLedger()\n        except Exception:\n            self.continuity = None\n\n\n        # F10_T10_8F2A_SESSION_REFERENCE_REHYDRATION\n\n        try:\n\n            from brody.linguistic.f10_foundations.native_forge.x138_x144_integration.live_memory.persistent_fractal_memory import (\n                rehydrate_session_checkpoint_reference,\n            )\n\n            self.f10_checkpoint_rehydration = (\n                rehydrate_session_checkpoint_reference(self)\n            )\n\n        except Exception as exc:\n\n            self.f10_checkpoint_rehydration = {\n\n                \"status\": \"HOLD\",\n\n                \"reason\": type(exc).__name__,\n\n                \"detail\": str(exc)[:1024],\n\n                \"decision_authority\": \"KX108_ONLY\",\n\n                \"execution_authorized\": False,\n\n                \"memory_write\": False,\n\n                \"method_promotion\": False,\n            }"
+    },
+    {
+      "name": "add_turn",
+      "signature": "self, turn: TurnRecord",
+      "definition": "def add_turn(self, turn: TurnRecord) -> None:\n        if not turn.candidate_engines and turn.route_decision:\n            turn.candidate_engines = list(turn.route_decision.candidate_engines)\n        if not turn.admitted_engines and turn.route_decision:\n            turn.admitted_engines = list(turn.route_decision.admitted_engines)\n        if not turn.executed_engines:\n            turn.executed_engines = list(turn.native_modules_invoked)\n\n        self.turns.append(turn)\n        # Enregistrement du tour dans le registre d'état B6 (Lot 3)\n        turn_entry = StateEntry(\n            state_id=f\"turn_{turn.turn_index}\",\n            state_type=\"dialogue_turn\",\n            source_ref=\"brody://dialogue/turn_history\",\n            payload={\n                \"query\": turn.query,\n                \"answer\": turn.answer_text,\n                \"status\": turn.status,\n                \"route_class\": turn.route_decision.route_class,\n            },\n            summary=f\"Tour {turn.turn_index} de dialogue\",\n            status=StateStatus.KNOWN,\n            visibility=Visibility.FULL,\n            provenance=(\"multi_turn_history\",),\n        )\n        self.registry.register(turn_entry)\n\n        # Enregistrement des signaux cognitifs P1 dans le registre B6\n        if isinstance(turn.structured_payload, dict) and \"cognitive_packet\" in turn.structured_payload:\n            cog = turn.structured_payload[\"cognitive_packet\"]\n            cog_entry = StateEntry(\n                state_id=f\"turn_{turn.turn_index}_cognition\",\n                state_type=\"cognitive_signals\",\n                source_ref=\"brody://cognition/tree_signals\",\n                payload={\n                    \"dominant_trees\": cog.get(\"dominant_trees\", []),\n                    \"patterns_detected\": cog.get(\"patterns_detected\", []),\n                    \"active_layers\": cog.get(\"active_layers\", []),\n                    \"forbidden_layers\": cog.get(\"forbidden_layers\", []),\n                    \"bio_animal\": cog.get(\"bio_animal_signal\", {}),\n                    \"weak_signals\": cog.get(\"weak_signals\", []),\n                    \"dead_paths\": cog.get(\"dead_paths\", []),\n                },\n                summary=f\"Signaux cognitifs P1 du tour {turn.turn_index}\",\n                status=StateStatus.KNOWN,\n                visibility=Visibility.FULL,\n                provenance=(\"p1_cognitive_pipeline\",),\n            )\n            self.registry.register(cog_entry)\n\n        # Enregistrement dans le ledger de continuité de session (brody.memory.continuity)\n        if self.continuity is not None:\n            try:\n                import datetime as _dt\n                _pkt_id = str((turn.structured_payload or {}).get(\"context_packet_v2\", {}).get(\"packet_id\", f\"turn_{turn.turn_index}\"))\n                self.continuity.record_turn(\n                    user_query=turn.query,\n                    restitution_text=turn.answer_text or \"\",\n                    packet_id=_pkt_id,\n                    status=turn.status,\n                    timestamp=_dt.datetime.now(_dt.timezone.utc).isoformat(),\n                )\n            except Exception as _ce:\n                import logging as _clog\n                _clog.getLogger(__name__).warning(\"continuity.record_turn failed: %s\", _ce)"
+    },
+    {
+      "name": "get_snapshot",
+      "signature": "self",
+      "definition": "def get_snapshot(self) -> DialogueSessionSnapshot:\n        snapshot = DialogueSessionSnapshot(\n            session_id=self.session_id,\n            turns=list(self.turns),\n        )\n        snapshot.compute_metrics()\n        return snapshot"
+    },
+    {
+      "name": "persist_f10_checkpoint",
+      "signature": "self, *, explicit_local_save=False",
+      "definition": "def persist_f10_checkpoint(\n        self,\n        *,\n        explicit_local_save=False,\n    ):\n\n        from brody.linguistic.f10_foundations.native_forge.x138_x144_integration.live_memory.persistent_fractal_memory import (\n            persist_session_checkpoint_association,\n        )\n\n        return persist_session_checkpoint_association(\n\n            self,\n\n            explicit_local_save=explicit_local_save,\n        )"
+    }
+  ],
+  "source_binding_updates": [],
+  "persistent_session_checkpoint_association": "IMPLEMENTED",
+  "immutable_session_association_history": true,
+  "concurrent_branch_detection": "IMPLEMENTED",
+  "existing_checkpoint_storage_reused": true,
+  "session_constructor_reference_reload": "CONNECTED_IN_CODE",
+  "explicit_session_checkpoint_save": "CONNECTED_IN_CODE",
+  "fresh_process_reference_reload": "IMPLEMENTED_NOT_EXECUTED",
+  "cognitive_ledger_rehydration": "PENDING_T10_8F2B",
+  "b6_registry_rehydration": "PENDING",
+  "pws_state_rehydration": "PENDING",
+  "proof_authority_automatically_restored": false,
+  "automatic_checkpoint_save": false,
+  "new_memory_databases": 0,
+  "new_memory_engines": 0,
+  "new_application_operations": 0,
+  "total_declared_operations": 307,
+  "functional_execution_verified": false,
+  "technical_memory_save_executed": false,
+  "external_model_called": false,
+  "native_memory_write": false,
+  "knowledge_admission": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_memory/persistent_fractal_memory.py": {
+      "before": "4ecb4fad78b4d4fd84844d08e287f38d4697a292493baeb013d8adb0478d011a",
+      "after": "b1adab1d8bdc44f461040b9a9148fcfa7633aa8f20bca752b470ffb0b59460eb"
+    },
+    "brody/orchestration/session_orchestrator.py": {
+      "before": "d2876e4a9f7c11866ecba903cbbba59b806d5e22ac7d033e9a0483f892d9cc84",
+      "after": "4fe57ca450642b82f79c094602425e53f2ea218e5d49b686bc0856014ad395ff"
+    }
+  }
+}

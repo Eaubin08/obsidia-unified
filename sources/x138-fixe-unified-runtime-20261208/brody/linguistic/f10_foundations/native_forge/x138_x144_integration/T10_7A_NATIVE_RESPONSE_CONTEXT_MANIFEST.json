@@ -1,0 +1,97 @@
+{
+  "pass": "T10_7A",
+  "native_response_organs_bound": 7,
+  "native_evidence_context": "IMPLEMENTED",
+  "normal_turn_response_context": "CONNECTED_IN_CODE",
+  "normal_turn_response_payload": "CONNECTED_IN_CODE",
+  "native_evidence_integrity_validation": "IMPLEMENTED",
+  "response_production_sites": [
+    {
+      "method": "process_turn",
+      "line": 2159,
+      "call": "finalize_post_turn_cognitive_join",
+      "expression": "finalize_post_turn_cognitive_join(pre_join=pre_join, candidate_response=turn.answer_text, os_trad_ir=os_trad_ir, sigma_readonly_signal=sigma_dict, reverse_os_projection=reverse_proj, monde_engine_selection=monde_engine_selection)"
+    },
+    {
+      "method": "process_turn",
+      "line": 2176,
+      "call": "turn.answer_text.lower",
+      "expression": "turn.answer_text.lower()"
+    },
+    {
+      "method": "_process_turn_branches",
+      "line": 8386,
+      "call": "realize_semantic_relation",
+      "expression": "realize_semantic_relation(subject='Le corpus Obsidia', verb_lemma='documenter', obj='les éléments vérifiés', person='3', number='sg', lang=language)"
+    },
+    {
+      "method": "_process_turn_branches",
+      "line": 5500,
+      "call": "compose_native_editorial",
+      "expression": "compose_native_editorial(raw_query, version=editorial_version)"
+    },
+    {
+      "method": "_process_turn_branches",
+      "line": 8381,
+      "call": "build_local_memory_response",
+      "expression": "build_local_memory_response(hydrated_pkt, max_items=2)"
+    },
+    {
+      "method": "_process_turn_branches",
+      "line": 8286,
+      "call": "self.qwen_fallback.consult",
+      "expression": "self.qwen_fallback.consult(raw_query, preselected_context={'query': raw_query, 'session_id': active_session.session_id, 'sufficiency': sufficiency})"
+    },
+    {
+      "method": "_process_turn_branches",
+      "line": 8294,
+      "call": "qwen_result.get",
+      "expression": "qwen_result.get('consultative_answer', '')"
+    },
+    {
+      "method": "_process_turn_branches",
+      "line": 7060,
+      "call": "build_local_memory_response",
+      "expression": "build_local_memory_response(hydrated_pkt, max_items=2)"
+    },
+    {
+      "method": "_process_turn_branches",
+      "line": 7123,
+      "call": "pt.answer_text.replace",
+      "expression": "pt.answer_text.replace('\\n', ' ')"
+    },
+    {
+      "method": "_process_turn_branches",
+      "line": 8577,
+      "call": "self.qwen_fallback.consult",
+      "expression": "self.qwen_fallback.consult(raw_query, preselected_context={'query': raw_query, 'session_id': active_session.session_id, 'candidate_doc': selected_item.get('title')})"
+    },
+    {
+      "method": "_process_turn_branches",
+      "line": 8585,
+      "call": "qwen_result.get",
+      "expression": "qwen_result.get('consultative_answer', '')"
+    }
+  ],
+  "native_semantic_planning": "PENDING",
+  "native_linguistic_realization_consumption": "PENDING",
+  "native_response_precedence": "PENDING",
+  "post_turn_response_evidence_consumption": "PENDING",
+  "external_model_called": false,
+  "existing_answer_production_modified": false,
+  "verified_fact_admission": false,
+  "local_obsidure_application_operations": 21,
+  "local_learning_application_operations": 10,
+  "declared_operations": 244,
+  "functional_execution_verified": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/NATIVE_RESPONSE_ORGAN_BINDINGS.json": "c0f6b3c5de517843becb364fb095370587bc91708cfc8cda69a0c0acf85dfe81",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_response_evidence_context.py": "430ae5f57c617e1b3e66ee0e0e3f9f73a3bd4c3bfcf7b130d1e3c7f8796f848d",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/__init__.py": "01ca0476dfb546466d19f7954bf4da4be56218d690f0511dbdd45dae9afeaf1a",
+    "brody/orchestration/session_orchestrator.py": "7d3266c72c06e36dbc21c2113a9fcebb234be4fc74a8c31d50c2f7415251f18b"
+  }
+}

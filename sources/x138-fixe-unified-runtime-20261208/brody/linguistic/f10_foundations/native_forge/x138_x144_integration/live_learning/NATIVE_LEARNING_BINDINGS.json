@@ -1,0 +1,285 @@
+{
+  "schema": "F10_LIVE_LEARNING_BINDINGS_V1",
+  "engines": {
+    "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x102_x104_learning_runtime.py": {
+      "sha256": "e118008c69c37b85f4cd06cd8e32d26f54423dadede4476b0060ecc5e25670d2",
+      "functions": {
+        "_envelope": "operation, payload",
+        "_digest": "value",
+        "_sha": "source",
+        "_text": "value, limit=8192",
+        "_hash": "value",
+        "_language": "language",
+        "_references": "",
+        "x102_negative_experience": "mechanism_id, language, target, source_sha256, candidate_sha256, reference_sha256, failure_kind, symptom, evidence",
+        "_negative_inventory": "records",
+        "_negative_matches": "records, mechanism_id, language, target, source_sha256, reference_sha256, symptom",
+        "x102_negative_memory_filter": "records, mechanism_id, language, target, source_sha256, reference_sha256, symptom",
+        "_canon": "tree",
+        "_owner": "tree, line",
+        "_masked": "tree, name",
+        "_historical_transform": "source, target, reference_name",
+        "x102_method_revision": "source, target=EN_TARGET",
+        "x103_method_stabilization": "source, target=EN_TARGET",
+        "_scored": "rows",
+        "x103_stabilization_metrics": "before, after, metric_profile='X103'",
+        "x104_continuous_learning_step": "source, target, language, symptom, reference_sha256, experiences, negative_experiences, budget=8"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x105_x106_supervision_runtime.py": {
+      "sha256": "8116a07d981088d3658878ac69424e9550e7cc29b12656066c779d9d7f5e6ec4",
+      "functions": {
+        "_envelope": "operation, payload",
+        "_digest": "value",
+        "_sha": "source",
+        "_hash": "value",
+        "_text": "value, limit=65536",
+        "_integer": "value, maximum=1000000",
+        "_new_cluster": "",
+        "x105_progressive_wave": "phase, wave_index, excluded_texts=None",
+        "x105_supervisor_initialize": "session_id, source_sha256, method_inventory_sha256, reference_inventory_sha256, stagnation_limit=2, wave_budget=128",
+        "_state": "state",
+        "x105_checkpoint_seal": "state",
+        "x105_checkpoint_restore": "checkpoint, expected_source_sha256, expected_method_inventory_sha256, expected_reference_inventory_sha256",
+        "_observation": "observation",
+        "x106_structural_novelty": "surface, observation, state",
+        "_rotate": "cluster, reason",
+        "x106_strategy_rotation": "state, cluster_key, reason",
+        "x106_learning_wave": "state, cases, observations, scores"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x107_x108_internalization_runtime.py": {
+      "sha256": "2d2c93dfdb676a7625c25814986bfa9e5a1a4b8e67fd64d84b4e7213355298d7",
+      "functions": {
+        "_envelope": "operation, payload",
+        "_digest": "value",
+        "_sha": "source",
+        "_hash": "value",
+        "_source": "source",
+        "_canon": "tree",
+        "_top_level": "tree",
+        "x107_relative_hypothesis_inventory": "",
+        "_structural_changes": "before, after",
+        "_candidate": "source, mechanism",
+        "x107_relative_transformation": "source, mechanism",
+        "_experience": "record",
+        "x108_method_internalization": "source, experience, expected_experience_sha256",
+        "_score_rows": "rows",
+        "x108_transfer_metrics": "configurations",
+        "_reference_population": "rows",
+        "x108_delayed_reload_contract": "experience, source_sha256, candidate_sha256, transfer_cases, delayed_cases"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py": {
+      "sha256": "52ed79a09fcdd9742d4c2b0ca065a70506989c70a18798cff74120b723440a9b",
+      "functions": {
+        "_envelope": "operation, payload",
+        "_digest": "value",
+        "_sha": "source",
+        "_text": "value, limit=65536",
+        "_hash": "value",
+        "_source": "source",
+        "_strings": "values, limit=256",
+        "_result": "envelope",
+        "x117_governance_review": "candidate, source, sigma_signal=None",
+        "x117_thermo_trajectory_ranking": "state, case",
+        "_build_trajectory": "source, method_id, language",
+        "x117_native_trajectory_construction": "source, method_id, language",
+        "x117_method_lifecycle_record": "method_id, version, source, applicability_domain, preconditions, provenance, parent_method_ids=None, supersedes_method_id=None, rollback_source_sha256=None",
+        "x117_governed_learning_cycle": "state, case, source, use_thermo=False, candidate_budget=4, negative_experiences=None"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x126_x130_integration/x130_experience_memory_runtime.py": {
+      "sha256": "8ea8df0fffcef00bda43c332e6c1bc7d870d27faf4b46d96defbf132fc8469b1",
+      "functions": {
+        "_digest": "value",
+        "_sha": "source",
+        "_envelope": "operation, payload",
+        "_read": "filename, expected_hash",
+        "_ledger": "",
+        "_text": "value, limit=65536",
+        "_source": "source",
+        "_record": "value",
+        "x106_historical_experience_reload": "include_teacher=True",
+        "_restored_obj_ambiguity": "record",
+        "_inventory": "include_teacher=True",
+        "x106_executable_experience_memory": "include_teacher=True",
+        "_select": "request, source, include_teacher=True",
+        "x130_experience_driven_selection": "request, source=None, include_teacher=True",
+        "_construct": "request, source, include_teacher=True",
+        "x130_experience_driven_construction": "request, source=None, include_teacher=True",
+        "x130_procedural_memory_dispatch": "request, source=None, graph=None, passive_evidence=None, include_teacher=True"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/historical_method_engine.py": {
+      "sha256": "e2a894e858acdeb489d624ee06289df182bfcdc28e47c84f37abfca2b3ac4e5a",
+      "functions": {
+        "patch_h1_disable_all_repetition": "txt: str",
+        "patch_h2_guard_repetition_after_relative_verb": "txt: str",
+        "patch_h1_x109_only": "txt: str",
+        "patch_h2_mark_rel_member_only": "txt: str",
+        "patch_e4_right_branching_chained_rel": "txt: str",
+        "patch_fr_qwen_lessons": "txt: str",
+        "patch_en_qwen_lesson": "txt: str",
+        "compile_lesson_from_text": "cluster: str, text: str",
+        "apply_compiled_ops": "txt_fr: str, txt_en: str, compiled: List[Dict[str, Any]]",
+        "patch_en_g1_adapted_agr_guard": "txt: str",
+        "patch_fr_g4_par_guard": "txt: str",
+        "patch_fr_p4_qwen_lit": "txt: str",
+        "patch_fr_h_a1_naive_lit": "txt: str",
+        "patch_fr_h_a2_d4_homograph": "txt: str",
+        "patch_fr_c6_qwen_dont": "txt: str",
+        "build_step_record": "step_id: str, phase: str, initial_goal: str, source_hashes: dict, dependencies: dict, hypotheses: list, red_tests: dict, transformation_applied: str, green_tests: dict, before_after: dict, regressions: int, invariants: dict, provenance: str, discovery_class: str, verdict: str, learned_experience: str, next_action: str, positive_metric: dict"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/oracle_scorer_x109.py": {
+      "sha256": "9379c5b53b02b514a6dba1e211e2f1ff9f9ce10a7eae0a06d32a8623e5da0a2d",
+      "functions": {
+        "score_x109_case": "case: Dict[str, Any], obs: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/oracle_scorer_x110.py": {
+      "sha256": "eb55731acc115156197ee2e3d616e3a04f22498b2afb668534d16ee165479f1e",
+      "functions": {
+        "score_x110_case": "case: Dict[str, Any], obs: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/oracle_scorer_x111.py": {
+      "sha256": "5e8be8fcaa7780c142fdd2499052f96976e5874e3dd260227e2421d967033a46",
+      "functions": {
+        "score_x111_case": "case: Dict[str, Any], obs: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/oracle_scorer_x112.py": {
+      "sha256": "e4f77d56c84975c77ec671b36996aa5d4dd85e6bbe24be5984e8f351dd1b7093",
+      "functions": {
+        "score_x112_case": "case: Dict[str, Any], obs: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/oracle_scorer_x113.py": {
+      "sha256": "99dfa1189f50f3ecd0de44d8c96cb8e575a4a1cfbc3d8a494fbe3a9acdba6125",
+      "functions": {
+        "score_x113_case": "case: Dict[str, Any], obs: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/oracle_scorer_x114.py": {
+      "sha256": "73d0e6ca6ae7ddc5d3f0604ea113ed84dcf46b4dcce18fa65fcdb5a33feaf232",
+      "functions": {
+        "score_x114_case": "case: Dict[str, Any], obs: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/oracle_scorer_x115.py": {
+      "sha256": "de034f886475c5ddbfb6537916431d410e6f4ad13a4e37d8f0f3b5f37bd2cd0b",
+      "functions": {
+        "score_x115_case": "case: Dict[str, Any], obs: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/oracle_scorer_x116.py": {
+      "sha256": "0cc596f75728517a15731b863ae1d286e8cc413ddc475ebde99b8eba477ec52d",
+      "functions": {
+        "score_x116_case": "case: Dict[str, Any], obs: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/oracle_scorer_x117.py": {
+      "sha256": "88b8ee6b546ff0a0c2ac4db646dd1999d18780534f614dadf26ccc141a27818a",
+      "functions": {
+        "score_x117_case": "case: Dict[str, Any], obs: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x109_x117_advanced_runtime.py": {
+      "sha256": "a2378f7a3205436a96c673c6a796caeeea27238b88939eb0de7eac56b3081aa4",
+      "functions": {
+        "x109_x116_method_inventory": "language=None, include_controls=False",
+        "x109_x116_method_transformation": "source, method_id, control_only=False",
+        "x114_lesson_compilation": "cluster, text",
+        "x114_compiled_transformation": "french_source, english_source, lessons",
+        "x116_learning_step_record": "record",
+        "x109_x117_independent_scoring": "milestone, cases, observations"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x115_x117_routing_runtime.py": {
+      "sha256": "b0a2b4ddb3251bb4f17873925cbabc2760b0c89e92b5e0a5865329d93576f743",
+      "functions": {
+        "x115_generalized_method_memory": "method_id=None",
+        "x116_procedural_method_memory": "method_id=None",
+        "x116_method_compatibility": "method_ids",
+        "x117_trajectory_initialize": "session_id, use_memory=True, use_cost_memory=True",
+        "x117_trajectory_ranking": "state, case",
+        "x117_experience_revision": "state, method_id, case, passed, cost_ms, note, reference_sha256, observation_sha256",
+        "x112_native_before_qwen": "case, native_attempts, allow_teacher=False"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x116_procedural_memory.py": {
+      "sha256": "cd6338ee343421c029effa6ed941b9ea66bdc5c1b24abed3a25a46ec963b2336",
+      "functions": {
+        "enrich_method_memory": "gm_list"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_autonomous_router.py": {
+      "sha256": "df72154d1d26e109925931ce2797d02e7483430337614ba514a968565d8e82df",
+      "functions": {
+        "observe_thermo_a1": "**kwargs",
+        "build_initial_candidates": ""
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_b6_projection.py": {
+      "sha256": "086d256d28c641f32d52c6b5e129c3910c2a2724da14172b8fb3c6c7bb57bb3d",
+      "functions": {
+        "adapt_method_to_b6_doc": "m: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_causal_primitives.py": {
+      "sha256": "80a453dae1a88352fc7ec54f9aa9a3fdf203cc74f67e0af598ad59bd0c1685a0",
+      "functions": {
+        "derive_oblique_relative_from_ast": "fg_path: Path, pronoun: str, causal_role: str",
+        "check_method_admissibility": "*, method_id: str, target_family: str, baseline_pass: int, candidate_pass: int, regressions: List[str]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_cognitive_memory.py": {
+      "sha256": "85bd5f709320579958059c6ed2cbc6f946dd748c1f542a285daf2a3e5ec1cd15",
+      "functions": {
+        "build_f10_cognitive_memory": "",
+        "run_all_7_intents": "engine: MultidimensionalCognitiveMemoryEngineV1"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_cognitive_organs_runtime.py": {
+      "sha256": "35a10d61b76800beb5a753f447905d9ec6dbb9f1d0ea502abfc10fb773cc1c69",
+      "functions": {
+        "thermo_observation": "*, session_id, truth_score, mismatch_score, sigma_pressure, memory_hits, answer_text",
+        "x117_thermo_observation": "session_id, truth_score, mismatch_score, sigma_pressure, memory_hits, answer_text=''",
+        "x117_sigma_structural_signal": "case, observation, method_id, method_version, provenance, relevant_experiences, contradictions, unknowns, truth_score, mismatch_score",
+        "x117_sigma_guard_review": "signal, expected_signal_sha256",
+        "x117_world_image_hypothesis": "hypothesis_id, family, antecedent_node, rel_verb_node, proposed_edges, missing_nodes=None",
+        "x117_multidimensional_memory": "",
+        "x117_b6_procedural_projection": "method_id=None",
+        "x117_causal_admissibility": "method_id, target_family, baseline_pass, candidate_pass, regressions"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_historical_governance.py": {
+      "sha256": "9ee73c282f036a9c78bfef1afee44bb714507e75340244d9c7d789baaf254f63",
+      "functions": {
+        "run_12_step_gate": "cand: Dict[str, Any], sigma_ok: bool, guard_pkt: Dict[str, Any]"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_native_thermo_ranking.py": {
+      "sha256": "7f4fdfa86c8639a173ffae55b8502db91492993304b2f17ad3b55d41f28ebdec",
+      "functions": {
+        "score_with_native_thermo": "self, mid: str, case: Dict[str, Any], *, _thermo_callback"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_sigma_structural.py": {
+      "sha256": "4ba69efbf355df84f252f04249238c4c54b4f5ae4d74146d1d1866352729df80",
+      "functions": {
+        "build_f10_structural_signal": "*, case: Dict[str, Any], obs: Dict[str, Any], method_id: str, method_version: str, provenance: str, relevant_experiences: List[str], contradictions: List[str], unknowns: List[str], truth_score: float | None, mismatch_score: float"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_world_image_bridge.py": {
+      "sha256": "d226d06c6adb6ad2b7337fb6a3a501b568ee5656ef08d05779c4b98bbd2b515f",
+      "functions": {
+        "evaluate_hypothesis_with_world_image": "*, hypothesis_id: str, family: str, antecedent_node: str, rel_verb_node: str, proposed_edges: List[tuple[str, str, str]], missing_nodes: List[str] | None=None"
+      }
+    }
+  },
+  "decision_authority": "KX108_ONLY",
+  "automatic_method_promotion": false
+}

@@ -1,0 +1,243 @@
+{
+  "pass": "T10_8A1",
+  "corrections": [
+    "EXISTING_REALIZATION_INPUT",
+    "DUPLICATE_X60_REALIZATION_REMOVED",
+    "NORMAL_TURN_REALIZATION_REUSED",
+    "REALIZATION_PAYLOAD_AND_SURFACE_BINDING",
+    "BOUNDED_PROCESS_LOCAL_CORPUS_DIGEST_CACHE",
+    "CORPUS_DIGEST_REUSED",
+    "CORPUS_ANALYSIS_IDENTITY_RECHECK",
+    "INNER_NATIVE_STATUS_PRESERVED",
+    "INNER_HOLD_NOT_MASKED",
+    "INNER_NATIVE_STATUS_EXPOSED",
+    "GLOBAL_AND_REFORMULATION_CONTEXT_BINDING",
+    "NATIVE_INVOCATION_RESULT_ACCOUNTING"
+  ],
+  "source_pin_updates": [
+    {
+      "binding": "NATIVE_JOINT_MORPHOLOGY_BINDINGS.json",
+      "before": "3d33df6f16c750ce6f0bbb09275a02402110eca1e027808724a3f4eff39b36fc",
+      "after": "1dab1b117070aba3c901dfe449bf60530d88593d085d327f7def9d6b627ca637",
+      "updated_source_references": 1,
+      "consumers": [
+        "native_joint_morphological_realization.py"
+      ]
+    }
+  ],
+  "residual_source_pins": [],
+  "remaining_native_contracts": [
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x60_native/native_lexical_text.py",
+      "function": "analyze_lexical_text",
+      "signature": "text: str, *, language: str, include_senses: bool",
+      "fields": [
+        "senses"
+      ],
+      "returns": [
+        "units"
+      ],
+      "source_sha256": "4e28f0c91c40b249164f357ab1688e10e4d6678b15541f902c0c222e3cc472da"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_native_bridge.py",
+      "function": "x50_joint_morphology",
+      "signature": "language, source_text, analysis, np_span, predicate_span, nominal_slots, expected=None",
+      "fields": [
+        "candidate_id",
+        "make_candidates",
+        "noun",
+        "number",
+        "person",
+        "tokens"
+      ],
+      "returns": [
+        "_envelope('X50_JOINT_MORPHOLOGY', {'nominal': nominal, 'finite_span': list(finite), 'anchor_reason': anchor_reason, 'finite_surface': source_text[finite[0]:finite[1]], 'verb_candidates': verbs, 'verb_evidence': verb_evidence, 'subject_candidates': subjects, 'subject_verb': subject_result, 'joint': joint, 'contextual_gender_evidence': contextual, 'contextual_gender_reason': contextual_reason, 'nominal_identity_preserved': True, 'lexical_gender_mutated': False, 'nominal_candidate_provenance': 'CALLER_SUPPLIED', 'analysis_provenance': 'CALLER_SUPPLIED'})",
+        "_envelope('X50_JOINT_MORPHOLOGY', {'nominal': nominal, 'joint': {'status': 'HOLD', 'configurations': []}, 'anchor_reason': anchor_reason})"
+      ],
+      "source_sha256": "4cab8ce777719425716584ec54447893f78032b18e92e9345472c2d1e1c65421"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x50_convergence.py",
+      "function": "couple_nominal_subject",
+      "signature": "nominal, slots, subject_result",
+      "fields": [
+        "candidate_id",
+        "compatible_configurations",
+        "configuration",
+        "noun",
+        "noun_candidate_id",
+        "rejected_configurations",
+        "subject",
+        "unresolved",
+        "verb"
+      ],
+      "returns": [
+        "{'status': status, 'configurations': out}",
+        "{'status': 'INSUFFICIENT_SUBJECT_EVIDENCE' if not subject_result.get('rejected_configurations') else 'SUBJECT_CONTRADICTION', 'configurations': []}",
+        "{'status': 'NO_VIABLE_NOMINAL_ASSIGNMENT', 'configurations': []}",
+        "{'status': 'JOINT_BUDGET_HOLD', 'configurations': []}"
+      ],
+      "source_sha256": "2063c00fd4d436a18ddbd48ad7ff27a73b83ca01bf0e7214407e61c364152bd5"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x50_x60_scientific/x58_contract_adapters.py",
+      "function": "time_aspect_evidence",
+      "signature": "feature: dict[str, Any], chain: dict[str, Any]",
+      "fields": [
+        "aspect",
+        "realized_aspect",
+        "tense",
+        "tense_aspect"
+      ],
+      "returns": [
+        "{'status': status, 'expected_tense': expected_tense or None, 'expected_realized_aspect': expected_aspect or None, 'legacy_aspect_label': legacy or None, 'actual_tense': actual_tense or None, 'actual_aspect': actual_aspect or None, 'tense_match': tense_ok, 'aspect_match': aspect_ok, 'legacy_past_matches_parser_tense': legacy_past and actual_tense == 'PAST', 'certifies_complete_time_aspect': status == 'TENSE_AND_ASPECT_MATCH'}"
+      ],
+      "source_sha256": "7c3851b5bff6ca1e8466aa24bbe2b40c139e36433eb34bed92b91402cc3a4514"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x49_morphology/source_bound_morphology.py",
+      "function": "compose_nominal_dossier",
+      "signature": "oracle, source_text, analysis, lexical, candidate_budget=512",
+      "fields": [
+        "candidate_id",
+        "case_id",
+        "clause_index",
+        "determiner_span",
+        "expected_gender",
+        "expected_number",
+        "expected_predicate_span",
+        "gender",
+        "head_span",
+        "j",
+        "language",
+        "make_candidates",
+        "modifier_spans",
+        "noun",
+        "number",
+        "oracle_status",
+        "person",
+        "selected",
+        "source_text_sha256"
+      ],
+      "returns": [
+        "{'case_id': oracle['case_id'], 'clause_index': oracle['clause_index'], 'language': language, 'source_text_sha256': oracle['source_text_sha256'], 'corpus_sha256': EXPECTED_CORPUS_SHA, 'oracle_status': oracle.get('oracle_status', 'HOLD'), 'role_spans': role_spans, 'slots': slots, 'slot_evidence': evidence, 'expected': expected, 'rules': rules, 'nominal_composition': nominal, 'subject_verb_slots': sv_slots, 'subject_verb_rules': sv_rules, 'subject_verb_composition': sv_result, 'verb_evidence': verb_evidence, 'selected': None, 'x48_status_modified': False, 'global_certification': 'HOLD'}"
+      ],
+      "source_sha256": "17a5183855164df9f6cafc36627303097594778b0fa86d02490ef4bdad11700b"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/persistent_learning_lifecycle.py",
+      "function": "validate_learning_record",
+      "signature": "record",
+      "fields": [
+        "artifact_kind",
+        "body",
+        "decision_authority",
+        "method_id",
+        "native_payload",
+        "native_payload_sha256",
+        "native_status",
+        "parent_record_ids",
+        "record_id",
+        "schema",
+        "session_id",
+        "status"
+      ],
+      "returns": [
+        "deepcopy(body)"
+      ],
+      "source_sha256": "59c1cadf4d4cecbafb71dba73abd8e7e2a2ef9067d853287c0c916b7d35d737b"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/persistent_learning_lifecycle.py",
+      "function": "persist_learning_record",
+      "signature": "record, *, explicit_local_save=False",
+      "fields": [
+        "artifact_kind",
+        "method_id",
+        "native_status",
+        "parent_record_ids",
+        "record_id",
+        "session_id"
+      ],
+      "returns": [
+        "{'status': 'LEARNING_RECORD_PERSISTED' if inserted else 'LEARNING_RECORD_ALREADY_PRESENT', 'record_id': record_id, 'technical_disk_write_performed': inserted, 'native_status_preserved': True, 'knowledge_admission': False, 'method_promotion': False, 'automatic_reuse_authorization': False, 'decision_authority': 'KX108_ONLY', 'execution_authorized': False, 'memory_write': False}",
+        "_hold('EXPLICIT_LOCAL_SAVE_REQUIRED')"
+      ],
+      "source_sha256": "59c1cadf4d4cecbafb71dba73abd8e7e2a2ef9067d853287c0c916b7d35d737b"
+    },
+    {
+      "file": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/independent_verification_contract.py",
+      "function": "reconcile_independent_verification_receipt",
+      "signature": "request, receipt",
+      "fields": [
+        "baseline_cases",
+        "baseline_sha256",
+        "baseline_source_hashes",
+        "body",
+        "candidate_cases",
+        "candidate_sha256",
+        "candidate_source_hashes",
+        "case_ids",
+        "files",
+        "oracle_contract",
+        "oracle_contract_sha256",
+        "request_sha256",
+        "sha256",
+        "status"
+      ],
+      "returns": [
+        "{'status': 'REPORTED_RED_GREEN_CONSISTENT_UNAUTHENTICATED' if consistent_red_green else 'HOLD', 'evidence': evidence, 'evidence_sha256': _digest(evidence), 'native_receipt': deepcopy(receipt), 'canonical_source_integrity_checked': True, 'receipt_content_consistency_checked': True, 'receipt_execution_authenticated': False, 'reference_independence_certified': False, 'independent_behavior_verified': False, 'candidate_source_applied': False, 'decision_authority': 'KX108_ONLY', 'execution_authorized': False, 'canonical_write': False, 'memory_write': False, 'method_promotion': False}",
+        "_hold('VERIFICATION_REQUEST_REQUIRED')",
+        "_hold('VERIFICATION_REQUEST_HASH_INVALID')",
+        "_hold('VERIFICATION_RECEIPT_REQUIRED')",
+        "_hold('RECEIPT_REQUEST_HASH_DIVERGENCE')",
+        "_hold('RECEIPT_ORACLE_DIVERGENCE')",
+        "_hold('RECEIPT_BASELINE_HASH_DIVERGENCE')",
+        "_hold('RECEIPT_CANDIDATE_HASH_DIVERGENCE')",
+        "_hold('BASELINE_CASE_RESULTS_REQUIRED')",
+        "_hold('CANDIDATE_CASE_RESULTS_REQUIRED')",
+        "_hold('BASELINE_CASE_COVERAGE_INVALID')",
+        "_hold('CANDIDATE_CASE_COVERAGE_INVALID')",
+        "_hold('UNKNOWN_VERIFICATION_CASE_STATUS')",
+        "_hold(type(exc).__name__, detail=str(exc)[:2048])",
+        "_hold('VERIFICATION_BOUNDARY_INVALID', field=field)",
+        "_hold('CANONICAL_SOURCE_CHANGED', target=target)"
+      ],
+      "source_sha256": "c78e93f7f96a1646816e3b378d26d49fd91a7ae2024ee648d323705fd8a35388"
+    }
+  ],
+  "duplicate_native_realization_removed": true,
+  "corpus_digest_cache": "PROCESS_LOCAL_METADATA_KEYED",
+  "full_corpus_rehash_per_turn": false,
+  "cryptographic_continuous_corpus_integrity": false,
+  "inner_native_hold_preservation": true,
+  "global_reformulation_context_binding": "SOURCE_TEXT_AND_LANGUAGE",
+  "automatic_semantic_equivalence_certified": false,
+  "remaining_native_contract_alignment": "OPEN",
+  "total_declared_operations": 307,
+  "functional_execution_verified": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "external_model_called": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_response_precedence.py": {
+      "before": "653a4b95e7a0d6553ac90c584645e008b8585c31e5f2af08af53a9ae6b562574",
+      "after": "f316a68b746904c6bd453c65bf9fa257390f04d6e2c46ad76bdb5f2a7c41a645"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_morphological_realization.py": {
+      "before": "020e2430c0b58b26607773057c7cd3be66fc516a52cdf59cd1dcab700de1b71f",
+      "after": "aefe7f6e559454797daac028fd7909d369982c397c07da1d90b4c127b09c877a"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/native_joint_morphological_realization.py": {
+      "before": "351f37030f6e0555773a97f79d4319a3edf29f9749a13bd78a2699264ff78aef",
+      "after": "554a0d657474ffdc9baf7983518337e9dd253bf4675bea5b4b3e637a6cf9ecee"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/NATIVE_JOINT_MORPHOLOGY_BINDINGS.json": {
+      "before": "3d33df6f16c750ce6f0bbb09275a02402110eca1e027808724a3f4eff39b36fc",
+      "after": "1dab1b117070aba3c901dfe449bf60530d88593d085d327f7def9d6b627ca637"
+    }
+  }
+}

@@ -1,0 +1,6386 @@
+{
+  "schema": "BRODY_P6_V_EVALUATION_V1",
+  "protocol": {
+    "sample_size_requested": 250,
+    "sample_rule": "lowest SHA-256 ranks of casefolded surface forms among eligible LeXiK A rows",
+    "reference_filter": "LeXiK confidence A only; unique surface; content UPOS; plain IPA plus syllable-dot notation; at least two provenance sources",
+    "seed": "SHA-256(surface.casefold()) ranking; lowest ranks selected",
+    "no_training_or_tuning": true,
+    "reference_contamination_controls": [
+      "LeXiK raw sources excluded from repository and publication",
+      "LeXiK confidence G model-generated pronunciations excluded",
+      "Brody rules and source modules unchanged during evaluation",
+      "reference SHA-256 values verified before evaluation"
+    ]
+  },
+  "inputs": {
+    "lexik_version": "1.0 (2026-10; LeXiK 1.2.4)",
+    "lexik_license": "CC BY-SA 4.0",
+    "lexik_integrity": {
+      "lexik_formes_mots.tsv.gz": "43df3316f4efb4b4192bbd04e15a2abf647b92839313132ffac470008f1bdf6d",
+      "lexik_provenance.tsv.gz": "ad10e2e69bbec6bea3ce60357354c2199008f104b4f755d1f5b6d2fbd6e959c4",
+      "LICENSE": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "checksums.sha256": "b44e183177b91b49cdd03132278a33e0519d5d0cc15968913192d102fb257345"
+    },
+    "lexik_examples": 250,
+    "lexik_reference_analyses": 284,
+    "freedict_source_id": "freedict_fra_eng",
+    "freedict_source_version": "0.4.1",
+    "freedict_source_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+    "freedict_input_sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114"
+  },
+  "configurations": {
+    "A_structural_only": {
+      "same_examples": 250,
+      "free_dict_lexical_predictions": 0,
+      "free_dict_phonetic_predictions": 0,
+      "status": "STRUCTURAL_AVAILABILITY_BASELINE_NOT_EXECUTED",
+      "interpretation": "zero lexical-resource predictions is the no-resource baseline; a separate paired pipeline execution was not performed"
+    },
+    "B_plus_freedict": {
+      "same_examples": 250,
+      "free_dict_lexical_coverage": 0.076,
+      "exact_surface_covered": 19,
+      "descriptive_delta_examples_vs_baseline": 19,
+      "ablation_interpretation": "descriptive availability contrast on this fixed sample; not a controlled causal pipeline ablation"
+    },
+    "C_other_local_resources": {
+      "status": "NOT_AVAILABLE_THROUGH_P6_I_API",
+      "reason": "The P6-I grounding entry point accepts the FreeDict extraction and does not expose independent lexical-corpus switches; no additional source is attributed to this configuration."
+    },
+    "D_external_resource_ceiling": {
+      "reference_rows": 284,
+      "reference_surface_forms": 250,
+      "status": "REFERENCE_AVAILABILITY_ONLY_NOT_BRODY_CAPABILITY"
+    }
+  },
+  "metrics": {
+    "lexical_exact_surface_coverage": {
+      "examples": 250,
+      "covered": 19,
+      "uncovered_or_abstained": 231,
+      "coverage": 0.076,
+      "wilson_95_coverage": [
+        0.0492,
+        0.1156
+      ]
+    },
+    "lexical_ambiguity": {
+      "ambiguous_bindings": 4,
+      "unresolved_bindings": 195,
+      "sampled_forms": 250
+    },
+    "p1_morphological_candidate_precision": {
+      "examples": 318,
+      "predictions": 318,
+      "correct": 311,
+      "incorrect": 7,
+      "abstained": 0,
+      "coverage": 1.0,
+      "conditional_precision": 0.978,
+      "conditional_error_rate": 0.022,
+      "wilson_95_conditional_precision": null
+    },
+    "p1_morphological_word_hit": {
+      "examples": 250,
+      "predictions": 245,
+      "correct": 245,
+      "incorrect": 0,
+      "abstained": 5,
+      "coverage": 0.98,
+      "conditional_precision": 1.0,
+      "conditional_error_rate": 0.0,
+      "wilson_95_conditional_precision": [
+        0.9846,
+        1.0
+      ]
+    },
+    "pronunciation_source_coverage": {
+      "examples": 250,
+      "covered": 19,
+      "uncovered_or_abstained": 231,
+      "coverage": 0.076,
+      "wilson_95_coverage": [
+        0.0492,
+        0.1156
+      ]
+    },
+    "p6f_phoneme_sequence_exact_match": {
+      "examples": 20,
+      "predictions": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "abstained": 0,
+      "coverage": 1.0,
+      "conditional_precision": 0.5,
+      "conditional_error_rate": 0.5,
+      "wilson_95_conditional_precision": null
+    },
+    "p6g_syllabification_boundary_match": {
+      "examples": 20,
+      "predictions": 5,
+      "correct": 5,
+      "incorrect": 0,
+      "abstained": 15,
+      "coverage": 0.25,
+      "conditional_precision": 1.0,
+      "conditional_error_rate": 0.0,
+      "wilson_95_conditional_precision": null
+    },
+    "p6g_final_sound_tail_match": {
+      "examples": 20,
+      "predictions": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "abstained": 10,
+      "coverage": 0.5,
+      "conditional_precision": 1.0,
+      "conditional_error_rate": 0.0,
+      "wilson_95_conditional_precision": null
+    },
+    "traceability": {
+      "exact_bound_tokens_with_source_sha_entry_and_variant_refs": 19,
+      "sampled_examples": 250,
+      "end_to_end_pipeline_checks": 30,
+      "end_to_end_pipeline_checks_pass": 30
+    }
+  },
+  "not_evaluable": {
+    "french_metric": "NOT_EVALUABLE: no independent, licensed, reproducible gold set with line-level scansion was verified for this run.",
+    "poetic_rhyme": "NOT_EVALUABLE: no independently annotated, redistributable French rhyme reference was verified; terminal phonetic tails are measured separately above.",
+    "expressive_semantics": "NOT_IMPLEMENTED_OR_NOT_EVALUABLE: no independent licensed French figurative-interpretation reference set was verified; structural projection is not semantic understanding.",
+    "morphological_verified_lemma": "NOT_EVALUABLE_AS_VERIFIED: P1 does not emit a verified-lemma attestation; only candidate intersections are measured."
+  },
+  "outcomes": {},
+  "sample_details": [
+    {
+      "surface": "initiateur",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "initiateur"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "initiateur"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "poinçonnée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "poinçonner",
+        "poinçonné"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "poinçonner",
+        "poinçonné"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "désertique",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "désertique"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "désertique"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "crépine",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "crépine",
+        "crépiner"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "crépine",
+        "crépiner"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "roture",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "roture"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "roture"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "trilogie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "trilogie"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "trilogie"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "tarisse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "tarir",
+        "tarisse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "tarir"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "malavisée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "malavisé",
+        "malavisée"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "malavisé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "blet",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "blet"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "blet"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "rapatriée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "rapatrier",
+        "rapatrié",
+        "rapatriée"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "rapatrier",
+        "rapatrié",
+        "rapatriée"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "cuir",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "cuir"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "cuir"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "basique",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "basique"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "basique"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_SUPPORTED"
+      ]
+    },
+    {
+      "surface": "rétablie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "rétabli",
+        "rétablir"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "rétabli",
+        "rétablir"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "opportunité",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "opportunité"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "opportunité"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "échafaude",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "échafauder"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "échafauder"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "datée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "dater",
+        "daté"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "dater",
+        "daté"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "chapitrer",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "chapitrer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "chapitrer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "déchiqueteuse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "déchiqueteuse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "déchiqueteuse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "pub",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "pub"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "pub"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "viabilité",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "viabilité"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "viabilité"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "intérieur",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "intérieur"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "intérieur"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "AMBIGUOUS_BINDING",
+      "exact_surface_candidate_count": 2,
+      "pronunciation_record_count": 2,
+      "decoded_candidates": 2,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES",
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "enchanter",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "enchanter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "enchanter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_SUPPORTED"
+      ]
+    },
+    {
+      "surface": "scié",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "scier",
+        "scié"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "scier",
+        "scié"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "nodule",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "nodule"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "nodule"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "ethnologie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "ethnologie"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "ethnologie"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "entôlage",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "entôlage"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "entôlage"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "rapatrié",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "rapatrier",
+        "rapatrié"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "rapatrier",
+        "rapatrié"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "propagea",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "propager"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "propager"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "lima",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "lima",
+        "limer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "limer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "dessécha",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "dessécher"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "dessécher"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "civière",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "civière"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "civière"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "chronophotographie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "chronophotographie"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "chronophotographie"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "alarma",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "alarmer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "alarmer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "conceptualisé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "conceptualiser",
+        "conceptualisé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "conceptualiser",
+        "conceptualisé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "danseuses",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "danseuse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "danseuse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "séquestrée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "séquestrer",
+        "séquestré",
+        "séquestrée"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "séquestrer",
+        "séquestré",
+        "séquestrée"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "évolua",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "évoluer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "évoluer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "festoyé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "festoyer",
+        "festoyé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "festoyer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "fac",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "fac"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "fac"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "frottent",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "frotter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "frotter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "porte",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "porte",
+        "porter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "porte",
+        "porter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "AMBIGUOUS_BINDING",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "déconnecter",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "déconnecter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "déconnecter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "terrifiante",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "terrifiant"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "terrifiant"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "moquerai",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "moquer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "moquer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "porno",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "porno"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "porno"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "pope",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "pope",
+        "poper"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "pope",
+        "poper"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "piège",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "piège",
+        "piéger"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "piège",
+        "piéger"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "agitée",
+      "reference_analyses": 3,
+      "reference_lemmas": [
+        "agiter",
+        "agité",
+        "agitée"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "agiter",
+        "agité",
+        "agitée"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "AMBIGUOUS_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "noueuses",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "noueuse",
+        "noueux"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "noueuse",
+        "noueux"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "tactique",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "tactique"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "tactique"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "receveuse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "receveuse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "receveuse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "secrété",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "secréter",
+        "secrété"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "secréter",
+        "secrété"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "enthousiasmante",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "enthousiasmant"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "enthousiasmant"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "refoulée",
+      "reference_analyses": 3,
+      "reference_lemmas": [
+        "refouler",
+        "refoulé",
+        "refoulée"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "refouler",
+        "refoulé",
+        "refoulée"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "conciliatrice",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "conciliateur",
+        "conciliatrice"
+      ],
+      "reference_source_families": [
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "conciliateur",
+        "conciliatrice"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "matrimonial",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "matrimonial"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "matrimonial"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "trépied",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "trépied"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "trépied"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "captura",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "capturer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "capturer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "percevra",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "percevoir"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "perceivre",
+        "percevoir"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "noceur",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "noceur"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "noceur"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "décembriste",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "décembriste"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "décembriste"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "décimé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "décimer",
+        "décimé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "décimer",
+        "décimé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "flancha",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "flancher"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "flancher"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "réinventer",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "réinventer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "réinventer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "réévaluer",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "réévaluer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "réévaluer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "couleuvre",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "couleuvre"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "couleuvre"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "gabelou",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "gabelou"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383"
+      ],
+      "p1_morphology_candidates": [
+        "gabelou"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "revendeuse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "revendeuse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "revendeuse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "chamboulé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "chambouler",
+        "chamboulé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "chambouler"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "empêcheur",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "empêcheur"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "empêcheur"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "migratrice",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "migrateur",
+        "migratrice"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "migrateur",
+        "migratrice"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "délesté",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "délester",
+        "délesté"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "délester"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "mercantilisme",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "mercantilisme"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "mercantilisme"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "superposable",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "superposable"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "superposable"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "furtif",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "furtif"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "furtif"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "nécro",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "nécro"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [],
+      "p1_morphology_reference_hit": false,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "télégraphiai",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "télégraphier"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "télégraphier"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "cumulus",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "cumulus"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte"
+      ],
+      "p1_morphology_candidates": [
+        "cumulus"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "perlouse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "perlouse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "perlouse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "guillotineur",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "guillotineur"
+      ],
+      "reference_source_families": [
+        "grammalecte",
+        "kaikki",
+        "lexique383"
+      ],
+      "p1_morphology_candidates": [
+        "guillotineur"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "loucheur",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "loucheur"
+      ],
+      "reference_source_families": [
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "loucheur"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "regoûté",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "regoûter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "kaikki",
+        "lexique383",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "regoûter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "colombienne",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "colombien",
+        "colombienne"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "colombien",
+        "colombienne"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "AMBIGUOUS_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "exproprie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "exproprier"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "exproprier"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "baptisé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "baptiser",
+        "baptisé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "baptiser",
+        "baptisé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "courbette",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "courbette",
+        "courbetter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "courbette",
+        "courbetter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "épulie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "épulie"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383"
+      ],
+      "p1_morphology_candidates": [
+        "épulie"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "entendra",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "entendre"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "entendre"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "goniomètre",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "goniomètre",
+        "goniométrer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "goniomètre"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "invaincue",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "invaincu",
+        "invaincue"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "invaincu",
+        "invaincue"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "gibbosité",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "gibbosité"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383"
+      ],
+      "p1_morphology_candidates": [
+        "gibbosité"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "saborde",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "saborder"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "saborder"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "velléité",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "velléité"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "velléité"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "cataracte",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "cataracte",
+        "cataracter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "cataracte",
+        "cataracter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "rejointoyé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "rejointoyer",
+        "rejointoyé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "rejointoyer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "kora",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "kora"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [],
+      "p1_morphology_reference_hit": false,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "slang",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "slang"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "slang"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "sursaturée",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "sursaturer",
+        "sursaturé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "sursaturer",
+        "sursaturé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "affermie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "affermi",
+        "affermir"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "affermi",
+        "affermir"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "planifier",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "planifier"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "planifier"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "marchera",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "marcher"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "marcher",
+        "marchier"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "automobiliste",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "automobiliste"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "automobiliste"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "ornemental",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "ornemental"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "ornemental"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "chimique",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "chimique"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "chimique",
+        "chimiquer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "chronologie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "chronologie"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "chronologie"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "express",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "express"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte"
+      ],
+      "p1_morphology_candidates": [
+        "express"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "riposté",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "riposter",
+        "riposté"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "riposter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "génoises",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "génois",
+        "génoise"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "génois",
+        "génoise"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "butiné",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "butiner",
+        "butiné"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "butiner",
+        "butiné"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "surplombé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "surplomber",
+        "surplombé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "surplomber"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "plia",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "plier"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "plier"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "panoplie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "panoplie"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "panoplie"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "bourbonienne",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "bourbonien",
+        "bourbonienne"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383"
+      ],
+      "p1_morphology_candidates": [
+        "bourbonien",
+        "bourbonienne"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "méprise",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "méprendre",
+        "mépris",
+        "méprise",
+        "mépriser"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "méprendre",
+        "méprise",
+        "mépriser",
+        "se méprendre"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "ménagé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "ménager",
+        "ménagé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "ménager",
+        "ménagé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "intolérante",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "intolérant",
+        "intolérante"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "intolérant",
+        "intolérante"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "binoclarde",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "binoclard",
+        "binoclarde"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "binoclard",
+        "binoclarde"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "répercuter",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "répercuter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "répercuter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "équitable",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "équitable"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "équitable"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "sensuelle",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "sensuel",
+        "sensuelle"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "sensuel",
+        "sensuelle"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "pétarader",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "pétarader"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "pétarader"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "quiet",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "quiet"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "quiet"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "parasite",
+      "reference_analyses": 3,
+      "reference_lemmas": [
+        "parasite",
+        "parasiter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "parasite",
+        "parasiter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "guettent",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "guetter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "guetter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "projectionniste",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "projectionniste"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "projectionniste"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "bobinette",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "bobinette"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "bobinette"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "découpure",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "découpure"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "découpure"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "antigang",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "antigang"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383"
+      ],
+      "p1_morphology_candidates": [
+        "antigang"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "autofocus",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "autofocus"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "autofocus"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "fade",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "fade",
+        "fader"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "fade",
+        "fader"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "vulgaire",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "vulgaire"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "vulgaire"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "immobile",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "immobile"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "immobile"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_SUPPORTED"
+      ]
+    },
+    {
+      "surface": "dépourvu",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "dépourvoir",
+        "dépourvu"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "dépourvoir",
+        "dépourvu"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "ramassé",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "ramasser",
+        "ramassé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "ramasser",
+        "ramassé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "klaxonne",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "klaxonner"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "klaxonner"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "cacher",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "cacher"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "cacher"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_SUPPORTED"
+      ]
+    },
+    {
+      "surface": "spermatogenèse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "spermatogenèse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "spermatogenèse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "enquêter",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "enquêter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "enquêter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_SUPPORTED"
+      ]
+    },
+    {
+      "surface": "mévente",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "mévente"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "mévente"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "niera",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "nier"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "nier"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "endormira",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "endormir"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "endormir",
+        "s'endormir"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "débroussaillage",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "débroussaillage"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "débroussaillage"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "collégialité",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "collégialité"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "collégialité"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "li",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "li"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "li"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "nervure",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "nervure",
+        "nervurer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "nervure",
+        "nervurer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "disparate",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "disparate"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "disparate"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "provoqua",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "provoquer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "provoquer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "additionnelle",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "additionnel"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "additionnel"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "noblesse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "noblesse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "noblesse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "alertée",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "alerter",
+        "alerté"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "alerter",
+        "alerté"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "insultée",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "insulter",
+        "insulté",
+        "insultée"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "insulter",
+        "insulté",
+        "insultée"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "queue",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "queue"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "queue"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_SUPPORTED"
+      ]
+    },
+    {
+      "surface": "détendra",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "détendre"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "détendre"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "trismégiste",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "trismégiste"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte"
+      ],
+      "p1_morphology_candidates": [
+        "trismégiste"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "scintillante",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "scintillant"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "scintillant"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "maugréa",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "maugréer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "maugréer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "oblong",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "oblong"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "oblong"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "détestent",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "détester"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "détester"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "écraseur",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "écraseur"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "écraseur"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "méta",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "méta"
+      ],
+      "reference_source_families": [
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "méta"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "alarmer",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "alarmer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "alarmer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "subjuguée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "subjuguer",
+        "subjugué"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "subjuguer",
+        "subjugué"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "inopportunité",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "inopportunité"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "inopportunité"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "étrillage",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "étrillage"
+      ],
+      "reference_source_families": [
+        "kaikki",
+        "lexique383"
+      ],
+      "p1_morphology_candidates": [
+        "étrillage"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "solitude",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "solitude"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "solitude"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "suppléer",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "suppléer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "suppléer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "clito",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "clito"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "clito"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "dresseuse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "dresseuse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "dresseuse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "cupide",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "cupide"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "cupide"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "soutane",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "soutane"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "soutane"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "commensurable",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "commensurable"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "commensurable"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "décompensé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "décompenser",
+        "décompensé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "décompenser",
+        "décompensé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "retravaillée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "retravailler",
+        "retravaillé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "retravailler",
+        "retravaillé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "cagne",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "cagne",
+        "cagner"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "cagne",
+        "cagner"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "affréteur",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "affréteur"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "affréteur"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "démocratise",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "démocratiser"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "démocratiser"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "émane",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "émaner"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "émaner"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "patronale",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "patronal"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "patronal"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "récidiviste",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "récidiviste"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "récidiviste"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "toquante",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "toquant",
+        "toquante"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "toquante"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "mail",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "mail"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "mail"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "taquinerie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "taquinerie"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "taquinerie"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "infirmé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "infirmer",
+        "infirmé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "infirmer",
+        "infirmé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "minette",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "minette"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "minette"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "morelle",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "moreau",
+        "morelle"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "moreau",
+        "morelle"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "suçoter",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "suçoter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "suçoter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "accoupler",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "accoupler"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "accoupler"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "allégorisé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "allégoriser",
+        "allégorisé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "allégoriser"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "marmotte",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "marmot",
+        "marmotte",
+        "marmotter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "marmotte",
+        "marmotter"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "pamphlet",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "pamphlet"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "pamphlet"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "pâteuse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "pâteux"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "pâteux"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "manufacturée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "manufacturer",
+        "manufacturé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "manufacturer",
+        "manufacturé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "potentialité",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "potentialité"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "potentialité"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "auditrice",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "auditeur",
+        "auditrice"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "auditrice"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "fraiser",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "fraiser"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "fraiser"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_ALTERNATIVES"
+      ]
+    },
+    {
+      "surface": "déploré",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "déplorer",
+        "déploré"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "déplorer",
+        "déploré"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "terrée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "terrer",
+        "terré"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "terrer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "alvéolaire",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "alvéolaire"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "alvéolaire"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "délester",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "délester"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "délester"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "ostéogenèse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "ostéogenèse"
+      ],
+      "reference_source_families": [
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "ostéogenèse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "yali",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "yali"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [],
+      "p1_morphology_reference_hit": false,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "grisâtre",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "grisâtre"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "grisâtre"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "vociférer",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "vociférer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "vociférer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "désavoué",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "désavouer",
+        "désavoué"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "désavouer",
+        "désavoué"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "racisme",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "racisme"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "racisme"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "flicage",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "flicage"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "flicage"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "préoccupante",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "préoccupant"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "préoccupant"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "démarcher",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "démarcher"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "démarcher"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "étrécir",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "étrécir"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "étrécir"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "instaurée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "instaurer",
+        "instauré"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "instaurer",
+        "instauré"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "cribler",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "cribler"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "cribler"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "farcir",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "farcir"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "farcir"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "échangerai",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "échanger"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "échanger"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "débâillonné",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "débâillonner",
+        "débâillonné"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "débâillonner"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "postdater",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "postdater"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "postdater"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "confirmerai",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "confirmer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "confirmer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "alléchée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "allécher",
+        "alléché"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "allécher",
+        "alléché"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "pollué",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "polluer",
+        "pollué"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "polluer",
+        "pollué"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "grossesse",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "grossesse"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "grossesse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "enculerie",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "enculerie"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [],
+      "p1_morphology_reference_hit": false,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "convierai",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "convier"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "convier"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "inopiné",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "inopiné"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "inopiné"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "moly",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "moly"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "moly"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "déflorer",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "déflorer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "déflorer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "campée",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "camper",
+        "campé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "camper",
+        "campé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "voltage",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "voltage"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "voltage"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "bourrage",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "bourrage"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "bourrage"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "caboteur",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "caboteur"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "caboteur"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "détromperai",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "détromper"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "détromper"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "pissaladière",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "pissaladière"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "pissaladière"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "veule",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "veule"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "veule"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "malléabilité",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "malléabilité"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "malléabilité"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "partagerai",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "partager"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "partager"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "remodela",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "remodeler"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "remodeler"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "insisté",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "insister"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "insister",
+        "insisté"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "inutilisable",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "inutilisable"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki"
+      ],
+      "p1_morphology_candidates": [
+        "inutilisable"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "traînage",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "traînage"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "traînage"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "mulet",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "mulet"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "mulet"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "EXACT_SURFACE_MATCH",
+      "exact_surface_candidate_count": 1,
+      "pronunciation_record_count": 1,
+      "decoded_candidates": 1,
+      "phoneme_exact_match_count": 1,
+      "syllabification_statuses": [
+        "SYLLABIFICATION_SUPPORTED"
+      ]
+    },
+    {
+      "surface": "accusatrice",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "accusateur",
+        "accusatrice"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "accusateur",
+        "accusatrice"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "showbiz",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "showbiz"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "showbiz"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "étayé",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "étayer",
+        "étayé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "étayer",
+        "étayé"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "liai",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "lier"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "lier"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "esclaffée",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "esclaffer",
+        "esclaffé"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383"
+      ],
+      "p1_morphology_candidates": [
+        "esclaffer",
+        "s'esclaffer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "recluse",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "reclure",
+        "reclus",
+        "recluse",
+        "recluser"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "reclure",
+        "reclus",
+        "recluse"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "dioxine",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "dioxine"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "dioxine"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "chnouf",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "chnouf"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [],
+      "p1_morphology_reference_hit": false,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "galipette",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "galipette",
+        "galipetter"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "galipette"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "chrétienté",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "chrétienté"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4"
+      ],
+      "p1_morphology_candidates": [
+        "chrétienté"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "décore",
+      "reference_analyses": 1,
+      "reference_lemmas": [
+        "décorer"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "décorer"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "MORPHOLOGICAL_ALTERNATIVE",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    },
+    {
+      "surface": "chapeauté",
+      "reference_analyses": 2,
+      "reference_lemmas": [
+        "chapeauter",
+        "chapeauté"
+      ],
+      "reference_source_families": [
+        "glaff",
+        "grammalecte",
+        "kaikki",
+        "lexique383",
+        "lexique4",
+        "wikidata"
+      ],
+      "p1_morphology_candidates": [
+        "chapeauter",
+        "chapeauté"
+      ],
+      "p1_morphology_reference_hit": true,
+      "lexical_binding_status": "UNRESOLVED_BINDING",
+      "exact_surface_candidate_count": 0,
+      "pronunciation_record_count": 0,
+      "decoded_candidates": 0,
+      "phoneme_exact_match_count": 0,
+      "syllabification_statuses": []
+    }
+  ],
+  "limitations": [
+    "LeXiK confidence A is a multi-source consensus, not a human gold standard; its source pool differs from Brody's FreeDict input but is not statistically independent of all linguistic traditions.",
+    "Exact phonetic disagreement may reflect edition, dialect, or transcription conventions; FreeDict edition 0.4.1 notation remains historically unverified.",
+    "LeXiK syllable dots instantiate its documented syllabification policy; agreement is a method comparison, not universal syllable truth.",
+    "The fixed lexical sample is bounded to the declared filter and cannot support claims about all French forms."
+  ]
+}

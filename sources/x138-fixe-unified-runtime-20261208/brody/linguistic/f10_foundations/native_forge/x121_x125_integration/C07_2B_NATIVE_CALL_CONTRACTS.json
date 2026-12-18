@@ -1,0 +1,31 @@
+{
+  "brody.reasoning.arithmetic_engine:ExactArithmeticEvaluator": {
+    "kind": "ClassDef",
+    "methods": {
+      "__init__": "self, *, max_exponent: int=_MAX_EXPONENT",
+      "evaluate_expression": "self, expression: str",
+      "_eval_node": "self, node: ast.AST"
+    },
+    "ast_sha256": "c519a589304d739dc18bbf41ab015756f30ee25c2aa61d32963b3c7f8143975e"
+  },
+  "brody.reasoning.arithmetic_engine:extract_arithmetic_expression": {
+    "kind": "FunctionDef",
+    "signature": "query: str",
+    "ast_sha256": "eccdcb19de5fafd5bfed5802995918b340e942a991d66f853b3fb71d04cb47d6"
+  },
+  "brody.cognition.real_cognitive_join:build_pre_turn_cognitive_join": {
+    "kind": "FunctionDef",
+    "signature": "*, user_message: str, language: str, os_trad_ir: dict[str, Any], cognitive_packet: dict[str, Any]",
+    "ast_sha256": "ee0b3464fd4a5f0c12e979ad94bf10ec841a91891572822ae83081ce5cb15c26"
+  },
+  "brody.cognition.real_cognitive_join:finalize_post_turn_cognitive_join": {
+    "kind": "FunctionDef",
+    "signature": "*, pre_join: dict[str, Any], candidate_response: str, os_trad_ir: dict[str, Any], sigma_readonly_signal: dict[str, Any], reverse_os_projection: dict[str, Any], monde_engine_selection: dict[str, Any]",
+    "ast_sha256": "acacb0d8f262024613d7c7142128461fe5b40f6f594973c3e8f041e70b08f8a8"
+  },
+  "brody.cognition.final_sense_halo:build_final_sense_halo": {
+    "kind": "FunctionDef",
+    "signature": "*, calibration_context: dict[str, Any] | None=None, memory_refs: list[Any] | None=None, symbolic_context: dict[str, Any] | None=None",
+    "ast_sha256": "a8e9b1bba97e44cca95e6a198ffcaf4ac8f10b9ed61df295f4122b99e2c36daa"
+  }
+}

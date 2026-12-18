@@ -1,0 +1,65 @@
+{
+ "schema": "OBSIDIA_UNIFIED_SOURCE_MANIFEST_V1",
+ "label": "x138-fixe-replay-F10_X89_R04_REPLAY",
+ "origin": {
+  "kind": "zip",
+  "archive": "OBSIDIA_X138_F10_X89_R04_REPLAY_20261209_121409_26024.zip",
+  "archive_sha256": "c7c69eea92aa46b8b192e192af571adf05603c2e71ddf0c291f11c260d12f9dc",
+  "exclude": [],
+  "match": ""
+ },
+ "imported_at": "2026-12-18T18:50:10+00:00",
+ "filters": {
+  "extensions": [
+   ".cjs",
+   ".csv",
+   ".html",
+   ".js",
+   ".json",
+   ".jsx",
+   ".lean",
+   ".md",
+   ".mjs",
+   ".ps1",
+   ".py",
+   ".rst",
+   ".sh",
+   ".toml",
+   ".ts",
+   ".tsx",
+   ".txt",
+   ".yaml",
+   ".yml"
+  ],
+  "max_bytes": 300000
+ },
+ "snapshot_sha256": "805d7abe4a0acd53cf98e6859afedeae969581ac61aa35f79745026b06aa9377",
+ "file_count": 4,
+ "skipped": {
+  "secret": 0,
+  "chemin": 0
+ },
+ "skipped_secret_paths": [],
+ "files": [
+  {
+   "path": "FRESH_CERTIFICATION.json",
+   "bytes": 12857,
+   "sha256": "45a6e2cff9383c0cd507a0dd2c3f34cd450cbf0d324683082f13a1822a03911e"
+  },
+  {
+   "path": "FRESH_DISCOVERY.json",
+   "bytes": 12856,
+   "sha256": "b3cf9bb09620885c4b0f66e38580c0bcee4674f450575803f218d836a7eb908c"
+  },
+  {
+   "path": "HARD_CERTIFICATION.json",
+   "bytes": 16530,
+   "sha256": "71be7891882cd445b8e31a28c2a3ec45440791da554010b2c036a1d4fc44999d"
+  },
+  {
+   "path": "HARD_DISCOVERY.json",
+   "bytes": 16312,
+   "sha256": "a31310f067caa90b9a27fbfe88dfca4817bbf87e37b9f6e23319bbe7008fe851"
+  }
+ ]
+}

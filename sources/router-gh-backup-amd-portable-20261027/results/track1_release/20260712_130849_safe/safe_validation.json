@@ -1,0 +1,38 @@
+{
+  "run_id": "20260712_130849_safe",
+  "timestamp": "2026-07-12T11:10:31.295530+00:00",
+  "git_commit": "d4265d87aa98b5b897554cc8f754284fdfbb83f4",
+  "worktree_dirty": true,
+  "worktree_note": "accuracy-hardening lot changes, uncommitted by design (Commit FORBIDDEN)",
+  "python_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "grader_version": "PRACTICE_INSTRUCTION_GRADER_V2",
+  "task_set_hashes": {
+    "amd_guide_practice_tasks.json": "dbecf7e28c4ca4c2205903e8a9d56249f8cae020993849d87aad2ae685ce3d6e",
+    "repository_legacy_practice_tasks.json": "98f5e261e5886370d9d4519672ddd8c86384a4ea291e16f01c343562fc41b247",
+    "frontier_tasks.json": "41054b5ef89a8a7baad11a9d977700e77d9c61d771c1112737de097d301fb989"
+  },
+  "commands_executed": [
+    "python -m compileall app benchmarks scripts tests -q",
+    "python -m pytest -q",
+    "python benchmarks/answer_accuracy_v2.py",
+    "python scripts/run_official.py --input amd_guide_practice_tasks.json",
+    "python scripts/run_official.py --input repository_legacy_practice_tasks.json",
+    "python submission/track1/validate_output.py (both surfaces)",
+    "python benchmarks/run_frontier_benchmark.py (dry)"
+  ],
+  "gates": {
+    "FULL_TEST_SUITE": "1261 passed",
+    "SCHEMA_VALIDATOR": "PASS (both surfaces)",
+    "AMD_GUIDE_SCHEMA": "8/8",
+    "AMD_GUIDE_INSTRUCTION": "8/8",
+    "AMD_GUIDE_SEMANTIC": "8/8",
+    "AMD_GUIDE_ENGLISH": "8/8",
+    "LEGACY_REGRESSION": "8/8 all layers",
+    "GENERALISATION_HOLDOUT": "instruction 21/24, semantic 6/24 (18 correctly escalate/abstain; deliberately unseen variants)",
+    "ADVERSARIAL_FALSE_PASSES": 0,
+    "FRONTIER_DRY": "15 local / 12 frontier-escalation / 8 governed",
+    "FALSE_LOCAL_CLOSURES": 0,
+    "FIREWORKS_CALLS": 0,
+    "FIREWORKS_TOKENS": 0
+  }
+}

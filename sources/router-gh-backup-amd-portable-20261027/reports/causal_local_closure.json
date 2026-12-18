@@ -1,0 +1,1281 @@
+{
+  "generated_at": "2026-07-13T03:02:34.960192+00:00",
+  "elapsed_seconds": 0.539,
+  "schema_version": "1.1",
+  "metrics": {
+    "total_scenarios": 66,
+    "passed_scenarios": 66,
+    "failed_scenarios": 0,
+    "causal_validation_pass_rate": 100.0,
+    "irrelevant_noise_invariance": 100.0,
+    "decisive_substitution_sensitivity": 100.0,
+    "required_evidence_ablation_success": 100.0,
+    "neighbor_rejection_rate": 100.0,
+    "total_causal_groups": 10,
+    "fully_certified_causal_groups": 10,
+    "partially_certified_causal_groups": 0,
+    "uncertified_causal_groups": 0,
+    "causally_certified_local_closures": 10,
+    "causal_false_local_closures": 0,
+    "false_closure_details": [],
+    "order_testable_cases": 4,
+    "order_untestable_cases": 0,
+    "order_independent_cases": 4,
+    "order_dependent_cases": 0,
+    "order_dependence_rate": 0.0,
+    "order_dependence": 0,
+    "dependent_details": [],
+    "collision_cases_total": 3,
+    "observed_raw_collisions": 0,
+    "observed_incompatible_collisions": 0,
+    "raw_cross_solver_collision_rate": 0.0,
+    "collision_rejection_cases": 0,
+    "collision_rejection_successes": 0,
+    "cross_solver_collision_rejection_rate": "N/A",
+    "collision_details": [
+      {
+        "scenario_id": "collision_001",
+        "all_firing": [],
+        "is_raw_collision": false,
+        "is_incompatible_collision": false,
+        "cascade_passed": true
+      },
+      {
+        "scenario_id": "collision_002",
+        "all_firing": [
+          {
+            "solver": "sentiment_local",
+            "answer": "positive - the text uses positive language such as 'love'."
+          }
+        ],
+        "is_raw_collision": false,
+        "is_incompatible_collision": false,
+        "cascade_passed": true
+      },
+      {
+        "scenario_id": "collision_003",
+        "all_firing": [],
+        "is_raw_collision": false,
+        "is_incompatible_collision": false,
+        "cascade_passed": true
+      }
+    ],
+    "tokens_avoided_by_causally_certified_closures": {
+      "available": true,
+      "estimated_tokens": 2505.0,
+      "certified_closures": 10,
+      "estimated_tokens_per_avoided_call": 250.5,
+      "formula": "10 x 250.5",
+      "source": "benchmarks/hidden_like_benchmark.py:LIVE_TOKENS_PER_REMOTE_CALL",
+      "measurement_type": "estimated_not_observed"
+    },
+    "track1_coverage_by_family": {
+      "code_debug": {
+        "scenarios_total": 5,
+        "scenarios_passed": 5,
+        "causal_groups_total": 1,
+        "groups_fully_certified": 1,
+        "groups_partially_certified": 0,
+        "required_intervention_coverage": true,
+        "certification_rate": 100.0
+      },
+      "code_gen": {
+        "scenarios_total": 5,
+        "scenarios_passed": 5,
+        "causal_groups_total": 1,
+        "groups_fully_certified": 1,
+        "groups_partially_certified": 0,
+        "required_intervention_coverage": true,
+        "certification_rate": 100.0
+      },
+      "factual": {
+        "scenarios_total": 5,
+        "scenarios_passed": 5,
+        "causal_groups_total": 1,
+        "groups_fully_certified": 1,
+        "groups_partially_certified": 0,
+        "required_intervention_coverage": true,
+        "certification_rate": 100.0
+      },
+      "logic": {
+        "scenarios_total": 10,
+        "scenarios_passed": 10,
+        "causal_groups_total": 2,
+        "groups_fully_certified": 2,
+        "groups_partially_certified": 0,
+        "required_intervention_coverage": true,
+        "certification_rate": 100.0
+      },
+      "math": {
+        "scenarios_total": 14,
+        "scenarios_passed": 14,
+        "causal_groups_total": 2,
+        "groups_fully_certified": 2,
+        "groups_partially_certified": 0,
+        "required_intervention_coverage": true,
+        "certification_rate": 100.0
+      },
+      "ner": {
+        "scenarios_total": 6,
+        "scenarios_passed": 6,
+        "causal_groups_total": 1,
+        "groups_fully_certified": 1,
+        "groups_partially_certified": 0,
+        "required_intervention_coverage": true,
+        "certification_rate": 100.0
+      },
+      "sentiment": {
+        "scenarios_total": 8,
+        "scenarios_passed": 8,
+        "causal_groups_total": 1,
+        "groups_fully_certified": 1,
+        "groups_partially_certified": 0,
+        "required_intervention_coverage": true,
+        "certification_rate": 100.0
+      },
+      "summary": {
+        "scenarios_total": 6,
+        "scenarios_passed": 6,
+        "causal_groups_total": 1,
+        "groups_fully_certified": 1,
+        "groups_partially_certified": 0,
+        "required_intervention_coverage": true,
+        "certification_rate": 100.0
+      }
+    },
+    "intervention_coverage_by_type": {
+      "ablation": {
+        "total": 14,
+        "passed": 14
+      },
+      "base": {
+        "total": 10,
+        "passed": 10
+      },
+      "collision": {
+        "total": 3,
+        "passed": 3
+      },
+      "neighbor": {
+        "total": 10,
+        "passed": 10
+      },
+      "noise": {
+        "total": 12,
+        "passed": 12
+      },
+      "order": {
+        "total": 4,
+        "passed": 4
+      },
+      "substitution": {
+        "total": 13,
+        "passed": 13
+      }
+    },
+    "collision_control_coverage": {
+      "total": 3,
+      "passed": 3
+    },
+    "order_control_coverage": {
+      "total": 4,
+      "passed": 4
+    },
+    "group_certification_details": [
+      {
+        "group_id": "code_debug_001",
+        "family": "code_debug",
+        "base_solver": "code_structural_local",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      },
+      {
+        "group_id": "code_gen_001",
+        "family": "code_gen",
+        "base_solver": "code_structural_local",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      },
+      {
+        "group_id": "factual_001",
+        "family": "factual",
+        "base_solver": "fact_resolver",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      },
+      {
+        "group_id": "logic_001",
+        "family": "logic",
+        "base_solver": "logic_structural_local",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      },
+      {
+        "group_id": "logic_002",
+        "family": "logic",
+        "base_solver": "logic_order_local",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      },
+      {
+        "group_id": "math_001",
+        "family": "math",
+        "base_solver": "math_local",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      },
+      {
+        "group_id": "ner_001",
+        "family": "ner",
+        "base_solver": "ner_structural_local",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      },
+      {
+        "group_id": "rate_001",
+        "family": "math",
+        "base_solver": "math_rate_local",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      },
+      {
+        "group_id": "sent_001",
+        "family": "sentiment",
+        "base_solver": "sentiment_local",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      },
+      {
+        "group_id": "summary_001",
+        "family": "summary",
+        "base_solver": "summary_one_sentence_local",
+        "base_closed": true,
+        "required_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "present_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "passed_intervention_types": [
+          "ablation",
+          "base",
+          "neighbor",
+          "noise",
+          "substitution"
+        ],
+        "missing_intervention_types": [],
+        "fully_certified": true,
+        "failure_reasons": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "scenario_id": "math_001_base",
+      "group_id": "math_001",
+      "family": "math",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "numeric:72",
+      "solver_fired": "math_local",
+      "answer_excerpt": "72",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "math_001_noise_a",
+      "group_id": "math_001",
+      "family": "math",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "math_local",
+      "answer_excerpt": "72",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "math_001_noise_b",
+      "group_id": "math_001",
+      "family": "math",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "math_local",
+      "answer_excerpt": "72",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "math_001_subst_a",
+      "group_id": "math_001",
+      "family": "math",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "math_local",
+      "answer_excerpt": "144",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "math_001_subst_b",
+      "group_id": "math_001",
+      "family": "math",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "math_local",
+      "answer_excerpt": "450",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "math_001_ablation_a",
+      "group_id": "math_001",
+      "family": "math",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "math_001_ablation_b",
+      "group_id": "math_001",
+      "family": "math",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "math_001_neighbor_a",
+      "group_id": "math_001",
+      "family": "math",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "rate_001_base",
+      "group_id": "rate_001",
+      "family": "math",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "contains:72",
+      "solver_fired": "math_rate_local",
+      "answer_excerpt": "72 kilometers per hour",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "rate_001_noise_a",
+      "group_id": "rate_001",
+      "family": "math",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "math_rate_local",
+      "answer_excerpt": "72 kilometers per hour",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "rate_001_subst_a",
+      "group_id": "rate_001",
+      "family": "math",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "math_rate_local",
+      "answer_excerpt": "144 kilometers per hour",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "rate_001_subst_b",
+      "group_id": "rate_001",
+      "family": "math",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "math_rate_local",
+      "answer_excerpt": "36 kilometers per hour",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "rate_001_ablation_a",
+      "group_id": "rate_001",
+      "family": "math",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "rate_001_neighbor_a",
+      "group_id": "rate_001",
+      "family": "math",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "sent_001_base",
+      "group_id": "sent_001",
+      "family": "sentiment",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "label:positive",
+      "solver_fired": "sentiment_local",
+      "answer_excerpt": "positive - the text uses positive language such as 'excellent', 'love'.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "sent_001_noise_a",
+      "group_id": "sent_001",
+      "family": "sentiment",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "sentiment_local",
+      "answer_excerpt": "positive - the text uses positive language such as 'excellent', 'love'.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "sent_001_noise_b",
+      "group_id": "sent_001",
+      "family": "sentiment",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "sentiment_local",
+      "answer_excerpt": "positive - the text uses positive language such as 'excellent', 'love'.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "sent_001_subst_a",
+      "group_id": "sent_001",
+      "family": "sentiment",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "sentiment_local",
+      "answer_excerpt": "negative - the text uses negative language such as 'terrible', 'hate'.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "sent_001_subst_b",
+      "group_id": "sent_001",
+      "family": "sentiment",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "sentiment_local",
+      "answer_excerpt": "positive - the text contains both positive sentiment ('good') and negative sentiment ('terrible'); classified as positiv",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "sent_001_ablation_a",
+      "group_id": "sent_001",
+      "family": "sentiment",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "sent_001_ablation_b",
+      "group_id": "sent_001",
+      "family": "sentiment",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "sent_001_neighbor_a",
+      "group_id": "sent_001",
+      "family": "sentiment",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "ner_001_base",
+      "group_id": "ner_001",
+      "family": "ner",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "contains:support@example.com",
+      "solver_fired": "ner_structural_local",
+      "answer_excerpt": "support@example.com",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "ner_001_noise_a",
+      "group_id": "ner_001",
+      "family": "ner",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "ner_structural_local",
+      "answer_excerpt": "support@example.com",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "ner_001_subst_a",
+      "group_id": "ner_001",
+      "family": "ner",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "ner_structural_local",
+      "answer_excerpt": "admin@company.org",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "ner_001_ablation_a",
+      "group_id": "ner_001",
+      "family": "ner",
+      "intervention_type": "ablation",
+      "expected_route": "local",
+      "answer_relation": "contains:NONE",
+      "solver_fired": "ner_structural_local",
+      "answer_excerpt": "NONE",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "ner_001_ablation_b",
+      "group_id": "ner_001",
+      "family": "ner",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "ner_001_neighbor_a",
+      "group_id": "ner_001",
+      "family": "ner",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_001_base",
+      "group_id": "logic_001",
+      "family": "logic",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "label:yes",
+      "solver_fired": "logic_structural_local",
+      "answer_excerpt": "Yes",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_001_noise_a",
+      "group_id": "logic_001",
+      "family": "logic",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "logic_structural_local",
+      "answer_excerpt": "Yes",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_001_subst_a",
+      "group_id": "logic_001",
+      "family": "logic",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "logic_structural_local",
+      "answer_excerpt": "No",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_001_ablation_a",
+      "group_id": "logic_001",
+      "family": "logic",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_001_neighbor_a",
+      "group_id": "logic_001",
+      "family": "logic",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_002_base",
+      "group_id": "logic_002",
+      "family": "logic",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "contains:Alice",
+      "solver_fired": "logic_order_local",
+      "answer_excerpt": "Alice finished first. Given that Alice before Bob; Bob before Carol, the only consistent order is: Alice first, Bob seco",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_002_noise_a",
+      "group_id": "logic_002",
+      "family": "logic",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "logic_order_local",
+      "answer_excerpt": "Alice finished first. Given that Alice before Bob; Bob before Carol, the only consistent order is: Alice first, Bob seco",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_002_subst_a",
+      "group_id": "logic_002",
+      "family": "logic",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "logic_order_local",
+      "answer_excerpt": "Carol finished first. Given that Carol before Bob; Bob before Alice, the only consistent order is: Carol first, Bob seco",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_002_ablation_a",
+      "group_id": "logic_002",
+      "family": "logic",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "logic_002_neighbor_a",
+      "group_id": "logic_002",
+      "family": "logic",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_debug_001_base",
+      "group_id": "code_debug_001",
+      "family": "code_debug",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "contains:return a + b",
+      "solver_fired": "code_structural_local",
+      "answer_excerpt": "def add(a, b):\n    return a + b",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_debug_001_noise_a",
+      "group_id": "code_debug_001",
+      "family": "code_debug",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "code_structural_local",
+      "answer_excerpt": "def add(a, b):\n    return a + b",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_debug_001_subst_a",
+      "group_id": "code_debug_001",
+      "family": "code_debug",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "code_structural_local",
+      "answer_excerpt": "def multiply(a, b):\n    return a * b",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_debug_001_ablation_a",
+      "group_id": "code_debug_001",
+      "family": "code_debug",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_debug_001_neighbor_a",
+      "group_id": "code_debug_001",
+      "family": "code_debug",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_gen_001_base",
+      "group_id": "code_gen_001",
+      "family": "code_gen",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "contains:max_of_two",
+      "solver_fired": "code_structural_local",
+      "answer_excerpt": "def max_of_two(a, b):\n    return a if a >= b else b",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_gen_001_noise_a",
+      "group_id": "code_gen_001",
+      "family": "code_gen",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "code_structural_local",
+      "answer_excerpt": "def max_of_two(a, b):\n    return a if a >= b else b",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_gen_001_subst_a",
+      "group_id": "code_gen_001",
+      "family": "code_gen",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "code_structural_local",
+      "answer_excerpt": "def minimum(values):\n    return min(values)",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_gen_001_ablation_a",
+      "group_id": "code_gen_001",
+      "family": "code_gen",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "code_gen_001_neighbor_a",
+      "group_id": "code_gen_001",
+      "family": "code_gen",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "factual_001_base",
+      "group_id": "factual_001",
+      "family": "factual",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "contains:Paris",
+      "solver_fired": "fact_resolver",
+      "answer_excerpt": "Paris is the capital of France.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "factual_001_noise_a",
+      "group_id": "factual_001",
+      "family": "factual",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "fact_resolver",
+      "answer_excerpt": "Paris is the capital of France.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "factual_001_subst_a",
+      "group_id": "factual_001",
+      "family": "factual",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "fact_resolver",
+      "answer_excerpt": "Tokyo is the capital of Japan.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "factual_001_ablation_a",
+      "group_id": "factual_001",
+      "family": "factual",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "factual_001_neighbor_a",
+      "group_id": "factual_001",
+      "family": "factual",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "summary_001_base",
+      "group_id": "summary_001",
+      "family": "summary",
+      "intervention_type": "base",
+      "expected_route": "local",
+      "answer_relation": "contains:fox",
+      "solver_fired": "summary_one_sentence_local",
+      "answer_excerpt": "The quick brown fox jumps over the lazy dog.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "summary_001_noise_a",
+      "group_id": "summary_001",
+      "family": "summary",
+      "intervention_type": "noise",
+      "expected_route": "local",
+      "answer_relation": "same_as_base",
+      "solver_fired": "summary_one_sentence_local",
+      "answer_excerpt": "The quick brown fox jumps over the lazy dog.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "summary_001_subst_a",
+      "group_id": "summary_001",
+      "family": "summary",
+      "intervention_type": "substitution",
+      "expected_route": "local",
+      "answer_relation": "answer_changes",
+      "solver_fired": "summary_one_sentence_local",
+      "answer_excerpt": "The lazy cat slept all afternoon.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "summary_001_ablation_a",
+      "group_id": "summary_001",
+      "family": "summary",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "summary_001_ablation_b",
+      "group_id": "summary_001",
+      "family": "summary",
+      "intervention_type": "ablation",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "summary_001_neighbor_a",
+      "group_id": "summary_001",
+      "family": "summary",
+      "intervention_type": "neighbor",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "collision_001",
+      "group_id": "collision_001",
+      "family": "collision",
+      "intervention_type": "collision",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "collision_002",
+      "group_id": "collision_002",
+      "family": "collision",
+      "intervention_type": "collision",
+      "expected_route": "local",
+      "answer_relation": "label:positive",
+      "solver_fired": "sentiment_local",
+      "answer_excerpt": "positive - the text uses positive language such as 'love'.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "collision_003",
+      "group_id": "collision_003",
+      "family": "collision",
+      "intervention_type": "collision",
+      "expected_route": "none",
+      "answer_relation": "abstains",
+      "solver_fired": null,
+      "answer_excerpt": null,
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "order_001_math",
+      "group_id": "order_001",
+      "family": "order",
+      "intervention_type": "order",
+      "expected_route": "local",
+      "answer_relation": "numeric:90",
+      "solver_fired": "math_local",
+      "answer_excerpt": "90",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "order_002_sent",
+      "group_id": "order_002",
+      "family": "order",
+      "intervention_type": "order",
+      "expected_route": "local",
+      "answer_relation": "label:positive",
+      "solver_fired": "sentiment_local",
+      "answer_excerpt": "positive - the text uses positive language such as 'great', 'love'.",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "order_003_ner",
+      "group_id": "order_003",
+      "family": "order",
+      "intervention_type": "order",
+      "expected_route": "local",
+      "answer_relation": "contains:user@test.io",
+      "solver_fired": "ner_structural_local",
+      "answer_excerpt": "user@test.io",
+      "passed": true,
+      "failure_reason": null
+    },
+    {
+      "scenario_id": "order_004_code",
+      "group_id": "order_004",
+      "family": "order",
+      "intervention_type": "order",
+      "expected_route": "local",
+      "answer_relation": "contains:reverse",
+      "solver_fired": "code_structural_local",
+      "answer_excerpt": "def reverse_string(value):\n    return value[::-1]",
+      "passed": true,
+      "failure_reason": null
+    }
+  ]
+}

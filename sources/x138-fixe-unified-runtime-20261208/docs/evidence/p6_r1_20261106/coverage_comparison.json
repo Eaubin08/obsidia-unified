@@ -1,0 +1,49 @@
+{
+  "measurement": "descriptive casefold-exact surface overlap only; accents/punctuation preserved; no quality inference",
+  "local_verified_inputs": {
+    "freedict": {
+      "path": "docs/evidence/p6_e_local_20261105/source/freedict_fra_eng.tei",
+      "sha256": "de9eb6e5756d994bca9bdb2a91bfc2bb8d8822d3387f5a3b586acc8d42133114",
+      "entries": 8505,
+      "unique_surface_forms": 8249,
+      "pronunciation_elements": 8293,
+      "unique_surface_forms_with_pronunciation": 8039,
+      "entries_without_pronunciation": 212,
+      "pronunciation_elements_with_notation_or_language_attribute": 0
+    },
+    "lexik_local_evaluation_reference": {
+      "path": "docs/evidence/p6_v_20261106/references/lexik_1_0/lexik_formes_mots.tsv.gz",
+      "sha256": "43df3316f4efb4b4192bbd04e15a2abf647b92839313132ffac470008f1bdf6d",
+      "rows": 2349919,
+      "unique_surface_forms": 2126486,
+      "pronounced_rows": 2349863,
+      "unique_surface_forms_with_pronunciation": 2126430,
+      "unique_lemmas": 682276,
+      "official_full_release_mots_analyses": 2877446,
+      "official_full_release_mots_spellings": 2240213,
+      "local_file_status": "INCOMPLETE_OR_EDITION_MISMATCH; not treated as a complete operational corpus"
+    }
+  },
+  "exact_surface_intersection": {
+    "casefold_exact_forms": 7305,
+    "freedict_unique_forms_covered_by_local_lexik_percent": 88.5562,
+    "local_lexik_unique_forms_covered_by_freedict_percent": 0.343524,
+    "interpretation": "dictionary headwords and LeXiK forms are different populations; the intersection measures only shared casefolded spellings"
+  },
+  "not_comparable_or_not_measured": {
+    "phonetic_accuracy": "NOT_MEASURED; LeXiK is P6-V/V2 evaluation reference and not an independent truth source for R1",
+    "morphological_coverage_intersection": "NOT_MEASURED; local LeXiK object incomplete/mismatched and cannot be treated as full release",
+    "lexique_3_83_intersection": "NOT_MEASURED; archive absent locally",
+    "lexique_4_00_intersection": "NOT_MEASURED; archive absent locally",
+    "morphalou_phonetic_intersection": "NOT_MEASURED; pinned source archive absent locally and canonical schema has no phonetic columns"
+  },
+  "canonical_sqlite": {
+    "path": "data/linguistic_corpus/lexicon.db",
+    "sha256": "a9583d24334169b518521394efb72f1524267b5b4a79c17fb27ce67cd38e04dd",
+    "bytes": 555843584,
+    "tables": ["inflections", "lemmas", "metadata", "senses", "sources", "sqlite_sequence"],
+    "phonetic_related_columns": [],
+    "interpretation": "current canonical DB schema stores no identified phonetic/pronunciation/syllable columns"
+  },
+  "reproduction": "python tools/audit_brody_p6_r1_resources.py"
+}

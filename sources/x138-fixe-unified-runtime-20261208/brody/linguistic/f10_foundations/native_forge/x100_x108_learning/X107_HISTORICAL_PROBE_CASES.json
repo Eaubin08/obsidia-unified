@@ -1,0 +1,56 @@
+[
+  {
+    "case_id": "X106-W12-276",
+    "language": "fr",
+    "expected_status": "VALID",
+    "expected_subject": 3,
+    "expected_object": 3,
+    "expected_agent": 0,
+    "surface": "Le juge que le voisin qui regarde le livre observe ferme la porte."
+  },
+  {
+    "case_id": "P2-UNSEEN-FR-NESTED-1",
+    "language": "fr",
+    "expected_status": "VALID",
+    "expected_subject": 3,
+    "expected_object": 3,
+    "expected_agent": 0,
+    "surface": "La femme que le chien qui suit le chat écoute ouvre la fenêtre."
+  },
+  {
+    "case_id": "P2-SINGLE-OBJ-REL",
+    "language": "fr",
+    "expected_status": "VALID",
+    "expected_subject": 2,
+    "expected_object": 2,
+    "expected_agent": 0,
+    "surface": "Le juge que le voisin observe ferme la porte."
+  },
+  {
+    "case_id": "P2-SINGLE-SUBJ-REL",
+    "language": "fr",
+    "expected_status": "VALID",
+    "expected_subject": 2,
+    "expected_object": 2,
+    "expected_agent": 0,
+    "surface": "Le juge qui regarde le livre ferme la porte."
+  },
+  {
+    "case_id": "P2-NEG-INVALID",
+    "language": "fr",
+    "expected_status": "INVALID",
+    "expected_subject": 0,
+    "expected_object": 0,
+    "expected_agent": 0,
+    "surface": "Par le voisin est observé."
+  },
+  {
+    "case_id": "P2-NEG-AMBIG",
+    "language": "fr",
+    "expected_status": "AMBIGUOUS",
+    "expected_subject": 1,
+    "expected_object": 1,
+    "expected_agent": 0,
+    "surface": "Le garde observe le voisin avec la clé."
+  }
+]

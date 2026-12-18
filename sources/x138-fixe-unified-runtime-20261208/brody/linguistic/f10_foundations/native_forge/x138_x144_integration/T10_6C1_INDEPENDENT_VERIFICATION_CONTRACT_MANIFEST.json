@@ -1,0 +1,45 @@
+{
+  "pass": "T10_6C1",
+  "independent_verification_request": "IMPLEMENTED",
+  "baseline_candidate_source_binding": "IMPLEMENTED",
+  "oracle_contract_binding": "IMPLEMENTED",
+  "reported_red_green_reconciliation": "IMPLEMENTED",
+  "regression_comparison": "IMPLEMENTED",
+  "verifier_entrypoint_candidates": [
+    {
+      "path": "periphery/agents/obsidure_repair_bridge.py",
+      "sha256": "fdfbc9b7c10a3039d31d72a871d0473b87b46cbf922918f669f07e2d10fb72a8",
+      "function": "cleanup_repair_sandbox",
+      "signature": "verdict: RepairVerdict, repo_root: Optional[Path]=None"
+    },
+    {
+      "path": "brody/learning/p2_p3_p4_brody_discovery_and_education.py",
+      "sha256": "e142647c38b698c43248a1ca978fd3e762c3d75bf2252ec9e19d8a4f66684e2c",
+      "function": "eval_french_sandbox",
+      "signature": "fg_patch_fn: Any, cases: List[Dict[str, Any]], tag: str"
+    },
+    {
+      "path": "apps/obsidia_api/brody_documentary_proof_adapter.py",
+      "sha256": "5ce6c0cc55b26b0b9065fc8e8195e561ecf223a4121cc3ffd30ff337acd5dd0d",
+      "function": "connect_documentary_verifier",
+      "signature": "services: ResolutionServices, **configuration"
+    }
+  ],
+  "native_verifier_selected": false,
+  "native_verifier_execution_connected": false,
+  "independent_execution_authenticated": false,
+  "reference_independence_certified": false,
+  "candidate_code_executed": false,
+  "candidate_source_applied": false,
+  "local_obsidure_application_operations": 9,
+  "declared_operations": 244,
+  "functional_execution_verified": false,
+  "method_promotion": false,
+  "native_memory_write": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/independent_verification_contract.py": "c78e93f7f96a1646816e3b378d26d49fd91a7ae2024ee648d323705fd8a35388",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/obsidure_application_interface.py": "651a60ebd24bc2fbcc90726b1ea33347018c259da865eeaf220e7dbc79a523ed"
+  }
+}

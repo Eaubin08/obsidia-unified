@@ -1,0 +1,31 @@
+{
+  "schema": "BRODY_P6_V2_FRESH_EVALUATION_PROTOCOL_V2",
+  "status": "FIXED_BEFORE_FRESH_OUTPUTS",
+  "sample_set": "FRESH_EVALUATION_SET",
+  "reference_corpus": "LeXiK 1.0 / base 1.2.4",
+  "reference_sha256": {
+    "lexik_formes_mots.tsv.gz": "43df3316f4efb4b4192bbd04e15a2abf647b92839313132ffac470008f1bdf6d",
+    "lexik_provenance.tsv.gz": "ad10e2e69bbec6bea3ce60357354c2199008f104b4f755d1f5b6d2fbd6e959c4"
+  },
+  "selection": {
+    "method": "SHA-256 of casefolded eligible surface forms, ascending rank",
+    "filters": "same published P6-V LeXiK confidence-A, two-source provenance, content-UPOS, one-token plain IPA subset",
+    "sample_size": 250,
+    "sample_offset": 500,
+    "diagnostic_set": "the original 250 P6-V diagnostic forms and the 248 forms exposed by the incomplete P6-V2 preliminary selection",
+    "fresh_set": "next 250 provenance-validated eligible surfaces after the first 500 supported surfaces in deterministic SHA order",
+    "overlap_policy": "disjoint by rank-window construction; verify against both exposed sets using local surface-set hashes before scoring"
+  },
+  "metrics_fixed_before_scoring": [
+    "exact surface coverage",
+    "P1 candidate intersection, count precision and per-surface hit",
+    "strict decoded IPA-symbol sequence exact match",
+    "documented IPA-value sequence equivalence, reported separately and never substituted for strict match",
+    "syllable-boundary agreement only when phoneme sequences match",
+    "final-sound-tail agreement only when phoneme sequences match",
+    "abstentions and unresolved cases separated by cause"
+  ],
+  "independence_limit": "Fresh forms are disjoint from the exposed diagnostic sample but use the same LeXiK release and source families; this is a held-out sample, not a new independent corpus.",
+  "producer_changes": "None planned; any producer change requires a separate RED proof, regression test, and fresh retest.",
+  "selection_implementation": "P6-V2 correction: rank candidates, validate the >=2-source provenance join, and expand the ranked candidate pool deterministically until the requested window is complete. The incomplete preliminary sample is excluded from confirmatory scores."
+}

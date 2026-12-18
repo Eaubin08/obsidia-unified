@@ -1,0 +1,52 @@
+{
+  "pass": "T09C_C07_1B",
+  "historical_sources": {
+    "R25_RUN.py": "9c0acfae925e57f291fabfff294a7c547adee5ab44c1c4d0e48dbb5632bbdde5",
+    "x138_session_orchestrator.py": "0a5fc010eb313e36606e09b3be82da3268c65727e73fd35d02c4f897e1bbc01c",
+    "x120_session_persistence.py": "c7ffbee58d91075c4ca17f518ad1e84c7a7245882b45cd2297fd025b514ec77c"
+  },
+  "operations": [
+    "X120_R25_AGENT_PROJECTION",
+    "X120_R25_R29_PROCEDURAL_CHAIN",
+    "X120_R26_CONTEXT_ADAPTATION",
+    "X120_SESSION_CHECKPOINT",
+    "X120_SESSION_RELOAD"
+  ],
+  "declared_operation_count": 218,
+  "r25_original_transform": "HISTORICAL_BODY_REUSED",
+  "r25_original_oracle_cases": 5,
+  "r25_passive_evidence_binding": "IMPLEMENTED",
+  "r25_independent_voice_verification": "PENDING",
+  "r26_context_adaptation": "NEW_BOUNDED_ADAPTATION",
+  "r26_exact_historical_body": "NOT_RECONNECTED",
+  "r28_composition": "CONNECTED",
+  "r29_derivation": "CONNECTED",
+  "r28_r29_convergence_comparison": "IMPLEMENTED",
+  "x120_session_checkpoint": "IMPLEMENTED",
+  "x120_session_reload": "IMPLEMENTED",
+  "x120_working_session_disk_store": "IMPLEMENTED_LOCAL_INTERFACE",
+  "x138_native_session_snapshot_adapter": "IMPLEMENTED",
+  "x138_native_session_rehydration": "PENDING",
+  "x120_fresh_process_reloading": "NOT_YET_EXECUTED",
+  "x120_normal_turn_dispatch": "PENDING",
+  "legacy_hardcoded_anaphora_reintroduced": false,
+  "disk_store_invoked_during_installation": false,
+  "canonical_producers_overwritten": false,
+  "native_memory_write": false,
+  "new_native_methods_discovered": 0,
+  "method_promotion": false,
+  "functional_validation": "DEFERRED",
+  "historical_campaigns_executed": 0,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x118_x120_integration\\historical_sources\\R25_RUN.py.original": "9c0acfae925e57f291fabfff294a7c547adee5ab44c1c4d0e48dbb5632bbdde5",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x118_x120_integration\\historical_sources\\x138_session_orchestrator.py.original": "0a5fc010eb313e36606e09b3be82da3268c65727e73fd35d02c4f897e1bbc01c",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x118_x120_integration\\historical_r25_agent.py": "db44d4207368955bca13cd4f5e071d21a6f6be10e98ed81ed13fedb8a1892da2",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x118_x120_integration\\R25_HISTORICAL_ORACLE.json": "342a715a22fe8916e251a7c69def3b0c6320a8f40d40139f94c5cb599db80229",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x118_x120_integration\\X120_X138_SESSION_CONTRACT.json": "405de00d873566ab706f2eb718128666f888ea0fb09ae644f2b8b4b0a1a4a82c",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x118_x120_integration\\x120_procedural_session_runtime.py": "b7bb2fa3c79d63dfd481e485b1de3ff2a4154bd0f0069fc9cfbbb7fbafdb2ff5",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x118_x120_integration\\x120_working_session_store.py": "fc949ac954af00f7457e055c8238e5c78d0f638cafa2d580c6d93328f1b293e1",
+    "brody\\learning\\native_grammar_construction.py": "95b08f37edae590f1f7d77a3cab842df2db76f3256263cf79acdebb0040780f3"
+  }
+}

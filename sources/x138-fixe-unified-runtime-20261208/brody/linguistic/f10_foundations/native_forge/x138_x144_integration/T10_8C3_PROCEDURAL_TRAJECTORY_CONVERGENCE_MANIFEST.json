@@ -1,0 +1,134 @@
+{
+  "pass": "T10_8C3",
+  "corrections": [
+    "X102_EXACT_CONTEXT_OUTPUT_BOUND",
+    "X102_NATIVE_CORE_SCHEMA_CONSUMED",
+    "X117_NATIVE_FRENCH_ENGLISH_PARSER_DISPATCH",
+    "NATIVE_X117_WORKING_STATE_REVISION",
+    "REVISED_PROCEDURAL_STATE_TO_X117_CYCLE",
+    "POSITIVE_NEGATIVE_EXPERIENCE_CYCLE_HANDOFF",
+    "NATIVE_INNER_CYCLE_STATUS_PRESERVED"
+  ],
+  "source_binding_updates": [
+    {
+      "binding": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/ACTIVE_PROCEDURAL_EXPERIENCE_BINDINGS.json",
+      "before": "95a3b7852a8927ba206131036f781d8b4adb6c9ee533085c6efebfdc4a47d244",
+      "after": "43f4473df245a16de8ca951f0e4f44c34b5feef4ee09219cac7325857a68c858",
+      "updated_references": 1
+    },
+    {
+      "binding": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/GOVERNED_LEARNING_EXECUTION_BINDINGS.json",
+      "before": "0fb87b4c6ab814c74d16cbfa7f710ffcd8f074622270a6290098882602cf6a2e",
+      "after": "efc38dd01d3b348ff3d394c38c25afca5eb1c18f4cfd4bee9071e9a8d7d64f0a",
+      "updated_references": 5
+    },
+    {
+      "binding": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/NATIVE_LEARNING_BINDINGS.json",
+      "before": "651774ee15d0db40f7169c0a1c0e40d46410e7c3df71124ab36bcf4aba3f54e8",
+      "after": "6b7add17cfe7d135b4238e27a2cf40c2330bae381b21db1360c1194023d66b9c",
+      "updated_references": 1
+    }
+  ],
+  "native_trajectory_contracts": [
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x102_x104_learning_runtime.py",
+      "name": "_negative_inventory",
+      "signature": "records",
+      "definition": "def _negative_inventory(records):\n\n    if (\n        not isinstance(records, list)\n        or len(records) > 1024\n    ):\n\n        raise ValueError(\n            \"NEGATIVE_INVENTORY_INVALID\"\n        )\n\n    valid = []\n    seen = set()\n\n    for record in records:\n\n        if not isinstance(record, dict):\n\n            raise TypeError(\n                \"NEGATIVE_RECORD_INVALID\"\n            )\n\n        if record.get(\"schema\") != (\n            \"F10_X102_NEGATIVE_EXPERIENCE_V1\"\n        ):\n\n            raise ValueError(\n                \"NEGATIVE_SCHEMA_INVALID\"\n            )\n\n        core = record.get(\"core\")\n\n        if not isinstance(core, dict):\n\n            raise ValueError(\n                \"NEGATIVE_CORE_REQUIRED\"\n            )\n\n        digest = _digest(core)\n\n        if (\n            digest != record.get(\n                \"integrity_sha256\"\n            )\n            or record.get(\"experience_id\") !=\n                \"X102-NEG-\" + digest[:24]\n        ):\n\n            raise ValueError(\n                \"NEGATIVE_RECORD_INTEGRITY_FAILURE\"\n            )\n\n        if record[\"experience_id\"] in seen:\n\n            raise ValueError(\n                \"DUPLICATE_NEGATIVE_EXPERIENCE\"\n            )\n\n        seen.add(record[\"experience_id\"])\n\n        if (\n            record.get(\"admitted\") is not False\n            or record.get(\"native_memory_written\")\n                is not False\n            or core.get(\"independently_verified\")\n                is not False\n            or core.get(\n                \"global_method_invalidity_proven\"\n            ) is not False\n        ):\n\n            raise ValueError(\n                \"NEGATIVE_AUTHORITY_CLAIM_REJECTED\"\n            )\n\n        if core.get(\"failure_kind\") not in (\n            NEGATIVE_KINDS\n        ):\n\n            raise ValueError(\n                \"NEGATIVE_KIND_INVALID\"\n            )\n\n        _text(core.get(\"mechanism_id\"), 1024)\n        _text(core.get(\"symptom\"))\n\n        _language(core.get(\"language\"))\n        _target(core.get(\"target\"))\n\n        for field in (\n            \"source_sha256\",\n            \"candidate_sha256\",\n            \"reference_sha256\",\n        ):\n\n            _hash(core.get(field))\n\n        valid.append(deepcopy(record))\n\n    return valid"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x102_x104_learning_runtime.py",
+      "name": "_negative_matches",
+      "signature": "records, mechanism_id, language, target, source_sha256, reference_sha256, symptom",
+      "definition": "def _negative_matches(\n    records,\n    mechanism_id,\n    language,\n    target,\n    source_sha256,\n    reference_sha256,\n    symptom,\n):\n\n    exact = []\n    related = []\n\n    for record in records:\n\n        core = record[\"core\"]\n\n        if (\n            core[\"mechanism_id\"] != mechanism_id\n            or core[\"target\"] != target\n            or core[\"language\"] != language\n        ):\n\n            continue\n\n        if (\n            core[\"source_sha256\"] == source_sha256\n            and core[\"reference_sha256\"]\n                == reference_sha256\n            and core[\"symptom\"].casefold()\n                == symptom.casefold()\n        ):\n\n            exact.append(record)\n\n        else:\n\n            related.append(record)\n\n    return exact, related"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x115_x117_routing_runtime.py",
+      "name": "x116_procedural_method_memory",
+      "signature": "method_id=None",
+      "definition": "def x116_procedural_method_memory(\n    method_id=None,\n):\n\n    records = _procedural()\n\n    if method_id is not None:\n\n        _text(method_id, 256)\n\n        records = [\n            row for row in records\n            if row[\"method_id\"] == method_id\n        ]\n\n    return _envelope(\n        \"X116_PROCEDURAL_METHOD_MEMORY\",\n        {\n            \"status\":\n                \"PROCEDURAL_METHODS_AVAILABLE\"\n                if records else \"HOLD\",\n\n            \"methods\": records,\n\n            \"method_count\": len(records),\n\n            \"memory_sha256\": _digest(records),\n\n            \"historical_enrichment_invoked\": True,\n\n            \"counterexamples_preserved\": True,\n\n            \"prior_composition_failures_preserved\": True,\n\n            \"executable_binding_verified\": False,\n\n            \"native_memory_written\": False,\n        }\n    )"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x115_x117_routing_runtime.py",
+      "name": "_case",
+      "signature": "case",
+      "definition": "def _case(case):\n\n    if not isinstance(case, dict):\n\n        raise TypeError(\"CASE_REQUIRED\")\n\n    case = deepcopy(case)\n\n    for field in (\n        \"case_id\",\n        \"surface\",\n        \"family\",\n    ):\n\n        _text(case.get(field))\n\n    if case.get(\"language\") not in {\"en\", \"fr\"}:\n\n        raise ValueError(\"LANGUAGE_UNSUPPORTED\")\n\n    return case"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x115_x117_routing_runtime.py",
+      "name": "_update",
+      "signature": "row",
+      "definition": "def _update(row):\n\n    if not isinstance(row, dict):\n\n        raise TypeError(\"UPDATE_REQUIRED\")\n\n    row = deepcopy(row)\n\n    _text(row.get(\"method_id\"), 256)\n\n    row[\"case\"] = _case(row.get(\"case\"))\n\n    if type(row.get(\"passed\")) is not bool:\n\n        raise ValueError(\"OUTCOME_INVALID\")\n\n    cost = row.get(\"cost_ms\")\n\n    if (\n        type(cost) not in {int, float}\n        or not math.isfinite(cost)\n        or not 0 <= cost <= 1000000000\n    ):\n\n        raise ValueError(\"COST_INVALID\")\n\n    _text(row.get(\"note\"), 8192)\n\n    _hash(row.get(\"reference_sha256\"))\n    _hash(row.get(\"observation_sha256\"))\n\n    if row[\"reference_sha256\"] != _digest(row[\"case\"]):\n\n        raise ValueError(\n            \"UPDATE_REFERENCE_HASH_DIVERGENCE\"\n        )\n\n    if row.get(\"evidence_origin\") != \"CALLER_SUPPLIED\":\n\n        raise ValueError(\n            \"UNVERIFIED_EVIDENCE_ORIGIN\"\n        )\n\n    return row"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x115_x117_routing_runtime.py",
+      "name": "_restore",
+      "signature": "state",
+      "definition": "def _restore(state):\n\n    if not isinstance(state, dict):\n\n        raise TypeError(\"ROUTER_STATE_REQUIRED\")\n\n    state = deepcopy(state)\n\n    if state.get(\"schema\") != STATE_SCHEMA:\n\n        raise ValueError(\"ROUTER_SCHEMA_INVALID\")\n\n    _text(state.get(\"session_id\"), 256)\n\n    if (\n        state.get(\"decision_authority\") != \"KX108_ONLY\"\n        or state.get(\"native_memory_written\") is not False\n        or state.get(\"allow_teacher\") is not False\n        or state.get(\"use_thermo\") is not False\n        or state.get(\"origin\") != \"HISTORICAL_ROUTER_PRIORS\"\n    ):\n\n        raise ValueError(\"ROUTER_BOUNDARY_INVALID\")\n\n    if (\n        type(state.get(\"use_memory\")) is not bool\n        or type(state.get(\"use_cost_memory\")) is not bool\n    ):\n\n        raise ValueError(\"ROUTER_FLAGS_INVALID\")\n\n    if state.get(\"candidate_catalog_sha256\") != (\n        _digest(build_initial_candidates())\n    ):\n\n        raise ValueError(\n            \"ROUTER_CATALOG_DIVERGENCE\"\n        )\n\n    updates = state.get(\"updates\")\n\n    if (\n        not isinstance(updates, list)\n        or len(updates) > MAX_UPDATES\n    ):\n\n        raise ValueError(\"UPDATE_INVENTORY_INVALID\")\n\n    router = AutonomousTrajectoryRouter(\n        use_memory=state[\"use_memory\"],\n        use_cost_memory=state[\"use_cost_memory\"],\n        use_thermo=False,\n        placebo_thermo=False,\n        allow_teacher=False,\n    )\n\n    seen = set()\n\n    for item in updates:\n\n        row = _update(item)\n\n        identity = (\n            row[\"method_id\"],\n            row[\"reference_sha256\"],\n            row[\"observation_sha256\"],\n        )\n\n        if identity in seen:\n\n            raise ValueError(\n                \"DUPLICATE_EXPERIENCE_UPDATE\"\n            )\n\n        seen.add(identity)\n\n        mid = row[\"method_id\"]\n\n        if (\n            mid not in router.candidates\n            or mid == QWEN_METHOD\n        ):\n\n            raise ValueError(\n                \"UPDATE_METHOD_UNAVAILABLE\"\n            )\n\n        router.record_outcome(\n            mid,\n            row[\"case\"],\n            row[\"passed\"],\n            row[\"cost_ms\"],\n            row[\"note\"],\n        )\n\n    return state, router, seen"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py",
+      "name": "_result",
+      "signature": "envelope",
+      "definition": "def _result(envelope):\n\n    if not isinstance(envelope, dict):\n        raise TypeError(\"NATIVE_ENVELOPE_INVALID\")\n\n    if envelope.get(\"status\") == \"HOLD\":\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": envelope.get(\n                \"reason\", \"NATIVE_HOLD\"\n            ),\n        }\n\n    if (\n        envelope.get(\"schema\")\n        != \"F10_NATIVE_CONSTRUCTION_V1\"\n        or envelope.get(\"decision_authority\")\n            != \"KX108_ONLY\"\n        or envelope.get(\"verified_fact\")\n            is not False\n        or envelope.get(\"memory_write\")\n            is not False\n        or envelope.get(\"execution_authorized\")\n            is not False\n    ):\n        raise ValueError(\n            \"NATIVE_ENVELOPE_BOUNDARY_INVALID\"\n        )\n\n    result = envelope.get(\"result\")\n\n    if not isinstance(result, dict):\n        raise TypeError(\"NATIVE_RESULT_INVALID\")\n\n    return deepcopy(result)"
+    },
+    {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py",
+      "name": "_build_trajectory",
+      "signature": "source, method_id, language",
+      "definition": "def _build_trajectory(\n    source,\n    method_id,\n    language,\n):\n\n    source = _source(source)\n\n    if language not in TARGETS:\n        raise ValueError(\"LANGUAGE_UNSUPPORTED\")\n\n    if method_id not in TRAJECTORY_METHODS:\n        raise ValueError(\"TRAJECTORY_UNKNOWN\")\n\n    if method_id == \"M_QWEN_DONT_TEACHER\":\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"TEACHER_DISABLED\",\n            \"method_id\": method_id,\n            \"candidate_source\": None,\n        }\n\n    if method_id == \"M_NAIVE_LIT\":\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"HISTORICAL_NEGATIVE_CONTROL_ONLY\",\n            \"method_id\": method_id,\n            \"candidate_source\": None,\n        }\n\n    bindings = TRAJECTORY_METHODS[\n        method_id\n    ].get(language)\n\n    if bindings is None:\n\n        return {\n            \"status\": \"HOLD\",\n            \"reason\": \"NO_NATIVE_LANGUAGE_BINDING\",\n            \"method_id\": method_id,\n            \"candidate_source\": None,\n        }\n\n    if not bindings:\n\n        return {\n            \"status\": \"BASELINE_AVAILABLE\",\n            \"method_id\": method_id,\n            \"source_sha256\": _sha(source),\n            \"candidate_source\": None,\n            \"baseline_unchanged\": True,\n        }\n\n    current = source\n\n    trace = []\n\n    for binding in bindings:\n\n        result = _result(\n            advanced.x109_x116_method_transformation(\n                current,\n                binding,\n            )\n        )\n\n        trace.append({\n            \"historical_binding\": binding,\n\n            \"status\": result.get(\"status\"),\n\n            \"reason\": result.get(\"reason\"),\n\n            \"before_sha256\": _sha(current),\n\n            \"result_sha256\": _digest(result),\n        })\n\n        if result.get(\"status\") != (\n            \"TRANSFORMATION_CANDIDATE_AVAILABLE\"\n        ):\n\n            return {\n                \"status\": \"HOLD\",\n\n                \"reason\":\n                    \"NATIVE_TRANSFORMATION_UNAVAILABLE\",\n\n                \"method_id\": method_id,\n\n                \"blocked_binding\": binding,\n\n                \"trace\": trace,\n\n                \"candidate_source\": None,\n\n                \"partial_candidate_applied\":\n                    False,\n            }\n\n        candidate = _source(\n            result[\"candidate_source\"]\n        )\n\n        if _sha(candidate) != result[\"after_sha256\"]:\n            raise ValueError(\n                \"CANDIDATE_HASH_DIVERGENCE\"\n            )\n\n        current = candidate\n\n    compile(\n        current,\n        \"<f10_native_trajectory>\",\n        \"exec\",\n    )\n\n    return {\n        \"status\":\n            \"TRAJECTORY_CANDIDATE_AVAILABLE\",\n\n        \"method_id\": method_id,\n\n        \"target\": TARGETS[language],\n\n        \"language\": language,\n\n        \"before_sha256\": _sha(source),\n\n        \"after_sha256\": _sha(current),\n\n        \"candidate_source\": current,\n\n        \"historical_bindings\": bindings,\n\n        \"trace\": trace,\n\n        \"syntax_valid\": True,\n\n        \"full_historical_trajectory_reproduced\":\n            False,\n\n        \"functional_improvement_verified\":\n            False,\n\n        \"source_file_written\":\n            False,\n\n        \"candidate_executed\":\n            False,\n\n        \"new_method_discovered\":\n            False,\n    }"
+    }
+  ],
+  "x102_selected_output_field": "exact_context_matches",
+  "negative_record_core_alignment": "IMPLEMENTED",
+  "x117_native_parser_dispatch": "CORRECTED",
+  "procedural_working_state_revision": "IMPLEMENTED_EXPLICIT_OBSERVATIONS",
+  "revised_state_consumed_by_cycle": "CONNECTED_IN_CODE",
+  "positive_negative_experience_handoff": "CONNECTED_IN_CODE",
+  "native_inner_cycle_status_preserved": true,
+  "historical_success_auto_authenticated": false,
+  "automatic_historical_positive_replay": "PENDING",
+  "multidimensional_memory_used_to_rank": false,
+  "obsidure_generic_binding": "PENDING_T10_8D",
+  "sigma_bus_binding": "PENDING",
+  "new_ranking_formula": false,
+  "historical_database_modified": false,
+  "new_application_operations": 0,
+  "total_declared_operations": 307,
+  "functional_execution_verified": false,
+  "external_model_called": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/active_procedural_experience.py": {
+      "before": "9932d61c4c8118fef030da2ca67e9640955082a930f40107d50a626f19a5be4b",
+      "after": "fef4e5e53ff939b0954f6443a6476a0bb5bcd376267f7041648e4a757ba6523b"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py": {
+      "before": "db1e35a3930d2e06689dba0cbd779d74c09583c91de3bca5d3f9e8cf7fb01ced",
+      "after": "52ed79a09fcdd9742d4c2b0ca065a70506989c70a18798cff74120b723440a9b"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/governed_learning_execution.py": {
+      "before": "2a69f09490093342e94092c2bfc258e21e896f8e8c430470b5d9dc1ecc1c7257",
+      "after": "79d70b36df11a64bdaa54dc9ffb1b604ffc8e5c0b9c318f882a44b26a415c144"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/ACTIVE_PROCEDURAL_EXPERIENCE_BINDINGS.json": {
+      "before": "95a3b7852a8927ba206131036f781d8b4adb6c9ee533085c6efebfdc4a47d244",
+      "after": "43f4473df245a16de8ca951f0e4f44c34b5feef4ee09219cac7325857a68c858"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/GOVERNED_LEARNING_EXECUTION_BINDINGS.json": {
+      "before": "0fb87b4c6ab814c74d16cbfa7f710ffcd8f074622270a6290098882602cf6a2e",
+      "after": "efc38dd01d3b348ff3d394c38c25afca5eb1c18f4cfd4bee9071e9a8d7d64f0a"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/persistent_learning_lifecycle.py": {
+      "before": "59c1cadf4d4cecbafb71dba73abd8e7e2a2ef9067d853287c0c916b7d35d737b",
+      "after": "dcbcb845621f1b534c717dfbb49247aab8f296e11ad108f6b642366f5905afde"
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/NATIVE_LEARNING_BINDINGS.json": {
+      "before": "651774ee15d0db40f7169c0a1c0e40d46410e7c3df71124ab36bcf4aba3f54e8",
+      "after": "6b7add17cfe7d135b4238e27a2cf40c2330bae381b21db1360c1194023d66b9c"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "F10_NATIVE_AST_FIRST_LINEAGE_V1",
+  "historical_sources": {
+    "x15_forge.py": "f3465b31dfb5abb15cd19b3882bcf8536d44fd700de972fc6565ebbc103c7186",
+    "x17_forge.py": "ed9f1f474940b3d1ef28577e4bc5018421388a88dd05d9cd19656175fe0659ad",
+    "x18_forge.py": "2eb1c81dc5d4f7fcbeb4401389dc07326e15dc17ad90b31f4120aa018d08de5b"
+  },
+  "families": [
+    "vocabulary",
+    "morphology",
+    "conjugation",
+    "agreement",
+    "noun_groups",
+    "subject_predicate",
+    "objects_recipients",
+    "prepositions_complements",
+    "coordination_subordination",
+    "active_passive",
+    "negation_interrogation",
+    "grammatical_ambiguity",
+    "pronouns_coreference",
+    "tense_aspect",
+    "grammar_correction",
+    "idioms",
+    "discourse_context",
+    "native_generation"
+  ],
+  "historical_hold_families": [
+    "discourse_context",
+    "grammar_correction",
+    "grammatical_ambiguity",
+    "idioms",
+    "morphology",
+    "pronouns_coreference",
+    "vocabulary"
+  ],
+  "historical_oracle_contracts": {
+    "vocabulary": {
+      "contract": "source-bound lexical analyses for AST-selected content tokens",
+      "status": "HOLD",
+      "reason": "the current X17 scorer evaluates only subject/predicate spans; no lexical-row scorer is frozen yet"
+    },
+    "morphology": {
+      "contract": "surface-to-lemma and morphological alternatives from AST slots",
+      "status": "HOLD",
+      "reason": "the X17 case oracle has no independent per-token feature annotations"
+    },
+    "conjugation": {
+      "contract": "finite form, person/number, tense and aspect from the realized AST",
+      "status": "DIAGNOSTIC",
+      "reason": "AST features exist; current pass/fail scorer is relation-only"
+    },
+    "agreement": {
+      "contract": "AST subject features compared with parser agreement diagnostics",
+      "status": "DIAGNOSTIC",
+      "reason": "agreement outputs exist but are not scored by the relation-only evaluator"
+    },
+    "noun_groups": {
+      "contract": "full source-bound NP extent, head and determiner/modifier spans",
+      "status": "DIAGNOSTIC",
+      "reason": "X18 adds explicit structural tests; family-level span scorer remains to be added"
+    },
+    "subject_predicate": {
+      "contract": "AST subject span to predicate-head span",
+      "status": "SCORABLE",
+      "reason": "independent spans are produced before parser invocation"
+    },
+    "objects_recipients": {
+      "contract": "AST object/recipient role spans",
+      "status": "DIAGNOSTIC",
+      "reason": "case oracles carry only subject/predicate relation currently"
+    },
+    "prepositions_complements": {
+      "contract": "source-bound PP span and governor",
+      "status": "DIAGNOSTIC",
+      "reason": "PP oracle fields are not scored in this X18 evaluator"
+    },
+    "coordination_subordination": {
+      "contract": "independent clause-local subject/predicate pairs and overt connective",
+      "status": "SCORABLE",
+      "reason": "AST-derived clause relation pairs; semantic connective meaning remains unselected"
+    },
+    "active_passive": {
+      "contract": "subject/patient/agent source spans and voice",
+      "status": "SCORABLE_EN_PARTIAL_FR",
+      "reason": "English parser exposes source-bound patient/agent; current French passives do not consistently expose equivalent role links"
+    },
+    "negation_interrogation": {
+      "contract": "polarity and surface act from AST",
+      "status": "DIAGNOSTIC",
+      "reason": "features are annotated but not included in relation F1"
+    },
+    "grammatical_ambiguity": {
+      "contract": "all admissible analyses preserved without forced selection",
+      "status": "HOLD",
+      "reason": "current generated predicatives do not form a validated ambiguity oracle"
+    },
+    "pronouns_coreference": {
+      "contract": "overt pronoun syntax and unresolved reference candidates",
+      "status": "HOLD",
+      "reason": "the current AST creates pronoun subjects, not independently adjudicated antecedent sets"
+    },
+    "tense_aspect": {
+      "contract": "AST tense/aspect compared with verbal-chain diagnostics",
+      "status": "DIAGNOSTIC",
+      "reason": "features exist but are not evaluated by relation-only scorer"
+    },
+    "grammar_correction": {
+      "contract": "controlled mismatch to source-bound advisory proposal",
+      "status": "HOLD",
+      "reason": "this forge emits grammatical input and has no correction-mutation oracle"
+    },
+    "idioms": {
+      "contract": "construction-specific idiomatic interpretation",
+      "status": "HOLD",
+      "reason": "no independently validated idiom inventory/oracle in the X17 source"
+    },
+    "discourse_context": {
+      "contract": "cross-utterance context update and unresolved alternatives",
+      "status": "HOLD",
+      "reason": "single-sentence parser inputs do not provide discourse-state evidence"
+    },
+    "native_generation": {
+      "contract": "native realization of AST-provided features",
+      "status": "HOLD",
+      "reason": "generation is a separate producer and not invoked by this parse-only forge"
+    }
+  },
+  "installed_runtime_sha256": "9ccc948b396f4261ad2795445491cec745a58796b1668fd6d1a42d3b0dd6d8cc",
+  "consumer_sha256": "5f02784f866710535939c704c95172eb3bc59d0e0b9b1bb0b0c8e0489a67bf9f",
+  "historical_source_bytes_preserved": true,
+  "historical_campaigns_executed": false,
+  "current_mastery_certified": false,
+  "functional_validation": "DEFERRED",
+  "decision_authority": "KX108_ONLY",
+  "execution_authorized": false
+}

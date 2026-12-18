@@ -1,0 +1,102 @@
+{
+  "schema": "F10_GOVERNED_LEARNING_EXECUTION_BINDINGS_V1",
+  "producers": {
+    "x117_governed_learning_cycle": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py",
+      "sha256": "52ed79a09fcdd9742d4c2b0ca065a70506989c70a18798cff74120b723440a9b",
+      "signature": "state, case, source, use_thermo=False, candidate_budget=4, negative_experiences=None"
+    },
+    "x117_governance_review": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py",
+      "sha256": "52ed79a09fcdd9742d4c2b0ca065a70506989c70a18798cff74120b723440a9b",
+      "signature": "candidate, source, sigma_signal=None"
+    },
+    "x117_method_lifecycle_record": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py",
+      "sha256": "52ed79a09fcdd9742d4c2b0ca065a70506989c70a18798cff74120b723440a9b",
+      "signature": "method_id, version, source, applicability_domain, preconditions, provenance, parent_method_ids=None, supersedes_method_id=None, rollback_source_sha256=None"
+    },
+    "x117_native_trajectory_construction": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py",
+      "sha256": "52ed79a09fcdd9742d4c2b0ca065a70506989c70a18798cff74120b723440a9b",
+      "signature": "source, method_id, language"
+    },
+    "x117_thermo_trajectory_ranking": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x109_x117_learning/x117_governed_learning_runtime.py",
+      "sha256": "52ed79a09fcdd9742d4c2b0ca065a70506989c70a18798cff74120b723440a9b",
+      "signature": "state, case"
+    },
+    "x105_supervisor_initialize": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x105_x106_supervision_runtime.py",
+      "sha256": "8116a07d981088d3658878ac69424e9550e7cc29b12656066c779d9d7f5e6ec4",
+      "signature": "session_id, source_sha256, method_inventory_sha256, reference_inventory_sha256, stagnation_limit=2, wave_budget=128"
+    },
+    "x105_checkpoint_seal": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x105_x106_supervision_runtime.py",
+      "sha256": "8116a07d981088d3658878ac69424e9550e7cc29b12656066c779d9d7f5e6ec4",
+      "signature": "state"
+    },
+    "x105_checkpoint_restore": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x105_x106_supervision_runtime.py",
+      "sha256": "8116a07d981088d3658878ac69424e9550e7cc29b12656066c779d9d7f5e6ec4",
+      "signature": "checkpoint, expected_source_sha256, expected_method_inventory_sha256, expected_reference_inventory_sha256"
+    },
+    "x106_learning_wave": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x105_x106_supervision_runtime.py",
+      "sha256": "8116a07d981088d3658878ac69424e9550e7cc29b12656066c779d9d7f5e6ec4",
+      "signature": "state, cases, observations, scores"
+    },
+    "x106_strategy_rotation": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x105_x106_supervision_runtime.py",
+      "sha256": "8116a07d981088d3658878ac69424e9550e7cc29b12656066c779d9d7f5e6ec4",
+      "signature": "state, cluster_key, reason"
+    },
+    "x102_negative_experience": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x102_x104_learning_runtime.py",
+      "sha256": "e118008c69c37b85f4cd06cd8e32d26f54423dadede4476b0060ecc5e25670d2",
+      "signature": "mechanism_id, language, target, source_sha256, candidate_sha256, reference_sha256, failure_kind, symptom, evidence"
+    },
+    "x102_negative_memory_filter": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x102_x104_learning_runtime.py",
+      "sha256": "e118008c69c37b85f4cd06cd8e32d26f54423dadede4476b0060ecc5e25670d2",
+      "signature": "records, mechanism_id, language, target, source_sha256, reference_sha256, symptom"
+    },
+    "x104_continuous_learning_step": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x102_x104_learning_runtime.py",
+      "sha256": "e118008c69c37b85f4cd06cd8e32d26f54423dadede4476b0060ecc5e25670d2",
+      "signature": "source, target, language, symptom, reference_sha256, experiences, negative_experiences, budget=8"
+    },
+    "x108_method_internalization": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x107_x108_internalization_runtime.py",
+      "sha256": "2d2c93dfdb676a7625c25814986bfa9e5a1a4b8e67fd64d84b4e7213355298d7",
+      "signature": "source, experience, expected_experience_sha256"
+    },
+    "x108_delayed_reload_contract": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x107_x108_internalization_runtime.py",
+      "sha256": "2d2c93dfdb676a7625c25814986bfa9e5a1a4b8e67fd64d84b4e7213355298d7",
+      "signature": "experience, source_sha256, candidate_sha256, transfer_cases, delayed_cases"
+    },
+    "x108_transfer_metrics": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x100_x108_learning/x107_x108_internalization_runtime.py",
+      "sha256": "2d2c93dfdb676a7625c25814986bfa9e5a1a4b8e67fd64d84b4e7213355298d7",
+      "signature": "configurations"
+    },
+    "x106_executable_experience_memory": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x126_x130_integration/x130_experience_memory_runtime.py",
+      "sha256": "8ea8df0fffcef00bda43c332e6c1bc7d870d27faf4b46d96defbf132fc8469b1",
+      "signature": "include_teacher=True"
+    },
+    "x130_experience_driven_selection": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x126_x130_integration/x130_experience_memory_runtime.py",
+      "sha256": "8ea8df0fffcef00bda43c332e6c1bc7d870d27faf4b46d96defbf132fc8469b1",
+      "signature": "request, source=None, include_teacher=True"
+    },
+    "x130_experience_driven_construction": {
+      "path": "brody/linguistic/f10_foundations/native_forge/x126_x130_integration/x130_experience_memory_runtime.py",
+      "sha256": "8ea8df0fffcef00bda43c332e6c1bc7d870d27faf4b46d96defbf132fc8469b1",
+      "signature": "request, source=None, include_teacher=True"
+    }
+  },
+  "historical_import_receipt_sha256": "9ec646a1fef69fe279e65a65a476a82ae201ee7634e9cdf4a3c6240fa269e3e4",
+  "decision_authority": "KX108_ONLY"
+}

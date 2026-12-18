@@ -1,0 +1,37 @@
+{
+  "brody.cognition.trees.tree_registry:get_all_trees": {
+    "kind": "FunctionDef",
+    "signature": "",
+    "ast_sha256": "0311b372f181c4e9f390480d4138efa95d047ece75ba2397756aa3c901442d4d"
+  },
+  "brody.cognition.trees.tree_activation_vector:build_activation_vector": {
+    "kind": "FunctionDef",
+    "signature": "vector_id: str, activations: list[float]",
+    "ast_sha256": "9c1e6bc2b399a9b4ae4a92b4f3df2cb7e7ce047448e9c88ac57258dda210d942"
+  },
+  "brody.cognition.trees.dominant_trees:find_dominant_trees": {
+    "kind": "FunctionDef",
+    "signature": "vector: TreeActivationVector, theta: float=DEFAULT_THETA",
+    "ast_sha256": "3569d71b11680432640893bf510dffa18fc070d67ead24b77fdee171a4a4e075"
+  },
+  "brody.cognition.trees.shazam_cognitif:shazam_cognitif": {
+    "kind": "FunctionDef",
+    "signature": "vector: TreeActivationVector, theta: float=0.15",
+    "ast_sha256": "9870d072fb08373ad0875db16f80804bc9fa40007e5c24caaf1ee06f55db14e2"
+  },
+  "brody.cognition.trees.memory_world_mapper:map_memory_world": {
+    "kind": "FunctionDef",
+    "signature": "shazam: ShazamCognitifResult",
+    "ast_sha256": "b92d776b97f47e4be908658afbab839da2f5c62d4a37f060d5fd5b0139a72595"
+  },
+  "brody.cognition.trees.tree_signal_packet:build_tree_signal_packet": {
+    "kind": "FunctionDef",
+    "signature": "signal_id: str, activations: list[float], *, theta: float=0.15, domain_sigma_envelope: dict[str, Any] | None=None",
+    "ast_sha256": "ffea07b8340caa34d86e203a7f2accce6f4e0d8d75c34ca92c91bec5475bf11c"
+  },
+  "brody.cognition.real_cognitive_join:build_pre_turn_cognitive_join": {
+    "kind": "FunctionDef",
+    "signature": "*, user_message: str, language: str, os_trad_ir: dict[str, Any], cognitive_packet: dict[str, Any]",
+    "ast_sha256": "ee0b3464fd4a5f0c12e979ad94bf10ec841a91891572822ae83081ce5cb15c26"
+  }
+}

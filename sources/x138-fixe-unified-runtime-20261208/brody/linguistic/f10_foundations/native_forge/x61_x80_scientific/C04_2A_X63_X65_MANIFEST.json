@@ -1,0 +1,55 @@
+{
+  "pass": "T09C_C04_2A",
+  "historical_sources": {
+    "run_x63_audit.py": "947d9916e36a87075e2fa060e0c425d011bbc465a173db75fff8cf458d2f8199",
+    "build_x64_evidence.py": "df5c96cb1f82a797b0ddea512bc16e416d2d04ad24d2b0ade5ecde4651d3e351",
+    "compile65.py": "a2ef78caa5832178ae5a0097906677ad469c651fe19961270b35cf7267815de4",
+    "score65.py": "51e891a999f111520a1602140bd88978aaf513550bd449c255ffbd06e4c9e267"
+  },
+  "scientific_functions_reused": [
+    "parser",
+    "lexical_multiword_candidates",
+    "audit_case",
+    "ticket_for",
+    "build",
+    "expected_facts",
+    "observed_facts",
+    "metrics"
+  ],
+  "operations": [
+    "X63_NATIVE_EVIDENCE_PROBE",
+    "X64_REMEDIATION_TICKET",
+    "X65_CROSSED_FACT_EVALUATE",
+    "X65_CROSSED_ORACLE_COMPILE"
+  ],
+  "declared_operation_count": 82,
+  "x63_probe_families": [
+    "pronouns_coreference",
+    "grammatical_ambiguity",
+    "idioms",
+    "discourse_context"
+  ],
+  "x64_remediation_ticket": "INSTALLED",
+  "x65_independent_cross_oracle": "INSTALLED",
+  "x65_expected_observed_fact_sets": "INSTALLED",
+  "x65_geometry_provenance": "CALLER_SUPPLIED",
+  "x65_automatic_geometry_compilation": "PENDING",
+  "x65_full_interaction_certification": "HOLD",
+  "native_parser": "BRODY_LINGUISTIC",
+  "historical_campaigns_executed": 0,
+  "files": {
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\historical_sources\\run_x63_audit.py.original": "947d9916e36a87075e2fa060e0c425d011bbc465a173db75fff8cf458d2f8199",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\historical_sources\\build_x64_evidence.py.original": "df5c96cb1f82a797b0ddea512bc16e416d2d04ad24d2b0ade5ecde4651d3e351",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\historical_sources\\compile65.py.original": "a2ef78caa5832178ae5a0097906677ad469c651fe19961270b35cf7267815de4",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\historical_sources\\score65.py.original": "51e891a999f111520a1602140bd88978aaf513550bd449c255ffbd06e4c9e267",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x63_evidence_probes.py": "63d5e4eaa3a78a2d90ae10577ea3482e8611b9d803bf46595f9ec7367a1e1ddd",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x64_remediation.py": "417e32d443c4f5c7c2be04130c99c3bccd1cf237575811b06b077b42b00bf0de",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x65_cross_compiler.py": "fc7e9809ffa289dfd2ee80ba0e4fc9e2418830eb4744c4ebc15dc2ffd55acbf9",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x65_cross_scorer.py": "8887e4df7da87266f8a7fa1fd9621112811849ca9359e34ba367e033c9f57daa",
+    "brody\\linguistic\\f10_foundations\\native_forge\\x61_x80_scientific\\x63_x65_native_bridge.py": "a44c21e1fd1c406b62abaa83e83328734d415517279470c83a3d69340db18de5",
+    "brody\\learning\\native_grammar_construction.py": "ae17e0448908cdfc7d71922b8525bc11245ea253279e89ccc04772e1877f0021"
+  },
+  "functional_validation": "DEFERRED",
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD"
+}

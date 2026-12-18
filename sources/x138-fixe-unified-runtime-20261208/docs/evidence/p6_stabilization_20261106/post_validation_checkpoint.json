@@ -1,0 +1,130 @@
+﻿{
+    "original_combined_g_preserved":  true,
+    "branch":  "codex/brody-p6-evidence-20261105",
+    "baseline":  "195 PASS / 0 FAIL",
+    "inaccessible_paths":  [
+                               "docs/evidence/p6_f_local_20261105/combined/temp"
+                           ],
+    "mission":  "P6-S post-validation checkpoint",
+    "files":  [
+                  {
+                      "path":  "tools/validate_brody_p6_c_offline.py",
+                      "sha256":  "9d4829a0383a0f14e572e59d9eb5ac51f617b8c3fc8d7b1fe5391c6ac8724e58",
+                      "bytes":  12215
+                  },
+                  {
+                      "path":  "app/semantic/lattice/expressive_structures.py",
+                      "sha256":  "6518df95146d853bb313fd331ef011b5c473ceefc16167d985f7841c2d7607ab",
+                      "bytes":  15256
+                  },
+                  {
+                      "path":  "app/semantic/lattice/verse_evidence.py",
+                      "sha256":  "1ae3f35042f24463c2bcdb745b31f58bca45bf9df9dedf165bc8a47f87786150",
+                      "bytes":  11523
+                  },
+                  {
+                      "path":  "app/semantic/lattice/freedict_phonetics.py",
+                      "sha256":  "c447977bb1b69ae7f346a654bbbc39665e21f6d5634b6640d24d3300d9682926",
+                      "bytes":  26318
+                  },
+                  {
+                      "path":  "app/semantic/lattice/phonetic_prosody.py",
+                      "sha256":  "15e8969a9ba8ac4ded31dcaf2ce693cf9576f5992c7c1efdef413fb6efdbfcc3",
+                      "bytes":  23823
+                  },
+                  {
+                      "path":  "tests/test_p6_e_freedict_phonetics.py",
+                      "sha256":  "3802edd8710a0b2b4fa03860cc355b1ffb182e63364caf834dcca773a75ac6ea",
+                      "bytes":  9530
+                  },
+                  {
+                      "path":  "tests/test_p6_f_phonetic_notation.py",
+                      "sha256":  "8b4a9005b1ed9feaeeeaf6f63ea0144fcf8649f91dee9c04b8d060be3a986031",
+                      "bytes":  5139
+                  },
+                  {
+                      "path":  "tests/test_p6_g_phonetic_prosody.py",
+                      "sha256":  "3484bb32dd2da40a5403ffd5186378458bf4a1a040a8e135aa4bb81ad4e76a4b",
+                      "bytes":  11816
+                  },
+                  {
+                      "path":  "docs/BRODY_P6_E_FREEDICT_PHONETIC_RECOVERY_20261105.md",
+                      "sha256":  "121e868d8a593b653ae9afea8f7d932e653eb73cd2e79c761701b0bd4065825f",
+                      "bytes":  9925
+                  },
+                  {
+                      "path":  "docs/BRODY_P6_F_PHONETIC_NOTATION_20261105.md",
+                      "sha256":  "853a041cdf6ea0306dc806d318b0df893535ed5e9169c7ef24f7901b50d57d36",
+                      "bytes":  10808
+                  },
+                  {
+                      "path":  "docs/BRODY_P6_G_SYLLABIFICATION_AND_RHYME_20261106.md",
+                      "sha256":  "19e3921cf187362cf58dede318f34d24dd7d2e0b00c4b996418d22809ee957d9",
+                      "bytes":  13063
+                  },
+                  {
+                      "path":  "docs/evidence/p6_stabilization_20261106/pre_stabilization_checkpoint.json",
+                      "sha256":  "6d448b376b2dd1144c8b3338f61252fe5e411c27ad64a7774e7282a76f4f2ed0",
+                      "bytes":  8478
+                  },
+                  {
+                      "path":  "docs/evidence/p6_stabilization_20261106/consolidated/results.xml",
+                      "sha256":  "f545020f06c0fe1abbc61d558f8205bc2b7a6eb29e6647b6e7bcf6ba5075745d",
+                      "bytes":  28518
+                  },
+                  {
+                      "path":  "docs/evidence/p6_stabilization_20261106/consolidated/critical_integrity.json",
+                      "sha256":  "3abd68cd91e70b91c3676b8ef664f7e2678e94dd4582c3049cd5602ba14ac686",
+                      "bytes":  1280
+                  },
+                  {
+                      "path":  "docs/evidence/p6_stabilization_20261106/consolidated/p6f_evidence_integrity.json",
+                      "sha256":  "71f5cbc80a136a97a4d351e0429a132cba693c1c2e45899238e61b4f66004bf3",
+                      "bytes":  886
+                  },
+                  {
+                      "path":  "docs/evidence/p6_stabilization_20261106/published/results.xml",
+                      "sha256":  "5210e33139d05db3f5c50b900b2265cb3124e77a04d11a3287a001c854b07184",
+                      "bytes":  28511
+                  },
+                  {
+                      "path":  "docs/evidence/p6_stabilization_20261106/published/publication_manifest.json",
+                      "sha256":  "2a85afaadb5695c8eeabb3c35c422ea4cd4ac93b45aa30da20f11a312576ff19",
+                      "bytes":  589
+                  }
+              ],
+    "captured_at":  "2026-11-06T01:43:23.9932821+01:00",
+    "consolidated":  "195 passed",
+    "targeted_tests":  "89 passed",
+    "status":  [
+                   " M app/semantic/lattice/expressive_structures.py",
+                   " M app/semantic/lattice/verse_evidence.py",
+                   " M data/linguistic_corpus/DOWNLOAD_MANIFEST.json",
+                   " M data/linguistic_corpus/MANIFEST.json",
+                   " M data/linguistic_corpus/PRE_REASONING_CORPUS_PIN_V1.json",
+                   " M tools/validate_brody_p6_c_offline.py",
+                   "?? app/semantic/lattice/freedict_phonetics.py",
+                   "?? app/semantic/lattice/phonetic_prosody.py",
+                   "?? docs/BRODY_LANGUAGE_STRUCTURAL_FOUNDATION_P6_20261105.md",
+                   "?? docs/BRODY_P6_CORPUS_RECOVERY_AND_INGESTION_20261105.md",
+                   "?? docs/BRODY_P6_D_SOURCE_RECOVERY_20261105.md",
+                   "?? docs/BRODY_P6_E_FREEDICT_PHONETIC_RECOVERY_20261105.md",
+                   "?? docs/BRODY_P6_F_PHONETIC_NOTATION_20261105.md",
+                   "?? docs/BRODY_P6_G_SYLLABIFICATION_AND_RHYME_20261106.md",
+                   "?? docs/BRODY_P6_RESOURCES_AND_CLOSURE_20261105.md",
+                   "?? docs/evidence/p6_20261105/",
+                   "?? docs/evidence/p6_c_20261105/",
+                   "?? docs/evidence/p6_d_local_20261105/",
+                   "?? docs/evidence/p6_e_local_20261105/",
+                   "?? docs/evidence/p6_f_local_20261105/",
+                   "?? docs/evidence/p6_g_local_20261106/",
+                   "?? docs/evidence/p6_reconciliation_20261105/",
+                   "?? docs/evidence/p6_stabilization_20261106/",
+                   "?? tests/test_p6_e_freedict_phonetics.py",
+                   "?? tests/test_p6_f_phonetic_notation.py",
+                   "?? tests/test_p6_g_phonetic_prosody.py",
+                   "?? tools/validate_brody_p6_e_offline.py"
+               ],
+    "head":  "17b85f8c1a386542f2b0f9e79d4b6c027c23819a",
+    "original_combined_g_sha256":  "0815f40c59a4ef45e2e94f9568ba00e0bcd5e88f81d381cf7d29b719288c6182"
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "F10_X72_CLAUSE_REALIZATION_BINDINGS_V1",
+  "historical_sources": {
+    "native_clause_realization.py": {
+      "historical_sha256": "a1f0c262bda0af0da91d08063b6e55d049ceaf1e37633fff8af3c829d46f82d7",
+      "adapted_sha256": "28702202ccc9a2353ae40e646b34885cde5fc0ddd4f20913e2fecb00d5d79108",
+      "archive_member": "OBJECTS/a1f0c262bda0af0da91d08063b6e55d049ceaf1e37633fff8af3c829d46f82d7.py",
+      "original_path": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/x72_native/historical_sources/a1f0c262bda0_native_clause_realization.py.original",
+      "runtime_path": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/x72_native/native_clause_realization.py",
+      "adaptation": "CANONICAL_LEXICAL_IMPORT_ONLY"
+    },
+    "native_realization.py": {
+      "historical_sha256": "8afde9135e93a3ae9c82101696496a6c47243911af894848929fd94ee87d0a9c",
+      "adapted_sha256": "7cd8565dbc631ce8f6ea980833efe94f94e0faad9483c0bf3e32f7d4f2ea9842",
+      "archive_member": "OBJECTS/8afde9135e93a3ae9c82101696496a6c47243911af894848929fd94ee87d0a9c.py",
+      "original_path": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/x72_native/historical_sources/8afde9135e93_native_realization.py.original",
+      "runtime_path": "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_response/x72_native/native_realization.py",
+      "adaptation": "CANONICAL_LEXICAL_IMPORT_ONLY"
+    }
+  },
+  "functions": {
+    "realize_clause_tree": "tree: dict, *, language: str",
+    "_realize_extended_leaf": "node: dict, language: str",
+    "realize_extended_clause_tree": "tree: dict, *, language: str"
+  },
+  "connectors": [
+    "and",
+    "but",
+    "because",
+    "when"
+  ],
+  "maximum_depth": 16,
+  "maximum_leaves": 32,
+  "base_fields": [
+    "subject",
+    "verb_lemma",
+    "obj",
+    "number",
+    "person",
+    "polarity",
+    "tense",
+    "aspect"
+  ],
+  "extended_fields": [
+    "surface_act",
+    "voice",
+    "agent",
+    "gender"
+  ],
+  "supported_surface_acts": [
+    "declarative",
+    "interrogative"
+  ],
+  "supported_voices": [
+    "active",
+    "passive"
+  ],
+  "canonical_lexical_corpus_sha256": "6f40c331bbd2d97036f5c5d0b62bbcfefd3f0af01fcb71ab9db081bf566fc7d9",
+  "decision_authority": "KX108_ONLY",
+  "automatic_fact_admission": false
+}

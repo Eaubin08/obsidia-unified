@@ -1,0 +1,32 @@
+{
+  "reviewer": "risk-reviewer, independent agent",
+  "process": "separate Python process, bounded API probes",
+  "exit_code": 0,
+  "checks": {
+    "absent_antonyms_not_invented": "PASS",
+    "metaphor_not_invented": "PASS",
+    "minimum_native_repetition": {
+      "collapsed_native": "FAIL_EXPECTED",
+      "three_native": "PASS"
+    },
+    "native_p5_preservation": "PASS",
+    "real_expression_sources": [
+      "freedict_fra_eng",
+      "thes_fr"
+    ],
+    "subject_object_candidates": [
+      "DIRECT_OBJECT",
+      "SUBJECT"
+    ],
+    "unicode_lines_and_no_fake_sound": "PASS"
+  },
+  "guard": {
+    "writes": 0,
+    "sqlite_readonly": 1,
+    "subprocess": 0,
+    "network": 0,
+    "private_reads": 0
+  },
+  "preliminary_attempt": "PowerShell accented-input encoding assertion interrupted; successful rerun used ASCII Unicode escapes",
+  "verdict": "P0-P5 PRESERVED / P6_PARTIAL / P7_NOT_STARTED"
+}

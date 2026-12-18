@@ -1,0 +1,85 @@
+{
+  "pass": "T10_6E",
+  "existing_runtime_dependencies": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/normal_turn_learning_feedback.py": {
+      "sha256": "d1d3f8187f435f2f6b93379d17518d3aa45789bfd41a1d83fdcd695148a5b67a",
+      "functions": {
+        "build_normal_turn_learning_context": "text, language, session_id, *, linguistic_evidence=None, semantic_context=None, memory_context=None, include_teacher=True"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/active_procedural_experience.py": {
+      "sha256": "60c90bdc932912439090a350784a2856b30d7c223eac4a53787a3d753e123aac",
+      "functions": {
+        "build_executable_experience_context": "method_id=None, *, include_teacher=True",
+        "run_experience_conditioned_learning": "state, case, source, *, session_id, negative_context, method_id=None, use_thermo=False, candidate_budget=4, parent_record_ids=None, explicit_local_save=False",
+        "select_procedural_experience": "request, source=None, *, include_teacher=True"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_learning/persistent_learning_lifecycle.py": {
+      "sha256": "59c1cadf4d4cecbafb71dba73abd8e7e2a2ef9067d853287c0c916b7d35d737b",
+      "functions": {
+        "reconstruct_learning_lineage": "record_id",
+        "reload_learning_record": "record_id"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/generic_native_obsidure.py": {
+      "sha256": "d42703f04471a3d665522251dea4b298fac1d01bd33fadde9a8de8c4a3682585",
+      "functions": {
+        "build_generic_obsidure_candidate": "objective, semantic_operations, *, expected_source_hashes, acceptance_criteria=None",
+        "snapshot_target": "target"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/structural_semantic_diagnosis.py": {
+      "sha256": "9034bb113db94ef060a9fbad39f0fb38f197e2748d31eaf37ff0fbcf3b84a29d",
+      "functions": {
+        "build_reference_bound_repair_request": "target_path, reference_source, reference_sha256, symbols, *, expected_target_sha256, reference_id",
+        "construct_reference_bound_repair": "target_path, reference_source, reference_sha256, symbols, *, expected_target_sha256, reference_id"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/native_verifier_runtime.py": {
+      "sha256": "8b15bcc9bdae745488424c5e5827e2a1867bf86b2d2d6547fd552b43d02af408",
+      "functions": {
+        "prepare_behavioral_verification": "construction, oracle_contract",
+        "run_native_static_verification": "construction"
+      }
+    },
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/native_repair_learning_feedback.py": {
+      "sha256": "1b6f1ca0d45cf706749b6305a329fc4ef36f87be92a1e4b463ab3f55fc1298b6",
+      "functions": {
+        "prepare_negative_repair_experience": "feedback_record_id, *, mechanism_id, language, target, symptom",
+        "reload_repair_feedback": "method_id, limit=128",
+        "run_native_repair_feedback_cycle": "construction, *, session_id, method_id=None, oracle_contract=None, behavioral_execution=False, timeout_per_case=60, parent_record_ids=None, explicit_local_save=False"
+      }
+    }
+  },
+  "normal_turn_repair_handoff": "CONNECTED_IN_CODE",
+  "normal_turn_repair_payload": "CONNECTED_IN_CODE",
+  "typed_engineering_contract": "IMPLEMENTED",
+  "reference_bound_construction_route": "CONNECTED_IN_CODE",
+  "explicit_semantic_ir_route": "CONNECTED_IN_CODE",
+  "procedural_experience_consultation": "CONNECTED_IN_CODE",
+  "native_construction_static_verification_feedback": "CONNECTED_IN_CODE",
+  "repair_experience_reload": "IMPLEMENTED",
+  "local_obsidure_application_operations": 21,
+  "local_learning_application_operations": 10,
+  "declared_operations": 244,
+  "automatic_typed_repair_completion": "PENDING",
+  "automatic_method_selection_consumption": "PENDING",
+  "native_x102_admission": "PENDING_AUTHENTICATED_EVIDENCE",
+  "native_x117_learning_feedback": "PENDING_TYPED_INPUTS",
+  "behavioral_backend_configuration": "PENDING",
+  "behavioral_execution_in_unified_route": false,
+  "native_cycle_executed_by_installer": false,
+  "candidate_source_applied": false,
+  "database_write_by_installer": false,
+  "functional_execution_verified": false,
+  "native_memory_write": false,
+  "method_promotion": false,
+  "decision_authority": "KX108_ONLY",
+  "freeze": "HOLD",
+  "files": {
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/unified_brody_obsidure_runtime.py": "5a729830ffffb1d81a733b1065de04128a74afe09b8bf2e31659b324202ce02a",
+    "brody/orchestration/session_orchestrator.py": "b25bc256a16e6282245f571c01e855ebe93b722c755db1e115015439ec758e43",
+    "brody/linguistic/f10_foundations/native_forge/x138_x144_integration/live_repair/obsidure_application_interface.py": "9a80938c3b85883dfce39dad94c358046edd511613d099f500e80b9e85b63b2c"
+  }
+}
