@@ -1,0 +1,18 @@
+{
+ "capability": "CAP-MEM-01_memory-read",
+ "when": "2026-12-18T19:17:04+00:00",
+ "passed": 11,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/test_native_memory_reader.py::test_native_ranking_matches_proven_legacy_semantics",
+   "reason": "validé contre le fichier de référence _graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854, absent du paquet X138 ; la copie archivée disponible (historical_sources) donne les mêmes classements, titres et chemins mais des extraits de texte différents"
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "tests/test_native_memory_reader.py",
+  "tests/test_adapter_p1.py"
+ ]
+}

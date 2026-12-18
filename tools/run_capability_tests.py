@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Teste une capacité dans un laboratoire fabriqué UNIQUEMENT à partir de capabilities/<ID>/ et des données déclarées.
+
+Lit capabilities/<ID>/lab.json :
+  {"tests": ["tests/test_x.py"], "data": [{"from": "<instantané>/<chemin>", "to": "<chemin dans le labo>"}],
+   "deselect": [{"test": "tests/test_x.py::test_y", "reason": "pourquoi il ne peut pas être vérifié ici"}]}
+Un test « mis à part » est toujours listé avec sa raison dans STATUS.json : jamais caché.
+Copie la capacité dans un dossier temporaire, y place les données depuis sources/, lance pytest, puis écrit
+capabilities/<ID>/STATUS.json (résultat daté). Rien d'autre n'est modifié.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(cap_id: str, root: Path = ROOT, timeout: int = 600) -> dict:
+    cap = next(iter((root / "capabilities").glob(f"{cap_id}*")), None)
+    if cap is None or not (cap / "lab.json").is_file():
+        raise FileNotFoundError(f"capabilities/{cap_id}*/lab.json introuvable")
+    cfg = json.loads((cap / "lab.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as tmp:
+        lab = Path(tmp) / "lab"
+        shutil.copytree(cap, lab, ignore=shutil.ignore_patterns("STATUS.json", "__pycache__", "PROVENANCE.md", "lab.json"))
+        for item in cfg.get("data", []):
+            src = root / "sources" / item["from"]
+            dst = lab / item["to"]
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+        deselect = [a for d in cfg.get("deselect", []) for a in ("--deselect", d["test"])]
+        proc = subprocess.run([sys.executable, "-m", "pytest", *cfg["tests"], *deselect, "-q", "-p", "no:cacheprovider", "--tb=line"],
+                              cwd=lab, capture_output=True, text=True, env=env, timeout=timeout)
+    out = proc.stdout + proc.stderr
+    summary = re.findall(r"(\d+) (passed|failed|error|errors|skipped)", out)
+    counts = {k: int(n) for n, k in summary}
+    failed = re.findall(r"^FAILED (\S+)", out, re.M)
+    status = {"capability": cap.name, "when": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "passed": counts.get("passed", 0), "failed": counts.get("failed", 0) + counts.get("error", 0) + counts.get("errors", 0),
+              "failed_tests": failed, "deselected": cfg.get("deselect", []), "exit_code": proc.returncode, "tests": cfg["tests"]}
+    (cap / "STATUS.json").write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
+    return status
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
+    except Exception:  # noqa: BLE001
+        pass
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("capability", help="ex. CAP-MEM-01")
+    a = ap.parse_args(argv)
+    s = run(a.capability)
+    print(f"{s['capability']} : {s['passed']} réussis, {s['failed']} échecs")
+    for t in s["failed_tests"]:
+        print("   ✗", t)
+    for d in s["deselected"]:
+        print("   ⏸ mis à part :", d["test"].split("::")[-1], "-", d["reason"])
+    return 0 if s["failed"] == 0 and s["passed"] > 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

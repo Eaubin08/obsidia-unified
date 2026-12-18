@@ -1,0 +1,22 @@
+{
+ "tests": [
+  "tests/test_native_memory_reader.py",
+  "tests/test_adapter_p1.py"
+ ],
+ "data": [
+  {
+   "from": "x138-fixe-native-memory-index-data-20261208/_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/obsidia_native_memory_records_v1.jsonl",
+   "to": "_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/obsidia_native_memory_records_v1.jsonl"
+  },
+  {
+   "from": "x138-fixe-native-memory-legacy-graphiti-20261208/data/native_memory/historical_sources/graphiti_readonly_records_v2.jsonl",
+   "to": "_graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854/graphiti_readonly_records_v2.jsonl"
+  }
+ ],
+ "deselect": [
+  {
+   "test": "tests/test_native_memory_reader.py::test_native_ranking_matches_proven_legacy_semantics",
+   "reason": "validé contre le fichier de référence _graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854, absent du paquet X138 ; la copie archivée disponible (historical_sources) donne les mêmes classements, titres et chemins mais des extraits de texte différents"
+  }
+ ]
+}

@@ -1,34 +1,35 @@
-# CAP-MEM-01 : mémoire native, lecture seule (pilote)
+# CAP-MEM-01 : mémoire native, lecture seule
 
-**Statut : EN COURS. Pas encore « fonctionnelle pour P1 ».** Aucun code n'a encore été copié ici : cette fiche consigne ce qui est établi.
+**Statut : `MERGED_IN_LAB`.** Le code est repris, testé dans un laboratoire fabriqué uniquement à partir de ce dossier, et dispose d'un adaptateur P1 en lecture seule. **Pas encore `FUNCTIONAL_FOR_P1`** : l'affichage dans le produit reste à brancher et valider.
 
-## Sources
-| Quoi | Instantané (dans `sources/`) |
-| --- | --- |
-| Code du lecteur : `brody/memory/native_reader.py` (882 lignes), `apps/obsidia_api/brody_obsidia_native_memory.py` | `x138-fixe-unified-runtime-20261208` |
-| Données : index de mémoire native (`obsidia_native_memory_records_v1.jsonl`, 11 Mo) | `x138-fixe-native-memory-index-data-20261208` |
+## Provenance (copies fidèles, sauf une modification signalée)
+Source : instantané `x138-fixe-unified-runtime-20261208` (paquet X138 du fixe, 08/12/2026).
 
-Le lecteur cherche l'index dans `_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/` (relatif à la racine du runtime).
+| Fichier | Empreinte d'origine (SHA-256) | Octets |
+| --- | --- | --- |
+| `apps/obsidia_api/__init__.py` | `f62b29841ec69f34…` | 82 |
+| `apps/obsidia_api/brody_obsidia_native_memory.py` | `56d63675fbdc6271…` | 32438 |
+| `apps/obsidia_api/brody_memory_response_chain_adapter.py` | `00cc3efa3783f913…` | 45056 |
 
-## Ce qui a été exécuté (laboratoire isolé, hors des dépôts)
-Fichier de test : `tests/test_obsidia_native_memory_reader_c2b_m4a2.py` (8 tests).
+Test d'origine : `tests/test_obsidia_native_memory_reader_c2b_m4a2.py` (empreinte `146e2b94ceea0b9d…`), repris à l'identique (attente de 3 267 fiches conservée) dans `tests/test_native_memory_reader.py`.
 
-| Situation | Résultat |
-| --- | --- |
-| Sans le fichier de données | 4 réussis, 4 échecs (`NATIVE_MEMORY_INDEX_NOT_FOUND`) |
-| Avec l'index de données | **5 réussis, 3 échecs** |
+Données (dans `sources/`, jamais copiées ici) :
+- index natif : `x138-fixe-native-memory-index-data-20261208` (3 267 fiches) ;
+- ancien index archivé : `x138-fixe-native-memory-legacy-graphiti-20261208`.
 
-Le test de non-souveraineté (`test_native_reader_is_readonly_non_sovereign`) passe : le lecteur ne peut ni agir ni décider.
+## Modification apportée (une seule)
+Dans `apps/obsidia_api/brody_obsidia_native_memory.py`, fonction `load_native_memory_index` : l'ajout des « corpus distribués » est **désactivé par défaut**. Ce code lisait le Bureau de l'ordinateur (`_DESKTOP_ROOT`) et ajoutait des fiches selon la machine (3 267 sur une machine propre, 3 404 sur ce portable). Réactivable avec `OBSIDIA_NATIVE_MEMORY_DISTRIBUTED=1`.
 
-## Les 3 échecs restants : à trancher
-- `test_native_reader_loads_complete_index` et `test_required_known_query_returns_native_material` attendent **3 267 fiches** ; le lecteur en charge **3 404**. Les données ont grandi depuis l'écriture du test : mettre à jour l'attente, ou retrouver la version des données attendue.
-- `test_native_ranking_matches_proven_legacy_semantics` compare le classement natif à un ancien classement et trouve 8 éléments de plus pour la requête `x108`. Même cause probable (données plus récentes).
+## Tests (laboratoire isolé : `python tools/run_capability_tests.py CAP-MEM-01`)
+Résultat courant dans `STATUS.json` : **11 réussis, 0 échec, 1 mis à part.**
+- 7 tests du lecteur d'origine, dont la preuve que le lecteur est en lecture seule et sans souveraineté, et qu'il n'a aucune surface réseau.
+- 4 tests de l'adaptateur P1 (ajoutés ici) : résumé de l'index, échec propre si l'index manque, recherche bornée et tronquée, aucun accès en écriture, réseau ou processus.
+
+**Mis à part, avec sa raison** (`lab.json`) : `test_native_ranking_matches_proven_legacy_semantics`. Il a été validé contre un fichier de référence (`_graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854`) absent du paquet X138. La copie archivée disponible donne les mêmes classements, titres et chemins, mais des extraits de texte différents. À rejouer quand ce fichier sera retrouvé sur le fixe.
 
 ## Nature des données
-3 267 lignes lues dans une copie de l'index, chacune portant des drapeaux explicites (`allowed_to_act`, `allowed_to_decide`, `emits_verdict`, `kernel_mutation`, `memory_authority`…). Ce sont des fiches de connaissance sans pouvoir de décision. Aucun secret détecté (les deux faux positifs étaient une liste de motifs de détection).
+Fiches de connaissance dont chacune porte des drapeaux explicites (`allowed_to_act`, `allowed_to_decide`, `emits_verdict`, `kernel_mutation`, `memory_authority`…). L'adaptateur vérifie qu'aucune fiche n'a de pouvoir. Aucun secret détecté.
 
-## Reste à faire pour passer à `FUNCTIONAL_FOR_P1`
-1. Décider pour les 3 tests (données ou attente à mettre à jour).
-2. Copier ici le code retenu (lecture seule), sans dépendance au reste de Brody non listée.
-3. Écrire `adapter_p1.py` (lecture seule, aucune écriture mémoire).
-4. Afficher l'état dans la page « État des fonctions » du produit.
+## Reste à faire pour `FUNCTIONAL_FOR_P1`
+1. Afficher l'état dans la page « État des fonctions » du produit (lecture seule).
+2. Retrouver le fichier de référence de l'ancien index et rejouer le test mis à part.

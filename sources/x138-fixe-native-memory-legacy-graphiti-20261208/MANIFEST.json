@@ -1,0 +1,51 @@
+{
+ "schema": "OBSIDIA_UNIFIED_SOURCE_MANIFEST_V1",
+ "label": "x138-fixe-native-memory-legacy-graphiti-20261208",
+ "origin": {
+  "kind": "zip",
+  "archive": "OBSIDIA_BRODY_X138_UNIFIED_RUNTIME_20261208_111346.zip",
+  "archive_sha256": "daac10c7e28a5c6101c6546e2f6b4d898961f2b3f1fb4833f4452863ea1ba817",
+  "exclude": [],
+  "match": "data/native_memory/historical_sources/graphiti_readonly_records_v2"
+ },
+ "imported_at": "2026-12-18T19:14:16+00:00",
+ "filters": {
+  "extensions": [
+   ".cjs",
+   ".csv",
+   ".html",
+   ".js",
+   ".json",
+   ".jsonl",
+   ".jsx",
+   ".lean",
+   ".md",
+   ".mjs",
+   ".ps1",
+   ".py",
+   ".rst",
+   ".sh",
+   ".toml",
+   ".ts",
+   ".tsx",
+   ".txt",
+   ".yaml",
+   ".yml"
+  ],
+  "max_bytes": 40000000
+ },
+ "snapshot_sha256": "ef3e1760f694d7a11c7f83a00657850eab77a542a62f8befec7ed669ea37e7c5",
+ "file_count": 1,
+ "skipped": {
+  "secret": 0,
+  "chemin": 0
+ },
+ "skipped_secret_paths": [],
+ "files": [
+  {
+   "path": "data/native_memory/historical_sources/graphiti_readonly_records_v2.jsonl",
+   "bytes": 22110590,
+   "sha256": "19cbe49198599f1f94faff28ee92bc634592bfd4e6bd5294391674db2d368693"
+  }
+ ]
+}
