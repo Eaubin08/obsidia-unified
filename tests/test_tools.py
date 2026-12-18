@@ -78,7 +78,7 @@ def test_snapshot_id_depends_on_content_not_on_order():
 def test_registry_has_78_capabilities_with_scope_split():
     import csv
     rows = list(csv.DictReader(open(Path(__file__).resolve().parents[1] / "registry" / "CAPABILITIES.csv", encoding="utf-8", newline="")))
-    assert len(rows) == 78 and len({r["capability_id"] for r in rows}) == 78
+    assert len(rows) >= 78 and len({r["capability_id"] for r in rows}) == len(rows)   # 78 de la cartographie + les ajoutées
     status = {r["capability_id"]: r["unified_status"] for r in rows}
     assert {k for k, v in status.items() if v == "X138_SCOPE"} == {"CAP-BRD-01", "CAP-BRD-02", "CAP-BRD-03", "CAP-BRD-07"}
     assert status["CAP-BRD-04"] == "TO_DECIDE"
