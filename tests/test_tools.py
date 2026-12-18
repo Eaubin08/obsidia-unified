@@ -81,7 +81,10 @@ def test_registry_has_78_capabilities_with_scope_split():
     assert len(rows) == 78 and len({r["capability_id"] for r in rows}) == 78
     status = {r["capability_id"]: r["unified_status"] for r in rows}
     assert {k for k, v in status.items() if v == "X138_SCOPE"} == {"CAP-BRD-01", "CAP-BRD-02", "CAP-BRD-03", "CAP-BRD-07"}
-    assert status["CAP-BRD-04"] == "TO_DECIDE" and status["CAP-OBS-01"] == "NOT_IMPORTED"
+    assert status["CAP-BRD-04"] == "TO_DECIDE"
+    allowed = {"NOT_IMPORTED", "SOURCES_IMPORTED", "MERGED_IN_LAB", "FUNCTIONAL_FOR_P1", "X138_SCOPE", "TO_DECIDE"}
+    assert set(status.values()) <= allowed, set(status.values()) - allowed
+    assert all(r["source_ref"] for r in rows if r["unified_status"] in ("SOURCES_IMPORTED", "MERGED_IN_LAB", "FUNCTIONAL_FOR_P1"))  # un statut avancé exige une provenance
 
 
 def _git_repo(tmp_path):
