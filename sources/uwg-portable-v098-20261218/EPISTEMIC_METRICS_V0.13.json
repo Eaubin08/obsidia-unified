@@ -1,0 +1,81 @@
+{
+  "live_source_interpretations": [
+    {
+      "provider": "Crossref",
+      "schema_id": "crossref.works.v1",
+      "status": "interpreted",
+      "semantic_record_count": 3,
+      "counts": {
+        "edges": 0,
+        "origins": 3,
+        "records": 3,
+        "semantic_text_segments": 0
+      },
+      "warnings": [],
+      "unresolved_paths": []
+    },
+    {
+      "provider": "GBIF",
+      "schema_id": "gbif.species-match.v1",
+      "status": "interpreted",
+      "semantic_record_count": 6,
+      "counts": {
+        "edges": 0,
+        "origins": 1,
+        "records": 6,
+        "semantic_text_segments": 0
+      },
+      "warnings": [],
+      "unresolved_paths": []
+    },
+    {
+      "provider": "OpenAlex",
+      "schema_id": "openalex.works.v1",
+      "status": "interpreted",
+      "semantic_record_count": 3,
+      "counts": {
+        "edges": 0,
+        "origins": 3,
+        "records": 3,
+        "semantic_text_segments": 0
+      },
+      "warnings": [],
+      "unresolved_paths": []
+    }
+  ],
+  "live_sources": [
+    {
+      "provider": "GBIF",
+      "url": "https://api.gbif.org/v2/species/match?scientificName=Lasius+niger",
+      "status": "ok",
+      "observation": "Parsed nested v2 usage object; 2 attributed assertions and matching evidence; one taxon origin.",
+      "kind": "live network"
+    },
+    {
+      "provider": "OpenAlex",
+      "url": "https://api.openalex.org/works?search=symmetry+invariance+automorphism&per-page=3&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype",
+      "status": "ok",
+      "observation": "Bibliographic work candidates and DOI origins; this is metadata acquisition, not mathematical concept extraction.",
+      "kind": "live network"
+    },
+    {
+      "provider": "Crossref",
+      "url": "https://api.crossref.org/works?query.bibliographic=water+phase+pressure+temperature&rows=3",
+      "status": "ok",
+      "observation": "Bibliographic work candidates, DOI origins and reference relations; no physical result was inferred.",
+      "kind": "live network"
+    },
+    {
+      "provider": "Europe PMC",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "status": "blocked_timeout_in_prior_attempt",
+      "observation": "A timeout occurred in an earlier live attempt; offline schema tests pass. No successful V0.13 live result is claimed.",
+      "kind": "live attempt"
+    }
+  ],
+  "live_assertions": 2,
+  "live_evidence_records": 8,
+  "live_origins": 7,
+  "independent_corroboration_established": 0,
+  "independence_tests": "Synthetic same-DOI shared-origin test passed; no independent experimental observations were obtained."
+}

@@ -1,0 +1,696 @@
+Tu as raison, Étienne. J'avais capté la finalité, mais j'avais perdu le cheminement de ta réflexion. Or c'est justement dans tes exemples — le livre, l'image, la frise historique, les concepts, les méthodes, les sources — qu'on comprend ce que tu veux réellement construire.
+
+Je reprends donc la synthèse en partant de ton raisonnement concret, puis en montrant comment il s'étend à toute l'architecture Obsidia / X108.
+
+# OBSIDIA / X108
+
+## Vision détaillée du graphe universel de compréhension du monde
+
+### 1. Le point de départ : connecter une architecture existante au monde
+
+L'objectif n'est pas de créer une nouvelle architecture. Obsidia / X108 a été conçu en amont pour pouvoir aborder, représenter et relier les différents domaines du monde réel.
+
+Aujourd'hui, plusieurs parties de cette architecture progressent et commencent à converger : gouvernance, langage, cognition, traduction, raisonnement, mémoire, représentations du monde, éducation, mathématiques et autres capacités spécialisées.
+
+La question qui apparaît maintenant est la suivante :
+
+**Comment permettre à cette architecture de consulter le monde extérieur, d'en tirer une compréhension et d'enrichir progressivement ses propres représentations, sans devenir une simple accumulation de données récupérées sur Internet ?**
+
+L'accès aux sources externes n'est qu'une étape de ce processus.
+
+La finalité est plus large : construire progressivement un graphe universel capable de représenter les choses, les concepts, les méthodes, les relations et les chemins permettant d'acquérir ou de vérifier une connaissance.
+
+Pour expliquer précisément cette vision, l'exemple du livre est central.
+
+---
+
+### 2. L'analogie du livre : connaître sans posséder l'intégralité du contenu
+
+Prenons un livre de 500 pages.
+
+Une approche fondée sur l'accumulation massive de données chercherait à récupérer son texte intégral, à le conserver, puis à l'intégrer dans un corpus d'apprentissage ou une base documentaire.
+
+Ce n'est pas l'objectif recherché ici.
+
+L'idée est différente.
+
+**Je n'ai pas nécessairement besoin de posséder les 500 pages d'un livre pour savoir de quoi il parle, comprendre les principaux concepts qu'il expose et retrouver les informations dont j'aurai besoin ultérieurement.**
+
+Je peux vouloir connaître :
+
+- Son titre, son auteur et son domaine.
+- Les sujets qu'il aborde.
+- Son organisation générale et ses grandes parties.
+- Les concepts qu'il présente.
+- Les méthodes, techniques ou raisonnements qu'il développe.
+- Les relations entre ces différents éléments.
+- Les connaissances qu'il apporte par rapport à ce que je sais déjà.
+- Les limites de ce que j'ai effectivement pu vérifier.
+- L'endroit où retrouver des informations complémentaires.
+
+À partir des sources légalement consultables, le système pourrait produire sa propre synthèse.
+
+Pour un ouvrage particulièrement riche, cela pourrait représenter, à titre d'exemple, un document de 30 pages reprenant ses grandes idées, si le contenu accessible permet réellement ce niveau de synthèse.
+
+Mais ces 30 pages ne constituent pas une copie réduite du livre.
+
+Elles doivent être une **reconstruction structurée de la compréhension que le système a pu en tirer**.
+
+Il faut également distinguer deux situations :
+
+**Situation A — Le système dispose d'informations limitées.**
+
+Il consulte une fiche bibliographique, une présentation de l'éditeur, un sommaire ou des analyses autorisées.
+
+Il peut identifier les thèmes et certains concepts, mais ne doit pas prétendre avoir compris tous les raisonnements du livre.
+
+**Situation B — Le système dispose d'un contenu plus approfondi, consultable légalement.**
+
+Il peut construire une synthèse plus détaillée, identifier les méthodes et examiner les liens entre les idées.
+
+Dans les deux cas, il garde la distinction entre ce qui a été réellement consulté, ce qui en a été déduit et ce qui reste à vérifier.
+
+La synthèse n'est donc pas automatiquement synonyme de connaissance complète.
+
+Elle correspond au niveau de compréhension effectivement atteint.
+
+### 3. Ce que l'on conserve réellement après la consultation d'un livre
+
+À l'issue de cette consultation, plusieurs éléments doivent être distingués.
+
+**Le contenu original**
+
+Le texte source consulté n'a pas vocation à être importé et conservé intégralement dans les dépôts de l'architecture.
+
+Pour la première version, la consultation est temporaire : le système lit les informations nécessaires et abandonne ensuite le contenu brut.
+
+**La référence**
+
+Il peut conserver une référence permettant d'identifier le livre, son auteur, son domaine et les chemins vers les sources pertinentes.
+
+**La représentation créée par l'architecture**
+
+Il peut produire sa propre description de ce qu'il a compris : une synthèse, une représentation conceptuelle ou un ensemble de relations structurées.
+
+La profondeur et la durée de conservation de ces productions restent à définir.
+
+**Les concepts et les méthodes**
+
+C'est ici que l'idée devient particulièrement intéressante.
+
+Un livre peut contenir un concept ou une méthode qui dépasse largement son sujet initial.
+
+Le système doit pouvoir identifier cet élément, le relier à d'autres connaissances et le retrouver indépendamment du livre dans lequel il l'a rencontré.
+
+Autrement dit, le livre devient une source parmi d'autres au sein d'un système de compréhension plus vaste.
+
+Le système ne retient pas uniquement : « Ce livre parle de tel sujet. »
+
+Il peut également retenir :
+
+« Ce concept existe, voici son sens, ses conditions d'application, ses relations avec d'autres concepts, et voici une source dans laquelle il a été rencontré. »
+
+C'est cette différence qui permet de passer d'un catalogue documentaire à un véritable graphe de compréhension.
+
+---
+
+### 4. Généraliser le raisonnement du livre à toute chose
+
+L'exemple du livre n'est pas une fonction particulière d'Obsidia.
+
+C'est une analogie permettant d'expliquer un mécanisme applicable à de nombreux domaines.
+
+**Le principe est toujours le même : consulter une représentation du réel, en comprendre les éléments utiles, construire ses propres relations, puis pouvoir réutiliser cette compréhension ailleurs.**
+
+Mais la nature de ce qui doit être extrait change selon le domaine.
+
+#### Exemple A — Une image
+
+Prenons une image représentant un arbre.
+
+Le système peut commencer par reconnaître qu'il s'agit d'un arbre.
+
+Mais la compréhension peut aller beaucoup plus loin :
+
+- De quel type d'arbre s'agit-il ?
+- Quelles sont ses caractéristiques visibles ?
+- À quelles conditions environnementales est-il associé ?
+- Quelles relations entretient-il avec d'autres organismes ?
+- Quels concepts de botanique, de biologie ou d'écologie permet-il d'illustrer ?
+- Quelle place peut-il avoir dans une représentation de l'évolution du vivant ou de l'histoire des paysages ?
+
+L'image originale n'a pas nécessairement besoin de devenir un fichier permanent dans l'architecture.
+
+Ce qui présente un intérêt durable, c'est la compréhension que l'on peut construire à partir d'elle, avec ses sources et ses incertitudes.
+
+Et lorsque c'est pertinent, l'architecture peut créer sa propre représentation.
+
+#### Exemple B — La frise historique et World Image
+
+C'est directement lié au travail déjà engagé sur l'éducation et World Image.
+
+L'apprentissage ne passe pas uniquement par l'image, ni uniquement par le texte.
+
+Les deux peuvent participer à une même construction de connaissances.
+
+Prenons une frise chronologique allant de la préhistoire à des périodes plus récentes.
+
+Pour une période donnée, il devient possible de relier :
+
+- Des dates et des événements.
+- Des objets et des outils.
+- Des espèces vivantes.
+- Des environnements.
+- Des techniques et des usages.
+- Des lieux géographiques.
+- Des transformations historiques.
+- Des représentations visuelles.
+- Des descriptions textuelles.
+- Des références issues de musées, d'archives ou d'autres sources.
+
+Les API de musées et les autres sources déjà utilisées pour commencer ce travail illustrent cette démarche.
+
+Mais la finalité ne consiste pas simplement à construire une jolie frise illustrée.
+
+L'objectif est que les éléments de cette frise puissent devenir **des points d'entrée vers une compréhension reliée du monde**.
+
+Un outil préhistorique peut ainsi être connecté à une époque, un matériau, une technique de fabrication, un usage, un environnement et une évolution technologique.
+
+Puis chacun de ces éléments peut être relié à d'autres domaines.
+
+L'objet n'est plus seulement une image accompagnée d'une légende.
+
+Il devient un élément situé dans un ensemble de relations.
+
+#### Exemple C — La physique
+
+En physique, l'intérêt ne se limite pas à mémoriser une formule.
+
+Il peut porter sur :
+
+- Le phénomène étudié.
+- Les grandeurs qui interviennent.
+- Les conditions dans lesquelles une relation est valable.
+- Les modèles permettant de décrire le phénomène.
+- Les hypothèses nécessaires.
+- Les méthodes de calcul ou de démonstration.
+- Les observations qui confirment ou limitent le modèle.
+
+Une même méthode mathématique peut ensuite être retrouvée dans différents problèmes physiques.
+
+Mais son transfert doit respecter ses conditions d'application.
+
+Le graphe doit donc représenter autant les relations que leurs limites.
+
+#### Exemple D — Les mathématiques
+
+L'exemple des travaux sur Navier–Stokes montre encore une autre forme de compréhension.
+
+Il ne suffit pas de connaître le nom d'un théorème ou d'une méthode.
+
+Il faut aussi pouvoir représenter :
+
+- Les définitions.
+- Les hypothèses.
+- Les lemmes.
+- Les dépendances logiques.
+- Les méthodes de preuve.
+- Les transformations autorisées.
+- Les conditions encore ouvertes.
+- Les résultats effectivement démontrés.
+
+Dans ce domaine, une relation conceptuelle ne remplace jamais une preuve formelle.
+
+Un rapprochement peut suggérer une voie de recherche ; il ne valide pas cette voie.
+
+C'est précisément l'intérêt de distinguer **la découverte d'une piste, son exploration et sa validation**.
+
+#### Exemple E — Le sport et le mouvement
+
+Prenons une technique sportive.
+
+Une vidéo ou une description peut permettre de comprendre :
+
+- Une succession de mouvements.
+- Une coordination.
+- Une trajectoire.
+- Des appuis.
+- Un transfert de force.
+- Des contraintes physiques.
+- Les conditions dans lesquelles le mouvement fonctionne.
+
+Cette représentation peut ensuite entrer en relation avec des concepts de biomécanique, d'équilibre, d'apprentissage moteur ou de physique.
+
+Là encore, l'objectif n'est pas de conserver toutes les vidéos existantes.
+
+Il est de pouvoir comprendre et relier les éléments utiles.
+
+**Un livre, une image, une période historique, un phénomène physique, une démonstration mathématique ou une technique sportive deviennent différentes portes d'entrée vers le même objectif : comprendre ce qui existe et les relations entre les choses.**
+
+---
+
+### 5. Les quatre dimensions fondamentales du graphe
+
+La vision décrite ne se réduit pas à un graphe de documents et de liens Internet.
+
+Elle implique au moins quatre dimensions complémentaires.
+
+#### A. La connaissance du monde
+
+Elle représente les choses elles-mêmes :
+
+Objets, êtres vivants, phénomènes, événements, lieux, périodes, systèmes, propriétés, états et transformations.
+
+C'est la dimension qui répond aux questions :
+
+« Qu'est-ce que c'est ? »
+
+« Comment cela fonctionne-t-il ? »
+
+« Dans quel contexte cela existe-t-il ? »
+
+#### B. La connaissance des chemins
+
+Elle représente la manière de retrouver et de vérifier une information.
+
+Par exemple :
+
+« Pour obtenir des informations sur telle période historique, je connais des sources spécialisées, les domaines qu'elles couvrent, les moyens d'y accéder et les types de données qu'elles fournissent. »
+
+Cette connaissance peut comprendre :
+
+- Des domaines et des sous-domaines.
+- Des références.
+- Des adresses de sources.
+- Des API disponibles.
+- Des chemins de navigation.
+- Des méthodes d'interrogation.
+- Des indications de qualité ou de fiabilité.
+- Des dates de consultation et de vérification.
+
+C'est une forme de mémoire de navigation.
+
+Comme un humain qui ne connaît pas tout le contenu d'une bibliothèque, mais sait dans quel rayon chercher, quel ouvrage consulter et à qui accorder une confiance adaptée.
+
+#### C. La connaissance des concepts
+
+Elle représente les idées qui permettent d'interpréter le monde.
+
+Un concept peut apparaître dans plusieurs domaines, sous différentes formes.
+
+Le système doit pouvoir reconnaître les correspondances lorsqu'elles sont justifiées, mais également identifier les différences de sens.
+
+Le but n'est pas simplement d'associer des mots similaires.
+
+C'est de représenter ce qu'ils signifient dans leur contexte.
+
+#### D. La connaissance des méthodes
+
+C'est une dimension essentielle de la vision.
+
+Connaître une chose et savoir comment l'étudier sont deux capacités différentes.
+
+Le graphe doit donc aussi pouvoir représenter :
+
+- Comment observer.
+- Comment comparer.
+- Comment mesurer.
+- Comment décomposer un problème.
+- Comment construire une hypothèse.
+- Comment vérifier un résultat.
+- Comment démontrer.
+- Comment réviser une interprétation.
+- Comment appliquer une méthode à un autre contexte, lorsque c'est légitime.
+
+C'est ce qui transforme un ensemble de connaissances en capacités réutilisables.
+
+### 6. Exemple concret : les relations entre ces dimensions
+
+Prenons un objet archéologique rencontré pendant la construction de la frise historique.
+
+La première consultation permet d'obtenir une identification, une époque supposée, un lieu et une description.
+
+À partir de là :
+
+**Connaissance du monde :** l'objet, son matériau, sa période, son usage possible.
+
+**Connaissance des chemins :** la source muséale consultée, son API, les références permettant d'approfondir la recherche.
+
+**Connaissance des concepts :** fabrication, matériau, outil, technique, période historique, usage.
+
+**Connaissance des méthodes :** datation, classification, comparaison typologique, analyse des matériaux.
+
+Le système peut ensuite rencontrer un autre objet utilisant une technique comparable, dans un autre lieu ou à une autre époque.
+
+Il dispose déjà d'éléments permettant d'examiner cette relation.
+
+Il n'a pas besoin de recommencer toute sa compréhension depuis zéro.
+
+Mais il ne doit pas non plus déclarer automatiquement que les deux objets ont la même origine ou la même fonction.
+
+Il possède une piste de rapprochement.
+
+Cette piste doit être évaluée.
+
+**Le graphe sert ainsi à retrouver, relier, examiner et réutiliser la connaissance, pas à transformer toute ressemblance en vérité.**
+
+---
+
+### 7. La synthèse : reconstruire une compréhension, pas seulement raccourcir un contenu
+
+Dans cette vision, la synthèse n'est pas simplement le fait de transformer 500 pages en 30 pages.
+
+Cela peut en être une manifestation, mais pas la finalité.
+
+La synthèse consiste plus largement à mettre en relation ce qui a été compris.
+
+Elle peut permettre :
+
+1. D'identifier les idées essentielles dans une source.
+2. De distinguer les faits, les hypothèses, les interprétations et les méthodes.
+3. De relier ces éléments à des connaissances existantes.
+4. De repérer les convergences et les contradictions.
+5. De construire une représentation propre à l'architecture.
+6. De rendre certains concepts ou méthodes réutilisables dans d'autres contextes.
+
+Reprenons le livre.
+
+Il peut présenter une méthode de classification.
+
+Cette méthode n'a pas forcément d'intérêt uniquement pour le sujet du livre.
+
+Son principe peut éventuellement éclairer un problème en biologie, en histoire ou en informatique.
+
+Le graphe doit permettre de retrouver cette méthode et d'examiner dans quelles conditions elle peut être transposée.
+
+Il ne s'agit pas de décider que tout est applicable partout.
+
+Il s'agit de rendre les correspondances explorables, puis vérifiables.
+
+C'est aussi pour cette capacité de transversalité que l'architecture a été pensée en amont.
+
+---
+
+### 8. Apprendre à chercher : une mémoire des chemins plutôt qu'une copie d'Internet
+
+Un élément important de la vision est que le système n'a pas besoin de conserver toutes les informations qu'il rencontre.
+
+Il peut conserver la connaissance des endroits où les trouver.
+
+Prenons un besoin utilisateur :
+
+« Je veux comprendre les techniques de fabrication des outils pendant une période de la préhistoire. »
+
+Le système pourrait :
+
+1. Identifier les concepts concernés : période, outils, matériaux, fabrication.
+2. Consulter son graphe pour retrouver les sources déjà connues dans ces domaines.
+3. Sélectionner les accès autorisés et pertinents.
+4. Interroger une API ou consulter une page adaptée.
+5. Examiner les informations obtenues.
+6. Les confronter à ses connaissances existantes.
+7. Construire une réponse contextualisée.
+8. Conserver, si nécessaire, les nouveaux chemins et relations utiles.
+
+Il n'a pas besoin de posséder une copie permanente de tous les catalogues muséaux.
+
+Il lui suffit parfois de savoir qu'une source existe, ce qu'elle couvre, comment y accéder et pourquoi elle est pertinente.
+
+Cela revient à développer une forme de familiarité avec les chemins du savoir.
+
+**Le système apprend où chercher, comment chercher et comment exploiter ce qu'il trouve.**
+
+Ce n'est pas la même chose qu'apprendre par absorption permanente de contenus.
+
+---
+
+### 9. La première connexion au monde : lecture seule et sources autorisées
+
+Pour la première version, le cadre envisagé est volontairement limité.
+
+Il s'agit d'un accès extérieur **en lecture seule**.
+
+Le système n'intervient pas sur les sites consultés, ne modifie pas leurs contenus et n'importe pas leurs fichiers dans ses propres dépôts comme une collection de documents bruts.
+
+La logique recherchée est :
+
+**Consulter → comprendre → produire sa propre représentation → abandonner les données brutes temporaires.**
+
+Cela n'empêche pas de créer des fichiers internes contenant des représentations originales, lorsque leur conservation a été décidée.
+
+La distinction porte sur la provenance et la nature de ces fichiers.
+
+Il ne s'agit pas d'enregistrer directement les fichiers des sources externes.
+
+#### Démarrage avec une liste autorisée
+
+Le premier périmètre serait constitué de sources sélectionnées.
+
+Cela permettrait de définir :
+
+- Les domaines accessibles.
+- Les types de données consultables.
+- Les API utilisables.
+- Les conditions d'accès.
+- Les limites de consultation.
+- Les informations relatives à la fiabilité des sources.
+
+L'architecture pourrait ensuite identifier des sources intéressantes et proposer leur ajout.
+
+La procédure exacte de validation de ces propositions reste à définir.
+
+#### Plusieurs manières d'accéder à l'information
+
+Le système pourrait s'appuyer sur plusieurs techniques complémentaires :
+
+- Des API officielles ou ouvertes.
+- Des métadonnées.
+- Des pages publiques consultables.
+- Des recherches ciblées.
+- Une navigation limitée entre des références pertinentes.
+
+Le choix ne doit pas être figé dès maintenant.
+
+Il dépendra des sources, des permissions, de la nature des informations recherchées et des besoins de l'utilisateur.
+
+L'objectif n'est pas de parcourir Internet sans fin.
+
+**L'accès au monde doit être déclenché par un besoin réel de compréhension.**
+
+---
+
+### 10. Tous les sites ne se valent pas, et toutes les informations d'un site non plus
+
+La fiabilité doit pouvoir être représentée à plusieurs niveaux.
+
+Tu as notamment distingué :
+
+- Les sites considérés comme fiables.
+- Les informations dont la fiabilité est établie.
+- Les informations spéculatives ou encore incertaines.
+
+Ces catégories ne doivent pas être confondues.
+
+Une source sérieuse peut publier une hypothèse.
+
+Une information exacte peut apparaître sur un site peu fiable.
+
+Une donnée peut également être correcte à une date donnée, puis devenir obsolète.
+
+Le graphe doit donc pouvoir rattacher à une information :
+
+- Sa provenance.
+- Son contexte.
+- Sa date ou sa période de validité.
+- Son statut : observation, résultat établi, interprétation, hypothèse, etc.
+- Les éléments qui la soutiennent.
+- Les éventuelles contradictions.
+- Le niveau de vérification atteint.
+
+La réputation d'un site peut guider la recherche.
+
+Elle ne doit pas automatiquement transformer chaque affirmation trouvée sur ce site en vérité.
+
+---
+
+### 11. Comprendre le monde implique de pouvoir se remettre en question
+
+C'est un des points les plus importants de la vision.
+
+Tu ne veux pas seulement une architecture qui ajoute indéfiniment de nouvelles connaissances.
+
+Tu veux qu'elle puisse reconnaître qu'une compréhension précédente était incomplète ou incorrecte.
+
+Prenons un exemple.
+
+Une première source permet de dater approximativement un objet archéologique.
+
+Le système crée une relation entre l'objet et une période.
+
+Plus tard, une nouvelle analyse apporte une datation plus précise.
+
+L'architecture doit pouvoir :
+
+1. Retrouver la représentation précédente.
+2. Identifier la différence entre les informations.
+3. Examiner leurs sources et leur solidité.
+4. Réviser la relation si les éléments le justifient.
+5. Conserver la trace du changement et de sa justification.
+6. Réexaminer, si nécessaire, les autres relations qui dépendaient de l'ancienne datation.
+
+Le point essentiel n'est pas de remplacer aveuglément une affirmation par une autre.
+
+C'est de pouvoir expliquer pourquoi la compréhension a évolué.
+
+Il faut aussi savoir conserver une incertitude lorsqu'aucune conclusion n'est encore suffisamment établie.
+
+**Comprendre le monde, ce n'est pas uniquement savoir. C'est aussi savoir ce que l'on ne sait pas, reconnaître ce que l'on croyait savoir et disposer des moyens de le réexaminer.**
+
+---
+
+### 12. Le graphe universel : un système de relations entre les choses, pas une bibliothèque géante
+
+Avec le temps, toutes ces consultations peuvent enrichir progressivement les représentations internes.
+
+Un livre peut apporter un concept.
+
+Une image peut apporter une représentation d'objet.
+
+Un musée peut apporter un contexte historique.
+
+Une observation physique peut apporter une relation entre grandeurs.
+
+Une démonstration mathématique peut apporter une méthode validée dans un cadre précis.
+
+Une pratique sportive peut apporter une représentation d'un mouvement.
+
+Ces éléments ne doivent pas rester enfermés dans des compartiments documentaires indépendants.
+
+Ils peuvent être reliés lorsqu'une relation pertinente existe.
+
+L'architecture conserve ses spécialisations internes : tous les domaines n'ont ni les mêmes contraintes ni les mêmes critères de validation.
+
+Mais ces spécialisations participent à une vision commune.
+
+C'est là que prend sens l'idée de graphe universel.
+
+**Un graphe des choses, des concepts, des méthodes, des sources, des contextes et de leurs relations.**
+
+Il ne s'agit pas de prétendre représenter immédiatement toute la réalité.
+
+Il s'agit de disposer d'une architecture conçue pour accueillir progressivement cette diversité, sans devoir changer de principe à chaque nouveau domaine.
+
+Le graphe peut donc croître par exploration, par construction de relations, par confrontation et par révision.
+
+Ce qui est rencontré dans un domaine peut contribuer à la compréhension d'un autre.
+
+Et ce qui est remis en question dans un domaine peut conduire à réexaminer les relations concernées ailleurs.
+
+---
+
+### 13. Ce que cette approche change par rapport à une accumulation de données
+
+Le fonctionnement recherché peut être résumé par plusieurs différences fondamentales.
+
+| Accumulation documentaire            | Vision Obsidia / X108                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Récupérer un livre complet           | Identifier ce qu'il permet effectivement de comprendre                                      |
+| Conserver les fichiers sources       | Créer des représentations internes et conserver les références utiles                       |
+| Indexer des pages                    | Représenter les concepts, méthodes et relations                                             |
+| Chercher uniquement par mots-clés    | Chercher aussi par domaine, contexte, concept, méthode et relation                          |
+| Mémoriser les réponses               | Savoir également où et comment les vérifier                                                 |
+| Ajouter sans cesse des connaissances | Pouvoir réviser les connaissances précédentes                                               |
+| Regrouper les contenus par source    | Relier les éléments par leur sens et leurs conditions d'application                         |
+| Traiter chaque domaine séparément    | Permettre des relations transversales tout en respectant les spécificités de chaque domaine |
+
+Il ne s'agit pas de dire que le contenu documentaire devient inutile.
+
+Il reste nécessaire pour consulter, vérifier, préciser ou approfondir.
+
+Simplement, **la possession permanente du contenu n'est pas le cœur du système**.
+
+La valeur recherchée se trouve dans ce que l'architecture est capable d'en comprendre et d'en faire.
+
+---
+
+### 14. Ce qui est décidé et ce qui reste à statuer
+
+La direction générale est définie, mais tous les mécanismes ne sont pas encore figés.
+
+#### Principes déjà exprimés
+
+- L'ensemble s'inscrit dans l'architecture existante Obsidia / X108.
+- Le but est une compréhension transversale du monde.
+- L'exemple du livre constitue une analogie applicable à d'autres domaines.
+- L'architecture doit représenter le monde, les chemins, les concepts et les méthodes.
+- La première connexion extérieure doit fonctionner en lecture seule.
+- Elle démarre avec des sources autorisées.
+- Les consultations doivent répondre à des besoins ciblés.
+- Les fichiers bruts provenant des sources n'ont pas vocation à être conservés dans les dépôts.
+- Les représentations produites doivent être propres à l'architecture.
+- Le graphe doit permettre de retrouver, relier, réexaminer et réutiliser les connaissances.
+- L'incertitude et la correction font partie du fonctionnement recherché.
+
+#### Questions encore ouvertes
+
+- La structure exacte des représentations internes.
+- La profondeur des synthèses selon le type de source.
+- Ce qui doit être conservé durablement ou seulement pendant une session.
+- La manière de représenter techniquement les concepts et les méthodes.
+- L'articulation précise avec les couches et les moteurs déjà existants.
+- La méthode de validation des nouvelles sources proposées.
+- Les seuils de confiance et les mécanismes de révision.
+- La part respective des API, des métadonnées et de la navigation.
+- Les conditions juridiques de consultation, de synthèse et de réutilisation des contenus, notamment protégés par le droit d'auteur.
+
+Sur ce dernier point, le fait de créer ses propres fichiers ou de reformuler les informations ne garantit pas, à lui seul, qu'un usage est juridiquement autorisé. Le périmètre exact devra être examiné selon les sources, les contenus et les utilisations.
+
+Ces questions doivent être traitées lors de la stabilisation, sans modifier la vision d'ensemble.
+
+---
+
+### 15. La vision dans son expression la plus directe
+
+Je ne cherche pas à créer un système qui possède tous les livres, toutes les images, toutes les vidéos et toutes les informations du monde.
+
+Je cherche à créer une architecture capable de comprendre progressivement ce qui compose le monde.
+
+Un livre doit pouvoir m'apprendre des concepts, des méthodes, des relations et m'indiquer où approfondir.
+
+Une image doit pouvoir m'apprendre quelque chose sur un objet, son environnement, son histoire ou son fonctionnement.
+
+Une frise historique doit pouvoir devenir un réseau de connaissances reliant les époques, les événements, les êtres vivants, les objets et les techniques.
+
+Une recherche scientifique doit pouvoir apporter des hypothèses, des méthodes de vérification, des résultats et leurs conditions de validité.
+
+Une technique sportive doit pouvoir être comprise à travers le mouvement, la physique, le corps et ses contraintes.
+
+Et tout cela doit pouvoir se rejoindre lorsque les relations ont un sens.
+
+Je ne veux pas seulement que l'architecture sache retrouver une réponse.
+
+Je veux qu'elle sache pourquoi chercher à tel endroit, comment examiner ce qu'elle trouve, comment le rattacher à ce qu'elle connaît déjà et quand remettre sa propre compréhension en question.
+
+Elle doit pouvoir apprendre les chemins sans devoir conserver toutes les données rencontrées.
+
+Elle doit pouvoir acquérir des concepts sans être prisonnière du document dans lequel elle les a découverts.
+
+Elle doit pouvoir reconnaître des méthodes et examiner leur réutilisation dans d'autres domaines.
+
+Elle doit pouvoir corriger son graphe à mesure que sa compréhension évolue.
+
+C'est précisément pour permettre cette transversalité qu'Obsidia / X108 a été pensé en amont.
+
+La connexion au monde n'est donc pas un changement de vision.
+
+**C'est une nouvelle étape de concrétisation de cette vision.**
+
+La finalité n'est pas l'accumulation maximale du savoir.
+
+**C'est sa compréhension, sa mise en relation, sa révision et sa réutilisation à travers les domaines, jusqu'à construire progressivement un graphe universel de compréhension du monde.**
+
+Et le point que je trouve déterminant dans ce que tu m'as expliqué, c'est celui-ci : **tu ne veux pas seulement une mémoire de ce que l'architecture a trouvé, tu veux aussi une mémoire de la manière de comprendre.**
+
+Avec ton exemple du livre, la différence devient très concrète : connaître son contenu, c'est un niveau ; comprendre les concepts qu'il mobilise, c'en est un autre ; être capable de réutiliser ses méthodes et de les confronter à d'autres connaissances, c'est encore un niveau supplémentaire.
+
+C'est cette profondeur-là qui manquait dans ma première synthèse.

@@ -1,0 +1,10 @@
+provider,case_type,expected_behavior,observed_behavior,status
+NCBI E-utilities,synthetic,Exclude transport fields; preserve returned IDs,One identifier candidate; transport paths retained separately,TESTED_PASS
+GBIF v1 and v2,synthetic,Represent taxon match not occurrence/ecology,Typed taxon entity and attributed taxonomy assertions,TESTED_PASS
+NASA EONET,synthetic,Do not infer event cause,Geometry/category only; no cause edge,TESTED_PASS
+OpenAlex and Crossref,synthetic,Resolve normalized DOI identity,Shared stable publication identity from same DOI,TESTED_PASS
+Wikidata,synthetic,Preserve claim rank qualifiers references,Claim context retained and attributed,TESTED_PASS
+Unknown JSON,synthetic,Leave unsupported schema uninterpreted,No records or semantic text emitted,TESTED_PASS
+JSON-LD,synthetic,Do not dereference remote context,Unresolved candidate relations retained,TESTED_PASS
+GBIF/OpenAlex/Crossref,live,Interpret live public responses,Three provider schemas interpreted on live payloads,TESTED_PASS
+Europe PMC,live,Interpret live response,Timeout in earlier attempt; no successful live integration,PARTIAL

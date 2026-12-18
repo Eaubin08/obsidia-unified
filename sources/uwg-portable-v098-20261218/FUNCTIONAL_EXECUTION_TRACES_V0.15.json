@@ -1,0 +1,48 @@
+{
+  "real_source_events": [
+    {
+      "source_id": "6bb6acad-c898-5391-95b7-010b58b1aee9",
+      "summary_id": "ca2b8d26-4adb-5cd9-b790-8d5945c79b69",
+      "proposition_count": 6,
+      "provider": "OpenStax",
+      "url": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law"
+    },
+    {
+      "source_id": "b5074efc-cafe-5161-b7af-949487913cde",
+      "summary_id": "74f3a501-aefc-5e36-b954-38ad1615a415",
+      "proposition_count": 11,
+      "provider": "NIST",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8"
+    }
+  ],
+  "runtime_event_counts": {
+    "content.comprehended": 2,
+    "exploration.path_recorded": 6,
+    "native_memory.recorded": 72,
+    "semantic.content_composed": 2,
+    "source.acquired": 2,
+    "synthesis.created": 2
+  },
+  "restart_reuse": {
+    "restart_verified": true,
+    "raw_source_bodies_required_for_retrieval": false,
+    "results": [
+      {
+        "summary_id": "ca2b8d26-4adb-5cd9-b790-8d5945c79b69",
+        "recovered": true,
+        "content_available": true,
+        "source_reference_available": true
+      },
+      {
+        "summary_id": "74f3a501-aefc-5e36-b954-38ad1615a415",
+        "recovered": true,
+        "content_available": true,
+        "source_reference_available": true
+      }
+    ],
+    "limitations": [
+      "This verifies persistence and summary reconstruction from structured propositions only for persisted summaries; it does not prove broad question-answering competence."
+    ]
+  },
+  "trace_origin": "shared SQLite event and node records; source body not retained"
+}

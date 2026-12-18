@@ -1,0 +1,51 @@
+﻿{
+    "source_mutation":  false,
+    "release":  "HOLD",
+    "reason":  "No live session; negative checks were not run to avoid implying behavior without the native client/server.",
+    "mission":  "GO P1 C865",
+    "sovereign_allow":  false,
+    "status":  "BLOCKED",
+    "writer_invoked":  false,
+    "sigma_policy":  "UNCHANGED",
+    "kx108_authority":  "UNCHANGED",
+    "freeze":  "HOLD",
+    "scope":  "G4Q_REMOTE_STATE_WITNESS_ONLY",
+    "cases":  [
+                  {
+                      "result":  "NOT_RUN",
+                      "name":  "bad client certificate"
+                  },
+                  {
+                      "result":  "NOT_RUN",
+                      "name":  "wrong CA"
+                  },
+                  {
+                      "result":  "NOT_RUN",
+                      "name":  "wrong app identity"
+                  },
+                  {
+                      "result":  "NOT_RUN",
+                      "name":  "bad Ed25519 signature"
+                  },
+                  {
+                      "result":  "NOT_RUN",
+                      "name":  "replayed nonce"
+                  },
+                  {
+                      "result":  "NOT_RUN",
+                      "name":  "tampered receipt"
+                  },
+                  {
+                      "result":  "NOT_RUN",
+                      "name":  "scope mismatch"
+                  },
+                  {
+                      "result":  "NOT_RUN",
+                      "name":  "expired certificate"
+                  },
+                  {
+                      "result":  "NOT_RUN",
+                      "name":  "unverifiable revocation"
+                  }
+              ]
+}

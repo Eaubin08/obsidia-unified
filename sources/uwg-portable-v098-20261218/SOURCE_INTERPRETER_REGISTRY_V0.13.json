@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "version": "0.13.0",
+  "raw_payload_retention": false,
+  "interpreters": [
+    {
+      "provider": "Wikidata",
+      "schema_id": "wikidata.entity-search.v1 / wikidata.entity-claims.v1",
+      "input": "JSON search results or entity claims",
+      "outputs": [
+        "candidate entities",
+        "aliases",
+        "source assertions",
+        "qualifiers",
+        "rank",
+        "claim evidence",
+        "entity relations",
+        "origin identifiers"
+      ],
+      "limits": [
+        "Search candidates and aggregator statements remain attributed assertions; no independent validation is implied.",
+        "Statement references are represented as source context; fetched reference works are not assumed."
+      ]
+    },
+    {
+      "provider": "GBIF",
+      "schema_id": "gbif.species-match.v1",
+      "input": "JSON species match",
+      "outputs": [
+        "taxon candidate",
+        "taxonomic assertions",
+        "match observation",
+        "parent candidate"
+      ],
+      "limits": [
+        "A match is not an occurrence observation or ecological interaction."
+      ]
+    },
+    {
+      "provider": "Europe PMC",
+      "schema_id": "europepmc.search-core.v1",
+      "input": "JSON search/core records",
+      "outputs": [
+        "bibliographic record",
+        "DOI origin",
+        "abstract text segment when present"
+      ],
+      "limits": [
+        "Abstract content is attributed; its study subject is not automatically a result."
+      ]
+    },
+    {
+      "provider": "OpenAlex",
+      "schema_id": "openalex.works.v1",
+      "input": "JSON works results",
+      "outputs": [
+        "publication candidate",
+        "DOI origin",
+        "author candidates",
+        "authorship relations"
+      ],
+      "limits": [
+        "Citations and metadata do not confirm a publication's findings."
+      ]
+    },
+    {
+      "provider": "Crossref",
+      "schema_id": "crossref.works.v1",
+      "input": "JSON works message/items",
+      "outputs": [
+        "publication candidate",
+        "DOI origin",
+        "bibliographic reference relations"
+      ],
+      "limits": [
+        "Referenced works are not treated as consulted sources or confirmation."
+      ]
+    },
+    {
+      "provider": "NCBI E-utilities",
+      "schema_id": "ncbi.esearch.v1",
+      "input": "JSON ESearch response or normalized XML tree",
+      "outputs": [
+        "external identifier references",
+        "transport field path inventory"
+      ],
+      "limits": [
+        "Search IDs are not taxonomy facts; no taxon or biological relation is inferred."
+      ]
+    },
+    {
+      "provider": "NASA EONET",
+      "schema_id": "nasa.eonet.events.v3",
+      "input": "JSON events feed",
+      "outputs": [
+        "reported event entities",
+        "geometry observations",
+        "source-category relations",
+        "event origins"
+      ],
+      "limits": [
+        "Categories and geometry do not establish event cause."
+      ]
+    },
+    {
+      "provider": "Generic JSON-LD",
+      "schema_id": "jsonld.graph.v1",
+      "input": "JSON-LD @graph, @id and @type",
+      "outputs": [
+        "candidate entities",
+        "candidate assertions",
+        "unresolved URI relations"
+      ],
+      "limits": [
+        "Remote @context is never fetched; predicate meanings remain unresolved unless explicitly mapped."
+      ]
+    },
+    {
+      "provider": "Unknown structured source",
+      "schema_id": "unregistered.structured.v1",
+      "input": "JSON, XML, CSV/TSV or other parsed structured payload",
+      "outputs": [],
+      "limits": [
+        "Unknown schemas remain uninterpreted; transport strings are not promoted to domain concepts."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "database": "data/v0.12_real_corpus.sqlite3 (ignored local experimental corpus; not committed)",
+  "snapshot": "2026-12-01",
+  "graph_nodes": 10136,
+  "graph_edges": 4303,
+  "event_rows": 233,
+  "source_records": 25,
+  "distinct_providers": 7,
+  "distinct_domains": 8,
+  "source_provider_domain_records": [
+    {
+      "provider": "Crossref",
+      "domain": "ecology",
+      "source_records": 1,
+      "source_for_edges": 484
+    },
+    {
+      "provider": "Crossref",
+      "domain": "geography",
+      "source_records": 1,
+      "source_for_edges": 598
+    },
+    {
+      "provider": "Crossref",
+      "domain": "history",
+      "source_records": 1,
+      "source_for_edges": 77
+    },
+    {
+      "provider": "Crossref",
+      "domain": "linguistics",
+      "source_records": 1,
+      "source_for_edges": 71
+    },
+    {
+      "provider": "Crossref",
+      "domain": "mathematics",
+      "source_records": 1,
+      "source_for_edges": 225
+    },
+    {
+      "provider": "Crossref",
+      "domain": "physics",
+      "source_records": 1,
+      "source_for_edges": 147
+    },
+    {
+      "provider": "Crossref",
+      "domain": "science",
+      "source_records": 1,
+      "source_for_edges": 121
+    },
+    {
+      "provider": "Europe PMC",
+      "domain": "ecology",
+      "source_records": 1,
+      "source_for_edges": 266
+    },
+    {
+      "provider": "Europe PMC",
+      "domain": "mathematics",
+      "source_records": 1,
+      "source_for_edges": 222
+    },
+    {
+      "provider": "Europe PMC",
+      "domain": "physics",
+      "source_records": 1,
+      "source_for_edges": 288
+    },
+    {
+      "provider": "GBIF",
+      "domain": "biology",
+      "source_records": 2,
+      "source_for_edges": 34
+    },
+    {
+      "provider": "NASA EONET",
+      "domain": "geography",
+      "source_records": 1,
+      "source_for_edges": 51
+    },
+    {
+      "provider": "NCBI E-utilities",
+      "domain": "biology",
+      "source_records": 3,
+      "source_for_edges": 41
+    },
+    {
+      "provider": "NCBI E-utilities",
+      "domain": "ecology",
+      "source_records": 1,
+      "source_for_edges": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "domain": "linguistics",
+      "source_records": 2,
+      "source_for_edges": 385
+    },
+    {
+      "provider": "OpenAlex",
+      "domain": "mathematics",
+      "source_records": 2,
+      "source_for_edges": 274
+    },
+    {
+      "provider": "OpenAlex",
+      "domain": "science",
+      "source_records": 2,
+      "source_for_edges": 529
+    },
+    {
+      "provider": "Wikidata",
+      "domain": "history",
+      "source_records": 2,
+      "source_for_edges": 6
+    }
+  ],
+  "node_kinds": {
+    "CollectiveSignal": 26,
+    "anti_ouroboros_finding": 2,
+    "assertion": 54,
+    "concept": 372,
+    "doctrine_source_reference": 6,
+    "dynamic_path_candidate": 470,
+    "entity": 3183,
+    "evidence": 4128,
+    "exploration": 27,
+    "exploration_dimension": 15,
+    "exploration_outcome": 32,
+    "exploration_path": 795,
+    "exploration_step": 660,
+    "knowledge": 51,
+    "knowledge_gap": 22,
+    "method": 165,
+    "observation": 23,
+    "path": 32,
+    "phenomenon": 11,
+    "provenance": 25,
+    "source": 25,
+    "source_capability": 12
+  },
+  "quality_note": "Node counts include source-derived lexical entities, evidence, exploration traces and previous V0.11 records; they do not represent verified world facts or deduplicated entities."
+}

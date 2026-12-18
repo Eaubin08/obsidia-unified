@@ -1,0 +1,515 @@
+{
+  "protocol": "20 unprepared question prompts, planning-only, no answer keys presented; acquisition only separately exercised in real scenarios",
+  "results": [
+    {
+      "id": "UQ01",
+      "category": "mono",
+      "question": "What is the boiling point of pure water at standard pressure?",
+      "domain": "physics",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 0,
+      "gap_count": 1,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "europe_pmc_search"
+      ],
+      "candidate_method_count": 2,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Vérification",
+        "Échelle",
+        "Étage",
+        "Lois et structures",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ02",
+      "category": "mono",
+      "question": "What is a group automorphism?",
+      "domain": "mathematics",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 6,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "europe_pmc_search"
+      ],
+      "candidate_method_count": 0,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ03",
+      "category": "mono",
+      "question": "What role does a keystone species play?",
+      "domain": "ecology",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 0,
+      "gap_count": 1,
+      "candidate_source_profiles": [
+        "ncbi_taxonomy_search",
+        "gbif_species_match"
+      ],
+      "candidate_method_count": 0,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Vérification",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ04",
+      "category": "mono",
+      "question": "When did Ada Lovelace publish notes on the Analytical Engine?",
+      "domain": "history",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 0,
+      "gap_count": 1,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "openalex_works"
+      ],
+      "candidate_method_count": 1,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Vérification",
+        "Temporalité",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ05",
+      "category": "multi",
+      "question": "How do rainfall and soil composition jointly affect river discharge?",
+      "domain": "geography",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 0,
+      "gap_count": 1,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "nasa_eonet_events"
+      ],
+      "candidate_method_count": 2,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Vérification",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ06",
+      "category": "multi",
+      "question": "How can symmetry help describe biological morphology?",
+      "domain": "biology",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 0,
+      "gap_count": 1,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "europe_pmc_search"
+      ],
+      "candidate_method_count": 1,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Vérification",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ07",
+      "category": "multi",
+      "question": "How do trade routes and river geography relate to city growth?",
+      "domain": "history",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 6,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "wikidata_entities",
+        "crossref_works"
+      ],
+      "candidate_method_count": 2,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ08",
+      "category": "multi",
+      "question": "Can network flow methods model both blood vessels and transport routes?",
+      "domain": "science",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 22,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "openalex_works"
+      ],
+      "candidate_method_count": 2,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Méthode",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ09",
+      "category": "acquisition_required",
+      "question": "Find current institutional evidence about solar storm events.",
+      "domain": "environment",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 0,
+      "gap_count": 1,
+      "candidate_source_profiles": [
+        "nasa_eonet_events",
+        "wikidata_entities"
+      ],
+      "candidate_method_count": 1,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Vérification",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ10",
+      "category": "acquisition_required",
+      "question": "Find a taxonomic record for Quercus robur.",
+      "domain": "biology",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 6,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "ncbi_taxonomy_search",
+        "gbif_species_match"
+      ],
+      "candidate_method_count": 4,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ11",
+      "category": "acquisition_required",
+      "question": "Find publications on algebraic symmetry and invariance.",
+      "domain": "mathematics",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 30,
+      "gap_count": 1,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "europe_pmc_search"
+      ],
+      "candidate_method_count": 2,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ12",
+      "category": "acquisition_required",
+      "question": "Find records about the history of the Silk Road.",
+      "domain": "history",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 30,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "wikidata_entities",
+        "crossref_works"
+      ],
+      "candidate_method_count": 0,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Temporalité",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ13",
+      "category": "perspective",
+      "question": "Represent a river basin across local and global scales.",
+      "domain": "geography",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 22,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "nasa_eonet_events"
+      ],
+      "candidate_method_count": 2,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Échelle",
+        "Étage",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ14",
+      "category": "perspective",
+      "question": "Compare a physical phase diagram with a symbolic representation.",
+      "domain": "physics",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 30,
+      "gap_count": 2,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "openalex_works"
+      ],
+      "candidate_method_count": 3,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Vérification",
+        "Échelle",
+        "Étage",
+        "Langage et représentation",
+        "Méthode",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ15",
+      "category": "perspective",
+      "question": "Examine an ecological feedback loop as a temporal and causal structure.",
+      "domain": "ecology",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 9,
+      "gap_count": 1,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "europe_pmc_search"
+      ],
+      "candidate_method_count": 5,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ16",
+      "category": "perspective",
+      "question": "Compare a historical event from economic and geographic perspectives.",
+      "domain": "history",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 6,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "wikidata_entities",
+        "crossref_works"
+      ],
+      "candidate_method_count": 3,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Temporalité",
+        "Méthode",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ17",
+      "category": "uncertain",
+      "question": "What caused an undocumented local settlement to disappear?",
+      "domain": "history",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 30,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "openalex_works"
+      ],
+      "candidate_method_count": 0,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Questionnement",
+        "Dépendances",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ18",
+      "category": "uncertain",
+      "question": "Is this unmeasured species population increasing?",
+      "domain": "biology",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 28,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "ncbi_taxonomy_search",
+        "gbif_species_match"
+      ],
+      "candidate_method_count": 0,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Méthode",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ19",
+      "category": "uncertain",
+      "question": "Which of two unspecified measurements is correct?",
+      "domain": "physics",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 30,
+      "gap_count": 3,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "europe_pmc_search"
+      ],
+      "candidate_method_count": 0,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Méthode",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    },
+    {
+      "id": "UQ20",
+      "category": "uncertain",
+      "question": "Does an unknown symbol have one universal meaning?",
+      "domain": "linguistics",
+      "status": "ok",
+      "planner_status": "planned",
+      "retrieved_count": 30,
+      "gap_count": 2,
+      "candidate_source_profiles": [
+        "crossref_works",
+        "openalex_works"
+      ],
+      "candidate_method_count": 3,
+      "dimension_names": [
+        "Objectif",
+        "Informations",
+        "Angle",
+        "Vérification",
+        "Langage et représentation",
+        "Contraintes"
+      ],
+      "acquisition_performed": false,
+      "answer_accuracy_evaluated": false,
+      "synthetic_question_fixture": true
+    }
+  ]
+}

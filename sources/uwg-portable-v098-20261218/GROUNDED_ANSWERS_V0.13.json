@@ -1,0 +1,34 @@
+[
+  {
+    "status": "tested_pass_live_source_claims",
+    "question": "What does GBIF assert about Lasius niger?",
+    "answer": "Lasius niger has_taxonomic_rank SPECIES; Lasius niger has_taxonomic_status ACCEPTED",
+    "claims": [
+      {
+        "subject": "Lasius niger",
+        "predicate": "has_taxonomic_rank",
+        "value": "SPECIES",
+        "epistemic_status": "asserted_in_source",
+        "support_status": "supported_in_source",
+        "evidence_locator": "$.usage.rank",
+        "source_id": "b5c76958-6a30-5a17-a598-9966bb8e8f99"
+      },
+      {
+        "subject": "Lasius niger",
+        "predicate": "has_taxonomic_status",
+        "value": "ACCEPTED",
+        "epistemic_status": "asserted_in_source",
+        "support_status": "supported_in_source",
+        "evidence_locator": "$.usage.status",
+        "source_id": "b5c76958-6a30-5a17-a598-9966bb8e8f99"
+      }
+    ],
+    "source_count": 1,
+    "evidence_count": 2,
+    "independent_corroboration": "not_established",
+    "limitations": [
+      "GBIF taxonomic match only; no ecology inferred.",
+      "Supported in source does not mean independently verified or true."
+    ]
+  }
+]

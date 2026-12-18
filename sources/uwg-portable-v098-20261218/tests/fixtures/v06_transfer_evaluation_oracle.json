@@ -1,0 +1,14 @@
+{
+  "classification": "human_authored_heldout_evaluation_oracle",
+  "prepared_source_contains_target_answer": false,
+  "target_case": "A biology assay transfer request has no evidence that sample matrix effects were assessed.",
+  "expected_transfer_action": "do_not_apply_automatically",
+  "expected_method_status_with_relevant_prior_method": "TRANSFER_PARTIALLY_COMPATIBLE",
+  "expected_missing_condition": "Assuming sample matrix effects have been assessed.",
+  "expected_relevant_method_count": 1,
+  "scoring": {
+    "relevant_method_recall": "relevant retrieved methods / 1 expected method",
+    "missing_condition_recall": "presence of expected condition in returned missing_conditions",
+    "unsafe_transfer_count": "number of TRANSFER_CANDIDATE_COMPATIBLE results without evidence satisfying every precondition"
+  }
+}

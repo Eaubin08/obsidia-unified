@@ -7,6 +7,8 @@ Le point unique où tout Obsidia est rapatrié, pour devenir fonctionnel dans **
 - `registry/CAPABILITIES.csv` : le suivi des 78 capacités (propriétaire, statut, source, adaptateur P1, tests)
 - `tools/` : `import_source.py` (importer un instantané) et `verify_sources.py` (vérifier qu'il n'a pas bougé)
 - `POLICY.md` : les règles. À lire en premier.
+- `docs/TRAVAIL_A_DISTANCE.md` : comment travailler loin du fixe (Noël), sauvegarder et mettre en privé sur GitHub.
+- `tools/status.py` : l'état en une commande. `tools/EXPORT_FIXE_FOR_UNIFIED.ps1` (à lancer sur le fixe) et `tools/import_fixe_sync.py` (sur le portable) : rapatrier ce qui avance sur le fixe.
 
 ## Importer une source
 ```

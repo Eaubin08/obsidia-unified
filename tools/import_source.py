@@ -164,8 +164,10 @@ def git_items(repo: Path, commit: str, exclude: tuple[str, ...] = (), match: str
 
 
 def import_git(repo: Path, ref: str, label: str, root: Path = SOURCES, force: bool = False, exclude: tuple[str, ...] = (), match: str = "") -> dict:
-    if not (repo / ".git").exists():
-        raise FileNotFoundError(f"Pas un dépôt Git : {repo}")
+    try:
+        _git(repo, "rev-parse", "--git-dir")  # dépôt normal ou nu (bare)
+    except (subprocess.CalledProcessError, FileNotFoundError, OSError) as exc:
+        raise FileNotFoundError(f"Pas un dépôt Git : {repo}") from exc
     commit = _git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
     try:
         remote = re.sub(r"://[^@/\s]+@", "://", _git(repo, "remote", "get-url", "origin").decode().strip())

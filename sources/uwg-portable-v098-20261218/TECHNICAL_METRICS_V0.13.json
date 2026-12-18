@@ -1,0 +1,23 @@
+{
+  "production_python_files": 30,
+  "production_modules": 30,
+  "production_lines": 5251,
+  "classes": 67,
+  "functions_and_methods": 366,
+  "dataclass_decorators": 41,
+  "contract_classes_detected": 35,
+  "capability_name_literals_approximate": 60,
+  "test_files": 10,
+  "measurement_method": "AST walk over worldgraph/*.py; physical lines via splitlines; named capability literals are an approximate static scan; tests counted by tests/test_*.py.",
+  "dependency_count": 3,
+  "dependency_versions_locked": true,
+  "test_result": {
+    "command": ".venv/Scripts/python -m pytest -q",
+    "passed": 128,
+    "failed": 0,
+    "skipped": 1,
+    "result": "Observed in this pass; compilation also succeeded."
+  },
+  "working_tree_databases_excluded_from_repository_size": true,
+  "runtime_capabilities_registered_count": "See RuntimeEngine registry; count is not a measure of exercised capability."
+}

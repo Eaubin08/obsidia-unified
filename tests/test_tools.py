@@ -172,3 +172,32 @@ def test_import_zip_reads_in_memory_strips_single_root_and_rejects_bad_entries(t
     assert sorted(f["path"] for f in m["files"]) == ["README.md", "pkg/a.py"]
     assert m["skipped"]["secret"] == 1 and m["origin"]["kind"] == "zip" and len(m["origin"]["archive_sha256"]) == 64
     assert not (tmp_path / "evasion.py").exists()
+
+
+def test_import_fixe_sync_verifies_manifest_imports_zip_and_mirrors_bundle(tmp_path, monkeypatch):
+    import hashlib
+    import subprocess
+    import zipfile
+    import import_fixe_sync as sync
+
+    monkeypatch.setattr(imp, "SOURCES", tmp_path / "sources")
+    monkeypatch.setattr(sync, "ROOT", tmp_path)
+    export = tmp_path / "sync_20261218_1200"
+    (export / "x138").mkdir(parents=True)
+    (export / "bundles").mkdir()
+    with zipfile.ZipFile(export / "x138" / "paquet.zip", "w") as z:
+        z.writestr("racine/a.py", "def a():\n    return 1\n")
+    repo = _git_repo(tmp_path)
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t.invalid", "stash", "-q"], check=False, capture_output=True)
+    subprocess.run(["git", "-C", str(repo), "bundle", "create", str(export / "bundles" / "depot_all.bundle"), "--all"], check=True, capture_output=True)
+    lines = []
+    for f in sorted(export.rglob("*")):
+        if f.is_file():
+            lines.append(f"{f.relative_to(export).as_posix()}\t{f.stat().st_size}\t{hashlib.sha256(f.read_bytes()).hexdigest().upper()}")
+    (export / "MANIFEST.tsv").write_text("\n".join(lines), encoding="utf-8")
+    assert sync.verify_manifest(export) == {"ok": 2, "bad": [], "missing": []}
+    assert sync.main([str(export)]) == 0
+    assert (tmp_path / "sources" / "x138-fixe-paquet-20261218_1200" / "a.py").is_file()
+    assert (tmp_path / "work" / "mirrors" / "depot.git").is_dir()
+    (export / "x138" / "paquet.zip").write_bytes(b"corrompu")           # une altération doit tout arrêter
+    assert sync.verify_manifest(export)["bad"] == ["x138/paquet.zip"] and sync.main([str(export), "--no-x138"]) == 1

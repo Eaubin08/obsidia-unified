@@ -1,0 +1,31 @@
+{
+  "runtime": "RuntimeEngine / world.query",
+  "storage": "shared SQLite GraphStore",
+  "capabilities": [
+    {
+      "name": "content.comprehend",
+      "input": "existing source id + transient acquired text",
+      "output": "source-linked summary, candidate records, native memory references",
+      "consumer": "world.query acquisition flow",
+      "state": "TESTED_PASS"
+    },
+    {
+      "name": "summary.retrieve",
+      "input": "query + limit",
+      "output": "persisted summaries with source/evidence references",
+      "consumer": "world.query before synthesis; Python/CLI/HTTP",
+      "state": "TESTED_PASS"
+    },
+    {
+      "name": "summary.enrich",
+      "input": "persisted summary ids",
+      "output": "cumulative derived summary retaining prior versions",
+      "consumer": "public API; real run",
+      "state": "TESTED_PASS"
+    }
+  ],
+  "nonclaims": [
+    "not every runtime capability was exhaustively audited",
+    "no independent process or memory store added"
+  ]
+}

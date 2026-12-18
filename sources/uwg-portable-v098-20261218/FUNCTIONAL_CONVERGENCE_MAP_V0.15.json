@@ -1,0 +1,48 @@
+{
+  "runtime": "single central RuntimeEngine and capability registry",
+  "store": "single shared SQLite graph",
+  "pipeline": [
+    "world.query",
+    "content.comprehend",
+    "semantics.compose",
+    "language.analyze",
+    "summary.compose",
+    "native_memory.record",
+    "anti_ouroboros.semantic_repetition",
+    "exploration.record"
+  ],
+  "observed_event_counts": {
+    "content.comprehended": 2,
+    "exploration.path_recorded": 6,
+    "native_memory.recorded": 72,
+    "semantic.content_composed": 2,
+    "source.acquired": 2,
+    "synthesis.created": 2
+  },
+  "consumers": [
+    {
+      "producer": "semantics.compose",
+      "consumers": [
+        "summary.compose",
+        "content.comprehend return value",
+        "world.query response graph records"
+      ]
+    },
+    {
+      "producer": "summary.compose",
+      "consumers": [
+        "summary.retrieve",
+        "native memory activation",
+        "world.query synthesis"
+      ]
+    }
+  ],
+  "non_converged_or_partial": [
+    "general syntactic parsing",
+    "semantic coreference",
+    "causal proof",
+    "math transformations",
+    "automatic point-cloud projection",
+    "broad source-free question answering"
+  ]
+}

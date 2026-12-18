@@ -1,0 +1,483 @@
+Voilà, Étienne. Je reprends ta vision depuis le début de notre échange : le cadre d'Obsidia / X108, le graphe universel, la compréhension du monde, les concepts, les méthodes, les sources et la façon dont tout cela doit évoluer.
+
+Je distingue volontairement **ta vision déjà exprimée** des **choix techniques qui restent à statuer**.
+
+# OBSIDIA / X108
+
+## Vision du graphe universel et de la compréhension du monde
+
+**Auteur de la vision : Etienne Aubin**\
+**Date : 1er décembre 2026**\
+**Nature : définition conceptuelle de la vision — architecture et modalités d'implémentation à préciser**
+
+---
+
+## 1. Vision fondamentale
+
+J'ai conçu l'architecture Obsidia / X108 en amont de mes différents chantiers, avec une ambition fondamentale : **permettre la représentation, la compréhension et la mise en relation de toute chose terrestre, quel que soit le domaine auquel elle appartient.**
+
+Cette architecture n'a pas été pensée exclusivement pour l'intelligence artificielle, la programmation, les mathématiques ou le langage.
+
+Elle doit pouvoir accueillir et relier des connaissances concernant :
+
+- La physique et les phénomènes naturels.
+- Les mathématiques et les structures abstraites.
+- La biologie et le vivant.
+- L'histoire du monde et des civilisations.
+- Les objets, leurs propriétés et leurs fonctions.
+- Les comportements humains et les sociétés.
+- Le langage, la linguistique et la cognition.
+- Les arts, les techniques et les pratiques sportives.
+- Les méthodes de recherche et de démonstration.
+- Plus généralement, tout domaine pouvant faire l'objet d'une observation, d'une représentation ou d'une compréhension.
+
+Le principe n'est pas de considérer ces domaines comme identiques.
+
+**Chaque domaine conserve ses propriétés, ses méthodes, ses contraintes et ses particularités.**
+
+L'objectif est de disposer d'un cadre commun permettant d'établir des relations pertinentes entre eux.
+
+Cette ambition constitue la direction générale du projet. Elle ne signifie pas que tous les domaines sont déjà intégrés ou maîtrisés.
+
+## 2. La nature du savoir
+
+Le savoir ne doit pas être réduit à une accumulation d'informations.
+
+Posséder des millions de documents ne signifie pas nécessairement comprendre les phénomènes auxquels ils se rapportent.
+
+Pour construire une compréhension du monde, plusieurs formes de connaissance doivent être prises en compte.
+
+### 2.1. La connaissance du monde
+
+Elle concerne les éléments et les phénomènes pouvant être observés, décrits ou étudiés.
+
+Elle comprend notamment :
+
+- Les objets et leurs caractéristiques.
+- Les êtres vivants.
+- Les événements.
+- Les interactions physiques.
+- Les phénomènes naturels.
+- Les comportements.
+- Les transformations.
+- Les relations temporelles et spatiales.
+- Les causes et les conséquences, lorsqu'elles peuvent être établies.
+
+Cette connaissance permet de représenter ce qui existe, ce qui se produit et les relations identifiées entre ces éléments.
+
+### 2.2. La connaissance des chemins
+
+Il ne suffit pas de connaître une information.
+
+Il faut également savoir où la retrouver, comment la vérifier et quelles sources sont adaptées à un besoin précis.
+
+Cette dimension comprend :
+
+- Les domaines et sous-domaines de connaissance.
+- Les sources disponibles.
+- Les relations entre sources et sujets.
+- Les méthodes d'accès aux informations.
+- La pertinence d'une source selon le domaine étudié.
+- Les références permettant de vérifier une information.
+- Les chemins déjà identifiés comme utiles.
+
+L'objectif n'est pas de mémoriser l'intégralité des documents consultés.
+
+**Le système doit apprendre à retrouver efficacement la connaissance dont il a besoin.**
+
+### 2.3. La connaissance conceptuelle
+
+Comprendre une chose implique de pouvoir identifier les concepts qui permettent de l'expliquer.
+
+Ces concepts peuvent concerner :
+
+- Des principes.
+- Des structures.
+- Des abstractions.
+- Des modèles.
+- Des catégories.
+- Des propriétés communes.
+- Des relations logiques.
+- Des mécanismes explicatifs.
+
+Un concept peut appartenir à un domaine précis ou présenter des correspondances avec plusieurs domaines.
+
+Le système doit pouvoir identifier ces correspondances sans supposer automatiquement que deux concepts similaires sont équivalents.
+
+### 2.4. La connaissance méthodologique
+
+Une méthode représente une manière d'observer, d'étudier, de calculer, de démontrer, de construire ou d'agir.
+
+Cette connaissance comprend :
+
+- Les démarches.
+- Les techniques.
+- Les procédures.
+- Les raisonnements.
+- Les méthodes expérimentales.
+- Les méthodes mathématiques.
+- Les stratégies de résolution.
+- Les conditions nécessaires à leur application.
+- Les possibilités de réutilisation dans d'autres contextes.
+
+**Une méthode acquise dans un domaine peut devenir pertinente dans un autre, à condition de vérifier sa compatibilité avec ce nouveau contexte.**
+
+La connaissance méthodologique doit donc être reliée aux concepts, aux domaines et aux conditions d'application.
+
+---
+
+## 3. Le graphe universel
+
+Le graphe universel constitue une représentation relationnelle de cette compréhension.
+
+Il ne doit pas être conçu comme une simple liste de documents, un index de pages Internet ou une collection de textes.
+
+Il doit permettre de représenter et de relier différentes formes de connaissance.
+
+### 3.1. Les éléments du graphe
+
+Le graphe doit pouvoir accueillir, selon les besoins :
+
+| Famille         | Éléments représentables                          |
+| --------------- | ------------------------------------------------ |
+| Monde           | Objets, phénomènes, êtres vivants, événements    |
+| Propriétés      | États, caractéristiques, comportements           |
+| Concepts        | Principes, abstractions, modèles                 |
+| Méthodes        | Techniques, démarches, raisonnements             |
+| Relations       | Interactions, dépendances, correspondances       |
+| Temps           | Époques, chronologies, évolutions                |
+| Espace          | Positions, structures, dimensions                |
+| Connaissances   | Résultats, observations, hypothèses              |
+| Sources         | Références, domaines, chemins d'accès            |
+| Validation      | Vérifications, incertitudes, contradictions      |
+| Représentations | Structures internes produites par l'architecture |
+
+Cette liste décrit les dimensions attendues de la connaissance. Elle ne fixe pas encore le modèle informatique définitif des nœuds et des relations.
+
+### 3.2. Les relations entre domaines
+
+Le graphe doit pouvoir établir des rapprochements entre des éléments initialement étudiés séparément.
+
+Par exemple, une méthode de transformation mathématique peut présenter une correspondance avec une méthode utilisée pour étudier un phénomène physique.
+
+Une technique d'analyse du mouvement peut également faire intervenir des concepts mathématiques, physiques et biologiques.
+
+L'objectif est de permettre au système :
+
+1. D'identifier une correspondance potentielle.
+2. De comprendre les propriétés concernées.
+3. D'examiner les conditions d'application.
+4. De vérifier la pertinence du rapprochement.
+5. De conserver une relation justifiée lorsqu'elle est établie.
+
+Une ressemblance ne constitue pas, à elle seule, une démonstration.
+
+### 3.3. Un graphe évolutif
+
+Le graphe ne doit pas représenter uniquement les connaissances acquises à un instant donné.
+
+Il doit pouvoir évoluer.
+
+Une nouvelle observation peut :
+
+- Compléter une connaissance.
+- Préciser un concept.
+- Modifier une relation.
+- Révéler une contradiction.
+- Remettre en cause une interprétation.
+- Introduire une nouvelle méthode.
+- Permettre une nouvelle synthèse.
+
+Le système doit pouvoir réexaminer ses représentations à partir des informations nouvellement disponibles.
+
+**Comprendre implique également de pouvoir reconnaître qu'une compréhension précédente était incomplète ou incorrecte.**
+
+La conservation des traces de ces révisions fait partie des mécanismes à définir.
+
+---
+
+## 4. Le rôle de la synthèse
+
+La synthèse ne doit pas être comprise uniquement comme un procédé de résumé documentaire.
+
+Elle participe à la construction de la compréhension.
+
+Son rôle est de permettre le rapprochement et l'organisation des éléments identifiés dans différentes sources ou différents domaines.
+
+Elle doit notamment pouvoir contribuer à :
+
+- Identifier les idées essentielles.
+- Extraire les concepts.
+- Reconnaître les méthodes.
+- Établir des relations.
+- Comparer plusieurs représentations.
+- Identifier les contradictions.
+- Faire émerger des rapprochements.
+- Produire des représentations internes cohérentes.
+- Réexaminer des connaissances existantes.
+
+La synthèse peut proposer une relation ou une nouvelle interprétation.
+
+Cela ne signifie pas que cette proposition est automatiquement vraie.
+
+**La production d'une synthèse et sa validation sont deux opérations distinctes.**
+
+Cette séparation est essentielle à une construction fiable de la compréhension.
+
+## 5. Connexion au monde extérieur
+
+L'architecture ayant été conçue en amont pour couvrir différents domaines, les moyens d'acquisition de connaissances doivent pouvoir s'inscrire dans ce cadre.
+
+Une première étape envisagée est la consultation d'informations disponibles sur Internet.
+
+Le Web constitue ici un moyen d'accès aux informations, et non la mémoire du système elle-même.
+
+### 5.1. Première version en lecture seule
+
+La première version envisagée repose sur plusieurs principes :
+
+- Les sources consultables appartiennent initialement à une liste autorisée.
+- Le système consulte les informations selon un besoin identifié.
+- Les API adaptées sont utilisées lorsqu'elles sont disponibles.
+- La navigation et l'extraction ciblées peuvent compléter les API.
+- Les contenus originaux ne sont pas importés durablement dans les dépôts.
+- Les informations sont traitées pour produire une réponse ou une représentation interne.
+- Les contenus externes temporaires ne sont pas conservés systématiquement.
+- Le système peut proposer de nouvelles sources à examiner.
+
+Les modalités exactes de navigation, d'extraction et de conservation restent à définir.
+
+### 5.2. Les niveaux de fiabilité
+
+Toutes les sources et toutes les informations ne doivent pas être considérées comme équivalentes.
+
+Il faut distinguer :
+
+**La fiabilité des sources :** réputation, compétence dans un domaine, caractère primaire ou secondaire, qualité des références disponibles.
+
+**La fiabilité des informations :** éléments établis, informations corroborées, affirmations non confirmées, hypothèses et propositions spéculatives.
+
+Une source généralement fiable peut présenter une hypothèse non démontrée.
+
+La réputation d'un site ne doit donc pas remplacer l'évaluation de l'information elle-même.
+
+### 5.3. Conserver les chemins
+
+Une consultation peut permettre d'améliorer le graphe des sources sans conserver le document consulté.
+
+Le système pourrait retenir :
+
+- Le domaine concerné.
+- Le sous-domaine.
+- La référence.
+- Le type de source.
+- Les sujets pour lesquels elle est pertinente.
+- Les moyens autorisés d'y accéder.
+- Les relations avec d'autres sources.
+- Les vérifications effectuées et leur date.
+
+Il construit ainsi progressivement une connaissance de ses propres chemins d'accès à l'information.
+
+---
+
+## 6. Les livres : comprendre sans constituer une copie intégrale
+
+Un livre constitue un exemple de source de connaissances.
+
+L'objectif n'est pas de récupérer et de conserver systématiquement son intégralité.
+
+Il s'agit de pouvoir identifier ce qu'il apporte à la compréhension.
+
+Pour un ouvrage de plusieurs centaines de pages, le système pourrait, selon le besoin et les droits applicables, produire :
+
+- Une présentation générale.
+- Un résumé structuré.
+- Les grands thèmes.
+- Les concepts fondamentaux.
+- Les méthodes décrites.
+- Les relations avec d'autres domaines.
+- Les références nécessaires pour retrouver l'ouvrage.
+
+Un résumé peut être court ou développé. L'exemple d'une synthèse de plusieurs dizaines de pages illustre le niveau de détail souhaité pour certains ouvrages, sans constituer une longueur obligatoire.
+
+Le contenu doit être produit par les mécanismes internes de l'architecture.
+
+**Le but est de conserver ce qui permet de comprendre et de réutiliser les connaissances, sans constituer une reproduction systématique des ouvrages.**
+
+Le cadre juridique des consultations, des synthèses, des adaptations et de leur conservation reste à examiner selon les sources et les usages.
+
+## 7. Généralisation à toutes les formes de connaissance
+
+Le principe illustré par le livre doit pouvoir être adapté à différents types de sources.
+
+### 7.1. Images
+
+Une image peut apporter des informations sur :
+
+- Les objets représentés.
+- Les formes.
+- Les propriétés visuelles.
+- Les relations spatiales.
+- Les événements.
+- Le contexte historique.
+- Les phénomènes physiques.
+- Les fonctions ou usages identifiables.
+
+La compréhension recherchée ne se limite pas à conserver l'image.
+
+Elle concerne aussi les représentations et les enseignements qu'il est possible d'en tirer.
+
+### 7.2. Physique
+
+Une observation physique peut contribuer à identifier :
+
+- Des phénomènes.
+- Des variables.
+- Des interactions.
+- Des transformations.
+- Des relations causales.
+- Des lois.
+- Des conditions d'application.
+- Des méthodes expérimentales.
+
+### 7.3. Mathématiques
+
+Une source mathématique peut apporter :
+
+- Des définitions.
+- Des théorèmes.
+- Des hypothèses.
+- Des techniques de démonstration.
+- Des méthodes de transformation.
+- Des conditions de validité.
+- Des relations entre structures mathématiques.
+
+Les hypothèses doivent rester distinguées des résultats démontrés.
+
+### 7.4. Sport et mouvement
+
+L'étude d'une pratique sportive peut permettre de représenter :
+
+- Des mouvements.
+- Des séquences d'actions.
+- Des contraintes physiques.
+- Des techniques.
+- Des interactions entre le corps et l'environnement.
+- Des méthodes d'entraînement.
+- Des principes transférables à d'autres pratiques, après vérification.
+
+Ces exemples ne constituent pas des systèmes indépendants à créer obligatoirement.
+
+Ils illustrent les différents domaines que le cadre général doit pouvoir accueillir.
+
+---
+
+## 8. Comprendre implique de se remettre en question
+
+L'objectif de compréhension du monde nécessite une capacité permanente de révision.
+
+Le système ne doit pas seulement répondre à la question :
+
+**« Qu'est-ce que je sais ? »**
+
+Il doit également pouvoir examiner :
+
+- Pourquoi cette connaissance est considérée comme valable.
+- Sur quelles observations elle repose.
+- Quelles méthodes ont permis de l'obtenir.
+- Quelles conditions limitent son application.
+- Quelles informations pourraient la contredire.
+- Comment retrouver les sources correspondantes.
+- Si une meilleure interprétation est désormais disponible.
+
+Une compréhension peut être partielle.
+
+Une relation peut être valide seulement dans certaines conditions.
+
+Une méthode peut fonctionner dans un domaine sans être applicable dans un autre.
+
+Une nouvelle information peut obliger à réviser un modèle existant.
+
+Ces limites doivent pouvoir être représentées au même titre que les résultats positifs.
+
+## 9. Réutiliser plutôt qu'accumuler
+
+Le principe central de cette vision est la réutilisabilité du savoir.
+
+Une connaissance devient particulièrement utile lorsqu'elle peut :
+
+- Expliquer un phénomène.
+- Être reliée à d'autres connaissances.
+- Permettre une nouvelle observation.
+- Fournir une méthode.
+- Être appliquée à un nouveau problème.
+- Être vérifiée.
+- Être révisée.
+- Participer à une nouvelle construction.
+
+Le graphe universel doit faciliter cette circulation entre les domaines.
+
+Il ne s'agit pas de faire disparaître les distinctions entre les disciplines.
+
+Il s'agit de permettre à leurs concepts et méthodes d'entrer en relation lorsqu'une justification existe.
+
+---
+
+## 10. Les décisions déjà exprimées
+
+Les principes suivants sont établis dans cette définition de vision :
+
+1. Obsidia / X108 constitue le cadre architectural général évoqué ici.
+2. Ce cadre a été conçu en amont pour une compréhension transversale du monde.
+3. L'ambition couvre les différents domaines terrestres.
+4. La connaissance ne se limite pas aux informations ou aux documents.
+5. Les concepts et les méthodes sont des éléments essentiels.
+6. Les relations entre domaines doivent pouvoir être représentées.
+7. Le graphe doit pouvoir évoluer et être corrigé.
+8. Le système doit pouvoir apprendre où retrouver les informations.
+9. L'acquisition externe ne signifie pas la conservation systématique des contenus originaux.
+10. Les représentations internes sont produites par les mécanismes propres à l'architecture.
+11. Une première connexion au Web peut fonctionner en lecture seule avec des sources initialement autorisées.
+12. La fiabilité des sources et celle des informations doivent être distinguées.
+
+## 11. Les éléments restant à statuer
+
+La vision ne fixe pas encore définitivement :
+
+- La structure informatique exacte du graphe universel.
+- La représentation des différents types de relations.
+- Les mécanismes de rapprochement entre domaines.
+- Les critères de validation des correspondances.
+- Les modalités de révision et de conservation des versions précédentes.
+- La manière de représenter les degrés d'incertitude.
+- Les règles de conservation des synthèses et représentations générées.
+- Les critères d'autorisation de nouvelles sources.
+- Le fonctionnement précis des API, de la navigation et de l'extraction.
+- Les droits applicables aux différents types de sources.
+- Le raccordement technique exact de cette capacité aux composants existants d'Obsidia.
+
+Ces questions doivent être traitées sans modifier rétroactivement la vision fondamentale.
+
+---
+
+## 12. Formulation centrale
+
+**Je ne cherche pas à construire une intelligence qui possède une copie de toutes les informations du monde.**
+
+**Je cherche à construire une architecture capable d'observer, de rechercher, de représenter, de comprendre et de relier progressivement les éléments du monde, quels que soient leurs domaines.**
+
+Cette compréhension doit intégrer les faits, les concepts, les méthodes, les relations, les chemins vers les sources et les conditions de validité.
+
+Elle doit pouvoir évoluer, se corriger et réutiliser les connaissances acquises pour aborder de nouvelles situations.
+
+Le graphe universel représente cette ambition de mise en relation.
+
+La synthèse participe à la construction de nouvelles représentations.
+
+Les mécanismes de vérification permettent de distinguer ce qui est établi, ce qui reste hypothétique et ce qui doit être réexaminé.
+
+**La finalité n'est pas l'accumulation maximale du savoir. C'est sa compréhension, sa mise en relation, sa révision et sa réutilisation à travers les domaines.**
+
+Cette vision constitue l'une des finalités fondamentales de l'architecture Obsidia / X108.
+
+Ce texte fixe la vision exprimée aujourd'hui. Il ne présente ni la connexion Web ni le graphe universel comme déjà implémentés ou validés dans leur totalité.

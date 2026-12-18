@@ -1,0 +1,112 @@
+[
+  {
+    "title": "College Physics 2e, 12.4 Viscosity and Laminar Flow",
+    "uri": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law",
+    "provider": "OpenStax",
+    "license_or_access_note": "CC BY-NC-SA 4.0",
+    "terms_url": "https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks",
+    "domain": "physics",
+    "status": "ok",
+    "response_error": null,
+    "source_id": "6bb6acad-c898-5391-95b7-010b58b1aee9",
+    "summary_id": "ca2b8d26-4adb-5cd9-b790-8d5945c79b69",
+    "summary_content": "Laminar flow is characterized by the smooth flow of the fluid in layers that do not mix. Turbulent flow, or turbulence is characterized by eddies and swirls that mix layers of fluid together. The source proposes a causal link from high speeds to turbulence. The source proposes a causal link from viscosity to drag between layers as well as with the fixed surface. The source proposes that a 5% decrease in radius may cause A 19% decrease in flow. The source describes Pressure created by the heart’s two pumps, the right and left ventricles, is reduced by the resistance of the blood vessels as the blood flowing through them.",
+    "proposition_count": 6,
+    "proposition_samples": [
+      {
+        "subject": "Laminar flow",
+        "predicate": "is_characterized_by",
+        "object": "the smooth flow of the fluid in layers that do not mix",
+        "conditions": [],
+        "locator": "line:25:sentence:20",
+        "source_sentence_sha256": "afdc7a2faef7bd668131e86fef657c74b8eba58bd06581750c3a5ae08dda2841",
+        "epistemic_status": "asserted_in_source",
+        "parse_status": "candidate"
+      },
+      {
+        "subject": "Turbulent flow, or turbulence",
+        "predicate": "is_characterized_by",
+        "object": "eddies and swirls that mix layers of fluid together",
+        "conditions": [],
+        "locator": "line:25:sentence:21",
+        "source_sentence_sha256": "ffe0e14c38cc00b8be1478318bdd24f48f280b03d50617b7a58bbde44e738f83",
+        "epistemic_status": "asserted_in_source",
+        "parse_status": "candidate"
+      },
+      {
+        "subject": "high speeds",
+        "predicate": "causes",
+        "object": "turbulence",
+        "conditions": [],
+        "locator": "line:27:sentence:36",
+        "source_sentence_sha256": "6e6f9f8fb5793f648bcfacf9362b37917e0afb5c62aa0927a450f175a811b360",
+        "epistemic_status": "asserted_in_source",
+        "parse_status": "candidate"
+      },
+      {
+        "subject": "viscosity",
+        "predicate": "causes",
+        "object": "drag between layers as well as with the fixed surface",
+        "conditions": [],
+        "locator": "line:28:sentence:41",
+        "source_sentence_sha256": "11a7eddcb6498be27085ae10e812e23926dccf66c52f80d20941271a08cdd33b",
+        "epistemic_status": "asserted_in_source",
+        "parse_status": "candidate"
+      },
+      {
+        "subject": "A 19% decrease in flow",
+        "predicate": "caused_by",
+        "object": "a 5% decrease in radius",
+        "conditions": [],
+        "locator": "line:161:sentence:177",
+        "source_sentence_sha256": "10127c8d4bfa2fa90492c929f39d25d39b1e37ff600777d971f60de3d8b72503",
+        "epistemic_status": "asserted_in_source",
+        "parse_status": "candidate"
+      },
+      {
+        "subject": "Pressure created by the heart’s two pumps, the right and left ventricles, is reduced by the resistance of the blood vessels as the blood",
+        "predicate": "flows_through",
+        "object": "them",
+        "conditions": [],
+        "locator": "line:204:sentence:238",
+        "source_sentence_sha256": "1bdf5b10a1cd862e232173bd5377d13d3b6535abcd0578e84b0414b4edc4b29f",
+        "epistemic_status": "asserted_in_source",
+        "parse_status": "candidate"
+      }
+    ],
+    "accessible_coverage": {
+      "accessible_characters": 22507,
+      "content_hash": "e07bae23241353312d5050199816662131d54a63ac3b70dc9fbbd0aff23154d8",
+      "coverage_status": "bounded_extractive_coverage",
+      "domain": "physics",
+      "interpreted_characters": 22507,
+      "processed_text_sha256": "36b8ba956c5c10c510cd234d4ae54a9c889efbf4044437dfcddfc56efa84a6cc",
+      "retained_raw_content": false,
+      "schema_version": "1.0",
+      "section_count": 15,
+      "sentence_count": 254,
+      "source_id": "6bb6acad-c898-5391-95b7-010b58b1aee9",
+      "summarized_sentence_count": 49,
+      "title": "12.4 Viscosity and Laminar Flow; Poiseuille’s Law - College Physics 2e | OpenStax Search Search Search",
+      "truncated": false
+    },
+    "limitations": [
+      "Source content was processed transiently and not retained.",
+      "Extraction produces candidates and does not establish truth.",
+      "Summary is UWG-generated and extractive; salience ranking is not deep semantic comprehension.",
+      "Definition, law, method and equation records remain source-attributed candidates; no theorem, law or procedure is independently validated.",
+      "Only text exposed to this request was processed; inaccessible book sections and figures are not covered.",
+      "Raw source text is transient and was not persisted; reproducibility requires reacquisition or a lawful retained excerpt.",
+      "Finite deterministic pattern coverage; not a general grammar or semantic parser.",
+      "Causal predicates remain source-attributed candidates, not verified causes.",
+      "Pronoun/reference ambiguity and unsupported clause structures remain unresolved.",
+      "Summary includes only propositions parsed by the documented finite grammar.",
+      "All source relations remain attributed assertions; composition does not verify their truth.",
+      "Source body was processed transiently; only extracted representations and metadata may be persisted.",
+      "Local semantic model is disabled; deterministic candidate extraction was used."
+    ],
+    "raw_response_retained": false,
+    "source_independence_established": false,
+    "scope": "accessible page only; not full-book comprehension"
+  }
+]

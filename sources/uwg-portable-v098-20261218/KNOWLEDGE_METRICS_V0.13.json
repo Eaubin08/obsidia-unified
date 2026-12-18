@@ -1,0 +1,67 @@
+{
+  "v012_baseline_snapshot": {
+    "nodes": 10136,
+    "edges": 4303,
+    "node_kinds": {
+      "CollectiveSignal": 26,
+      "anti_ouroboros_finding": 2,
+      "assertion": 54,
+      "concept": 372,
+      "doctrine_source_reference": 6,
+      "dynamic_path_candidate": 470,
+      "entity": 3183,
+      "evidence": 4128,
+      "exploration": 27,
+      "exploration_dimension": 15,
+      "exploration_outcome": 32,
+      "exploration_path": 795,
+      "exploration_step": 660,
+      "knowledge": 51,
+      "knowledge_gap": 22,
+      "method": 165,
+      "observation": 23,
+      "path": 32,
+      "phenomenon": 11,
+      "provenance": 25,
+      "source": 25,
+      "source_capability": 12
+    },
+    "source_providers": [
+      "Crossref",
+      "Europe PMC",
+      "GBIF",
+      "NASA EONET",
+      "NCBI E-utilities",
+      "OpenAlex",
+      "Wikidata"
+    ]
+  },
+  "v013_validation_graph": {
+    "nodes": 96,
+    "edges": 52,
+    "node_kinds": {
+      "assertion": 2,
+      "doctrine_source_reference": 6,
+      "entity": 7,
+      "evidence": 8,
+      "exploration_dimension": 15,
+      "grounded_answer": 1,
+      "independence_assessment": 1,
+      "knowledge": 3,
+      "method": 15,
+      "observation": 4,
+      "origin": 7,
+      "path": 3,
+      "provenance": 6,
+      "source": 3,
+      "source_capability": 12,
+      "source_interpretation": 3
+    },
+    "source_providers": [
+      "Crossref",
+      "GBIF",
+      "OpenAlex"
+    ]
+  },
+  "caution": "Node totals include doctrine and runtime records; they are not counts of validated knowledge. Only 2 attributed taxonomic assertions were produced in this isolated real validation graph."
+}
