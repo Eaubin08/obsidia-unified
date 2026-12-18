@@ -34,7 +34,8 @@ def test_import_local_keeps_only_code_and_docs_and_records_provenance(tmp_path):
     root = tmp_path / "sources"
     m = imp.import_local(_src(tmp_path), "essai", root)
     assert sorted(f["path"] for f in m["files"]) == ["README.md", "pkg/a.py"]
-    assert m["skipped"]["secret"] == 1 and m["origin"]["kind"] == "local" and len(m["snapshot_sha256"]) == 64
+    assert m["skipped"]["secret"] == 1 and m["skipped_secret_paths"] == ["pkg/leak.py"] and FAKE not in json.dumps(m)
+    assert m["origin"]["kind"] == "local" and len(m["snapshot_sha256"]) == 64
     assert not (root / "essai" / "pkg" / "leak.py").exists() and (root / "essai" / "MANIFEST.json").is_file()
 
 
@@ -81,3 +82,47 @@ def test_registry_has_78_capabilities_with_scope_split():
     status = {r["capability_id"]: r["unified_status"] for r in rows}
     assert {k for k, v in status.items() if v == "X138_SCOPE"} == {"CAP-BRD-01", "CAP-BRD-02", "CAP-BRD-03", "CAP-BRD-07"}
     assert status["CAP-BRD-04"] == "TO_DECIDE" and status["CAP-OBS-01"] == "NOT_IMPORTED"
+
+
+def _git_repo(tmp_path):
+    import subprocess
+    repo = tmp_path / "gitdepot"
+    repo.mkdir()
+    run = lambda *a: subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t.invalid", *a], check=True, capture_output=True)
+    run("init", "-q", "-b", "main")
+    (repo / "k.py").write_text("def k():\n    return 'noyau'\n", encoding="utf-8")
+    (repo / "docs").mkdir()
+    (repo / "docs" / "d.md").write_text("# Doc", encoding="utf-8")
+    (repo / "prive").mkdir()
+    (repo / "prive" / "x.py").write_text("x = 1\n", encoding="utf-8")
+    (repo / "leak.py").write_text(f"T = '{FAKE}'\n", encoding="utf-8")
+    run("add", "-A")
+    run("commit", "-q", "-m", "un")
+    (repo / "k.py").write_text("def k():\n    return 'MODIFIÉ APRÈS'\n", encoding="utf-8")  # copie de travail différente du commit
+    return repo
+
+
+def test_import_git_reads_the_commit_not_the_working_copy_and_leaves_repo_untouched(tmp_path):
+    import subprocess
+    repo = _git_repo(tmp_path)
+    before = subprocess.run(["git", "-C", str(repo), "status", "--porcelain"], capture_output=True, text=True).stdout
+    m = imp.import_git(repo, "main", "socle", tmp_path / "sources", exclude=("prive",))
+    assert sorted(f["path"] for f in m["files"]) == ["docs/d.md", "k.py"] and m["skipped"]["secret"] == 1
+    assert "noyau" in (tmp_path / "sources" / "socle" / "k.py").read_text(encoding="utf-8")  # contenu du commit
+    assert m["origin"]["kind"] == "git" and len(m["origin"]["commit"]) == 40
+    assert subprocess.run(["git", "-C", str(repo), "status", "--porcelain"], capture_output=True, text=True).stdout == before
+
+
+def test_readonly_lock_and_force_replace(tmp_path):
+    import os
+    root = tmp_path / "sources"
+    src = _src(tmp_path)
+    imp.import_local(src, "gele", root)
+    assert imp.lock_readonly(root / "gele") == 3
+    assert not os.access(root / "gele" / "pkg" / "a.py", os.W_OK)
+    assert imp.import_local(src, "gele", root, force=True, exclude=("pkg",))["file_count"] == 1
+
+
+def test_exclude_prefix_does_not_match_similar_names(tmp_path):
+    assert imp._excluded("apps/x.py", ("apps",)) and imp._excluded("apps", ("apps/",))
+    assert not imp._excluded("applications/x.py", ("apps",))

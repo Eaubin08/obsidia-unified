@@ -1,0 +1,97 @@
+{
+  "registry_status": "P8D_P9A_P32_P35_SOURCE_REGISTRY_BUILT",
+  "decision_authority": "KX108_ONLY",
+  "zip_extraction": false,
+  "source_pack_import": false,
+  "runtime_activation": false,
+  "total_entries": 15853,
+  "count_by_family": {
+    "ATLAS": 11263,
+    "COGNITIVE_REINTEGRATION": 2052,
+    "COMPLIANCE_DATA_GOVERNANCE": 488,
+    "EXTERNAL_SIGNALS": 82,
+    "NARRATIVE_PROVENANCE_LAYER": 103,
+    "OS_TRAD_REVERSE_OS": 555,
+    "RSSI_RGPD": 976,
+    "RSSI_SECURITY_PRESENTATION": 334
+  },
+  "count_by_adapter_target": {
+    "atlas_to_context_packet": 11263,
+    "cognitive_to_context_packet": 2052,
+    "compliance_to_context_packet": 488,
+    "external_signals_to_context_packet": 82,
+    "npl_to_context_packet": 103,
+    "os_trad_reverse_to_context_packet": 546,
+    "rssi_rgpd_to_context_packet": 976,
+    "rssi_security_to_context_packet": 334
+  },
+  "count_by_recommended_decision": {
+    "ARCHIVE_ONLY": 231,
+    "DO_NOT_IMPORT_RUNTIME": 272,
+    "INTEGRATE_TO_ATLAS_READONLY_SPEC_CANDIDATE": 10850,
+    "INTEGRATE_TO_COGNITIVE_ADVISORY_SPEC_CANDIDATE": 2048,
+    "INTEGRATE_TO_COMPLIANCE_DATA_GOVERNANCE_SPEC_CANDIDATE": 428,
+    "INTEGRATE_TO_NPL_ADVISORY_SPEC_CANDIDATE": 103,
+    "INTEGRATE_TO_OS_TRAD_ADVISORY_SPEC_CANDIDATE": 546,
+    "INTEGRATE_TO_RSSI_RGPD_SPEC_CANDIDATE": 1226,
+    "KEEP_QUARANTINE": 136,
+    "KEEP_SOURCE_ONLY": 4
+  },
+  "count_by_quarantine_status": {
+    "ARCHIVE_ONLY": 235,
+    "CLEAR": 15201,
+    "DO_NOT_IMPORT_RUNTIME": 272,
+    "QUARANTINE": 136
+  },
+  "py_files_count": 272,
+  "py_files_all_do_not_import": true,
+  "runtime_allowed_now_true_count": 0,
+  "emits_act_true_count": 0,
+  "emits_decision_true_count": 0,
+  "safety_invariants_ok": true,
+  "inventories_used": [
+    {
+      "family": "COGNITIVE_REINTEGRATION",
+      "csv": "F07_COGNITIVE_ZIP_INTERNAL_INVENTORY.csv"
+    },
+    {
+      "family": "RSSI_RGPD",
+      "csv": "F03_RSSI_RGPD_ZIP_INTERNAL_INVENTORY_STRICT.csv"
+    },
+    {
+      "family": "ATLAS",
+      "csv": "F06_ATLAS_ZIP_INTERNAL_INVENTORY_CANON_DEDUPED.csv"
+    },
+    {
+      "family": "COMPLIANCE_DATA_GOVERNANCE",
+      "csv": "F10_COMPLIANCE_DATA_GOVERNANCE_ZIP_INTERNAL_INVENTORY_DEDUPED.csv"
+    },
+    {
+      "family": "RSSI_SECURITY_PRESENTATION",
+      "csv": "F11_RSSI_SECURITY_ZIP_INTERNAL_INVENTORY.csv"
+    },
+    {
+      "family": "EXTERNAL_SIGNALS",
+      "csv": "F04_EXTERNAL_SIGNALS_ZIP_INTERNAL_INVENTORY.csv"
+    },
+    {
+      "family": "NARRATIVE_PROVENANCE_LAYER",
+      "csv": "F12_NPL_ZIP_INTERNAL_INVENTORY.csv"
+    },
+    {
+      "family": "OS_TRAD_REVERSE_OS",
+      "csv": "P32_OS_TRAD_SAFE_ENTRY_CANDIDATES.csv"
+    }
+  ],
+  "families": {
+    "ATLAS": 11263,
+    "COGNITIVE_REINTEGRATION": 2052,
+    "COMPLIANCE_DATA_GOVERNANCE": 488,
+    "EXTERNAL_SIGNALS": 82,
+    "NARRATIVE_PROVENANCE_LAYER": 103,
+    "OS_TRAD_REVERSE_OS": 546,
+    "RSSI_RGPD": 976,
+    "RSSI_SECURITY_PRESENTATION": 334
+  },
+  "family_count": 8
+}

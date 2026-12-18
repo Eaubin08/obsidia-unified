@@ -15,6 +15,8 @@ import json
 import os
 import re
 import shutil
+import stat
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -51,6 +53,21 @@ def snapshot_id(files: list[dict]) -> str:
     return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
 
+def _clear_readonly(func, path, _exc) -> None:
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def lock_readonly(target: Path) -> int:
+    """Passe tous les fichiers d'un instantané en lecture seule."""
+    count = 0
+    for path in target.rglob("*"):
+        if path.is_file():
+            os.chmod(path, stat.S_IREAD)
+            count += 1
+    return count
+
+
 def write_snapshot(label: str, items: Iterable[tuple[str, bytes]], origin: dict, root: Path = SOURCES, force: bool = False) -> dict:
     if not LABEL.match(label):
         raise ValueError("Libellé invalide (lettres, chiffres, point, tiret, souligné).")
@@ -60,12 +77,14 @@ def write_snapshot(label: str, items: Iterable[tuple[str, bytes]], origin: dict,
     if target.exists():
         if not force:
             raise FileExistsError(f"{label} existe déjà : un instantané ne s'écrase pas (utiliser un autre libellé ou --force).")
-        shutil.rmtree(target)
+        shutil.rmtree(target, onerror=_clear_readonly)
     files, skipped = [], {"secret": 0, "chemin": 0}
+    secret_paths: list[str] = []
     for rel, data in items:
         text = data.decode("utf-8", errors="replace")
         if SECRET.search(text):
             skipped["secret"] += 1
+            secret_paths.append(rel)  # le chemin seulement, jamais le contenu
             continue
         dest = (target / rel).resolve()
         if target not in dest.parents:
@@ -77,30 +96,76 @@ def write_snapshot(label: str, items: Iterable[tuple[str, bytes]], origin: dict,
     manifest = {"schema": "OBSIDIA_UNIFIED_SOURCE_MANIFEST_V1", "label": label, "origin": origin,
                 "imported_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "filters": {"extensions": sorted(EXT), "max_bytes": MAX_BYTES},
-                "snapshot_sha256": snapshot_id(files), "file_count": len(files), "skipped": skipped, "files": sorted(files, key=lambda f: f["path"])}
+                "snapshot_sha256": snapshot_id(files), "file_count": len(files), "skipped": skipped, "skipped_secret_paths": sorted(secret_paths), "files": sorted(files, key=lambda f: f["path"])}
     target.mkdir(parents=True, exist_ok=True)
     (target / "MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     return manifest
 
 
-def local_items(src: Path) -> Iterable[tuple[str, bytes]]:
+def _excluded(rel: str, exclude: tuple[str, ...]) -> bool:
+    return any(rel == e.strip('/') or rel.startswith(e.strip('/') + '/') for e in exclude)
+
+
+def local_items(src: Path, exclude: tuple[str, ...] = ()) -> Iterable[tuple[str, bytes]]:
     for folder, dirnames, filenames in os.walk(src, followlinks=False):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")]
         for name in filenames:
             path = Path(folder) / name
             rel = path.relative_to(src).as_posix()
             try:
-                if path.is_symlink() or not wanted(rel, path.stat().st_size):
+                if path.is_symlink() or _excluded(rel, exclude) or not wanted(rel, path.stat().st_size):
                     continue
                 yield rel, path.read_bytes()
             except OSError:
                 continue
 
 
-def import_local(src: Path, label: str, root: Path = SOURCES, force: bool = False) -> dict:
+def import_local(src: Path, label: str, root: Path = SOURCES, force: bool = False, exclude: tuple[str, ...] = ()) -> dict:
     if not src.is_dir():
         raise FileNotFoundError(f"Dossier introuvable : {src}")
-    return write_snapshot(label, local_items(src), {"kind": "local", "path": str(src)}, root, force)
+    return write_snapshot(label, local_items(src, exclude), {"kind": "local", "path": str(src), "exclude": list(exclude)}, root, force)
+
+
+def _git(repo: Path, *args: str) -> bytes:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, check=True).stdout
+
+
+def git_items(repo: Path, commit: str, exclude: tuple[str, ...] = ()) -> Iterable[tuple[str, bytes]]:
+    """Fichiers d'un commit lus directement dans la base Git (le dépôt n'est ni modifié ni extrait)."""
+    wanted_blobs: list[tuple[str, str]] = []
+    for entry in _git(repo, "ls-tree", "-r", "-l", "-z", commit).split(b"\0"):
+        if not entry:
+            continue
+        meta, _, raw_path = entry.partition(b"\t")
+        mode, kind, obj, size = meta.decode().split(None, 3)
+        path = raw_path.decode("utf-8", errors="replace")
+        if kind == "blob" and mode in ("100644", "100755") and not _excluded(path, exclude) and wanted(path, int(size) if size.strip().isdigit() else MAX_BYTES + 1):
+            wanted_blobs.append((path, obj))
+    proc = subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    try:
+        for path, obj in wanted_blobs:
+            proc.stdin.write(obj.encode() + b"\n")
+            proc.stdin.flush()
+            header = proc.stdout.readline().split()
+            if len(header) != 3 or header[1] != b"blob":
+                continue
+            data = proc.stdout.read(int(header[2]))
+            proc.stdout.read(1)
+            yield path, data
+    finally:
+        proc.stdin.close()
+        proc.wait()
+
+
+def import_git(repo: Path, ref: str, label: str, root: Path = SOURCES, force: bool = False, exclude: tuple[str, ...] = ()) -> dict:
+    if not (repo / ".git").exists():
+        raise FileNotFoundError(f"Pas un dépôt Git : {repo}")
+    commit = _git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
+    try:
+        remote = re.sub(r"://[^@/\s]+@", "://", _git(repo, "remote", "get-url", "origin").decode().strip())
+    except subprocess.CalledProcessError:
+        remote = ""  # dépôt sans origine
+    return write_snapshot(label, git_items(repo, commit, exclude), {"kind": "git", "path": str(repo), "origin_url": remote, "ref": ref, "commit": commit, "exclude": list(exclude)}, root, force)
 
 
 def _call(endpoint: str, **query):
@@ -146,7 +211,10 @@ def main(argv: list[str] | None = None) -> int:
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--local", metavar="DOSSIER")
     source.add_argument("--github", metavar="DEPOT")
-    parser.add_argument("--ref", help="branche GitHub (avec --github)")
+    source.add_argument("--git", metavar="DEPOT_LOCAL", help="dépôt Git local : lit la branche --ref sans rien modifier")
+    parser.add_argument("--ref", help="branche (avec --github ou --git)")
+    parser.add_argument("--exclude", action="append", default=[], metavar="PREFIXE", help="dossier à ne pas importer (répétable)")
+    parser.add_argument("--readonly", action="store_true", help="verrouiller les fichiers en lecture seule")
     parser.add_argument("--label", help="nom du dossier dans sources/")
     parser.add_argument("--force", action="store_true", help="remplacer un instantané existant (sources/ seulement)")
     args = parser.parse_args(argv)
@@ -154,14 +222,20 @@ def main(argv: list[str] | None = None) -> int:
         if args.local:
             if not args.label:
                 parser.error("--label est requis avec --local")
-            manifest = import_local(Path(args.local), args.label, force=args.force)
+            manifest = import_local(Path(args.local), args.label, force=args.force, exclude=tuple(args.exclude))
+        elif args.git:
+            if not args.label or not args.ref:
+                parser.error("--label et --ref sont requis avec --git")
+            manifest = import_git(Path(args.git), args.ref, args.label, force=args.force, exclude=tuple(args.exclude))
         else:
             if not args.ref:
                 parser.error("--ref est requis avec --github")
             manifest = import_github(args.github, args.ref, args.label, force=args.force)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         sys.stderr.write(f"Erreur : {exc}\n")
         return 1
+    if args.readonly:
+        lock_readonly(SOURCES / manifest["label"])
     print(f"{manifest['label']} : {manifest['file_count']} fichiers, écartés {manifest['skipped']}, instantané {manifest['snapshot_sha256'][:16]}…")
     return 0
 
