@@ -1,0 +1,216 @@
+{
+ "schema": "OBSIDIA_UNIFIED_SOURCE_MANIFEST_V1",
+ "label": "obsidure-fixe-f7-worktree-uncommitted-20261218",
+ "origin": {
+  "kind": "backup",
+  "note": "Reconstruit depuis tracked.patch (fichiers ajoutés) et untracked.zip de la sauvegarde du fixe",
+  "backup": "ObsidiaP1Backups_FIXE_20261218.zip",
+  "repo": "obsidia-obsidure/WORKTREES/F7_CONVERGENCE_V1",
+  "branch": "consolidation/obsidure-f7-v1",
+  "head_commit": "27b7610687aa181df633bc75fb1601c8f8732206"
+ },
+ "imported_at": "2026-12-18T18:22:32+00:00",
+ "filters": {
+  "extensions": [
+   ".cjs",
+   ".csv",
+   ".html",
+   ".js",
+   ".json",
+   ".jsx",
+   ".lean",
+   ".md",
+   ".mjs",
+   ".ps1",
+   ".py",
+   ".rst",
+   ".sh",
+   ".toml",
+   ".ts",
+   ".tsx",
+   ".txt",
+   ".yaml",
+   ".yml"
+  ],
+  "max_bytes": 300000
+ },
+ "snapshot_sha256": "c7d27e38a528fe1aa8a098ba78e8c6f7f85d0a69f7f8188e96088dc1fb22483e",
+ "file_count": 34,
+ "skipped": {
+  "secret": 0,
+  "chemin": 0
+ },
+ "skipped_secret_paths": [],
+ "files": [
+  {
+   "path": "P4_2_DEF_F7_PROVENANCE.md",
+   "bytes": 560,
+   "sha256": "b80daf73600f701dbdc0654625dbfc0866e73d9f92ead734de6678196ebb6090"
+  },
+  {
+   "path": "apps/obsidia_api/brody_pre_reasoning_adapter.py",
+   "bytes": 8081,
+   "sha256": "66f228610c0609c3666581f69617afeb77d3bf1b790c010c652db45b7198d67f"
+  },
+  {
+   "path": "apps/obsidia_api/brody_real_response_pipeline.py",
+   "bytes": 21792,
+   "sha256": "0757572c13d41f4d20edd19ee5ae58af3fd79d6686d2dbb82b3cf8b5f1e66a65"
+  },
+  {
+   "path": "apps/obsidia_api/brody_repair_reasoning.py",
+   "bytes": 24516,
+   "sha256": "7b900bd154930c16a5df63ea27bb9568af93d6932dab321be20730df95fe0dd6"
+  },
+  {
+   "path": "apps/obsidia_api/brody_repair_request_router.py",
+   "bytes": 8480,
+   "sha256": "4eed82a2760026cbe8319a05be0669208e7244075d4ade2b7c4a798ce919e95f"
+  },
+  {
+   "path": "apps/obsidia_api/routes/supervised_missions.py",
+   "bytes": 63626,
+   "sha256": "1889bc54f8e6bcb522b2160d19b626ceffe3264459dacb0b68488133fd004e88"
+  },
+  {
+   "path": "periphery/agents/agent_obsidure.py",
+   "bytes": 214716,
+   "sha256": "bcb9d7017051802c147946cb015a22caf9da9e2b625bfc5de82abb1a98a7e0f8"
+  },
+  {
+   "path": "periphery/agents/obsidure_reasoning_provider.py",
+   "bytes": 15974,
+   "sha256": "511a00dfef057912679e80ae2567f262969f2914c796c04c5d6fa2b74f72fc70"
+  },
+  {
+   "path": "periphery/agents/obsidure_repair_bridge.py",
+   "bytes": 21645,
+   "sha256": "700efce52ad8805407d515f278b8d0bdef9d3bc3c1d334b1c0f41e643840ff00"
+  },
+  {
+   "path": "periphery/language/unknown_qualifier.py",
+   "bytes": 10740,
+   "sha256": "1bfea102da82325bc6501aceac54605cade25620cb64f266db8bc4d834f21385"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_engineering_consumer.py",
+   "bytes": 3538,
+   "sha256": "b535bb5b8feb374ced778e1ac8fa4bc415218f25f7e58756cbac8e94ea4d99a5"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_reasoning_e2e.py",
+   "bytes": 27332,
+   "sha256": "472a7c1653d49989bc5d29c3627cb08ae280ffb8bb29dee637f27e9927058c5d"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_repair_cycle.py",
+   "bytes": 22062,
+   "sha256": "f28fa3ce7461fbdfa934ed5358c44d483e5792b6be892fee7400a8317a439b38"
+  },
+  {
+   "path": "scripts/obsidia_governance_decision_replay_v1.py",
+   "bytes": 12159,
+   "sha256": "15354b20f05fc5033a1ce77a1dec329484ae3a010c096e7a88a91c7b6b262b99"
+  },
+  {
+   "path": "scripts/obsidia_kx108_decision_store.py",
+   "bytes": 37154,
+   "sha256": "b61b68c10363b0ed278693c8b6991790504f1a8c887ddc8b598c7154c8dec9af"
+  },
+  {
+   "path": "scripts/obsidure_bounded_apply.py",
+   "bytes": 22639,
+   "sha256": "4f6641e625fc5a5f32a530733d76d1c33e1cfd0aa7f548622c77604373a89e21"
+  },
+  {
+   "path": "scripts/obsidure_cli.py",
+   "bytes": 16595,
+   "sha256": "15ed853cf5e1b1f10a26006267dcb58b0c5ed184757079c8e58b693380f569ce"
+  },
+  {
+   "path": "scripts/obsidure_cli_supervised.py",
+   "bytes": 5322,
+   "sha256": "da78abd225a3bee3588008162df7a169ca02797296ea98aa951152eccd14510e"
+  },
+  {
+   "path": "scripts/obsidure_cli_supervised_r12.py",
+   "bytes": 8539,
+   "sha256": "322eda4bca94231c3d043df216478542b283f60c8c133bef9a4c491753dac531"
+  },
+  {
+   "path": "scripts/obsidure_mission_semantic_bridge_v1.py",
+   "bytes": 28474,
+   "sha256": "e544fe98078e14d915c1ab056a77acdce437972412514d76dd7d66b90392495e"
+  },
+  {
+   "path": "scripts/providers/obsidia_qwen_local_evidence_v0.py",
+   "bytes": 11557,
+   "sha256": "5aed9f1ccd91e6e17239201131b1bb2b12f0011079fab024ca086c3bf3408c62"
+  },
+  {
+   "path": "tests/api/test_supervised_mission_verification_operator_api.py",
+   "bytes": 9708,
+   "sha256": "1debf8ceae7bdbcab57a2a47a3c4dff9e1a302aaa66b29f3d13d1197181cd486"
+  },
+  {
+   "path": "tests/api/test_supervised_missions_readonly_api.py",
+   "bytes": 11655,
+   "sha256": "615ff61946006bda6f1057cc2d0a13996f97233e8b01dde7f49c9918ebaec5a9"
+  },
+  {
+   "path": "tests/cli/test_kx108_pre_execution_gate_v0.py",
+   "bytes": 24720,
+   "sha256": "2642eed7b87c1ebad75fba533b3f660359b005c177dfeebd27f3b2f18fad8fe6"
+  },
+  {
+   "path": "tests/test_obsidure_bounded_apply_v1.py",
+   "bytes": 28083,
+   "sha256": "44a26d3ceccdceedb7f0a0c5a7ebb463cb3e1cf270169fab1976162a0ac5a773"
+  },
+  {
+   "path": "tests/test_obsidure_cli_r12_f7.py",
+   "bytes": 1769,
+   "sha256": "0060439fd0ec048132b853f0b48f3b426c7d8da7c019606e65c0c1c0679eca55"
+  },
+  {
+   "path": "tests/test_obsidure_cli_supervised_r12_f7.py",
+   "bytes": 5803,
+   "sha256": "474aaf1ccb2d3fdef923dd77983de1c6db4640be904f6bd9ec9c4b0f97129397"
+  },
+  {
+   "path": "tests/test_r10_b1_obsidure_repair_r9_adapter.py",
+   "bytes": 10314,
+   "sha256": "35fab622601786cf22203119c82242028bfa9253e40449c1841f5c13a80bc7b9"
+  },
+  {
+   "path": "tests/test_r10_b3_obsidure_repair_outcome_feedback.py",
+   "bytes": 21070,
+   "sha256": "3e3f17223d7fa80add8e8d76e66cae79267c9a200ec7a93b4d37dda0c15ce319"
+  },
+  {
+   "path": "tests/test_r12_b4_live_qwen_brody_mission_bridge.py",
+   "bytes": 9873,
+   "sha256": "fb1fdf77318b3cda1bf3dd7fdd3394393366227023f6f61613eacdd79ae83022"
+  },
+  {
+   "path": "tests/test_r12_f5c2_independent_verification.py",
+   "bytes": 20029,
+   "sha256": "07d35207ee8f2d05b066b004b82163aeb6fad6c98388fa31730746af82833a0c"
+  },
+  {
+   "path": "tests/test_r12_f6_d3_binder_reconstruction.py",
+   "bytes": 1637,
+   "sha256": "8276b247a36ffcdff84104c21db1387fc099968761324b119de0da6512535425"
+  },
+  {
+   "path": "tests/test_r8_b5_governance_decision_replay.py",
+   "bytes": 6996,
+   "sha256": "41c0c75fcd1cabbcd35185277b218d1810a73cff231d4faf1445f6628773fd68"
+  },
+  {
+   "path": "tests/test_unknown_qualifier.py",
+   "bytes": 4608,
+   "sha256": "2610c25cc82465566c7d8daa91e6706a2ea050190f07a8ca2e328e9df43e511c"
+  }
+ ]
+}

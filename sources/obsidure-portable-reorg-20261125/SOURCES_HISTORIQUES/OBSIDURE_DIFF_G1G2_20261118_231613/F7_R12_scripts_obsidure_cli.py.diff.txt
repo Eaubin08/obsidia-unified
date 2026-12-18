@@ -1,0 +1,112 @@
+﻿diff --git "a/C:\\Users\\User\\.codex\\visualizations\\2026\\11\\kx108_zero_vote_guard_fix\\scripts\\obsidure_cli.py" "b/C:\\Users\\User\\Desktop\\OBSIDIA_WORK\\obsidia-f7-cli-handoff\\scripts\\obsidure_cli.py"
+index a7b5cb5..610bdb6 100644
+--- "a/C:\\Users\\User\\.codex\\visualizations\\2026\\11\\kx108_zero_vote_guard_fix\\scripts\\obsidure_cli.py"
++++ "b/C:\\Users\\User\\Desktop\\OBSIDIA_WORK\\obsidia-f7-cli-handoff\\scripts\\obsidure_cli.py"
+@@ -42,6 +42,7 @@ try:
+         BackupFailedError,
+         ImmutableBoundaryError,
+         AVDRPhase,
++        _is_strict_read_only,
+     )
+     _IMPORT_OK = True
+ except ImportError as _imp_err:
+@@ -107,6 +108,14 @@ def handle_special_command(cmd: str, agent: "AgentObsidure") -> bool:
+     """Retourne True si la commande a ├®t├® trait├®e."""
+     cmd = cmd.strip().lower()
+ 
++    if cmd.startswith("resume "):
++        parts = cmd.split()
++        if len(parts) >= 2:
++            agent.handle_r12_resume(parts[1])
++        else:
++            print("Usage: resume <checkpoint_id>")
++        return True
++
+     if cmd == "status":
+         print(f"  Phase courante : {C_OK(agent.phase.value)}")
+         print(f"  Cycles AVDR   : {agent._cycle}")
+@@ -156,6 +165,18 @@ def build_parser() -> argparse.ArgumentParser:
+                    help="Applique un proposal existant (HUMAN_APPROVED_WRITE)")
+     p.add_argument("--dry-run", action="store_true", help="Audit seul ÔÇö aucun patch g├®n├®r├®")
+     p.add_argument("--quiet", "-q", action="store_true", help="Sortie minimale")
++    sup = p.add_argument_group("mode supervise R12 (distinct du CLI AVDR historique)")
++    sup.add_argument("--supervised", choices=["status", "prepare", "inspect", "holds", "evidence", "verification", "authorize"],
++                     default=None, help="Mode supervise : client du backend R12 (aucune autorite d'action)")
++    sup.add_argument("--mission-id", default=None)
++    sup.add_argument("--checkpoint-id", default=None)
++    sup.add_argument("--ticket-id", default=None)
++    sup.add_argument("--payload-file", default=None, help="JSON de preparation (prepare)")
++    sup.add_argument("--execution-authority-hash", default=None, help="Autorisation HUMAINE explicite (authorize)")
++    sup.add_argument("--human-authorization-reference", default=None, help="Reference d'autorisation humaine (authorize)")
++    sup.add_argument("--confirm-human-authorization", action="store_true",
++                     help="Atteste que l'humain autorise explicitement ce hash (requis pour authorize)")
++    sup.add_argument("--json", action="store_true", help="Sortie JSON (mode supervise)")
+     p.add_argument("--version", action="version", version="obsidure 2.0.0")
+     return p
+ 
+@@ -164,6 +185,26 @@ def main() -> int:
+     parser = build_parser()
+     args   = parser.parse_args()
+ 
++    # ÔöÇÔöÇ Mode supervis├® R12 ÔÇö client du backend canonique, ind├®pendant d'AVDR ÔöÇÔöÇ
++    if args.supervised:
++        if str(_SCRIPT_DIR) not in sys.path:
++            sys.path.insert(0, str(_SCRIPT_DIR))
++        import obsidure_cli_supervised_r12 as _sup
++        return _sup.run_supervised(
++            args.supervised,
++            api=args.api,
++            args={
++                "mission_id": args.mission_id,
++                "checkpoint_id": args.checkpoint_id,
++                "ticket_id": args.ticket_id,
++                "payload_file": args.payload_file,
++                "execution_authority_hash": args.execution_authority_hash,
++                "human_authorization_reference": args.human_authorization_reference,
++                "confirm_human_authorization": args.confirm_human_authorization,
++                "json": args.json,
++            },
++        )
++
+     if not _IMPORT_OK:
+         print(C_ERR(f"Erreur d'import : {_IMPORT_ERR}"))
+         print(C_WARN("V├®rifiez que periphery/agents/agent_obsidure.py est pr├®sent."))
+@@ -240,6 +281,18 @@ def main() -> int:
+             print(f"  Source      : {result.source}")
+             print(f"  Risk flags  : {result.risk_flags}")
+             return 0
++        if _is_strict_read_only(objective):
++            # READ_ONLY strict : phase A seule, aucun proposal AVDR n'est cr├®├®.
++            try:
++                result = agent.run_read_only_audit(objective)
++            except ProtectedPathError as exc:
++                print(C_ERR(f"\n  BLOC ABSOLU : {exc}"))
++                return 2
++            print(C_OK("  [READ_ONLY] Audit seul ÔÇö aucun proposal, aucune sandbox, aucun backup."))
++            print(f"  Intent      : {result.intent}")
++            print(f"  Source      : {result.source}")
++            print(f"  Risk flags  : {result.risk_flags}")
++            return 0
+         try:
+             proposal = agent.run_cycle(objective)
+             if not args.quiet:
+@@ -292,9 +345,19 @@ def main() -> int:
+                     break
+                 continue
+ 
++            if _is_strict_read_only(objective):
++                try:
++                    result = agent.run_read_only_audit(objective)
++                    print(C_OK(f"  [READ_ONLY] intent={result.intent} source={result.source} ÔÇö aucun proposal cr├®├®."))
++                except ProtectedPathError as exc:
++                    print(C_ERR(f"  BLOC ABSOLU : {exc}"))
++                    break
++                continue
++
+             try:
+                 proposal = agent.run_cycle(objective)
+                 print(C_OK(f"\n  Proposal pr├¬t : _PATCH_PROPOSALS/{proposal.proposal_id}/RECEIPT.md"))
++                agent.handle_r12_handoff()
+             except ProtectedPathError as exc:
+                 print(C_ERR(f"  BLOC ABSOLU : {exc}"))
+                 break

@@ -1,0 +1,787 @@
+{
+ "schema": "OBSIDIA_UNIFIED_SOURCE_MANIFEST_V1",
+ "label": "obsidure-x108-f7-cli-handoff-20261202",
+ "origin": {
+  "kind": "git",
+  "path": "C:\\Users\\User\\Desktop\\obsidia-claude-linguistique",
+  "origin_url": "https://github.com/Eaubin08/obsidia-x108-proofs.git",
+  "ref": "reconciliation/portable-20261202-f7-cli-handoff-contributions",
+  "commit": "78ce23980d68236ff155327a021c3253d2420005",
+  "exclude": [],
+  "match": "obsidure"
+ },
+ "imported_at": "2026-12-18T18:01:06+00:00",
+ "filters": {
+  "extensions": [
+   ".cjs",
+   ".csv",
+   ".html",
+   ".js",
+   ".json",
+   ".jsx",
+   ".lean",
+   ".md",
+   ".mjs",
+   ".ps1",
+   ".py",
+   ".rst",
+   ".sh",
+   ".toml",
+   ".ts",
+   ".tsx",
+   ".txt",
+   ".yaml",
+   ".yml"
+  ],
+  "max_bytes": 300000
+ },
+ "snapshot_sha256": "45103de4c675c314b1f07b944dffc14a47f0d039c825a01fd134d1a8b54c9bd7",
+ "file_count": 148,
+ "skipped": {
+  "secret": 0,
+  "chemin": 0
+ },
+ "skipped_secret_paths": [],
+ "files": [
+  {
+   "path": "docs/OBSIDURE_RUNTIME_ARCHITECTURE_V1.md",
+   "bytes": 1268,
+   "sha256": "18490ada59e3b380bca644202e49f0b2bc821fd690b11234ac73ab07e889e059"
+  },
+  {
+   "path": "docs/OBSIDURE_RUNTIME_CONFORMANCE_MATRIX_V1.md",
+   "bytes": 768,
+   "sha256": "f360facf23c1f8ae17fccd59c3a94c01e19cc5c7c9bfcb56015952dc04d9cebd"
+  },
+  {
+   "path": "docs/performance/OBSIDURE_CANON_ONLY_LEAN_CLOSURE_COST_METRICS_V0.md",
+   "bytes": 1281,
+   "sha256": "5aebcd14dd0f04b1b0c1f3d92ece91f0e905c35f5aeac6621ee3c1bccacc2c3f"
+  },
+  {
+   "path": "docs/performance/OBSIDURE_COMPLETE_LEAN_SURFACE_COST_METRICS_V0.md",
+   "bytes": 2300,
+   "sha256": "ac528ab1c99b74bc5b3027cebc4ab2d337f6b21668405c31f5fbd4913bbfcf6d"
+  },
+  {
+   "path": "docs/performance/OBSIDURE_REAL_CASE_COST_METRICS_V0.md",
+   "bytes": 1567,
+   "sha256": "d4f6c2ad8469e82e13466aa09438c063e450762f48c1c62e38af65baaebee46b"
+  },
+  {
+   "path": "docs/protocols/OBSIDURE_APPLY_PROTOCOL.md",
+   "bytes": 3273,
+   "sha256": "70c1a7d0c78c058136ac0a3c7c51745899aaf48f37679633dbe7d8cf6e26fb3b"
+  },
+  {
+   "path": "docs/runtime/OBSIDIA_AGENT_OBSIDURE_MANUAL_V1.md",
+   "bytes": 18513,
+   "sha256": "7676373aeec3cf2ec4b2487f4f2dd05857fd2dac780f9770ef094a09d37e89df"
+  },
+  {
+   "path": "periphery/agents/agent_obsidure.py",
+   "bytes": 219712,
+   "sha256": "4f0e8972700dfdb4a769903fb068070716718660bd667315929c91b4005e7b4b"
+  },
+  {
+   "path": "periphery/agents/obsidure_desired_state_bridge.py",
+   "bytes": 9219,
+   "sha256": "31f5daed1e8849deff1dbefa6d92f29f2a31734255f55de4778c5499c8a16250"
+  },
+  {
+   "path": "periphery/agents/obsidure_math_memory_provider.py",
+   "bytes": 5136,
+   "sha256": "d6e0d823c250c022be92286078ef5d0bcd23e0f35106735cb46c6f3056355f14"
+  },
+  {
+   "path": "periphery/agents/obsidure_native_decomposer.py",
+   "bytes": 6086,
+   "sha256": "6e9da1b16e37d9b6c801dfe141670c2785ff90d0be2d78f015766407d87c12ad"
+  },
+  {
+   "path": "periphery/agents/obsidure_native_engineering_consumer.py",
+   "bytes": 11278,
+   "sha256": "25c0677ece3027838fe04a8bad6dfde5a36419f0ab7f9d6b135b3aa3bae6fbe7"
+  },
+  {
+   "path": "periphery/agents/obsidure_native_executor.py",
+   "bytes": 26792,
+   "sha256": "69ff5ba04df0604b417eaafe075f02aa2d031549de7428eea90fcaaaba50e09c"
+  },
+  {
+   "path": "periphery/agents/obsidure_native_plan.py",
+   "bytes": 6910,
+   "sha256": "53d43112fd9042a72ea663e490d9a0fb9d21902d98cbb3175954738e25aad468"
+  },
+  {
+   "path": "periphery/agents/obsidure_native_program_executor.py",
+   "bytes": 5484,
+   "sha256": "c111e93ce1cf16c137973a156177d66243214fc633e01e86153ed4dc47b1f546"
+  },
+  {
+   "path": "periphery/agents/obsidure_native_repair_proposal.py",
+   "bytes": 11425,
+   "sha256": "2a14a0f491c5e1a981674d7387803dd5593abadea466f4898d291889b33123f3"
+  },
+  {
+   "path": "periphery/agents/obsidure_native_semantic_compiler.py",
+   "bytes": 28115,
+   "sha256": "88fe2092161ecacd7386758f070e00da4755b93074a8102c92b7add522237325"
+  },
+  {
+   "path": "periphery/agents/obsidure_reasoning_provider.py",
+   "bytes": 16401,
+   "sha256": "bce3d527f096107909676d8f86758044648cf0e2cb5c21127d8bd5b144927f33"
+  },
+  {
+   "path": "periphery/agents/obsidure_repair_bridge.py",
+   "bytes": 22237,
+   "sha256": "fdfbc9b7c10a3039d31d72a871d0473b87b46cbf922918f669f07e2d10fb72a8"
+  },
+  {
+   "path": "periphery/agents/obsidure_repair_contract.py",
+   "bytes": 16132,
+   "sha256": "1dbb49eea44d8b02e5c7a5ee988a232fcd43fd461f65c0a0a711b24b9e129ba3"
+  },
+  {
+   "path": "periphery/agents/obsidure_repair_execution_handoff.py",
+   "bytes": 6830,
+   "sha256": "3d6acf34861b06b26677b1bb4655132cfd87d3bae1cf3332c84fda46fdb51ce6"
+  },
+  {
+   "path": "periphery/obsidure_math_memory_readonly/BRANCH_REGISTRY.json",
+   "bytes": 4612,
+   "sha256": "4657a3e44b08ae5cd7a4a2117fb8f03afb5c5146efad89211c40a9c81f00a8d8"
+  },
+  {
+   "path": "periphery/obsidure_math_memory_readonly/MATH_MEMORY_INDEX.json",
+   "bytes": 262864,
+   "sha256": "250acd81693863a6e3e630ad3adb37683753ca09350071b8eb64338d085eb52c"
+  },
+  {
+   "path": "periphery/obsidure_math_memory_readonly/MATH_MEMORY_LEAN_CLOSURE_MAP.json",
+   "bytes": 93115,
+   "sha256": "ef5d78a348aaa1580ac8c349a0b10ebecda904ac999c31f77c17e21d3f5edefe"
+  },
+  {
+   "path": "periphery/obsidure_math_memory_readonly/METRICS_CANDIDATES.md",
+   "bytes": 4805,
+   "sha256": "c8511c857afe8566efa7502fe9a70b7cfcca23b6ab29095ef0d7eedcb10ee010"
+  },
+  {
+   "path": "periphery/obsidure_math_memory_readonly/MISSING_OR_UNSTABLE_DEFINITIONS.md",
+   "bytes": 6354,
+   "sha256": "dc1b99b0dcfe10185be64fec3298144144341245826cf59eff08a202435d3821"
+  },
+  {
+   "path": "periphery/obsidure_math_memory_readonly/OBSIDURE_RETRIEVAL_GUIDE.md",
+   "bytes": 5996,
+   "sha256": "feb340d7f990287a6dac340e7a915ffa9af0d16eed9746625802ecd6fac77b36"
+  },
+  {
+   "path": "periphery/obsidure_math_memory_readonly/PEPITES_TRACEABILITY_MATRIX.md",
+   "bytes": 5299,
+   "sha256": "b28aa76be56ebf0ef57ab6f23a1b051247c88e7412079e16f0eef72b61753b21"
+  },
+  {
+   "path": "periphery/obsidure_math_memory_readonly/SOURCE_LEDGER.md",
+   "bytes": 8234,
+   "sha256": "29b3dea1af267fc02f3c1d01fb131d95f92963bb8508d80176010e5ee456f679"
+  },
+  {
+   "path": "periphery/obsidure_math_memory_readonly/source_snapshots/README.md",
+   "bytes": 3229,
+   "sha256": "a768fcf52a7cead741ebab347a61cafc791de232ecf993e480545b639077e143"
+  },
+  {
+   "path": "periphery/tests/test_brody_obsidure_modify_existing_sandbox_e2e.py",
+   "bytes": 3820,
+   "sha256": "2aa6006028e8d8c71c97fa092b04aaeb700cecbc0e0c964432b569c93e089c1c"
+  },
+  {
+   "path": "periphery/tests/test_brody_obsidure_modify_field_sandbox_e2e.py",
+   "bytes": 7799,
+   "sha256": "344e45f4e1eac25922dbdf63194e1a144bcdff454138de6cf411b4c87dad5035"
+  },
+  {
+   "path": "periphery/tests/test_brody_obsidure_modify_method_sandbox_e2e.py",
+   "bytes": 8703,
+   "sha256": "b06853f59efeffd4c85603918ef34fe9eecefad541a5e4fdf0a4f1d08727e6bd"
+  },
+  {
+   "path": "periphery/tests/test_brody_obsidure_multistep_sandbox_e2e.py",
+   "bytes": 7494,
+   "sha256": "85cb70c7d08cdcb7fd95d30f86d4023bc31c512a6f8cdcb55af297d6b6e810ce"
+  },
+  {
+   "path": "periphery/tests/test_brody_obsidure_native_sandbox_e2e.py",
+   "bytes": 5405,
+   "sha256": "e5332468aacfa7624afb295247c2ac4eaa7d08280ce1bd53429225caf57fd6b3"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_c278_runtime_gate.py",
+   "bytes": 11474,
+   "sha256": "4f4dec4a68a14f6655ad9b4ab08f6b2dc20dfac6b3a598df960e138c4f7b63fb"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_desired_state_bridge.py",
+   "bytes": 5758,
+   "sha256": "1b3ceac325823276a9f2e6a998b3c69fa04e1065735c4e55498af53810371b24"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_desired_state_consumer.py",
+   "bytes": 5473,
+   "sha256": "bc10181a7c347c200ec160658d47b81b6c1a8dbd9c96085ff8d0122d3d07330b"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_decomposer.py",
+   "bytes": 4650,
+   "sha256": "f1c9a554bb4d4c31217bef167a4cad1fe30e42b45777eb94c8ad1c1864c0bea6"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_engineering_consumer.py",
+   "bytes": 3636,
+   "sha256": "00883a22c86ca219bc65958da77efffd95ce1004b9e29365306d0b4a5018f360"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_executor.py",
+   "bytes": 3727,
+   "sha256": "70c54f876b01d4f1e5f3550e236d1a32bc80dbcc577196f3b3792b4e041eb19e"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_executor_field_fail_closed.py",
+   "bytes": 2835,
+   "sha256": "b3cc0713986a38a8d7513d9a4468a1ef9621e1874f6a8095355ea9216ed8263b"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_executor_function_fail_closed.py",
+   "bytes": 3131,
+   "sha256": "9e6c325767267655df0b1e359eaba8574d8b98a0989397acf09204b2f318da0c"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_executor_method_fail_closed.py",
+   "bytes": 3915,
+   "sha256": "44a3fd00086517c83deeb39602698bf017658616d1290042d0a7cd403eeb7c31"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_plan.py",
+   "bytes": 1945,
+   "sha256": "2634f55bef11e61c6ba23f5a8d742aeffc2199ed28a281d184875c0bd86db908"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_program_executor.py",
+   "bytes": 5920,
+   "sha256": "dea4917c3f9f6cd3f8fb85dd8555ad37b66179b7dbea7d1722f7dc73134957c2"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_repair_proposal.py",
+   "bytes": 6746,
+   "sha256": "ab0692b1538b9dc572bd821e61439d678ebea4b750e15c260df15db3e6dc857e"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_semantic_compiler.py",
+   "bytes": 4635,
+   "sha256": "a1bdbd81ab06ba57787924ead78cfeb6af9a15f7ea29a99dc747dc88d3083ae2"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_native_semantic_logic.py",
+   "bytes": 9989,
+   "sha256": "21a01e7f8ebe2e77157453222e623433d53588fa7900dd0e76670adf95367112"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_python_route.py",
+   "bytes": 10458,
+   "sha256": "beb3cc573c3c5034b49f57dbac6e65fc43d16eea14750e2e9e494bab6c75641c"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_reasoning_e2e.py",
+   "bytes": 27332,
+   "sha256": "472a7c1653d49989bc5d29c3627cb08ae280ffb8bb29dee637f27e9927058c5d"
+  },
+  {
+   "path": "periphery/tests/test_obsidure_repair_cycle.py",
+   "bytes": 22062,
+   "sha256": "f28fa3ce7461fbdfa934ed5358c44d483e5792b6be892fee7400a8317a439b38"
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_ObsidureBoundary_NonDecision.lean",
+   "bytes": 452,
+   "sha256": "d1639e563db68ed33d3fdcd54c83bec04fc30b34031bb1939b58b30d0cca2599"
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_ObsidureCodeSurveillance_NonSovereign.lean",
+   "bytes": 569,
+   "sha256": "07cf84790a132938af5d3e0a54ea0c16790a5e60eb10247cbc14352ae2f197c1"
+  },
+  {
+   "path": "run_obsidure_T1.py",
+   "bytes": 2440,
+   "sha256": "c95fe1620a595d810e2262c1a24ba22c273d67128f35485ec97d8d82a127e252"
+  },
+  {
+   "path": "run_obsidure_l01.py",
+   "bytes": 969,
+   "sha256": "77e1e10362d11af4311ab7780679c52b5fbb6f393e9c09f7ccaebe5f082da0d3"
+  },
+  {
+   "path": "run_obsidure_l02.py",
+   "bytes": 1053,
+   "sha256": "ec73967dae3b05e2ce91b499ee7cae02378737c851f265821267b39cb8218b2f"
+  },
+  {
+   "path": "run_obsidure_l03.py",
+   "bytes": 875,
+   "sha256": "5769b868f929efc8416b3adcffdd2ca6de3f3fd54bf8f4b1ffbe9cf4145bf1ac"
+  },
+  {
+   "path": "run_obsidure_l04.py",
+   "bytes": 823,
+   "sha256": "470c3abfbb88ce0d95247335221dd9f8da9cb30dca85c7ccf43a7217811fefb2"
+  },
+  {
+   "path": "run_obsidure_l05.py",
+   "bytes": 872,
+   "sha256": "b9e400929d80a8fd819bfdcf0cabd4a048ef3e2c9914504244017b46bd30a342"
+  },
+  {
+   "path": "run_obsidure_l06.py",
+   "bytes": 882,
+   "sha256": "6a656275162edf2a262e16814baf214cbcf43ccf55be75334a84e44d289e7f20"
+  },
+  {
+   "path": "run_obsidure_l07.py",
+   "bytes": 829,
+   "sha256": "ab3a3d9a8f7d04e6098c7c1bd3dcb44f508a930d115178c49c34d71951aeb21f"
+  },
+  {
+   "path": "run_obsidure_p149.py",
+   "bytes": 1158,
+   "sha256": "009f7c0ed8091e39fa3a11cbd22811f795f136ae9ab1af12436906bb32891945"
+  },
+  {
+   "path": "run_obsidure_p155.py",
+   "bytes": 1087,
+   "sha256": "1836fa790408182414e66d891d9e4c1af3b63a8c877cf11585bab46d08daecce"
+  },
+  {
+   "path": "run_obsidure_p47.py",
+   "bytes": 929,
+   "sha256": "029942d04b80277829f0fa9bc6b167719ea6f7ac177f7f7c385aeaeb21ee17db"
+  },
+  {
+   "path": "run_obsidure_p48.py",
+   "bytes": 1036,
+   "sha256": "df3cbf6cfaebf8660a2f20ba47bc171484fa2a03ac6c654fef725dc030dd5bdf"
+  },
+  {
+   "path": "run_obsidure_p49.py",
+   "bytes": 1147,
+   "sha256": "5e38dc80bfec573e525c6b58c365b17731f698b3c4d7637ffd73d551469f4ef8"
+  },
+  {
+   "path": "run_obsidure_p50.py",
+   "bytes": 889,
+   "sha256": "043ee4a8b2c3a30f75a9da2c1d0b43a0f3fc72aa9fe2857ca9c7515b6cc97a22"
+  },
+  {
+   "path": "run_obsidure_p51.py",
+   "bytes": 1048,
+   "sha256": "2e68d5f2934f2af42813f920bf0e52ca9ceebfbbc1a86b9e79d2fe36342d61c6"
+  },
+  {
+   "path": "run_obsidure_p52.py",
+   "bytes": 1072,
+   "sha256": "f206e12874d114265e5ca36f410e49b5e1815bd9c48a1e3a9f7f4051604137a9"
+  },
+  {
+   "path": "run_obsidure_p53.py",
+   "bytes": 942,
+   "sha256": "623dace393ba762e827574fd310a517ed11ac9f130ab0666b08b865b7a785839"
+  },
+  {
+   "path": "run_obsidure_p54.py",
+   "bytes": 898,
+   "sha256": "5d39739289c976622614989e47d04b39a59d2620aa1975c801f31ce73d4f68cb"
+  },
+  {
+   "path": "run_obsidure_p55.py",
+   "bytes": 880,
+   "sha256": "a7bab9315fd95cd5770f64362d27d15201adc174520ce5fe8118ae4f517316ae"
+  },
+  {
+   "path": "run_obsidure_p56.py",
+   "bytes": 1114,
+   "sha256": "79af989c416c77c127a49d086f3a0b4c84b6600ec2f057ab7b3c4571a753931a"
+  },
+  {
+   "path": "run_obsidure_p57.py",
+   "bytes": 879,
+   "sha256": "988a2b47efb8cef91560a2142315ee7670161596ef1e6d500cbd25ef3af676e3"
+  },
+  {
+   "path": "run_obsidure_p58.py",
+   "bytes": 870,
+   "sha256": "232a00ccad9a5aa40ea118074bc30be6bf0e12883e162a2b122f9b271b207013"
+  },
+  {
+   "path": "run_obsidure_p59.py",
+   "bytes": 940,
+   "sha256": "3090028f8ce76aeff8084b9fdf0fef3168a3776075d40f6ba396cf52141c2df2"
+  },
+  {
+   "path": "run_obsidure_p60.py",
+   "bytes": 891,
+   "sha256": "ee058649c2da876621595f05c8dfa46e6bf7691326e7a74feb2195dd57c473fd"
+  },
+  {
+   "path": "run_obsidure_p61.py",
+   "bytes": 998,
+   "sha256": "2c34ba2304cb2f5d785652d08f99a2ad0e7e7e47dd746f6d09bcad2be5b4b46c"
+  },
+  {
+   "path": "run_obsidure_p62.py",
+   "bytes": 914,
+   "sha256": "b6009c5461fe7ca9e925f822613a89afebcddb851fad15d5d555d5744630025b"
+  },
+  {
+   "path": "run_obsidure_p63.py",
+   "bytes": 1044,
+   "sha256": "cdf2c63cf4fbc4090db02239dcdc79dd5ce0d8027bd5156f7816392fc24c0f37"
+  },
+  {
+   "path": "scripts/obsidure_bounded_apply.py",
+   "bytes": 22639,
+   "sha256": "4f6641e625fc5a5f32a530733d76d1c33e1cfd0aa7f548622c77604373a89e21"
+  },
+  {
+   "path": "scripts/obsidure_builder_proposal_v1.py",
+   "bytes": 20532,
+   "sha256": "f7f8ffc4a389d08284d90bea838113846c3d74290dde539d1b27c9ed87c63024"
+  },
+  {
+   "path": "scripts/obsidure_candidate_export_v1.py",
+   "bytes": 25979,
+   "sha256": "3ffa285721fd871f0b4c435fdaf58f5bb2b1eddf55ff39388f45bd5042596e6c"
+  },
+  {
+   "path": "scripts/obsidure_cli.py",
+   "bytes": 16972,
+   "sha256": "baf0e68853e931e10fb7e091751df28de171f0c15937bca5e866325b7f4fcff6"
+  },
+  {
+   "path": "scripts/obsidure_cli_supervised.py",
+   "bytes": 5323,
+   "sha256": "fa1368662e1e20946256c7f05c544779496384bf7179f6e15f768d7ac1af774e"
+  },
+  {
+   "path": "scripts/obsidure_cli_supervised_r12.py",
+   "bytes": 8539,
+   "sha256": "322eda4bca94231c3d043df216478542b283f60c8c133bef9a4c491753dac531"
+  },
+  {
+   "path": "scripts/obsidure_governance_handoff_v1.py",
+   "bytes": 14046,
+   "sha256": "0a3e10d70b0370bb504164b8ed81d9cfd7208376dc01b4ff241501879d656000"
+  },
+  {
+   "path": "scripts/obsidure_governed_patch_prepare_adapter_v1.py",
+   "bytes": 5636,
+   "sha256": "4d66798b1400db04271adfdb85f36c250f4608afeac803eb08b46abdc34400ef"
+  },
+  {
+   "path": "scripts/obsidure_local_developer_mission_adapter_v1.py",
+   "bytes": 21022,
+   "sha256": "92fd8f932e29fa8a7800af52ebc79db3208b703427dfb6cfe3153f45129eaeef"
+  },
+  {
+   "path": "scripts/obsidure_mission_candidate_supervised_state_adapter_v1.py",
+   "bytes": 20555,
+   "sha256": "bd0b2bf7f0dd759f04542541fe7e8953f38093cd5dd62ce8fd95127292e37bce"
+  },
+  {
+   "path": "scripts/obsidure_mission_semantic_bridge_v1.py",
+   "bytes": 28474,
+   "sha256": "e544fe98078e14d915c1ab056a77acdce437972412514d76dd7d66b90392495e"
+  },
+  {
+   "path": "scripts/obsidure_proposal_manifest_v1.py",
+   "bytes": 20274,
+   "sha256": "38c3c491c528516a78762af44f061990ec92507915e9e8becdd30ba302832e6a"
+  },
+  {
+   "path": "scripts/obsidure_proposal_validation_v1.py",
+   "bytes": 18522,
+   "sha256": "efb96452f7cc62e404820178d471e08873c65e5b0b7503994be780323a4a736a"
+  },
+  {
+   "path": "scripts/obsidure_repair_r9_adapter_v1.py",
+   "bytes": 22358,
+   "sha256": "69f6bddc95f3d4157080669077d5e6cbf8721d679daa6166d6fec1010bdd3a07"
+  },
+  {
+   "path": "scripts/obsidure_self_build_r9_prepare_adapter_v1.py",
+   "bytes": 25012,
+   "sha256": "91a632444dc766ecf9b4fc5f19a20d603d1f504e8d7fbd6c40c5a7c77c22af94"
+  },
+  {
+   "path": "scripts/obsidure_supervised_dependency_state_integration_v1.py",
+   "bytes": 10826,
+   "sha256": "4dc0ddc20bdbfb76bd4176fe2992e310e649980d2bfd32ae1b2a5a79d971a07c"
+  },
+  {
+   "path": "scripts/obsidure_supervised_execution_feedback_projection_v1.py",
+   "bytes": 19212,
+   "sha256": "c6a70e01f5be5dbfceabf42e87544a27d678aa59e020f03f5383d0ccbfb44613"
+  },
+  {
+   "path": "scripts/obsidure_supervised_execution_outcome_bridge_v1.py",
+   "bytes": 21430,
+   "sha256": "6a190680e9a7301a8ed369883cf3ef5dda3de3f72c3cc5b432547b82c1fc0fff"
+  },
+  {
+   "path": "scripts/obsidure_supervised_independent_verification_v1.py",
+   "bytes": 24692,
+   "sha256": "0eee2a9efd59925ddfa7e19f40564e71eac60bc76133af0c9027f6ec2d61a4ce"
+  },
+  {
+   "path": "scripts/obsidure_supervised_mission_checkpoint_v1.py",
+   "bytes": 15935,
+   "sha256": "3a84a0c4c7b4d2e9e2825591bd76e068c1763c179771c0b53f8c5437012113d5"
+  },
+  {
+   "path": "scripts/obsidure_supervised_mission_state_v1.py",
+   "bytes": 19363,
+   "sha256": "f172278eae9e50f3c418c591ac24f05985c8b5f84fa8f1636a7656efbd6ab30a"
+  },
+  {
+   "path": "scripts/obsidure_supervised_mission_stepper_v1.py",
+   "bytes": 11747,
+   "sha256": "75602c189ea27c73b40563914d7ceff589506ef98a14108da2dedead15dfe972"
+  },
+  {
+   "path": "scripts/obsidure_supervised_multi_ticket_loop_v1.py",
+   "bytes": 16571,
+   "sha256": "47d5612b008f82d775d051131815ffe9fc777afd5273afe4b4a326d3ae0adcb4"
+  },
+  {
+   "path": "scripts/obsidure_supervised_prepare_feedback_projection_v1.py",
+   "bytes": 17040,
+   "sha256": "0374fb9ac736f05b7ef5492fd700d6394d790c9a6a3bf97490499a1eed8c54d4"
+  },
+  {
+   "path": "scripts/obsidure_supervised_prepare_handoff_v1.py",
+   "bytes": 15075,
+   "sha256": "bfeddb47e7f7b9583e3b333df2784785a2499191654a014b113a6efc189ba099"
+  },
+  {
+   "path": "scripts/obsidure_synth_session.py",
+   "bytes": 15232,
+   "sha256": "21ef3e3f2abb31fbb68a4ee0fdc486177a18d828c15e3588cffe55b5cea168ea"
+  },
+  {
+   "path": "scripts/obsidure_tooling_candidate_v1.py",
+   "bytes": 21307,
+   "sha256": "a8b224cbf18df207289b7c2778ba957cf085318ac9ca0277a4bcb938af9b82d8"
+  },
+  {
+   "path": "scripts/obsidure_transitive_hold_projection_v1.py",
+   "bytes": 17016,
+   "sha256": "24a4305b5b43c00dcb40b64ef0823e3786e8e80c2073bb8fd910d23a8abb1d45"
+  },
+  {
+   "path": "scripts/performance/run_obsidure_real_case_cost_metrics_v0.py",
+   "bytes": 12696,
+   "sha256": "9c42ab38e43bfecf024e5c3841bc2618535a05c7423f9b28e2bd45cccb404b10"
+  },
+  {
+   "path": "scripts/providers/obsidure_native_solve_engine_v1.py",
+   "bytes": 18102,
+   "sha256": "e3319fa15338398834c0cccaf26c9dc8c0e48685ffecbd80c653331eae567632"
+  },
+  {
+   "path": "scripts/providers/obsidure_native_tooling_backend_v1.py",
+   "bytes": 9020,
+   "sha256": "923504d0892bb38eef5a4e341010b9e8471f3b91981eb595eed2dfeb9c442e18"
+  },
+  {
+   "path": "scripts/providers/obsidure_runtime_contract_v1.py",
+   "bytes": 1777,
+   "sha256": "804dfcbb532d0ec13de1dd006dd5150cff454a6393469a41fbfae9cc273622c9"
+  },
+  {
+   "path": "scripts/providers/obsidure_runtime_engine_v1.py",
+   "bytes": 1146,
+   "sha256": "4feb0a346f919497aeefa05bdd11be07c2a10ff52bb650e971fbaa6514aa6b1e"
+  },
+  {
+   "path": "scripts/providers/obsidure_runtime_flow_adapter_v1.py",
+   "bytes": 1334,
+   "sha256": "7c40db461b86a0d98cf93f4942ea32c505156925436fe6c8a896a5116b3973d6"
+  },
+  {
+   "path": "scripts/providers/obsidure_runtime_receipt_adapter_v1.py",
+   "bytes": 1627,
+   "sha256": "cf5d96495073884bb9973fd47a5bb237953c2323417a5e38675f073bbe2f204e"
+  },
+  {
+   "path": "scripts/run_agent_obsidure.ps1",
+   "bytes": 3483,
+   "sha256": "400f9d9d179ff2133684fc58103076c36870fabcaebca28929d6dd76fe57e28d"
+  },
+  {
+   "path": "tests/cli/providers/test_cg9_brody_obsidure_global_conformance_v1.py",
+   "bytes": 2613,
+   "sha256": "e333ef7223c25f94b0922cc997b67729e8a6c8053e893e5d3e2a61c83929b547"
+  },
+  {
+   "path": "tests/cli/providers/test_obsidure_runtime_contract_v1.py",
+   "bytes": 1448,
+   "sha256": "c377adbe8844abb9695c5f4fe4cedb5df12c82c091d2703ee420adb7b0a48d91"
+  },
+  {
+   "path": "tests/cli/providers/test_obsidure_runtime_end_to_end_v1.py",
+   "bytes": 1743,
+   "sha256": "be4ec8bd16c0d287280774f8b59eb62edc835d146964d96cf2b6e6f16625f416"
+  },
+  {
+   "path": "tests/cli/providers/test_obsidure_runtime_engine_v1.py",
+   "bytes": 1224,
+   "sha256": "1abcb9a3157c24986c140dee2c79b3e78000c637f19d3892c35f943ebc7fc342"
+  },
+  {
+   "path": "tests/cli/providers/test_obsidure_runtime_flow_adapter_v1.py",
+   "bytes": 1346,
+   "sha256": "e43c1c421007b7fc9f5a15347b51d2b07f87aae628f9f6b479baa13e8bee6e15"
+  },
+  {
+   "path": "tests/cli/providers/test_obsidure_runtime_receipt_adapter_v1.py",
+   "bytes": 1465,
+   "sha256": "a83455aaeb27d73732373aa19cc2e8aa5c98f324bbee21d272727ba552f09ea1"
+  },
+  {
+   "path": "tests/fixtures/obsidure_apply_v1/session_synth_01/approved_scope.json",
+   "bytes": 321,
+   "sha256": "f6db66b0cfc53577961cb5aca4e304fe6637238cf319fc2214bd573b60d7cdf7"
+  },
+  {
+   "path": "tests/fixtures/obsidure_apply_v1/session_synth_01/proposal_stub.json",
+   "bytes": 1204,
+   "sha256": "acc64ebce03c762bb2f1d8e9e246ba6865f6ab993c4b7976e6ff119446b1dce5"
+  },
+  {
+   "path": "tests/fixtures/obsidure_apply_v1/session_synth_01/sandbox/target_peripheral.py",
+   "bytes": 291,
+   "sha256": "427cc9b0cbb110bb99814f80980d6f82db55994f35d58c3b5f3dffce7c6f4fcb"
+  },
+  {
+   "path": "tests/fixtures/obsidure_apply_v1/session_synth_01/target_peripheral.py",
+   "bytes": 280,
+   "sha256": "9d130633022d9f4c06de7433a2496b11e5984d7cd1f7bbf34c9a421a5313e45d"
+  },
+  {
+   "path": "tests/gates/test_obsidia_obsidure_bridge_v1.py",
+   "bytes": 5887,
+   "sha256": "492e739b45aa92617d75d3aa6670c704330fb74414fc293e22af16db0b5d3e5f"
+  },
+  {
+   "path": "tests/gates/test_obsidure_proposal_reader_v2.py",
+   "bytes": 12314,
+   "sha256": "50887089a5daee2ad0faf68df98f422e687fe7d75e620c53244417ed7fe5925c"
+  },
+  {
+   "path": "tests/test_obsidure_boundary_strategy_regression.py",
+   "bytes": 13278,
+   "sha256": "4c875ed9cc3a08e6375932fecbef2efc3341209a29cb51afac5127f2cbaa2ca6"
+  },
+  {
+   "path": "tests/test_obsidure_bounded_apply_v1.py",
+   "bytes": 28083,
+   "sha256": "44a26d3ceccdceedb7f0a0c5a7ebb463cb3e1cf270169fab1976162a0ac5a773"
+  },
+  {
+   "path": "tests/test_obsidure_cli_r12_f7.py",
+   "bytes": 1822,
+   "sha256": "bab7e6ff0d4d48967601889002dc7f19af815937baca9ae84517dfc65f9f8924"
+  },
+  {
+   "path": "tests/test_obsidure_cli_supervised_r12_f7.py",
+   "bytes": 5803,
+   "sha256": "474aaf1ccb2d3fdef923dd77983de1c6db4640be904f6bd9ec9c4b0f97129397"
+  },
+  {
+   "path": "tests/test_obsidure_code_surveillance_theorem_set.py",
+   "bytes": 19939,
+   "sha256": "896228214c9cb77be24f2a7781d926282a7cc19a3d4968b81c97f8e2589ba96f"
+  },
+  {
+   "path": "tests/test_obsidure_domain_kernel_invariant_template.py",
+   "bytes": 11922,
+   "sha256": "23bb908104087f48a9d6c54f43366c402f9a8875d1308474b3db6980b178ad75"
+  },
+  {
+   "path": "tests/test_obsidure_math_memory_provider.py",
+   "bytes": 4214,
+   "sha256": "208984f529f172b0b05ff76cb7f816f60cc50fa4494b4c1e4e74763ae107b98b"
+  },
+  {
+   "path": "tests/test_obsidure_memory_invariant_template.py",
+   "bytes": 18801,
+   "sha256": "ed7044f0712f26f105820d90bc31aaf5dd32d2524c731a684720cb8ccab7b177"
+  },
+  {
+   "path": "tests/test_r10_b1_obsidure_repair_r9_adapter.py",
+   "bytes": 10314,
+   "sha256": "35fab622601786cf22203119c82242028bfa9253e40449c1841f5c13a80bc7b9"
+  },
+  {
+   "path": "tests/test_r10_b2_obsidure_repair_loop_reconnection.py",
+   "bytes": 10200,
+   "sha256": "99bcbcd81cd8237b7c91d37bd0a3c33267d46c26e8f8c7f38ae7f44594ab27de"
+  },
+  {
+   "path": "tests/test_r10_b3_obsidure_repair_outcome_feedback.py",
+   "bytes": 21070,
+   "sha256": "3e3f17223d7fa80add8e8d76e66cae79267c9a200ec7a93b4d37dda0c15ce319"
+  },
+  {
+   "path": "tests/test_r12_b1_obsidure_mission_semantic_bridge.py",
+   "bytes": 13494,
+   "sha256": "4eb4a802afcaecc56353319b810dda04ae9fd60d5dea49728bdaa3aeb8323072"
+  },
+  {
+   "path": "tests/test_r8_obsidure_candidate_export_v1.py",
+   "bytes": 9458,
+   "sha256": "abb66820d88e9c0e57d83214fc16b5b1bbf8bdbb768f34eb80bb354b2e25f013"
+  },
+  {
+   "path": "tests/test_r8_obsidure_tooling_candidate_v1.py",
+   "bytes": 10532,
+   "sha256": "7f2e674a1ba5a4969c46e293ead0a8b675b19f741326152e64dfea5416d25cd3"
+  },
+  {
+   "path": "tests/test_r9_b1_obsidure_builder_proposal.py",
+   "bytes": 8745,
+   "sha256": "fb38cf2d3198db5fd406c7c5018efa0631e1c59c0629c4c7c2e9bc880d6ea5c9"
+  },
+  {
+   "path": "tests/test_r9_b2_obsidure_proposal_manifest.py",
+   "bytes": 10631,
+   "sha256": "2f2edbdbf2174074c6b139bc58455c6d7e244f138dc2796f35f75dee275efe78"
+  },
+  {
+   "path": "tests/test_r9_b3_obsidure_proposal_validation.py",
+   "bytes": 10381,
+   "sha256": "0f2e55f6d782613b5f8e3698273018318530107730ef37c9d736a019ca94b571"
+  },
+  {
+   "path": "tests/test_r9_b4_obsidure_governance_handoff.py",
+   "bytes": 10677,
+   "sha256": "e897f0b92c0c690530c9e1501c60c25ca8c8e763a480c6f9a4585f21691a0089"
+  },
+  {
+   "path": "tests/test_r9_b5_obsidure_governed_patch_prepare_adapter.py",
+   "bytes": 10691,
+   "sha256": "f752e91170ce8d20e69344eb8a0b418aea7fac3d5e817d03a66556d3800a0ad6"
+  }
+ ]
+}

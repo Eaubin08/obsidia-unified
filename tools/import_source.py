@@ -102,35 +102,40 @@ def write_snapshot(label: str, items: Iterable[tuple[str, bytes]], origin: dict,
     return manifest
 
 
+def _skipped(rel: str, exclude: tuple[str, ...], match: str = "") -> bool:
+    """Vrai si le chemin est exclu, ou s'il ne correspond pas à l'expression --match (insensible à la casse)."""
+    return _excluded(rel, exclude) or bool(match and not re.search(match, rel, re.I))
+
+
 def _excluded(rel: str, exclude: tuple[str, ...]) -> bool:
     return any(rel == e.strip('/') or rel.startswith(e.strip('/') + '/') for e in exclude)
 
 
-def local_items(src: Path, exclude: tuple[str, ...] = ()) -> Iterable[tuple[str, bytes]]:
+def local_items(src: Path, exclude: tuple[str, ...] = (), match: str = "") -> Iterable[tuple[str, bytes]]:
     for folder, dirnames, filenames in os.walk(src, followlinks=False):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")]
         for name in filenames:
             path = Path(folder) / name
             rel = path.relative_to(src).as_posix()
             try:
-                if path.is_symlink() or _excluded(rel, exclude) or not wanted(rel, path.stat().st_size):
+                if path.is_symlink() or _skipped(rel, exclude, match) or not wanted(rel, path.stat().st_size):
                     continue
                 yield rel, path.read_bytes()
             except OSError:
                 continue
 
 
-def import_local(src: Path, label: str, root: Path = SOURCES, force: bool = False, exclude: tuple[str, ...] = ()) -> dict:
+def import_local(src: Path, label: str, root: Path = SOURCES, force: bool = False, exclude: tuple[str, ...] = (), match: str = "") -> dict:
     if not src.is_dir():
         raise FileNotFoundError(f"Dossier introuvable : {src}")
-    return write_snapshot(label, local_items(src, exclude), {"kind": "local", "path": str(src), "exclude": list(exclude)}, root, force)
+    return write_snapshot(label, local_items(src, exclude, match), {"kind": "local", "path": str(src), "exclude": list(exclude), "match": match}, root, force)
 
 
 def _git(repo: Path, *args: str) -> bytes:
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, check=True).stdout
 
 
-def git_items(repo: Path, commit: str, exclude: tuple[str, ...] = ()) -> Iterable[tuple[str, bytes]]:
+def git_items(repo: Path, commit: str, exclude: tuple[str, ...] = (), match: str = "") -> Iterable[tuple[str, bytes]]:
     """Fichiers d'un commit lus directement dans la base Git (le dépôt n'est ni modifié ni extrait)."""
     wanted_blobs: list[tuple[str, str]] = []
     for entry in _git(repo, "ls-tree", "-r", "-l", "-z", commit).split(b"\0"):
@@ -139,7 +144,7 @@ def git_items(repo: Path, commit: str, exclude: tuple[str, ...] = ()) -> Iterabl
         meta, _, raw_path = entry.partition(b"\t")
         mode, kind, obj, size = meta.decode().split(None, 3)
         path = raw_path.decode("utf-8", errors="replace")
-        if kind == "blob" and mode in ("100644", "100755") and not _excluded(path, exclude) and wanted(path, int(size) if size.strip().isdigit() else MAX_BYTES + 1):
+        if kind == "blob" and mode in ("100644", "100755") and not _skipped(path, exclude, match) and wanted(path, int(size) if size.strip().isdigit() else MAX_BYTES + 1):
             wanted_blobs.append((path, obj))
     proc = subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     try:
@@ -157,7 +162,7 @@ def git_items(repo: Path, commit: str, exclude: tuple[str, ...] = ()) -> Iterabl
         proc.wait()
 
 
-def import_git(repo: Path, ref: str, label: str, root: Path = SOURCES, force: bool = False, exclude: tuple[str, ...] = ()) -> dict:
+def import_git(repo: Path, ref: str, label: str, root: Path = SOURCES, force: bool = False, exclude: tuple[str, ...] = (), match: str = "") -> dict:
     if not (repo / ".git").exists():
         raise FileNotFoundError(f"Pas un dépôt Git : {repo}")
     commit = _git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
@@ -165,7 +170,7 @@ def import_git(repo: Path, ref: str, label: str, root: Path = SOURCES, force: bo
         remote = re.sub(r"://[^@/\s]+@", "://", _git(repo, "remote", "get-url", "origin").decode().strip())
     except subprocess.CalledProcessError:
         remote = ""  # dépôt sans origine
-    return write_snapshot(label, git_items(repo, commit, exclude), {"kind": "git", "path": str(repo), "origin_url": remote, "ref": ref, "commit": commit, "exclude": list(exclude)}, root, force)
+    return write_snapshot(label, git_items(repo, commit, exclude, match), {"kind": "git", "path": str(repo), "origin_url": remote, "ref": ref, "commit": commit, "exclude": list(exclude), "match": match}, root, force)
 
 
 def _call(endpoint: str, **query):
@@ -214,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     source.add_argument("--git", metavar="DEPOT_LOCAL", help="dépôt Git local : lit la branche --ref sans rien modifier")
     parser.add_argument("--ref", help="branche (avec --github ou --git)")
     parser.add_argument("--exclude", action="append", default=[], metavar="PREFIXE", help="dossier à ne pas importer (répétable)")
+    parser.add_argument("--match", default="", metavar="REGEX", help="ne garder que les chemins qui correspondent (insensible à la casse)")
     parser.add_argument("--readonly", action="store_true", help="verrouiller les fichiers en lecture seule")
     parser.add_argument("--label", help="nom du dossier dans sources/")
     parser.add_argument("--force", action="store_true", help="remplacer un instantané existant (sources/ seulement)")
@@ -222,11 +228,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.local:
             if not args.label:
                 parser.error("--label est requis avec --local")
-            manifest = import_local(Path(args.local), args.label, force=args.force, exclude=tuple(args.exclude))
+            manifest = import_local(Path(args.local), args.label, force=args.force, exclude=tuple(args.exclude), match=args.match)
         elif args.git:
             if not args.label or not args.ref:
                 parser.error("--label et --ref sont requis avec --git")
-            manifest = import_git(Path(args.git), args.ref, args.label, force=args.force, exclude=tuple(args.exclude))
+            manifest = import_git(Path(args.git), args.ref, args.label, force=args.force, exclude=tuple(args.exclude), match=args.match)
         else:
             if not args.ref:
                 parser.error("--ref est requis avec --github")

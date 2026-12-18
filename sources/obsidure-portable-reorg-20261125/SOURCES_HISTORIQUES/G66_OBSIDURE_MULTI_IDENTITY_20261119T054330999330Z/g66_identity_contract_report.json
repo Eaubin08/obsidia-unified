@@ -1,0 +1,33 @@
+{
+  "mission": "G66",
+  "root_identity": "OBSIDURE_ID",
+  "role_identities": [
+    "OBSIDURE_AUTHORIZED_EXECUTION",
+    "OBSIDURE_OBSERVATION",
+    "OBSIDURE_PREFLIGHT"
+  ],
+  "execution_identity": "PER_TASK_EXECUTION_ID",
+  "tests": {
+    "OBSERVATION": "PASS",
+    "PREFLIGHT": "PASS",
+    "OBSERVATION_CANNOT_PROPOSE": "PASS",
+    "PREFLIGHT_CANNOT_EXECUTE": "PASS",
+    "EXECUTION_REQUIRES_TICKET": "PASS",
+    "FAKE_TICKET_NOT_AUTHORIZATION": "PASS",
+    "UNKNOWN_ROLE": "PASS",
+    "ROOT_SPOOFING": "PASS",
+    "MINT_INJECTION": "PASS",
+    "UNAUTHORIZED_ACT": "PASS",
+    "PREFLIGHT_TICKET_INJECTION": "PASS"
+  },
+  "module_sha256": "d0d044ba11b045cc1ed338284cc3fe2255755f37bd9a71b0df3e834ed4f9425f",
+  "cryptographic_keys_created": false,
+  "persistent_keys_installed": false,
+  "authorized_execution_enabled": false,
+  "external_kx108_ticket_verification": "REQUIRED",
+  "identity_is_authority": false,
+  "economic_value_certified": false,
+  "mint_allowed": false,
+  "freeze": "HOLD",
+  "authority": "KX108_ONLY"
+}

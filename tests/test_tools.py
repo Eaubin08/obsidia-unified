@@ -126,3 +126,30 @@ def test_readonly_lock_and_force_replace(tmp_path):
 def test_exclude_prefix_does_not_match_similar_names(tmp_path):
     assert imp._excluded("apps/x.py", ("apps",)) and imp._excluded("apps", ("apps/",))
     assert not imp._excluded("applications/x.py", ("apps",))
+
+
+def test_match_filter_keeps_only_matching_paths_for_local_and_git(tmp_path):
+    root = tmp_path / "sources"
+    src = _src(tmp_path)
+    assert [f["path"] for f in imp.import_local(src, "m1", root, match=r"^pkg/")["files"]] == ["pkg/a.py"]
+    repo = _git_repo(tmp_path)
+    m = imp.import_git(repo, "main", "m2", root, match=r"\.md$")
+    assert [f["path"] for f in m["files"]] == ["docs/d.md"] and m["origin"]["match"] == r"\.md$"
+
+
+def test_three_way_merge_keeps_crlf_and_merges_independent_changes(tmp_path):
+    import three_way as tw
+    root = tmp_path / "sources"
+    base = "def a():\r\n    return 1\r\n\r\ndef b():\r\n    return 2\r\n"
+    ours = base.replace("return 1", "return 10")        # change a()
+    theirs = base.replace("return 2", "return 20")      # change b()
+    for label, text in (("base", base), ("ours", ours), ("theirs", theirs)):
+        d = root / label
+        d.mkdir(parents=True)
+        (d / "m.py").write_bytes(text.encode())
+        (d / "MANIFEST.json").write_text(json.dumps({"files": [{"path": "m.py", "bytes": len(text), "sha256": __import__("hashlib").sha256(text.encode()).hexdigest()}]}), encoding="utf-8")
+    rows = tw.three_way("base", ["ours", "theirs"], root=root)
+    assert rows[0]["needs_merge"] and rows[0]["changed"] == ["ours", "theirs"]
+    res = tw.try_merge("base", "ours", "theirs", "m.py", root)
+    assert res["conflicts"] == 0 and res["syntax"].startswith("syntaxe") and b"return 10" in res["raw"] and b"return 20" in res["raw"]
+    assert res["raw"].count(b"\r\n") == 5 and b"\r\r" not in res["raw"]   # pas de doublement des fins de ligne

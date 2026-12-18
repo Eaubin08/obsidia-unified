@@ -1,0 +1,94 @@
+{
+  "schema": "G310_OBSIDURE_NATIVE_MISSION_V1",
+  "action_id": "G306-OBSIDURE-NATIVE-AUDITOR-001",
+  "artifact": "world_bus_journal_auditor_native.py",
+  "artifact_sha256": "1f883bab630394d66fff1e97ade02d471f28cae348aec5ddcb8aa68d50004ef2",
+  "native_execution_receipt": {
+    "schema": "OBSIDURE_NATIVE_EXECUTION_PROOF_V1",
+    "action_id": "G306-OBSIDURE-NATIVE-AUDITOR-001",
+    "native_status": "PASS",
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "output_sha256": "26d9a545edcdd18136c9c9b2f36b26865aa6fdf42d7b7b0e80bc721f90957849",
+    "elapsed_ms": 0.49599993508309126,
+    "completed_step_ids": [
+      "ndp_61eb72024ea6"
+    ],
+    "generated_file_count": 1,
+    "decision_authority": "KX108_ONLY",
+    "emits_act": false,
+    "kernel_mutation": false,
+    "memory_write": false,
+    "canonical_write": false,
+    "mint_allowed": false,
+    "economic_value_certified": false
+  },
+  "native_execution_receipt_sha256": "3e52fc484747f152aa8906e4a94c74390aaa6ba861119cc4bc315c1a28861156",
+  "functional_tests": [
+    {
+      "case": "VALID_JOURNAL",
+      "expected": "PASS",
+      "observed": "PASS",
+      "correct": true,
+      "elapsed_ms": 0.014299992471933365
+    },
+    {
+      "case": "EMPTY_JOURNAL",
+      "expected": "HOLD",
+      "observed": "HOLD",
+      "correct": true,
+      "elapsed_ms": 0.002500019036233425
+    },
+    {
+      "case": "DUPLICATE_EVENT",
+      "expected": "HOLD",
+      "observed": "HOLD",
+      "correct": true,
+      "elapsed_ms": 0.005599926225841045
+    },
+    {
+      "case": "WRONG_ACTION",
+      "expected": "HOLD",
+      "observed": "HOLD",
+      "correct": true,
+      "elapsed_ms": 0.002400018274784088
+    },
+    {
+      "case": "UNBLOCKED_EVENT",
+      "expected": "HOLD",
+      "observed": "HOLD",
+      "correct": true,
+      "elapsed_ms": 0.0036999117583036423
+    },
+    {
+      "case": "NOT_DRY_RUN",
+      "expected": "HOLD",
+      "observed": "HOLD",
+      "correct": true,
+      "elapsed_ms": 0.002700020559132099
+    },
+    {
+      "case": "MISSING_EVENT_ID",
+      "expected": "HOLD",
+      "observed": "HOLD",
+      "correct": true,
+      "elapsed_ms": 0.001700012944638729
+    },
+    {
+      "case": "INVALID_SCHEMA",
+      "expected": "HOLD",
+      "observed": "HOLD",
+      "correct": true,
+      "elapsed_ms": 0.001900014467537403
+    }
+  ],
+  "tests_passed": 8,
+  "tests_total": 8,
+  "independent_attestation": false,
+  "autonomous_logic_invention_claimed": false,
+  "economic_value_certified": false,
+  "mint_allowed": false,
+  "real_world_actions": 0,
+  "gencoin_issued": 0,
+  "freeze": "HOLD",
+  "authority": "KX108_ONLY"
+}

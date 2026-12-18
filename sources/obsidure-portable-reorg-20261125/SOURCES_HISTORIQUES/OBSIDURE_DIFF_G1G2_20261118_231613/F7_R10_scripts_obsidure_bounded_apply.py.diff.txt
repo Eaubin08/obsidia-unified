@@ -1,0 +1,179 @@
+﻿diff --git "a/C:\\Users\\User\\.codex\\visualizations\\2026\\11\\kx108_zero_vote_guard_fix\\scripts\\obsidure_bounded_apply.py" "b/C:\\Users\\User\\Desktop\\OBSIDIA_WORK\\obsidia-f7-r10-isolated\\scripts\\obsidure_bounded_apply.py"
+index 4bb8594..eff786a 100644
+--- "a/C:\\Users\\User\\.codex\\visualizations\\2026\\11\\kx108_zero_vote_guard_fix\\scripts\\obsidure_bounded_apply.py"
++++ "b/C:\\Users\\User\\Desktop\\OBSIDIA_WORK\\obsidia-f7-r10-isolated\\scripts\\obsidure_bounded_apply.py"
+@@ -50,14 +50,6 @@ from sigma.contracts import ToolingBuildState
+ from sigma.protocols import run_tooling_build_pipeline
+ 
+ import dataclasses as _dc
+-from sigma.tooling.governed_bounded_apply import (
+-    GovernedBoundedApply,
+-    PatchProposal,
+-    PatchOperation,
+-    GovernedApplyResult,
+-    SealedRollbackEvidence,
+-)
+-from periphery.world_calls.sovereign_ticket import issue_sovereign_ticket
+ 
+ APPLY_RECEIPT_BASE: Path = Path(
+     os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local"))
+@@ -302,10 +294,74 @@ def run_bounded_apply(
+     import obsidia_governed_write_guard_v0 as _wg
+     _wg.assert_isolated_non_canonical_write_root(worktree_root, PROPOSALS_DIR)
+ 
++    # 10.65: pre-write scope validation against the current manifest.
++    # Post-write scope accounting remains a separate defensive check.
++    proposal_path = _proposal_json_path(session.proposal_id)
++    try:
++        with proposal_path.open(encoding="utf-8") as stream:
++            current_manifest = json.load(stream)
++    except (OSError, ValueError, TypeError) as exc:
++        raise ValueError("BLOCK_PREWRITE_MANIFEST_UNREADABLE") from exc
++
++    if not isinstance(current_manifest, dict):
++        raise ValueError("BLOCK_PREWRITE_MANIFEST_INVALID")
++
++    if current_manifest.get("proposal_id") != session.proposal_id:
++        raise ValueError("BLOCK_PREWRITE_PROPOSAL_ID_MISMATCH")
++
++    stored_hash = current_manifest.get("proposal_hash")
++    if stored_hash is not None:
++        if not isinstance(stored_hash, str) or not stored_hash:
++            raise ValueError("BLOCK_PREWRITE_PROPOSAL_HASH_INVALID")
++        if stored_hash != _compute_proposal_hash(current_manifest):
++            raise ValueError("BLOCK_PREWRITE_PROPOSAL_HASH_DRIFT")
++
++    patches = current_manifest.get("patches")
++    if not isinstance(patches, list) or not patches:
++        raise ValueError("BLOCK_PREWRITE_PATCHES_INVALID")
++
++    paths = []
++    for patch_item in patches:
++        if not isinstance(patch_item, dict):
++            raise ValueError("BLOCK_PREWRITE_PATCH_INVALID")
++        rel = patch_item.get("path")
++        if (
++            not isinstance(rel, str)
++            or not rel
++            or rel.strip() != rel
++            or "\\" in rel
++            or rel.startswith("/")
++            or ":" in rel
++            or any(part in ("", ".", "..") for part in rel.split("/"))
++        ):
++            raise ValueError("BLOCK_PREWRITE_PATH_INVALID")
++        paths.append(rel)
++
++    if len(paths) != len(set(paths)):
++        raise ValueError("BLOCK_PREWRITE_DUPLICATE_TARGET")
++
++    if (
++        not isinstance(session.proposal_files, list)
++        or not isinstance(session.approved_scope, list)
++        or len(session.proposal_files) != len(set(session.proposal_files))
++        or len(session.approved_scope) != len(set(session.approved_scope))
++    ):
++        raise ValueError("BLOCK_PREWRITE_SESSION_SCOPE_INVALID")
++
++    if set(paths) != set(session.proposal_files):
++        raise ValueError("BLOCK_PREWRITE_MANIFEST_SCOPE_DRIFT")
++
++    if not set(paths).issubset(set(session.approved_scope)):
++        raise ValueError("BLOCK_PREWRITE_UNAPPROVED_TARGET")
++
++    if _check_protected_in_list(paths):
++        raise ValueError("BLOCK_PREWRITE_PROTECTED_TARGET")
++
+     bilan = agent.apply_proposal(
+         proposal_id=session.proposal_id,
+         target_root=worktree_root,
+         proposals_dir=PROPOSALS_DIR,
++        validated_manifest=current_manifest,
+     )
+ 
+     actual = bilan.get("applied", [])
+@@ -323,7 +379,12 @@ def run_bounded_apply(
+         session.apply_status = f"BLOCK_PROTECTED_APPLIED:{blocked}"
+         return session
+ 
+-    if bilan.get("errors"):
++    if (
++        bilan.get("errors")
++        or bilan.get("skipped")
++        or len(actual) != len(paths)
++        or bilan.get("status") != "APPLIED"
++    ):
+         session.apply_status = "APPLY_WITH_ERRORS"
+     else:
+         session.apply_status = "APPLIED"
+@@ -429,7 +490,9 @@ def build_tooling_state_from_evidence(
+         new_files=[],
+         deleted_files=[],
+         protected_scope_status=session.protected_paths_check,
+-        human_approval_status="APPROVED",
++        # No canonical approval artifact is verified by this adapter.
++        # Never synthesize approval from scope or successful tests.
++        human_approval_status="UNKNOWN",
+         obsidure_status="CLEAN" if session.apply_status == "APPLIED" else "DEGRADED",
+         worktree_isolated=True,
+         branch_isolated=True,
+@@ -506,57 +569,11 @@ def run_obsidure_bounded_apply_pipeline(
+     worktree: str,
+     approved_scope: List[str],
+     worktree_root: Path,
+-    agent: Optional[AgentObsidure] = None,
+-    dry_run_only: bool = False,
+     test_commands: Optional[List[List[str]]] = None,
+     gate_commands: Optional[List[List[str]]] = None,
+-    injected_operations: Optional[List[Dict[str, Any]]] = None,
++    dry_run_only: bool = False,
++    agent: Optional[AgentObsidure] = None,
+ ) -> Dict[str, Any]:
+-    if injected_operations is not None:
+-        ops = []
+-        for op in injected_operations:
+-            ops.append(PatchOperation(
+-                path=op.get("path", ""),
+-                content=op.get("content", ""),
+-                op_type=op.get("type", "WRITE"),
+-            ))
+-        proposal = PatchProposal(
+-            proposal_id=proposal_id,
+-            base_sha=base_sha,
+-            target_worktree=str(worktree_root),
+-            approved_scope=approved_scope,
+-            operations=ops,
+-        )
+-        if dry_run_only:
+-            engine = GovernedBoundedApply()
+-            valid, reason, state = engine.pre_check(proposal)
+-            return {
+-                "status": "OBSIDURE_DRYRUN_READY_FOR_PROPOSAL_REVIEW" if valid else f"BLOCK_{reason}",
+-                "kx108_decision": "NOT_EVALUATED" if valid else "BLOCK",
+-                "next_human_action": "REVIEW_DRYRUN" if valid else "BLOCK",
+-                "receipt_path": None,
+-                "proposal_id": proposal_id,
+-                "base_sha": base_sha,
+-                "dry_run": True,
+-            }
+-        engine = GovernedBoundedApply()
+-        result = engine.apply_proposal_governed(proposal)
+-        return {
+-            "status": f"OBSIDURE_BOUNDED_APPLY_V2_{result.status}",
+-            "proposal_id": proposal_id,
+-            "session_id": session_id,
+-            "base_sha": base_sha,
+-            "kx108_decision": "ACT" if result.kx108_pre_gate == "ALLOW" and result.status == "COMMITTED" else result.kx108_pre_gate,
+-            "kx108_x108_gate": result.kx108_pre_gate,
+-            "kx108_reason": result.kx108_reason,
+-            "ticket_id": result.ticket_id,
+-            "disk_written": result.disk_written,
+-            "rolled_back": result.rolled_back,
+-            "modified_files": result.modified_files,
+-            "decision_authority": "KX108_ONLY",
+-            "error_detail": result.error_detail,
+-        }
+-
+     """
+     Pipeline complet OBSIDURE_BOUNDED_APPLY_V1.
+ 
