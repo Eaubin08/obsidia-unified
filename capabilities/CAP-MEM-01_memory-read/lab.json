@@ -16,7 +16,7 @@
  "deselect": [
   {
    "test": "tests/test_native_memory_reader.py::test_native_ranking_matches_proven_legacy_semantics",
-   "reason": "validé contre le fichier de référence _graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854, absent du paquet X138 ; la copie archivée disponible (historical_sources) donne les mêmes classements, titres et chemins mais des extraits de texte différents"
+   "reason": "Cause non établie. Le fichier de référence (_graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854, SHA-256 19cbe491…) EST présent sur le portable et identique à la copie du paquet X138. Les deux copies de l'index natif ont les mêmes 3 267 fiches (0 fiche différente). Le test échoue pourtant avec les deux : pour la requête x108, mêmes titres, chemins et classement, mais un extrait de texte différent. À rejouer sur le fixe pour savoir si le test y passe (test périmé ou régression de l'index)."
   }
  ]
 }

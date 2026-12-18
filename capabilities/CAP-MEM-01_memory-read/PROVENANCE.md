@@ -25,11 +25,11 @@ Résultat courant dans `STATUS.json` : **11 réussis, 0 échec, 1 mis à part.**
 - 7 tests du lecteur d'origine, dont la preuve que le lecteur est en lecture seule et sans souveraineté, et qu'il n'a aucune surface réseau.
 - 4 tests de l'adaptateur P1 (ajoutés ici) : résumé de l'index, échec propre si l'index manque, recherche bornée et tronquée, aucun accès en écriture, réseau ou processus.
 
-**Mis à part, avec sa raison** (`lab.json`) : `test_native_ranking_matches_proven_legacy_semantics`. Il a été validé contre un fichier de référence (`_graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854`) absent du paquet X138. La copie archivée disponible donne les mêmes classements, titres et chemins, mais des extraits de texte différents. À rejouer quand ce fichier sera retrouvé sur le fixe.
+**Mis à part, avec sa raison** (`lab.json`) : `test_native_ranking_matches_proven_legacy_semantics`. **Cause non établie** : le fichier de référence est présent (identique à la copie du paquet X138) et les deux copies de l'index natif ont les mêmes 3 267 fiches, mais le test échoue pour la requête `x108` (même classement, titres et chemins, extrait de texte différent). À rejouer sur le fixe. *(Une version précédente de cette fiche affirmait à tort que le fichier de référence était absent.)*
 
 ## Nature des données
 Fiches de connaissance dont chacune porte des drapeaux explicites (`allowed_to_act`, `allowed_to_decide`, `emits_verdict`, `kernel_mutation`, `memory_authority`…). L'adaptateur vérifie qu'aucune fiche n'a de pouvoir. Aucun secret détecté.
 
 ## Reste à faire pour `FUNCTIONAL_FOR_P1`
 1. Afficher l'état dans la page « État des fonctions » du produit (lecture seule).
-2. Retrouver le fichier de référence de l'ancien index et rejouer le test mis à part.
+2. Rejouer le test mis à part sur le fixe et trancher : test périmé ou régression de l'index.
