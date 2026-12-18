@@ -55,3 +55,31 @@ Dans ces 17 fichiers, P1 est surtout **additif** (+ 344 lignes, − 41) et durci
 1. Les catégories A, B, C, D, E, G sont des évolutions de P1 sur le même code : **retenir la version P1** pour ces fichiers, sous réserve de relire G.
 2. Catégorie F : confirmer que **l'ancien chemin d'application doit rester désactivé** (c'est le comportement actuel de P1).
 3. Pour tout le reste de A (Obsidure, GenCoin, preuves…), l'épine A reste la source à importer par capacité.
+
+
+## Vérification de récence (ajout)
+
+Dates : épine A = commit du 21/11/2026. Évolutions P1 = 24/11 au 16/12. Historique P1 du Decision Store : « fix(p1): authenticate signed KX108 producer reloads » et « authenticate KX108 POST producer » (25/11) : les différences B sont des **réparations**.
+
+Recherche dans les 709 branches de `obsidia-x108-proofs` (clone local) : pour les 8 fichiers les plus importants, la version P1 n'existe **dans aucune branche**.
+
+| Fichier | Dernière version dans x108 | P1 | Conclusion |
+| --- | --- | --- | --- |
+| `obsidia_kx108_decision_store.py` | 18/11 | 25/11 | **P1 plus récent** |
+| `sigma/guard.py` | 18/11 | 24/11 | **P1 plus récent** |
+| `obsidia_mission_authority_v0.py` | 28/08 | 24/11 | **P1 plus récent** |
+| `obsidia_mission_authority_integration_v0.py` | 28/08 | 24/11 | **P1 plus récent** |
+| `sigma/packets.py` | 02/06 | 24/11 | **P1 plus récent** |
+| `obsidia_governed_apply_v0.py` | 14/11 | 24/11 | **P1 plus récent** |
+| `periphery/agents/agent_obsidure.py` | **02/12** (branches `f7-r10` et `f7-cli-handoff`) | 16/12 | **trois lignées parallèles** |
+| `scripts/obsidure_bounded_apply.py` | **02/12** (branche `f7-r10`) | 24/11 | **trois lignées parallèles** |
+
+### Les deux fichiers Obsidure : à fusionner, pas à choisir
+- `agent_obsidure.py` du 02/12 fait 4 999 à 5 000 lignes : **+725 lignes par rapport à A** (presque tout est un ajout : cycle de réparation F7). Il ne contient **rien** de P1 (ni liaison constitutionnelle, ni `PARTIAL_BACKEND`). P1 a ajouté d'autres choses (+142 lignes). Chaque lignée contient du travail que l'autre n'a pas.
+- `obsidure_bounded_apply.py` du 02/12 : une réécriture (+75 / −58 par rapport à A) qui ne contient ni `decision_record_id` ni la désactivation de l'ancien chemin.
+- Ces deux fichiers relèvent de la mission « OBSIDURE · Fusion » (pas 2) : fusion à trois voies, A (21/11) en base, F7 (02/12) et P1 (16/12) en apports.
+
+## Décisions (D5) proposées, mises à jour
+1. **Noyau KX108 et Sigma** (Decision Store, guard, packets, mission authority, governed apply/rollback/snapshot, post-execution) : retenir **P1**, le plus récent et propre à P1. Relire `sigma/*` (G) avant gel.
+2. **Fichiers Obsidure** (`agent_obsidure.py`, `obsidure_bounded_apply.py`) : ne pas trancher ici ; fusion à trois voies au pas 2.
+3. **Catégorie F (ancien chemin d'application)** : rester **fermé**. Dans la fusion d'Obsidure, la version de F7 ne doit pas le rouvrir.
