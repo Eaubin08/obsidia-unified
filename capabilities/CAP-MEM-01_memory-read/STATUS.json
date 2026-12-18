@@ -1,13 +1,13 @@
 {
  "capability": "CAP-MEM-01_memory-read",
- "when": "2026-12-18T19:32:22+00:00",
+ "when": "2026-12-18T19:43:00+00:00",
  "passed": 11,
  "failed": 0,
  "failed_tests": [],
  "deselected": [
   {
    "test": "tests/test_native_memory_reader.py::test_native_ranking_matches_proven_legacy_semantics",
-   "reason": "Cause non établie. Le fichier de référence (_graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854, SHA-256 19cbe491…) EST présent sur le portable et identique à la copie du paquet X138. Les deux copies de l'index natif ont les mêmes 3 267 fiches (0 fiche différente). Le test échoue pourtant avec les deux : pour la requête x108, mêmes titres, chemins et classement, mais un extrait de texte différent. À rejouer sur le fixe pour savoir si le test y passe (test périmé ou régression de l'index)."
+   "reason": "Cause NON établie (faits mesurés). Fichier de référence présent et identique ; les deux copies de l'index natif ont les mêmes 3 267 fiches. Sur 22 requêtes : 18 donnent le même classement (hors extrait) ; 4 diffèrent. Pour 'x108', 'audit' et 'proof' l'écart est à score égal (ordre des ex æquo) ; pour 'ltcuplus' les scores eux-mêmes diffèrent (natif 430,310,310,310,310 ; ancien 430,430,430,310,310). L'extrait diffère partout (le natif retire l'en-tête d'ingestion). Hypothèses : test périmé ou changement de notation. À confirmer sur le fixe."
   }
  ],
  "exit_code": 0,

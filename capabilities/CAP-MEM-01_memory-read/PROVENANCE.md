@@ -25,7 +25,7 @@ Résultat courant dans `STATUS.json` : **11 réussis, 0 échec, 1 mis à part.**
 - 7 tests du lecteur d'origine, dont la preuve que le lecteur est en lecture seule et sans souveraineté, et qu'il n'a aucune surface réseau.
 - 4 tests de l'adaptateur P1 (ajoutés ici) : résumé de l'index, échec propre si l'index manque, recherche bornée et tronquée, aucun accès en écriture, réseau ou processus.
 
-**Mis à part, avec sa raison** (`lab.json`) : `test_native_ranking_matches_proven_legacy_semantics`. **Cause non établie** : le fichier de référence est présent (identique à la copie du paquet X138) et les deux copies de l'index natif ont les mêmes 3 267 fiches, mais le test échoue pour la requête `x108` (même classement, titres et chemins, extrait de texte différent). À rejouer sur le fixe. *(Une version précédente de cette fiche affirmait à tort que le fichier de référence était absent.)*
+**Mis à part, avec sa raison** (`lab.json`) : `test_native_ranking_matches_proven_legacy_semantics`. **Cause non établie.** Fichier de référence présent et identique ; mêmes 3 267 fiches dans les deux copies de l'index. Sur 22 requêtes, 18 ont le même classement hors extrait ; 4 diffèrent (3 par l'ordre d'ex æquo, `ltcuplus` par les scores eux-mêmes). Le lecteur natif retire l'en-tête d'ingestion avant l'extrait. Hypothèses : test périmé, ou notation modifiée. À confirmer sur le fixe. *(Deux versions précédentes de cette fiche étaient inexactes : « fichier absent », puis « simple départage des ex æquo ».)*
 
 ## Nature des données
 Fiches de connaissance dont chacune porte des drapeaux explicites (`allowed_to_act`, `allowed_to_decide`, `emits_verdict`, `kernel_mutation`, `memory_authority`…). L'adaptateur vérifie qu'aucune fiche n'a de pouvoir. Aucun secret détecté.
