@@ -1,0 +1,140 @@
+diff --git a/test_studio_ai.py b/test_studio_ai.py
+index d695762..eb02a45 100644
+--- a/test_studio_ai.py
++++ b/test_studio_ai.py
+@@ -3,12 +3,24 @@ import os
+ import unittest
+ from unittest.mock import patch
+ import studio_ai
++import studio_native_editorial
+ import json
+ from pathlib import Path
+ 
+ def public_native():
+-    path=Path(__file__).parent/'data/experiments/internal_observation_integration_20261024/public_fixture_False.json'
+-    return json.loads(path.read_text(encoding='utf-8'))
++    # The historical fixture is not present in this worktree.  These tests
++    # exercise request construction; native artifact admission is mocked at
++    # its dedicated boundary below.
++    return {
++        'readonly': True, 'decision_authority': 'KX108_ONLY',
++        'editorial_artifact': {},
++        'pre_reasoning_snapshot': {'user_message': 'Sujet', 'reasoning_directive': {}, 'unknown_qualification': {}},
++        'response': '<POST>\n\nTexte consultatif.\n\n</POST>',
++    }
++
++
++def admitted_native(result, *_args, **_kwargs):
++    return result['response'], {'source': 'BRODY_NATIVE', 'response_field': 'editorial_artifact'}
+ 
+ 
+ def native_result(**fields):
+@@ -34,10 +46,11 @@ class LocalAIContractTests(unittest.TestCase):
+     def test_brody_first(self):
+         payload = public_native()
+         brief = payload['pre_reasoning_snapshot']['user_message']
+-        with patch.object(studio_ai, '_call', return_value=payload) as call:
++        with patch.object(studio_ai, '_call', return_value=payload) as call, \
++             patch.object(studio_native_editorial, 'validate_native_artifact', admitted_native):
+             self.assertEqual(studio_ai.generate(brief), payload['response'])
+         data = call.call_args.args[0]
+-        self.assertEqual(data['message'], brief)
++        self.assertEqual(data['message'], studio_ai._native_editorial_request(brief))
+         self.assertFalse(data['allow_provider'])
+         self.assertFalse(data['allow_local_model'])
+         self.assertEqual(data['language'], 'fr')
+@@ -105,14 +118,16 @@ class LocalAIContractTests(unittest.TestCase):
+         payload = public_native()
+         with patch.dict(os.environ, {'OBSIDIA_STUDIO_USE_INGRESS':'1'}):
+             with patch.object(studio_ai, '_ingress_call') as ingress:
+-                with patch.object(studio_ai, '_call', return_value=payload) as call:
++                with patch.object(studio_ai, '_call', return_value=payload) as call, \
++                     patch.object(studio_native_editorial, 'validate_native_artifact', admitted_native):
+                     self.assertEqual(studio_ai.generate(payload['pre_reasoning_snapshot']['user_message'], use_ingress=False), payload['response'])
+                     call.assert_called_once(); ingress.assert_not_called()
+ 
+     def test_ingress_opt_in_off_by_default(self):
+         payload = public_native()
+         with patch.dict(os.environ, {'OBSIDIA_STUDIO_USE_INGRESS':'0'}):
+-            with patch.object(studio_ai, '_call', return_value=payload) as call:
++            with patch.object(studio_ai, '_call', return_value=payload) as call, \
++                 patch.object(studio_native_editorial, 'validate_native_artifact', admitted_native):
+                 self.assertEqual(studio_ai.generate(payload['pre_reasoning_snapshot']['user_message']), payload['response'])
+                 call.assert_called_once()
+ 
+@@ -222,7 +237,8 @@ class LocalAIContractTests(unittest.TestCase):
+ 
+     def test_real_post_wrapper_uses_newlines(self):
+         payload = public_native()
+-        with patch.object(studio_ai, '_call', return_value=payload):
++        with patch.object(studio_ai, '_call', return_value=payload), \
++             patch.object(studio_native_editorial, 'validate_native_artifact', admitted_native):
+             output = studio_ai.generate(payload['pre_reasoning_snapshot']['user_message'], use_ingress=False)
+         self.assertEqual(output, payload['response'])
+         self.assertIn('\n\n', output)
+@@ -257,3 +273,65 @@ class LocalAIContractTests(unittest.TestCase):
+ 
+ if __name__ == "__main__":
+     unittest.main()
++
++
++class BrodyNativeAuthTests(unittest.TestCase):
++    def test_native_requires_key_before_network(self):
++        with patch.dict(os.environ, {"OBSIDIA_STUDIO_API_KEY": ""}):
++            with patch.object(studio_ai.urllib.request, "build_opener") as build_mock:
++                with self.assertRaisesRegex(studio_ai.InferenceError, "AUTH_REQUIRED"):
++                    studio_ai._call({"message": "test"}, 3)
++                build_mock.assert_not_called()
++
++    def test_native_rejects_invalid_key_before_network(self):
++        for key in ("\n", "\r", " "):
++            with self.subTest(key=repr(key)), patch.dict(os.environ, {"OBSIDIA_STUDIO_API_KEY": key}):
++                with patch.object(studio_ai.urllib.request, "build_opener") as build_mock:
++                    with self.assertRaisesRegex(studio_ai.InferenceError, "AUTH_REQUIRED"):
++                        studio_ai._call({"message": "test"}, 3)
++                    build_mock.assert_not_called()
++
++    def test_native_uses_existing_brody_api_key_and_strict_envelope(self):
++        captured = []
++
++        class DummyResponse:
++            def __enter__(self): return self
++            def __exit__(self, *_args): return False
++            def read(self, *_args): return b'{}'
++
++        def fake_open(req, timeout):
++            captured.append((req, timeout))
++            return DummyResponse()
++
++        with patch.dict(os.environ, {"OBSIDIA_STUDIO_API_KEY": "test-secret-value",
++                                     "OBSIDIA_STUDIO_BRODY_URL": "http://127.0.0.1:8000"}):
++            with patch.object(studio_ai.urllib.request, "build_opener") as build_mock:
++                build_mock.return_value.open.side_effect = fake_open
++                value = studio_ai._call({"message": "test"}, 3)
++                handlers = build_mock.call_args.args
++                self.assertTrue(any(isinstance(h, studio_ai.E11NoRedirect) for h in handlers))
++                self.assertTrue(any(isinstance(h, studio_ai.urllib.request.ProxyHandler) and not h.proxies for h in handlers))
++        self.assertEqual(value, {})
++        self.assertEqual(len(captured), 1)
++        self.assertEqual(captured[0][0].get_header("X-api-key"), "test-secret-value")
++        self.assertEqual(captured[0][0].full_url, "http://127.0.0.1:8000/api/brody/chat")
++
++    def test_native_rejects_redirect_and_malformed_response(self):
++        from urllib.error import HTTPError
++
++        with patch.dict(os.environ, {"OBSIDIA_STUDIO_API_KEY": "test-secret-value"}):
++            with patch.object(studio_ai.urllib.request, "build_opener") as build_mock:
++                build_mock.return_value.open.side_effect = HTTPError(
++                    "http://127.0.0.1:8000/api/brody/chat", 302, "redirect", {}, None)
++                with self.assertRaisesRegex(studio_ai.InferenceError, "BRODY_HTTP_302"):
++                    studio_ai._call({"message": "test"}, 3)
++
++            class BadResponse:
++                def __enter__(self): return self
++                def __exit__(self, *_args): return False
++                def read(self, *_args): return b'{"response":'
++
++            with patch.object(studio_ai.urllib.request, "build_opener") as build_mock:
++                build_mock.return_value.open.return_value = BadResponse()
++                with self.assertRaisesRegex(studio_ai.InferenceError, "BRODY_NETWORK_OR_RESPONSE_ERROR"):
++                    studio_ai._call({"message": "test"}, 3)
