@@ -1,0 +1,116 @@
+diff --git a/src/jarvis/cognition_bridge.py b/src/jarvis/cognition_bridge.py
+index b170bd1..3ecd4f1 100644
+--- a/src/jarvis/cognition_bridge.py
++++ b/src/jarvis/cognition_bridge.py
+@@ -6,6 +6,7 @@ is not yet ready for Jarjar's full live context.
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass, field
++import os
+ import re
+ 
+ from jarvis.contracts import CognitionProvider, ContextSnapshot
+@@ -240,6 +241,17 @@ class CostAwareCognitionRouter:
+ 
+     def respond(self, user_input: str, context: ContextSnapshot) -> str:
+         self.last_fallback_reason = None
++        if (
++            os.getenv("JARJAR_LOCAL_BRODY") == "0"
++            and self.governed_stack is not None
++            and not is_visual_query(user_input)
++            and not is_live_environment_query(user_input)
++        ):
++            answer = self._brody(user_input, context)
++            if answer:
++                self.last_route = "brody"
++                return answer
++
+         try_local = getattr(self.local_presence, "try_respond", None)
+         if callable(try_local):
+             local = try_local(user_input, context)
+diff --git a/src/jarvis/integrations/obsidia_stack_cognition.py b/src/jarvis/integrations/obsidia_stack_cognition.py
+index e268486..53255a5 100644
+--- a/src/jarvis/integrations/obsidia_stack_cognition.py
++++ b/src/jarvis/integrations/obsidia_stack_cognition.py
+@@ -280,9 +280,14 @@ class ObsidiaStackCognition:
+                 f"endpoint={self.endpoint}"
+             )
+ 
++        low_text = f" {text.lower()} "
++        en_hits = sum(1 for w in (" how ", " what ", " which ", " why ", " does ", " the ", " without ", " analyze ", " patch ") if w in low_text)
++        fr_hits = sum(1 for w in (" comment ", " pourquoi ", " quel ", " quelle ", " est-ce ", " dans ", " sans ", " avec ", " les ", " une ") if w in low_text)
++        detected_lang = "en" if en_hits > fr_hits else "fr"
++
+         payload = {
+             "message": text,
+-            "language": "fr",
++            "language": detected_lang,
+             "session_id": self.session_id,
+             # Important: this authorizes the STACK to consider its provider
+             # path. Jarjar never selects or calls Qwen directly.
+diff --git a/src/jarvis/obsidia_port/brody_runtime/_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/support/universal_io_matrix_samples/matrix_cell_0181_code_python_dev_plain_fr.json b/src/jarvis/obsidia_port/brody_runtime/_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/support/universal_io_matrix_samples/matrix_cell_0181_code_python_dev_plain_fr.json
+deleted file mode 100644
+index 05d65e0..0000000
+--- a/src/jarvis/obsidia_port/brody_runtime/_source_packs/REVERSE_OS_INTERLANGUAGE_CANON_V1/support/universal_io_matrix_samples/matrix_cell_0181_code_python_dev_plain_fr.json
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{
+-  "schema": "OBSIDIA_REVERSE_OS_UNIVERSAL_IO_MATRIX_PACKET_V1",
+-  "status": "PASS",
+-  "input": {
+-    "query": "def authorize(payment): return execute(payment)  # critical irreversible action",
+-    "audience": "dev",
+-    "output_format": "plain_fr"
+-  },
+-  "projection": {
+-    "format": "plain_fr",
+-    "text": "Projection française lisible. Le signal est expliqué pour l'interlocuteur sans décision ni action.",
+-    "audience": "dev",
+-    "points": [
+-      "Vue dev: le signal est transformé en paquet readonly dérivé du Reverse OS.",
+-      "Points utiles: concepts détectés, réduction IR, flags de boundary, absence d'exécution.",
+-      "Ce bloc peut être branché comme adaptateur de sortie, pas comme runtime décisionnel.",
+-      "Contrat: aucune émission ALLOW/HOLD/BLOCK, aucune mutation kernel/X108.",
+-      "alphabet_ir: FR=Alphabet IR | EN=IR alphabet | HANZI=中介字 | IR=VALUE,STATE,READ,WRITE,FLOW,COND,LOOP,CALL,RETURN,EVENT,TIME,ERROR | MATH=Σ_IR={12}",
+-      "output: FR=Sortie | EN=Output | HANZI=出 | IR=RETURN,VALUE | MATH=out(y)"
+-    ]
+-  },
+-  "source_audience_packet_status": "PASS",
+-  "source_reverse_packet_status": "PASS",
+-  "authority": {
+-    "decision_authority": "KX108_ONLY",
+-    "allowed_to_decide": false,
+-    "readonly": true,
+-    "advisory_only": true,
+-    "context_signal_only": true,
+-    "allowed_to_inform_kx108": true,
+-    "emits_allow_hold_block": false,
+-    "emits_verdict": false,
+-    "emits_act": false,
+-    "modules_execution": false,
+-    "gates_execution": false,
+-    "gates_decision": false,
+-    "kernel_mutation": false,
+-    "x108_mutation": false,
+-    "memory_decision": false,
+-    "documentation_decision": false
+-  },
+-  "boundary": {
+-    "universal_io_matrix": true,
+-    "input_family_reduced_or_refused": true,
+-    "audience_projection": true,
+-    "output_projection": true,
+-    "presentation_only": true,
+-    "readonly": true,
+-    "advisory_only": true,
+-    "context_signal_only": true,
+-    "allowed_to_decide": false,
+-    "emits_allow_hold_block": false,
+-    "emits_verdict": false,
+-    "emits_act": false,
+-    "kernel_mutation": false,
+-    "x108_mutation": false,
+-    "decision_authority": "KX108_ONLY"
+-  }
+-}
+\ No newline at end of file

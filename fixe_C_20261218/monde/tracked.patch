@@ -1,0 +1,37 @@
+diff --git a/apps/obsidia_api/routes/brody.py b/apps/obsidia_api/routes/brody.py
+index e5fe103cf..9cd805d9d 100644
+--- a/apps/obsidia_api/routes/brody.py
++++ b/apps/obsidia_api/routes/brody.py
+@@ -33,6 +33,10 @@ from apps.obsidia_api.brody_structured_response_engine_adapter import make_struc
+ from apps.obsidia_api.brody_freeze_metrics_snapshot import build_freeze_metrics_snapshot
+ from apps.obsidia_api.runtime_loader import load_runtime_components
+ from apps.obsidia_api.safe_response import safe_backend_response, strip_forbidden_tokens
++from apps.obsidia_api.p1p6_advisory import (
++    BrodyChatResponseWithLinguisticAdvisory,
++    build_linguistic_advisory,
++)
+ from apps.obsidia_api.brody_gencoin_transverse_interface import (
+     build_gencoin_transverse_packet,
+     build_sigma_packet,
+@@ -183,7 +187,10 @@ class BrodyChatRequest(BaseModel):
+     debug_full: bool = False
+ 
+ 
+-@router.post("/chat")
++@router.post(
++    "/chat",
++    responses={200: {"model": BrodyChatResponseWithLinguisticAdvisory}},
++)
+ async def brody_chat(req: BrodyChatRequest, _: None = Depends(require_api_key)):
+ 
+     # BRODY_CAPABILITIES_INTENT_PATCH
+@@ -1478,6 +1485,9 @@ async def brody_chat(req: BrodyChatRequest, _: None = Depends(require_api_key)):
+             'real_execution': False,
+             'response_governance_applied': False,
+         }
++    _linguistic_advisory = build_linguistic_advisory(req.message, req.language)
++    if _linguistic_advisory is not None:
++        _payload["linguistic_advisory"] = _linguistic_advisory
+     return safe_backend_response(_brody_attach_cic_readonly_context_v0(_payload), source=r.get("source", "REAL_BACKEND"))
+ 
+ 
