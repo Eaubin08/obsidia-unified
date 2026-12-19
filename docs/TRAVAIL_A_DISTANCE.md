@@ -55,7 +55,7 @@ Pour chaque ligne de `registry/CAPABILITIES.csv` :
 Les règles sont dans `POLICY.md` : KX108 reste seul décideur, rien ne s'exécute pour de vrai (le noyau répond HOLD), aucun secret, aucun moteur dupliqué.
 
 ## 5. Mettre une copie sur GitHub, en privé (décision d'Étienne, jamais automatique)
-Ce dépôt contient des sources du noyau : **dépôt privé uniquement**.
+**Décision d'Étienne du 19/12/2026 : ce dépôt est publié en PUBLIC** sur `Eaubin08/obsidia-unified` (contrôle de secrets fait : aucun trouvé). Une copie privée reste possible si vous voulez garder à part du travail non publiable ; les consignes ci-dessous valent pour cette copie privée.
 1. Sur github.com : « New repository », nom `obsidia-unified-prive`, visibilité **Private**, sans README.
 2. Puis, dans `OBSIDIA_UNIFIED` :
    ```
