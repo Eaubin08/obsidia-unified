@@ -20,6 +20,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import closure as _closure  # noqa: E402
+MODULE_BASES = ("", "scripts/", "apps/", "src/")
 
 
 def _collect_missing(cap: Path, cfg: dict) -> set[str]:
@@ -34,7 +37,15 @@ def _collect_missing(cap: Path, cfg: dict) -> set[str]:
         prefix = str(lab).replace("\\", "/") + "/"
         found = set()
         for m in re.finditer(r"No such file or directory: '([^']+)'", done.stdout + done.stderr):
-            path = m.group(1).replace("\\\\", "/").replace("\\", "/")
+            path = m.group(1).replace('\\\\', "/").replace('\\', "/")
+            if path.startswith(prefix):
+                found.add(path[len(prefix):])
+            elif not re.match(r"^([A-Za-z]:|/)", path):          # chemin relatif à la racine du laboratoire
+                found.add(path.lstrip("./"))
+        for m in re.finditer(r"No module named '([A-Za-z0-9_.]+)'", done.stdout + done.stderr):          # module introuvable : on cherche son fichier
+            found.add("module:" + m.group(1))
+        for m in re.finditer(r"can't open file '([^']+)'", done.stdout + done.stderr):          # script lancé en sous-processus
+            path = m.group(1).replace('\\\\', "/").replace('\\', "/")
             if path.startswith(prefix):
                 found.add(path[len(prefix):])
         return found
@@ -50,7 +61,18 @@ def main() -> int:
     for _ in range(a.rounds):
         missing = _collect_missing(cap, cfg)
         todo = []
+        resolved: list[str] = []
         for rel in sorted(missing):
+            if rel.startswith("module:"):
+                mod = rel[7:].replace(".", "/")
+                for snap in names:
+                    root = ROOT / "sources" / snap
+                    hit = next((b + mod + ext for b in MODULE_BASES for ext in (".py", "/__init__.py") if (root / (b + mod + ext)).is_file()), None)
+                    if hit:
+                        resolved += _closure.closure(root, [hit]); break
+                continue
+            resolved.append(rel)
+        for rel in sorted(set(resolved) - {x["path"] for x in copies["copies"]}):
             for snap in names:
                 src = ROOT / "sources" / snap / rel
                 if src.is_file():

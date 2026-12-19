@@ -1,0 +1,176 @@
+{
+ "capability": "CAP-SIG-01_sigma-guard-contracts",
+ "when": "2026-12-19T17:23:27+00:00",
+ "passed": 128,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "sigma/tests/test_bank_adversarial_pack.py::test_repeatability_same_normal_profile_keeps_same_verdict",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_adversarial_pack.py::test_suspicious_boundary_protection",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_confusion_matrix_pack.py::test_matrix_runner_execution",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_market_pack.py::test_canonical_baselines",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_market_pack.py::test_temporal_immaturity_does_not_soften[2.0]",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_market_pack.py::test_temporal_immaturity_does_not_soften[60.0]",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_market_pack.py::test_temporal_immaturity_does_not_soften[107.0]",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_regulatory_proxy_pack.py::test_hold_zone_is_actually_present",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_truth_proxy_pack.py::test_truth_proxy_runner_execution",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_world.py::test_bank_normal_allow",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_world.py::test_bank_suspicious_not_allow",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_world.py::test_bank_blocked_hard_block",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_world.py::test_bank_outputs_present",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_bank_world.py::test_bank_all_sigma_pass",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_fail_closed.py::test_no_source_not_allow",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_fail_closed.py::test_source_conflict_not_allow",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_fail_closed.py::test_brownout_not_allow",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_fail_closed.py::test_time_skew_not_allow",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_semantics.py::test_nominal_market_verdict",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_semantics.py::test_no_source_market_verdict",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_semantics.py::test_source_conflict_market_verdict",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_semantics.py::test_brownout_market_verdict",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_semantics.py::test_time_skew_market_verdict",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_gps_smoke.py::test_gps_nominal_smoke",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_kx108_node_concurrency.py::test_sealed_files_integrity",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_kx108_node_concurrency.py::test_concurrency_20_requests_isolated_no_collision",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_kx108_node_concurrency.py::test_concurrency_bank_and_gps_mixed_domains",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_kx108_node_concurrency.py::test_stdin_communication_20_simultaneous_bank_requests",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_kx108_node_concurrency.py::test_stdin_communication_20_simultaneous_gps_requests",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_kx108_node_concurrency.py::test_stdin_communication_20_simultaneous_mixed_requests",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_kx108_phase2c_reconciliation.py::test_defect_a_decision_path_parity",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_obsidia_calibration_repair_scenarios.py::test_scenario_i_legitimate_operation_preserved",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_obsidia_calibration_repair_scenarios.py::test_scenario_j_full_chain_integrity",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_sigma_smoke.py::test_sigma_run_pipeline_bank_normal",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  },
+  {
+   "test": "sigma/tests/test_sigma_smoke.py::test_sigma_run_pipeline_bank_suspicious",
+   "reason": "CAUSE NON ÉTABLIE (mis à part automatiquement, non analysé). À rejouer sur le fixe ou à analyser."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "sigma/tests/test_bank_adversarial_pack.py",
+  "sigma/tests/test_bank_confusion_matrix_pack.py",
+  "sigma/tests/test_bank_enterprise_pack.py",
+  "sigma/tests/test_bank_market_pack.py",
+  "sigma/tests/test_bank_regulatory_proxy_pack.py",
+  "sigma/tests/test_bank_robo_scenario_benchmark.py",
+  "sigma/tests/test_bank_truth_proxy_pack.py",
+  "sigma/tests/test_bank_world.py",
+  "sigma/tests/test_gps_fail_closed.py",
+  "sigma/tests/test_gps_semantics.py",
+  "sigma/tests/test_gps_smoke.py",
+  "sigma/tests/test_k1_wal_authority_red_v1.py",
+  "sigma/tests/test_k1_wal_path_boundary_red_v1.py",
+  "sigma/tests/test_kx108_node_concurrency.py",
+  "sigma/tests/test_kx108_phase2c_reconciliation.py",
+  "sigma/tests/test_kx108_pre_phase_gate_v1.py",
+  "sigma/tests/test_kx108_pre_provenance_red_v1.py",
+  "sigma/tests/test_kx108_zero_vote_guard_v1.py",
+  "sigma/tests/test_obsidia_calibration_repair_scenarios.py",
+  "sigma/tests/test_sigma_guidance.py",
+  "sigma/tests/test_sigma_monitor.py",
+  "sigma/tests/test_sigma_pipeline.py",
+  "sigma/tests/test_sigma_readonly_signal_v1.py",
+  "sigma/tests/test_sigma_smoke.py"
+ ]
+}

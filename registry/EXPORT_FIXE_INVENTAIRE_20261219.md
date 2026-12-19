@@ -1,6 +1,6 @@
-# Inventaire de l'export du fixe poussé sur GitHub (instantané du 19/12/2026 vers 18 h)
+# Inventaire de l'export du fixe poussé sur GitHub (état final du 19/12/2026)
 
-**Source :** branche `main` du dépôt `Eaubin08/obsidia-unified` (export poussé depuis le fixe, **encore en cours** : dernier lot vu = « Lot 54 »). Inventaire fait par l'API GitHub (noms et tailles) : **aucun fichier n'a été téléchargé ni ouvert**. Les rattachements ci-dessous sont des **hypothèses d'après les noms**, à confirmer à l'import.
+**Source :** branche `main` du dépôt `Eaubin08/obsidia-unified` (export poussé depuis le fixe ; **push terminé** : dernier lot = « Lot 54 », 19/12/2026 à 17 h 00 UTC, même contenu à la revérification). Inventaire fait par l'API GitHub (noms et tailles) : **aucun fichier n'a été téléchargé ni ouvert**. Les rattachements ci-dessous sont des **hypothèses d'après les noms**, à confirmer à l'import.
 
 **Taille : 628 fichiers, 6,5 Go**, 5 vagues. Majoritairement des archives Git (`.bundle`, 177), des archives `.zip` (94), des correctifs `.patch` (79) et des archives découpées (`.part000…`, 13+).
 
