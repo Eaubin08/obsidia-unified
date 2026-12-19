@@ -1,0 +1,98 @@
+diff --git a/data/uwg_transfer/mapping_K_obsidia.json b/data/uwg_transfer/mapping_K_obsidia.json
+index 8c6285a..e5ab7be 100644
+--- a/data/uwg_transfer/mapping_K_obsidia.json
++++ b/data/uwg_transfer/mapping_K_obsidia.json
+@@ -22,7 +22,7 @@
+     "forge_duplicate": false,
+     "lot": "K_obsidia",
+     "source_commit": "40438f45edb706e0a81a0582f98de766b09aa959",
+-    "recorded_at": "2026-12-09T10:30:16"
++    "recorded_at": "2026-12-14T17:02:16"
+   },
+   "method.composition.plan_v035": {
+     "capability_id": "method.composition.plan_v035",
+@@ -47,7 +47,7 @@
+     "forge_duplicate": false,
+     "lot": "K_obsidia",
+     "source_commit": "40438f45edb706e0a81a0582f98de766b09aa959",
+-    "recorded_at": "2026-12-09T10:30:16"
++    "recorded_at": "2026-12-14T17:02:16"
+   },
+   "method.execute_dynamic": {
+     "capability_id": "method.execute_dynamic",
+@@ -72,7 +72,7 @@
+     "forge_duplicate": false,
+     "lot": "K_obsidia",
+     "source_commit": "40438f45edb706e0a81a0582f98de766b09aa959",
+-    "recorded_at": "2026-12-09T10:30:16"
++    "recorded_at": "2026-12-14T17:02:16"
+   },
+   "anti_ouroboros.reroute_executor": {
+     "capability_id": "anti_ouroboros.reroute_executor",
+@@ -97,7 +97,7 @@
+     "forge_duplicate": false,
+     "lot": "K_obsidia",
+     "source_commit": "40438f45edb706e0a81a0582f98de766b09aa959",
+-    "recorded_at": "2026-12-09T10:30:16"
++    "recorded_at": "2026-12-14T17:02:16"
+   },
+   "path.resume_v035": {
+     "capability_id": "path.resume_v035",
+@@ -122,7 +122,7 @@
+     "forge_duplicate": false,
+     "lot": "K_obsidia",
+     "source_commit": "40438f45edb706e0a81a0582f98de766b09aa959",
+-    "recorded_at": "2026-12-09T10:30:16"
++    "recorded_at": "2026-12-14T17:02:16"
+   },
+   "connector.account.state_v035": {
+     "capability_id": "connector.account.state_v035",
+@@ -147,6 +147,6 @@
+     "forge_duplicate": false,
+     "lot": "K_obsidia",
+     "source_commit": "40438f45edb706e0a81a0582f98de766b09aa959",
+-    "recorded_at": "2026-12-09T10:30:16"
++    "recorded_at": "2026-12-14T17:02:16"
+   }
+ }
+\ No newline at end of file
+diff --git a/forge_modules/realisation_directors.py b/forge_modules/realisation_directors.py
+index 2d25192..f2b837a 100644
+--- a/forge_modules/realisation_directors.py
++++ b/forge_modules/realisation_directors.py
+@@ -99,10 +99,19 @@ def propose(brief: str, atelier: str = "video", fmt: str = "long", intent: str =
+     avail = _available()
+     used: list[str] = []
+     out = []
++    try:
++        from forge_modules.scene_author import author
++        authored = author(brief, intent, scenes)
++    except Exception:
++        authored = []
+     for i, d in enumerate(_split(brief, scenes)):
+-        rep, eng = _pick(d, i, scenes, bool(media), avail, used, out[-1]["engine"] if out else None, intent)
++        a = authored[i] if i < len(authored) else {}
++        if a:  # la scène possède son intention, son contenu et sa méthode ; le brief n'est plus recopié
++            d = a["narration"]
++        rep, eng = _pick(" ".join([a.get("role", ""), a.get("method", "")]) if a else d, i, scenes, bool(media), avail, used, out[-1]["engine"] if out else None, intent)
+         used.append(rep)
+-        out.append({"index": i, "description": d, "representation": rep, "engine": eng,
++        extra = {k: a[k] for k in ("title", "points", "role", "intention", "method", "authored_by") if k in a}
++        out.append({**extra, "index": i, "description": d, "representation": rep, "engine": eng,
+                     "transition": TRANSITIONS[(i + len(rep)) % len(TRANSITIONS)] if i else "cut",
+                     "animation_runtime": eng, "needs_engine": eng is None})
+     return {"production_id": f"prod_{uuid.uuid4().hex[:10]}", "atelier": atelier, "intent": intent,
+diff --git a/forge_modules/realisation_grammars.py b/forge_modules/realisation_grammars.py
+index 4e7bf13..21df302 100644
+--- a/forge_modules/realisation_grammars.py
++++ b/forge_modules/realisation_grammars.py
+@@ -58,6 +58,9 @@ def _title(d: str) -> str:
+ def build(rep: str, scene: dict) -> dict:
+     d = scene.get("description", "")
+     c = _clauses(d, 5)
++    pts = [x for x in scene.get("points", []) if x]
++    c = (pts + c)[:5] if pts else c  # points écrits par la scène prioritaires
++    c += [""] * (5 - len(c))
+     t = scene.get("title") or _title(d)
+     if rep == "whiteboard_explain":
+         v = {"title": t, "highlightIndex": "2"}
