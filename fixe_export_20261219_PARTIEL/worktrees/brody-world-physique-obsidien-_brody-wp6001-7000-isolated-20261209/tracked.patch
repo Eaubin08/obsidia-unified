@@ -1,0 +1,1210 @@
+diff --git a/data/real_physics/nist_chwirut2_ultrasonic.dat b/data/real_physics/nist_chwirut2_ultrasonic.dat
+index 6f9fd82..03703de 100644
+--- a/data/real_physics/nist_chwirut2_ultrasonic.dat
++++ b/data/real_physics/nist_chwirut2_ultrasonic.dat
+@@ -1,114 +1,114 @@
+-NIST/ITL StRD
+-Dataset Name:  Chwirut2          (Chwirut2.dat)
+-
+-File Format:   ASCII
+-               Starting Values   (lines 41 to  43)
+-               Certified Values  (lines 41 to  48)
+-               Data              (lines 61 to 114)
+-
+-Procedure:     Nonlinear Least Squares Regression
+-
+-Description:   These data are the result of a NIST study involving
+-               ultrasonic calibration.  The response variable is
+-               ultrasonic response, and the predictor variable is
+-               metal distance.
+-
+-
+-
+-Reference:     Chwirut, D., NIST (197?).  
+-               Ultrasonic Reference Block Study. 
+-
+-
+-
+-
+-
+-Data:          1 Response  (y = ultrasonic response)
+-               1 Predictor (x = metal distance)
+-               54 Observations
+-               Lower Level of Difficulty
+-               Observed Data
+-
+-Model:         Exponential Class
+-               3 Parameters (b1 to b3)
+-
+-               y = exp(-b1*x)/(b2+b3*x)  +  e
+-
+-
+-
+-          Starting values                  Certified Values
+-
+-        Start 1     Start 2           Parameter     Standard Deviation
+-  b1 =   0.1         0.15          1.6657666537E-01  3.8303286810E-02
+-  b2 =   0.01        0.008         5.1653291286E-03  6.6621605126E-04
+-  b3 =   0.02        0.010         1.2150007096E-02  1.5304234767E-03
+-
+-Residual Sum of Squares:                    5.1304802941E+02
+-Residual Standard Deviation:                3.1717133040E+00
+-Degrees of Freedom:                                51
+-Number of Observations:                            54
+-
+-
+-
+-
+-
+-
+-
+-
+-
+- 
+-
+-Data:  y             x
+-      92.9000E0     0.500E0
+-      57.1000E0     1.000E0
+-      31.0500E0     1.750E0
+-      11.5875E0     3.750E0
+-       8.0250E0     5.750E0
+-      63.6000E0     0.875E0
+-      21.4000E0     2.250E0
+-      14.2500E0     3.250E0
+-       8.4750E0     5.250E0
+-      63.8000E0     0.750E0
+-      26.8000E0     1.750E0
+-      16.4625E0     2.750E0
+-       7.1250E0     4.750E0
+-      67.3000E0     0.625E0
+-      41.0000E0     1.250E0
+-      21.1500E0     2.250E0
+-       8.1750E0     4.250E0
+-      81.5000E0      .500E0
+-      13.1200E0     3.000E0
+-      59.9000E0      .750E0
+-      14.6200E0     3.000E0
+-      32.9000E0     1.500E0
+-       5.4400E0     6.000E0
+-      12.5600E0     3.000E0
+-       5.4400E0     6.000E0
+-      32.0000E0     1.500E0
+-      13.9500E0     3.000E0
+-      75.8000E0      .500E0
+-      20.0000E0     2.000E0
+-      10.4200E0     4.000E0
+-      59.5000E0      .750E0
+-      21.6700E0     2.000E0
+-       8.5500E0     5.000E0
+-      62.0000E0      .750E0
+-      20.2000E0     2.250E0
+-       7.7600E0     3.750E0
+-       3.7500E0     5.750E0
+-      11.8100E0     3.000E0
+-      54.7000E0      .750E0
+-      23.7000E0     2.500E0
+-      11.5500E0     4.000E0
+-      61.3000E0      .750E0
+-      17.7000E0     2.500E0
+-       8.7400E0     4.000E0
+-      59.2000E0      .750E0
+-      16.3000E0     2.500E0
+-       8.6200E0     4.000E0
+-      81.0000E0      .500E0
+-       4.8700E0     6.000E0
+-      14.6200E0     3.000E0
+-      81.7000E0      .500E0
+-      17.1700E0     2.750E0
+-      81.3000E0      .500E0
+-      28.9000E0     1.750E0
++NIST/ITL StRD
++Dataset Name:  Chwirut2          (Chwirut2.dat)
++
++File Format:   ASCII
++               Starting Values   (lines 41 to  43)
++               Certified Values  (lines 41 to  48)
++               Data              (lines 61 to 114)
++
++Procedure:     Nonlinear Least Squares Regression
++
++Description:   These data are the result of a NIST study involving
++               ultrasonic calibration.  The response variable is
++               ultrasonic response, and the predictor variable is
++               metal distance.
++
++
++
++Reference:     Chwirut, D., NIST (197?).  
++               Ultrasonic Reference Block Study. 
++
++
++
++
++
++Data:          1 Response  (y = ultrasonic response)
++               1 Predictor (x = metal distance)
++               54 Observations
++               Lower Level of Difficulty
++               Observed Data
++
++Model:         Exponential Class
++               3 Parameters (b1 to b3)
++
++               y = exp(-b1*x)/(b2+b3*x)  +  e
++
++
++
++          Starting values                  Certified Values
++
++        Start 1     Start 2           Parameter     Standard Deviation
++  b1 =   0.1         0.15          1.6657666537E-01  3.8303286810E-02
++  b2 =   0.01        0.008         5.1653291286E-03  6.6621605126E-04
++  b3 =   0.02        0.010         1.2150007096E-02  1.5304234767E-03
++
++Residual Sum of Squares:                    5.1304802941E+02
++Residual Standard Deviation:                3.1717133040E+00
++Degrees of Freedom:                                51
++Number of Observations:                            54
++
++
++
++
++
++
++
++
++
++ 
++
++Data:  y             x
++      92.9000E0     0.500E0
++      57.1000E0     1.000E0
++      31.0500E0     1.750E0
++      11.5875E0     3.750E0
++       8.0250E0     5.750E0
++      63.6000E0     0.875E0
++      21.4000E0     2.250E0
++      14.2500E0     3.250E0
++       8.4750E0     5.250E0
++      63.8000E0     0.750E0
++      26.8000E0     1.750E0
++      16.4625E0     2.750E0
++       7.1250E0     4.750E0
++      67.3000E0     0.625E0
++      41.0000E0     1.250E0
++      21.1500E0     2.250E0
++       8.1750E0     4.250E0
++      81.5000E0      .500E0
++      13.1200E0     3.000E0
++      59.9000E0      .750E0
++      14.6200E0     3.000E0
++      32.9000E0     1.500E0
++       5.4400E0     6.000E0
++      12.5600E0     3.000E0
++       5.4400E0     6.000E0
++      32.0000E0     1.500E0
++      13.9500E0     3.000E0
++      75.8000E0      .500E0
++      20.0000E0     2.000E0
++      10.4200E0     4.000E0
++      59.5000E0      .750E0
++      21.6700E0     2.000E0
++       8.5500E0     5.000E0
++      62.0000E0      .750E0
++      20.2000E0     2.250E0
++       7.7600E0     3.750E0
++       3.7500E0     5.750E0
++      11.8100E0     3.000E0
++      54.7000E0      .750E0
++      23.7000E0     2.500E0
++      11.5500E0     4.000E0
++      61.3000E0      .750E0
++      17.7000E0     2.500E0
++       8.7400E0     4.000E0
++      59.2000E0      .750E0
++      16.3000E0     2.500E0
++       8.6200E0     4.000E0
++      81.0000E0      .500E0
++       4.8700E0     6.000E0
++      14.6200E0     3.000E0
++      81.7000E0      .500E0
++      17.1700E0     2.750E0
++      81.3000E0      .500E0
++      28.9000E0     1.750E0
+diff --git a/data/real_physics/nist_danwood_radiance.dat b/data/real_physics/nist_danwood_radiance.dat
+index bebb432..479a9bd 100644
+--- a/data/real_physics/nist_danwood_radiance.dat
++++ b/data/real_physics/nist_danwood_radiance.dat
+@@ -1,66 +1,66 @@
+-NIST/ITL StRD
+-Dataset Name:  DanWood           (DanWood.dat)
+-
+-File Format:   ASCII
+-               Starting Values   (lines 41 to 42)
+-               Certified Values  (lines 41 to 47)
+-               Data              (lines 61 to 66)
+-
+-Procedure:     Nonlinear Least Squares Regression
+-
+-Description:   These data and model are described in Daniel and Wood
+-               (1980), and originally published in E.S.Keeping, 
+-               "Introduction to Statistical Inference," Van Nostrand
+-               Company, Princeton, NJ, 1962, p. 354.  The response
+-               variable is energy radieted from a carbon filament
+-               lamp per cm**2 per second, and the predictor variable
+-               is the absolute temperature of the filament in 1000
+-               degrees Kelvin.
+-
+-Reference:     Daniel, C. and F. S. Wood (1980).
+-               Fitting Equations to Data, Second Edition. 
+-               New York, NY:  John Wiley and Sons, pp. 428-431.
+-
+-
+-Data:          1 Response Variable  (y = energy)
+-               1 Predictor Variable (x = temperature)
+-               6 Observations
+-               Lower Level of Difficulty
+-               Observed Data
+-
+-Model:         Miscellaneous Class
+-               2 Parameters (b1 and b2)
+-
+-               y  = b1*x**b2  +  e
+-
+-
+- 
+-          Starting values                  Certified Values
+-
+-        Start 1     Start 2           Parameter     Standard Deviation
+-  b1 =   1           0.7           7.6886226176E-01  1.8281973860E-02
+-  b2 =   5           4             3.8604055871E+00  5.1726610913E-02
+- 
+-Residual Sum of Squares:                    4.3173084083E-03
+-Residual Standard Deviation:                3.2853114039E-02
+-Degrees of Freedom:                                4
+-Number of Observations:                            6 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+-Data:  y              x
+-      2.138E0        1.309E0
+-      3.421E0        1.471E0
+-      3.597E0        1.490E0
+-      4.340E0        1.565E0
+-      4.882E0        1.611E0
+-      5.660E0        1.680E0
++NIST/ITL StRD
++Dataset Name:  DanWood           (DanWood.dat)
++
++File Format:   ASCII
++               Starting Values   (lines 41 to 42)
++               Certified Values  (lines 41 to 47)
++               Data              (lines 61 to 66)
++
++Procedure:     Nonlinear Least Squares Regression
++
++Description:   These data and model are described in Daniel and Wood
++               (1980), and originally published in E.S.Keeping, 
++               "Introduction to Statistical Inference," Van Nostrand
++               Company, Princeton, NJ, 1962, p. 354.  The response
++               variable is energy radieted from a carbon filament
++               lamp per cm**2 per second, and the predictor variable
++               is the absolute temperature of the filament in 1000
++               degrees Kelvin.
++
++Reference:     Daniel, C. and F. S. Wood (1980).
++               Fitting Equations to Data, Second Edition. 
++               New York, NY:  John Wiley and Sons, pp. 428-431.
++
++
++Data:          1 Response Variable  (y = energy)
++               1 Predictor Variable (x = temperature)
++               6 Observations
++               Lower Level of Difficulty
++               Observed Data
++
++Model:         Miscellaneous Class
++               2 Parameters (b1 and b2)
++
++               y  = b1*x**b2  +  e
++
++
++ 
++          Starting values                  Certified Values
++
++        Start 1     Start 2           Parameter     Standard Deviation
++  b1 =   1           0.7           7.6886226176E-01  1.8281973860E-02
++  b2 =   5           4             3.8604055871E+00  5.1726610913E-02
++ 
++Residual Sum of Squares:                    4.3173084083E-03
++Residual Standard Deviation:                3.2853114039E-02
++Degrees of Freedom:                                4
++Number of Observations:                            6 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++ 
++Data:  y              x
++      2.138E0        1.309E0
++      3.421E0        1.471E0
++      3.597E0        1.490E0
++      4.340E0        1.565E0
++      4.882E0        1.611E0
++      5.660E0        1.680E0
+diff --git a/data/real_physics/nist_filip_dispersion.dat b/data/real_physics/nist_filip_dispersion.dat
+index de80684..36b0bc4 100644
+--- a/data/real_physics/nist_filip_dispersion.dat
++++ b/data/real_physics/nist_filip_dispersion.dat
+@@ -1,142 +1,142 @@
+-NIST/ITL StRD
+-Dataset Name:  Filip (Filip.dat)
+-
+-File Format:   ASCII
+-               Certified Values  (lines 31 to 55)
+-               Data              (lines 61 to 142)
+-
+-Procedure:     Linear Least Squares Regression
+-
+-Reference:     Filippelli, A., NIST.
+-
+-Data:          1 Response Variable (y)
+-               1 Predictor Variable (x)
+-               82 Observations
+-               Higher Level of Difficulty
+-               Observed Data
+-
+-Model:         Polynomial Class
+-               11 Parameters (B0,B1,...,B10)
+-
+-               y = B0 + B1*x + B2*(x**2) + ... + B9*(x**9) + B10*(x**10) + e
+-
+-
+-
+-
+-               Certified Regression Statistics
+-
+-                                            Standard Deviation
+-     Parameter         Estimate                of Estimate
+-
+-        B0        -1467.48961422980         298.084530995537
+-        B1        -2772.17959193342         559.779865474950
+-        B2        -2316.37108160893         466.477572127796
+-        B3        -1127.97394098372         227.204274477751
+-        B4        -354.478233703349         71.6478660875927
+-        B5        -75.1242017393757         15.2897178747400
+-        B6        -10.8753180355343         2.23691159816033
+-        B7        -1.06221498588947         0.221624321934227
+-        B8        -0.670191154593408E-01    0.142363763154724E-01
+-        B9        -0.246781078275479E-02    0.535617408889821E-03
+-        B10       -0.402962525080404E-04    0.896632837373868E-05
+-
+-     Residual
+-     Standard Deviation   0.334801051324544E-02
+-
+-     R-Squared            0.996727416185620
+-
+-
+-               Certified Analysis of Variance Table
+-
+-Source of Degrees of     Sums of                 Mean  
+-Variation  Freedom       Squares                Squares           F Statistic
+-              
+-Regression   10     0.242391619837339     0.242391619837339E-01 2162.43954511489
+-Residual     71     0.795851382172941E-03 0.112091743968020E-04
+-
+-
+-
+-
+-Data:          y           x
+-            0.8116   -6.860120914
+-            0.9072   -4.324130045
+-            0.9052   -4.358625055
+-            0.9039   -4.358426747
+-            0.8053   -6.955852379
+-            0.8377   -6.661145254
+-            0.8667   -6.355462942
+-            0.8809   -6.118102026
+-            0.7975   -7.115148017
+-            0.8162   -6.815308569
+-            0.8515   -6.519993057
+-            0.8766   -6.204119983
+-            0.8885   -5.853871964
+-            0.8859   -6.109523091
+-            0.8959   -5.79832982
+-            0.8913   -5.482672118
+-            0.8959   -5.171791386
+-            0.8971   -4.851705903
+-            0.9021   -4.517126416
+-            0.909    -4.143573228
+-            0.9139   -3.709075441
+-            0.9199   -3.499489089
+-            0.8692   -6.300769497
+-            0.8872   -5.953504836
+-            0.89     -5.642065153
+-            0.891    -5.031376979
+-            0.8977   -4.680685696
+-            0.9035   -4.329846955
+-            0.9078   -3.928486195
+-            0.7675   -8.56735134
+-            0.7705   -8.363211311
+-            0.7713   -8.107682739
+-            0.7736   -7.823908741
+-            0.7775   -7.522878745
+-            0.7841   -7.218819279
+-            0.7971   -6.920818754
+-            0.8329   -6.628932138
+-            0.8641   -6.323946875
+-            0.8804   -5.991399828
+-            0.7668   -8.781464495
+-            0.7633   -8.663140179
+-            0.7678   -8.473531488
+-            0.7697   -8.247337057
+-            0.77     -7.971428747
+-            0.7749   -7.676129393
+-            0.7796   -7.352812702
+-            0.7897   -7.072065318
+-            0.8131   -6.774174009
+-            0.8498   -6.478861916
+-            0.8741   -6.159517513
+-            0.8061   -6.835647144
+-            0.846    -6.53165267
+-            0.8751   -6.224098421
+-            0.8856   -5.910094889
+-            0.8919   -5.598599459
+-            0.8934   -5.290645224
+-            0.894    -4.974284616
+-            0.8957   -4.64454848
+-            0.9047   -4.290560426
+-            0.9129   -3.885055584
+-            0.9209   -3.408378962
+-            0.9219   -3.13200249
+-            0.7739   -8.726767166
+-            0.7681   -8.66695597
+-            0.7665   -8.511026475
+-            0.7703   -8.165388579
+-            0.7702   -7.886056648
+-            0.7761   -7.588043762
+-            0.7809   -7.283412422
+-            0.7961   -6.995678626
+-            0.8253   -6.691862621
+-            0.8602   -6.392544977
+-            0.8809   -6.067374056
+-            0.8301   -6.684029655
+-            0.8664   -6.378719832
+-            0.8834   -6.065855188
+-            0.8898   -5.752272167
+-            0.8964   -5.132414673
+-            0.8963   -4.811352704
+-            0.9074   -4.098269308
+-            0.9119   -3.66174277
+-            0.9228   -3.2644011
++NIST/ITL StRD
++Dataset Name:  Filip (Filip.dat)
++
++File Format:   ASCII
++               Certified Values  (lines 31 to 55)
++               Data              (lines 61 to 142)
++
++Procedure:     Linear Least Squares Regression
++
++Reference:     Filippelli, A., NIST.
++
++Data:          1 Response Variable (y)
++               1 Predictor Variable (x)
++               82 Observations
++               Higher Level of Difficulty
++               Observed Data
++
++Model:         Polynomial Class
++               11 Parameters (B0,B1,...,B10)
++
++               y = B0 + B1*x + B2*(x**2) + ... + B9*(x**9) + B10*(x**10) + e
++
++
++
++
++               Certified Regression Statistics
++
++                                            Standard Deviation
++     Parameter         Estimate                of Estimate
++
++        B0        -1467.48961422980         298.084530995537
++        B1        -2772.17959193342         559.779865474950
++        B2        -2316.37108160893         466.477572127796
++        B3        -1127.97394098372         227.204274477751
++        B4        -354.478233703349         71.6478660875927
++        B5        -75.1242017393757         15.2897178747400
++        B6        -10.8753180355343         2.23691159816033
++        B7        -1.06221498588947         0.221624321934227
++        B8        -0.670191154593408E-01    0.142363763154724E-01
++        B9        -0.246781078275479E-02    0.535617408889821E-03
++        B10       -0.402962525080404E-04    0.896632837373868E-05
++
++     Residual
++     Standard Deviation   0.334801051324544E-02
++
++     R-Squared            0.996727416185620
++
++
++               Certified Analysis of Variance Table
++
++Source of Degrees of     Sums of                 Mean  
++Variation  Freedom       Squares                Squares           F Statistic
++              
++Regression   10     0.242391619837339     0.242391619837339E-01 2162.43954511489
++Residual     71     0.795851382172941E-03 0.112091743968020E-04
++
++
++
++
++Data:          y           x
++            0.8116   -6.860120914
++            0.9072   -4.324130045
++            0.9052   -4.358625055
++            0.9039   -4.358426747
++            0.8053   -6.955852379
++            0.8377   -6.661145254
++            0.8667   -6.355462942
++            0.8809   -6.118102026
++            0.7975   -7.115148017
++            0.8162   -6.815308569
++            0.8515   -6.519993057
++            0.8766   -6.204119983
++            0.8885   -5.853871964
++            0.8859   -6.109523091
++            0.8959   -5.79832982
++            0.8913   -5.482672118
++            0.8959   -5.171791386
++            0.8971   -4.851705903
++            0.9021   -4.517126416
++            0.909    -4.143573228
++            0.9139   -3.709075441
++            0.9199   -3.499489089
++            0.8692   -6.300769497
++            0.8872   -5.953504836
++            0.89     -5.642065153
++            0.891    -5.031376979
++            0.8977   -4.680685696
++            0.9035   -4.329846955
++            0.9078   -3.928486195
++            0.7675   -8.56735134
++            0.7705   -8.363211311
++            0.7713   -8.107682739
++            0.7736   -7.823908741
++            0.7775   -7.522878745
++            0.7841   -7.218819279
++            0.7971   -6.920818754
++            0.8329   -6.628932138
++            0.8641   -6.323946875
++            0.8804   -5.991399828
++            0.7668   -8.781464495
++            0.7633   -8.663140179
++            0.7678   -8.473531488
++            0.7697   -8.247337057
++            0.77     -7.971428747
++            0.7749   -7.676129393
++            0.7796   -7.352812702
++            0.7897   -7.072065318
++            0.8131   -6.774174009
++            0.8498   -6.478861916
++            0.8741   -6.159517513
++            0.8061   -6.835647144
++            0.846    -6.53165267
++            0.8751   -6.224098421
++            0.8856   -5.910094889
++            0.8919   -5.598599459
++            0.8934   -5.290645224
++            0.894    -4.974284616
++            0.8957   -4.64454848
++            0.9047   -4.290560426
++            0.9129   -3.885055584
++            0.9209   -3.408378962
++            0.9219   -3.13200249
++            0.7739   -8.726767166
++            0.7681   -8.66695597
++            0.7665   -8.511026475
++            0.7703   -8.165388579
++            0.7702   -7.886056648
++            0.7761   -7.588043762
++            0.7809   -7.283412422
++            0.7961   -6.995678626
++            0.8253   -6.691862621
++            0.8602   -6.392544977
++            0.8809   -6.067374056
++            0.8301   -6.684029655
++            0.8664   -6.378719832
++            0.8834   -6.065855188
++            0.8898   -5.752272167
++            0.8964   -5.132414673
++            0.8963   -4.811352704
++            0.9074   -4.098269308
++            0.9119   -3.66174277
++            0.9228   -3.2644011
+diff --git a/data/real_physics/nist_misra1a_adsorption.dat b/data/real_physics/nist_misra1a_adsorption.dat
+index fbd71b3..332f37e 100644
+--- a/data/real_physics/nist_misra1a_adsorption.dat
++++ b/data/real_physics/nist_misra1a_adsorption.dat
+@@ -1,74 +1,74 @@
+-NIST/ITL StRD
+-Dataset Name:  Misra1a           (Misra1a.dat)
+-
+-File Format:   ASCII
+-               Starting Values   (lines 41 to 42)
+-               Certified Values  (lines 41 to 47)
+-               Data              (lines 61 to 74)
+-
+-Procedure:     Nonlinear Least Squares Regression
+-
+-Description:   These data are the result of a NIST study regarding
+-               dental research in monomolecular adsorption.  The
+-               response variable is volume, and the predictor
+-               variable is pressure.
+-
+-Reference:     Misra, D., NIST (1978).  
+-               Dental Research Monomolecular Adsorption Study.
+-
+- 
+-
+-
+-
+-
+-
+-Data:          1 Response Variable  (y = volume)
+-               1 Predictor Variable (x = pressure)
+-               14 Observations
+-               Lower Level of Difficulty
+-               Observed Data
+-
+-Model:         Exponential Class
+-               2 Parameters (b1 and b2)
+-
+-               y = b1*(1-exp[-b2*x])  +  e
+-
+-
+- 
+-          Starting values                  Certified Values
+- 
+-        Start 1     Start 2           Parameter     Standard Deviation
+-  b1 =   500         250           2.3894212918E+02  2.7070075241E+00
+-  b2 =     0.0001      0.0005      5.5015643181E-04  7.2668688436E-06
+-
+-Residual Sum of Squares:                    1.2455138894E-01
+-Residual Standard Deviation:                1.0187876330E-01
+-Degrees of Freedom:                                12
+-Number of Observations:                            14
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-Data:   y               x
+-      10.07E0      77.6E0
+-      14.73E0     114.9E0
+-      17.94E0     141.1E0
+-      23.93E0     190.8E0
+-      29.61E0     239.9E0
+-      35.18E0     289.0E0
+-      40.02E0     332.8E0
+-      44.82E0     378.4E0
+-      50.76E0     434.8E0
+-      55.05E0     477.3E0
+-      61.01E0     536.8E0
+-      66.40E0     593.1E0
+-      75.47E0     689.1E0
+-      81.78E0     760.0E0
++NIST/ITL StRD
++Dataset Name:  Misra1a           (Misra1a.dat)
++
++File Format:   ASCII
++               Starting Values   (lines 41 to 42)
++               Certified Values  (lines 41 to 47)
++               Data              (lines 61 to 74)
++
++Procedure:     Nonlinear Least Squares Regression
++
++Description:   These data are the result of a NIST study regarding
++               dental research in monomolecular adsorption.  The
++               response variable is volume, and the predictor
++               variable is pressure.
++
++Reference:     Misra, D., NIST (1978).  
++               Dental Research Monomolecular Adsorption Study.
++
++ 
++
++
++
++
++
++Data:          1 Response Variable  (y = volume)
++               1 Predictor Variable (x = pressure)
++               14 Observations
++               Lower Level of Difficulty
++               Observed Data
++
++Model:         Exponential Class
++               2 Parameters (b1 and b2)
++
++               y = b1*(1-exp[-b2*x])  +  e
++
++
++ 
++          Starting values                  Certified Values
++ 
++        Start 1     Start 2           Parameter     Standard Deviation
++  b1 =   500         250           2.3894212918E+02  2.7070075241E+00
++  b2 =     0.0001      0.0005      5.5015643181E-04  7.2668688436E-06
++
++Residual Sum of Squares:                    1.2455138894E-01
++Residual Standard Deviation:                1.0187876330E-01
++Degrees of Freedom:                                12
++Number of Observations:                            14
++
++
++
++
++
++
++
++
++
++
++
++
++Data:   y               x
++      10.07E0      77.6E0
++      14.73E0     114.9E0
++      17.94E0     141.1E0
++      23.93E0     190.8E0
++      29.61E0     239.9E0
++      35.18E0     289.0E0
++      40.02E0     332.8E0
++      44.82E0     378.4E0
++      50.76E0     434.8E0
++      55.05E0     477.3E0
++      61.01E0     536.8E0
++      66.40E0     593.1E0
++      75.47E0     689.1E0
++      81.78E0     760.0E0
+diff --git a/data/real_physics/nist_norris_ozone.dat b/data/real_physics/nist_norris_ozone.dat
+index 93d8a82..e2c624f 100644
+--- a/data/real_physics/nist_norris_ozone.dat
++++ b/data/real_physics/nist_norris_ozone.dat
+@@ -1,97 +1,97 @@
+-NIST/ITL StRD
+-Dataset Name:  Norris (Norris.dat)
+-
+-File Format:   ASCII
+-               Certified Values  (lines 31 to 46)
+-               Data              (lines 61 to 96)
+-
+-Procedure:     Linear Least Squares Regression
+-
+-Reference:     Norris, J., NIST.  
+-               Calibration of Ozone Monitors.
+-
+-Data:          1 Response Variable (y)
+-               1 Predictor Variable (x)
+-               36 Observations
+-               Lower Level of Difficulty
+-               Observed Data
+-
+-Model:         Linear Class
+-               2 Parameters (B0,B1)
+-
+-               y = B0 + B1*x + e
+-
+-
+-
+-               Certified Regression Statistics
+-
+-                                          Standard Deviation
+-     Parameter          Estimate             of Estimate
+-
+-        B0        -0.262323073774029     0.232818234301152
+-        B1         1.00211681802045      0.429796848199937E-03
+-
+-     Residual
+-     Standard Deviation   0.884796396144373
+-
+-     R-Squared            0.999993745883712
+-
+-
+-               Certified Analysis of Variance Table
+-
+-Source of Degrees of    Sums of             Mean  
+-Variation  Freedom      Squares            Squares           F Statistic
+-              
+-Regression    1     4255954.13232369   4255954.13232369   5436385.54079785
+-Residual     34     26.6173985294224   0.782864662630069
+-
+-                 
+-                                          
+-                                          
+-                                                           
+-
+-                            
+-                                   
+-                                                       
+-
+-
+-
+-
+-Data:       y          x
+-           0.1        0.2
+-         338.8      337.4
+-         118.1      118.2
+-         888.0      884.6
+-           9.2       10.1
+-         228.1      226.5
+-         668.5      666.3
+-         998.5      996.3
+-         449.1      448.6
+-         778.9      777.0
+-         559.2      558.2
+-           0.3        0.4
+-           0.1        0.6
+-         778.1      775.5
+-         668.8      666.9
+-         339.3      338.0
+-         448.9      447.5
+-          10.8       11.6
+-         557.7      556.0
+-         228.3      228.1
+-         998.0      995.8
+-         888.8      887.6
+-         119.6      120.2
+-           0.3        0.3
+-           0.6        0.3
+-         557.6      556.8
+-         339.3      339.1
+-         888.0      887.2
+-         998.5      999.0
+-         778.9      779.0
+-          10.2       11.1
+-         117.6      118.3
+-         228.9      229.2
+-         668.4      669.1
+-         449.2      448.9
+-           0.2        0.5
+-                                   
++NIST/ITL StRD
++Dataset Name:  Norris (Norris.dat)
++
++File Format:   ASCII
++               Certified Values  (lines 31 to 46)
++               Data              (lines 61 to 96)
++
++Procedure:     Linear Least Squares Regression
++
++Reference:     Norris, J., NIST.  
++               Calibration of Ozone Monitors.
++
++Data:          1 Response Variable (y)
++               1 Predictor Variable (x)
++               36 Observations
++               Lower Level of Difficulty
++               Observed Data
++
++Model:         Linear Class
++               2 Parameters (B0,B1)
++
++               y = B0 + B1*x + e
++
++
++
++               Certified Regression Statistics
++
++                                          Standard Deviation
++     Parameter          Estimate             of Estimate
++
++        B0        -0.262323073774029     0.232818234301152
++        B1         1.00211681802045      0.429796848199937E-03
++
++     Residual
++     Standard Deviation   0.884796396144373
++
++     R-Squared            0.999993745883712
++
++
++               Certified Analysis of Variance Table
++
++Source of Degrees of    Sums of             Mean  
++Variation  Freedom      Squares            Squares           F Statistic
++              
++Regression    1     4255954.13232369   4255954.13232369   5436385.54079785
++Residual     34     26.6173985294224   0.782864662630069
++
++                 
++                                          
++                                          
++                                                           
++
++                            
++                                   
++                                                       
++
++
++
++
++Data:       y          x
++           0.1        0.2
++         338.8      337.4
++         118.1      118.2
++         888.0      884.6
++           9.2       10.1
++         228.1      226.5
++         668.5      666.3
++         998.5      996.3
++         449.1      448.6
++         778.9      777.0
++         559.2      558.2
++           0.3        0.4
++           0.1        0.6
++         778.1      775.5
++         668.8      666.9
++         339.3      338.0
++         448.9      447.5
++          10.8       11.6
++         557.7      556.0
++         228.3      228.1
++         998.0      995.8
++         888.8      887.6
++         119.6      120.2
++           0.3        0.3
++           0.6        0.3
++         557.6      556.8
++         339.3      339.1
++         888.0      887.2
++         998.5      999.0
++         778.9      779.0
++          10.2       11.1
++         117.6      118.3
++         228.9      229.2
++         668.4      669.1
++         449.2      448.9
++           0.2        0.5
++                                   
+diff --git a/data/real_physics/nist_thurber_semiconductor.dat b/data/real_physics/nist_thurber_semiconductor.dat
+index bb487dc..6d72fd9 100644
+--- a/data/real_physics/nist_thurber_semiconductor.dat
++++ b/data/real_physics/nist_thurber_semiconductor.dat
+@@ -1,97 +1,97 @@
+-NIST/ITL StRD
+-Dataset Name:  Thurber           (Thurber.dat)
+-
+-File Format:   ASCII
+-               Starting Values   (lines 41 to 47)
+-               Certified Values  (lines 41 to 52)
+-               Data              (lines 61 to 97)
+-
+-Procedure:     Nonlinear Least Squares Regression
+-
+-Description:   These data are the result of a NIST study involving
+-               semiconductor electron mobility.  The response 
+-               variable is a measure of electron mobility, and the 
+-               predictor variable is the natural log of the density.
+-
+-
+-Reference:     Thurber, R., NIST (197?).  
+-               Semiconductor electron mobility modeling.
+-
+-
+-
+-
+-
+-
+-Data:          1 Response Variable  (y = electron mobility)
+-               1 Predictor Variable (x = log[density])
+-               37 Observations
+-               Higher Level of Difficulty
+-               Observed Data
+-
+-Model:         Rational Class (cubic/cubic)
+-               7 Parameters (b1 to b7)
+-
+-               y = (b1 + b2*x + b3*x**2 + b4*x**3) / 
+-                   (1 + b5*x + b6*x**2 + b7*x**3)  +  e
+-
+-
+-          Starting Values                  Certified Values
+-
+-        Start 1     Start 2           Parameter     Standard Deviation
+-  b1 =   1000        1300          1.2881396800E+03  4.6647963344E+00
+-  b2 =   1000        1500          1.4910792535E+03  3.9571156086E+01
+-  b3 =    400         500          5.8323836877E+02  2.8698696102E+01
+-  b4 =     40          75          7.5416644291E+01  5.5675370270E+00
+-  b5 =      0.7         1          9.6629502864E-01  3.1333340687E-02
+-  b6 =      0.3         0.4        3.9797285797E-01  1.4984928198E-02
+-  b7 =      0.03        0.05       4.9727297349E-02  6.5842344623E-03
+-
+-Residual Sum of Squares:                    5.6427082397E+03
+-Residual Standard Deviation:                1.3714600784E+01
+-Degrees of Freedom:                                30
+-Number of Observations:                            37
+-
+-
+-
+-
+-
+-
+-
+-Data:   y             x
+-      80.574E0      -3.067E0
+-      84.248E0      -2.981E0
+-      87.264E0      -2.921E0
+-      87.195E0      -2.912E0
+-      89.076E0      -2.840E0
+-      89.608E0      -2.797E0
+-      89.868E0      -2.702E0
+-      90.101E0      -2.699E0
+-      92.405E0      -2.633E0
+-      95.854E0      -2.481E0
+-     100.696E0      -2.363E0
+-     101.060E0      -2.322E0
+-     401.672E0      -1.501E0
+-     390.724E0      -1.460E0
+-     567.534E0      -1.274E0
+-     635.316E0      -1.212E0
+-     733.054E0      -1.100E0
+-     759.087E0      -1.046E0
+-     894.206E0      -0.915E0
+-     990.785E0      -0.714E0
+-    1090.109E0      -0.566E0
+-    1080.914E0      -0.545E0
+-    1122.643E0      -0.400E0
+-    1178.351E0      -0.309E0
+-    1260.531E0      -0.109E0
+-    1273.514E0      -0.103E0
+-    1288.339E0       0.010E0
+-    1327.543E0       0.119E0
+-    1353.863E0       0.377E0
+-    1414.509E0       0.790E0
+-    1425.208E0       0.963E0
+-    1421.384E0       1.006E0
+-    1442.962E0       1.115E0
+-    1464.350E0       1.572E0
+-    1468.705E0       1.841E0
+-    1447.894E0       2.047E0
+-    1457.628E0       2.200E0
++NIST/ITL StRD
++Dataset Name:  Thurber           (Thurber.dat)
++
++File Format:   ASCII
++               Starting Values   (lines 41 to 47)
++               Certified Values  (lines 41 to 52)
++               Data              (lines 61 to 97)
++
++Procedure:     Nonlinear Least Squares Regression
++
++Description:   These data are the result of a NIST study involving
++               semiconductor electron mobility.  The response 
++               variable is a measure of electron mobility, and the 
++               predictor variable is the natural log of the density.
++
++
++Reference:     Thurber, R., NIST (197?).  
++               Semiconductor electron mobility modeling.
++
++
++
++
++
++
++Data:          1 Response Variable  (y = electron mobility)
++               1 Predictor Variable (x = log[density])
++               37 Observations
++               Higher Level of Difficulty
++               Observed Data
++
++Model:         Rational Class (cubic/cubic)
++               7 Parameters (b1 to b7)
++
++               y = (b1 + b2*x + b3*x**2 + b4*x**3) / 
++                   (1 + b5*x + b6*x**2 + b7*x**3)  +  e
++
++
++          Starting Values                  Certified Values
++
++        Start 1     Start 2           Parameter     Standard Deviation
++  b1 =   1000        1300          1.2881396800E+03  4.6647963344E+00
++  b2 =   1000        1500          1.4910792535E+03  3.9571156086E+01
++  b3 =    400         500          5.8323836877E+02  2.8698696102E+01
++  b4 =     40          75          7.5416644291E+01  5.5675370270E+00
++  b5 =      0.7         1          9.6629502864E-01  3.1333340687E-02
++  b6 =      0.3         0.4        3.9797285797E-01  1.4984928198E-02
++  b7 =      0.03        0.05       4.9727297349E-02  6.5842344623E-03
++
++Residual Sum of Squares:                    5.6427082397E+03
++Residual Standard Deviation:                1.3714600784E+01
++Degrees of Freedom:                                30
++Number of Observations:                            37
++
++
++
++
++
++
++
++Data:   y             x
++      80.574E0      -3.067E0
++      84.248E0      -2.981E0
++      87.264E0      -2.921E0
++      87.195E0      -2.912E0
++      89.076E0      -2.840E0
++      89.608E0      -2.797E0
++      89.868E0      -2.702E0
++      90.101E0      -2.699E0
++      92.405E0      -2.633E0
++      95.854E0      -2.481E0
++     100.696E0      -2.363E0
++     101.060E0      -2.322E0
++     401.672E0      -1.501E0
++     390.724E0      -1.460E0
++     567.534E0      -1.274E0
++     635.316E0      -1.212E0
++     733.054E0      -1.100E0
++     759.087E0      -1.046E0
++     894.206E0      -0.915E0
++     990.785E0      -0.714E0
++    1090.109E0      -0.566E0
++    1080.914E0      -0.545E0
++    1122.643E0      -0.400E0
++    1178.351E0      -0.309E0
++    1260.531E0      -0.109E0
++    1273.514E0      -0.103E0
++    1288.339E0       0.010E0
++    1327.543E0       0.119E0
++    1353.863E0       0.377E0
++    1414.509E0       0.790E0
++    1425.208E0       0.963E0
++    1421.384E0       1.006E0
++    1442.962E0       1.115E0
++    1464.350E0       1.572E0
++    1468.705E0       1.841E0
++    1447.894E0       2.047E0
++    1457.628E0       2.200E0

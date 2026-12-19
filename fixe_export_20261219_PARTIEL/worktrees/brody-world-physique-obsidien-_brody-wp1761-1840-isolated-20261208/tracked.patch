@@ -1,0 +1,35 @@
+diff --git a/WP1681_1760_EVIDENCE_MANIFEST.json b/WP1681_1760_EVIDENCE_MANIFEST.json
+index 30a6acf..2968232 100644
+--- a/WP1681_1760_EVIDENCE_MANIFEST.json
++++ b/WP1681_1760_EVIDENCE_MANIFEST.json
+@@ -3,7 +3,7 @@
+   "files": [
+     {
+       "path": "BRODY_MASTER_CAPABILITY_REGISTRY.json",
+-      "sha256": "54a461b06f9e72a1b148cc88338ea47b8f814f60fe56117e334b5a40f035b87e"
++      "sha256": "a64ae8f0513d90b6fd8dc7d17706d4e1e3dc2d2a9626e44565eb8195af4eca17"
+     },
+     {
+       "path": "BRODY_WORLD_IMAGE_RESTORATION_QUEUE.json",
+@@ -15,7 +15,7 @@
+     },
+     {
+       "path": "BRODY_EDUCATIONAL_EPISODE_LINEAGE.json",
+-      "sha256": "41e6b3c93633412e2f8dacc8e6cddc4f2eec4bc648c613bb49d7c8a7e0e366ed"
++      "sha256": "62fd0288e7ed48fdf8441b47c2f92e32303a2e929ed13adc55dd825205d1901a"
+     },
+     {
+       "path": "BRODY_COMPOSITION_CONTRACTS.json",
+diff --git a/WP1681_1760_MASTER_REPORT.md b/WP1681_1760_MASTER_REPORT.md
+index 4230c84..7909632 100644
+--- a/WP1681_1760_MASTER_REPORT.md
++++ b/WP1681_1760_MASTER_REPORT.md
+@@ -2,7 +2,7 @@
+ 
+ ## État du runtime
+ 
+-L’entrée commune, son routeur, son interface mémoire et son registre sont enrichis. L’inventaire existant couvre 330 modules. Le dispatch contractuel scoped expose 1177 fonctions issues de 258 modules via l’intention `project_operation`. Le registre contient maintenant 1288 entrées au total, dont 1177 opérations historiques joignables par adaptateur générique et 24 entrées nommées précédemment exécutables.
++L’entrée commune, son routeur, son interface mémoire et son registre sont enrichis. L’inventaire existant couvre 330 modules. Le dispatch contractuel scoped expose 1177 fonctions issues de 258 modules via l’intention `project_operation`. Le registre contient maintenant 1290 entrées au total, dont 1177 opérations historiques joignables par adaptateur générique et 24 entrées nommées précédemment exécutables.
+ 
+ Chaque appel vérifie l’appartenance au manifeste World Physique Image, importe le module, inspecte la signature, lie les arguments puis appelle réellement la fonction. Les classes, symboles d’instance et auxiliaires ne sont pas déclarés comme opérations.
+ 
