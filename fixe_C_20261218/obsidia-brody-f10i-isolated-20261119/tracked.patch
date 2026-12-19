@@ -1,0 +1,3134 @@
+diff --git a/app/semantic/lattice/english_grammar.py b/app/semantic/lattice/english_grammar.py
+index 5762a82b..a35e4f80 100644
+--- a/app/semantic/lattice/english_grammar.py
++++ b/app/semantic/lattice/english_grammar.py
+@@ -32,6 +32,15 @@ _DO = {
+     "do": {("1", "sg"), ("2", "sg"), ("1", "pl"), ("2", "pl"), ("3", "pl")},
+     "does": {("3", "sg")},
+ }
++_ALL_PERSON_NUMBER = {(person, number) for person in ("1", "2", "3") for number in ("sg", "pl")}
++_MODALS = {"can", "could", "will", "would", "shall", "should", "may", "might", "must"}
++_DETERMINERS = {"the", "a", "an", "this", "that", "these", "those"}
++_PREPOSITIONS = {"to", "in", "on", "at", "by", "for", "from", "with", "of", "into", "under", "over"}
++# Narrow grammar-side evidence for the temporal use of this attested surface;
++# the current morphology corpus tags it only as a noun.
++_TIME_ADVERBIALS = {"yesterday"}
++_NEGATORS = {"not", "never", "don't", "doesn't", "didn't", "isn't", "aren't",
++             "wasn't", "weren't", "haven't", "hasn't", "hadn't"}
+ _CONTRACTIONS = {
+     "don't": ("do", "do", True), "doesn't": ("do", "does", True),
+     "didn't": ("do", "did", True), "isn't": ("be", "is", True),
+@@ -72,12 +81,16 @@ def parse_english_utterance(raw: str) -> UtteranceFrame:
+         positions = {r.pos.lower() for r in rows}
+         if word in _SUBJECTS:
+             positions.add("pronoun")
+-        if word in _CONTRACTIONS or word in _BE or word in _HAVE or word in _DO:
++        if word in _DETERMINERS:
++            positions.add("determiner")
++        if word in _CONTRACTIONS or word in _BE or word in _HAVE or word in _DO \
++                or word in _MODALS or word in {"did", "had"}:
+             positions.add("auxiliary")
+         if word == "not":
+             positions.add("negation")
+         selected = ("PRONOUN" if word in _SUBJECTS else
+                     "AUXILIARY" if "auxiliary" in positions else
++                    "DETERMINER" if "determiner" in positions else
+                     "NEGATION" if word == "not" else
+                     "ADJECTIVE" if "adj" in positions else "UNKNOWN")
+         tokens.append({"id": f"t{i}", "raw": raw[match.start():match.end()],
+@@ -90,8 +103,126 @@ def parse_english_utterance(raw: str) -> UtteranceFrame:
+                 "mood": r.mood, "tense": r.tense, "person": r.person,
+                 "number": r.number, "source_id": r.source_id} for r in rows]})
+ 
+-    content_indices = [i for i, word in enumerate(words) if word not in {".", "!", "?", ",", ";", ":"}]
++    punctuation = {".", "!", "?", ",", ";", ":"}
++    content_indices = [i for i, word in enumerate(words) if word not in punctuation]
++    def nominal_extent(start, preferred_number=None):
++        if start >= len(words):
++            return None
++        head_i = start + 1 if words[start] in _DETERMINERS else start
++        if head_i >= len(words):
++            return None
++        noun_rows = [row for row in rows_by_word.get(words[head_i], ())
++                     if row.pos.lower() in {"noun", "n"}]
++        numbers = {row.number for row in noun_rows if row.number in {"sg", "pl"}}
++        if preferred_number in numbers:
++            numbers = {preferred_number}
++        if not noun_rows or len(numbers) != 1:
++            return None
++        start_span = matches[start].start()
++        end_span = matches[head_i].end()
++        return {"start_i": start, "head_i": head_i, "end_i": head_i + 1,
++                "text": raw[start_span:end_span], "span": [start_span, end_span],
++                "head": words[head_i], "number": next(iter(numbers)),
++                "head_token_ref": f"t{head_i + 1}",
++                "morphological_analyses": [row.to_dict() for row in noun_rows]}
++
++    def source_bound_unattested_name_extent(start):
++        """Keep a capitalized source mention as a syntactic candidate, not identity evidence."""
++        if start >= len(words):
++            return None
++        surface = raw[matches[start].start():matches[start].end()]
++        if not (len(surface) > 1 and surface[0].isupper() and surface[1:].islower()):
++            return None
++        if words[start] in (_DETERMINERS | set(_SUBJECTS) | _PREPOSITIONS | set(_BE) | set(_HAVE)
++                            | set(_DO) | _MODALS | _NEGATORS):
++            return None
++        if rows_by_word.get(words[start]):
++            return None
++        return {"start_i": start, "head_i": start, "end_i": start + 1,
++                "text": surface, "span": [matches[start].start(), matches[start].end()],
++                "head": words[start], "number": None, "head_token_ref": f"t{start + 1}",
++                "morphological_analyses": [], "lexical_status": "UNATTESTED",
++                "entity_identity": "UNVERIFIED", "source_name_candidate": True}
++
++    def nominal_subject_extent(start):
++        extent = nominal_extent(start)
++        if extent is not None:
++            return extent
++        head_i = start + 1 if start < len(words) and words[start] in _DETERMINERS else start
++        if head_i + 1 >= len(words):
++            return None
++        noun_rows = [row for row in rows_by_word.get(words[head_i], ())
++                     if row.pos.lower() in {"noun", "n"}]
++        numbers = {row.number for row in noun_rows if row.number in {"sg", "pl"}}
++        if len(numbers) < 2:
++            return None
++        auxiliary = words[head_i + 1]
++        auxiliary_forms = _BE.get(auxiliary, set())
++        third_person_numbers = {number for person, number in auxiliary_forms if person == "3"}
++        supported_numbers = numbers & third_person_numbers
++        if len(supported_numbers) != 1:
++            return None
++        extent = nominal_extent(start, preferred_number=next(iter(supported_numbers)))
++        if extent is not None:
++            extent["number_resolution"] = {
++                "evidence": "immediately_following_finite_be_agreement",
++                "auxiliary": auxiliary,
++                "source_id": "closed_english_be_paradigm"}
++        return extent
++
++    def nominal_descriptor(extent):
++        descriptor = {key: extent[key] for key in ("text", "span", "head", "number",
++                                                   "head_token_ref", "morphological_analyses")}
++        for key in ("lexical_status", "entity_identity", "source_name_candidate"):
++            if key in extent:
++                descriptor[key] = extent[key]
++        return descriptor
++
++    def noun_phrase_after(start):
++        extent = nominal_extent(start)
++        if extent is None:
++            return None
++        if any(word not in punctuation for word in words[extent["end_i"]:]):
++            return None
++        return extent
++
++    def past_participle_rows(word):
++        return [row for row in _lookup(word, "en") if row.pos.lower() == "verb"
++                and row.mood == "participle" and row.tense == "past"]
++
++    def agent_after_by():
++        by_i = next((i for i in range(subj_i + 1, len(words)) if words[i] == "by"), None)
++        if by_i is None:
++            return None
++        return noun_phrase_after(by_i + 1)
++
++    auxiliary_words = set(_BE) | set(_HAVE) | set(_DO) | set(_CONTRACTIONS) | _MODALS | {"did", "had"}
+     subj_i = next((i for i in content_indices if words[i] in _SUBJECTS), None)
++    nominal_subject = None
++    if subj_i is None:
++        for start in content_indices:
++            if (words[start] in auxiliary_words or words[start] in _PREPOSITIONS
++                    or (start > 0 and words[start - 1] in auxiliary_words)):
++                continue
++            candidate = nominal_subject_extent(start)
++            if candidate is None and start == content_indices[0]:
++                source_name = source_bound_unattested_name_extent(start)
++                following_allowlisted_verb = any(
++                    row.pos.lower() == "verb" and row.mood == "indicative"
++                    and row.lemma in {"show", "offer"}
++                    for word in words[start + 1:] for row in rows_by_word.get(word, ()))
++                if source_name is not None and following_allowlisted_verb:
++                    candidate = source_name
++            if candidate is None:
++                continue
++            has_following_predicate = any(
++                word in (set(_BE) | set(_HAVE) | set(_DO) | _MODALS | {"did", "had"})
++                or any(row.pos.lower() == "verb" for row in rows_by_word.get(word, ()))
++                for word in words[candidate["end_i"]:] if word not in punctuation)
++            if has_following_predicate:
++                nominal_subject = candidate
++                subj_i = candidate["head_i"]
++                break
+     if subj_i is None:
+         return UtteranceFrame(raw=raw, normalized=" ".join(words),
+             missing=("english_subject_not_recognized",),
+@@ -103,90 +234,460 @@ def parse_english_utterance(raw: str) -> UtteranceFrame:
+                     "source_sha256": digest, "corpus_identity": identity},
+                 "authority": "KX108_ONLY", "verified_fact": False})
+ 
+-    subject = words[subj_i]
+-    expected = _SUBJECTS[subject]
+-    tail = words[subj_i + 1:]
+-    aux_i = next((i for i, w in enumerate(tail) if w in _BE or w in _HAVE or w in _DO
+-                  or w in _CONTRACTIONS), None)
++    subject = words[subj_i] if nominal_subject is None else nominal_subject["text"]
++    expected = _SUBJECTS.get(subject, ("3", nominal_subject["number"] if nominal_subject else None))
++    subject_descriptor = (nominal_descriptor(nominal_subject) if nominal_subject else {
++        "text": raw[matches[subj_i].start():matches[subj_i].end()],
++        "span": [matches[subj_i].start(), matches[subj_i].end()], "head": subject,
++        "number": expected[1], "head_token_ref": f"t{subj_i + 1}"})
++    leading_aux_i = next((i for i in range(subj_i) if words[i] in auxiliary_words), None)
++    following_aux_i = next((i for i in range(subj_i + 1, len(words))
++                            if words[i] in auxiliary_words), None)
++    aux_word_i = leading_aux_i if leading_aux_i is not None else following_aux_i
+     chain = None
+-    agreement = "UNKNOWN"
+-    if aux_i is not None:
+-        surface = tail[aux_i]
++    agreements = []
++    alternatives = []
++    negative = False
++    subject_agreement = "UNKNOWN"
++    active_predicate_i = None
++    if aux_word_i is not None:
++        surface = words[aux_word_i]
+         contracted = _CONTRACTIONS.get(surface)
+         if contracted:
+-            family, finite_surface, negated = contracted
++            family, finite_surface, negative = contracted
++        elif surface in _MODALS:
++            family, finite_surface = "modal", surface
+         else:
+-            family = "be" if surface in _BE else "have" if surface in _HAVE else "do" if surface in _DO else ""
+-            finite_surface, negated = surface, False
++            family = ("be" if surface in _BE else "have" if surface in _HAVE or surface == "had"
++                      else "do" if surface in _DO or surface == "did" else "")
++            finite_surface = surface
++        if leading_aux_i is not None:
++            remainder = words[subj_i + 1:]
++        else:
++            remainder = words[aux_word_i + 1:]
++        negative = negative or any(word in _NEGATORS or word == "not" for word in remainder)
++        aux_span = tokens[aux_word_i]["span"]
+         paradigms = {"be": _BE, "have": _HAVE, "do": _DO}
+         observed = paradigms.get(family, {}).get(finite_surface, set())
+         if finite_surface in {"did", "had"}:
+-            observed = {(p, n) for p in ("1", "2", "3") for n in ("sg", "pl")}
+-        if expected[1] is not None and observed:
+-            agreement = "COMPATIBLE" if expected in observed else "INCOMPATIBLE"
+-
+-        remainder = tail[aux_i + 1:]
+-        negated = negated or "not" in remainder
+-        aux_span = tokens[subj_i + 1 + aux_i]["span"]
++            observed = _ALL_PERSON_NUMBER
++        if family == "modal":
++            subject_agreement = "COMPATIBLE"  # closed invariant modal in this target set
++        elif expected[1] is not None and observed:
++            subject_agreement = "COMPATIBLE" if expected in observed else "INCOMPATIBLE"
++        if family:
++            aux_lemma = surface if family == "modal" else family
++            agreements.append({"kind": "SUBJECT_AUXILIARY", "subject": subject,
++                "expected_person": expected[0], "expected_number": expected[1],
++                "observed_auxiliary": surface, "status": subject_agreement,
++                "evidence": "closed_english_auxiliary_paradigm" if family != "modal"
++                            else "closed_english_invariant_modal_paradigm",
++                "verified_fact": False})
++            if surface == "don't":
++                agreements[-1].update(register_scope="STANDARD_ENGLISH",
++                                      dialectal_impossibility_claimed=False)
++        else:
++            aux_lemma = surface
++        remainder = [word for word in remainder if word not in punctuation]
+         if family == "be":
+-            attr = next((w for w in reversed(remainder) if w not in {"not", ".", "!", "?", ","}), None)
+-            attr_rows = _lookup(attr, "en") if attr else ()
+-            if attr and any(r.pos.lower() in {"adj", "adjective"} for r in attr_rows):
++            lexical_indices = [i for i in range(aux_word_i + 1, len(words))
++                               if words[i] not in punctuation and words[i] not in _NEGATORS]
++            being_i = next((i for i in lexical_indices if words[i] == "being"), None)
++            passive_i = (next((i for i in lexical_indices if i > being_i and past_participle_rows(words[i])), None)
++                         if being_i is not None else
++                         next((i for i in lexical_indices if past_participle_rows(words[i])), None))
++            agent = agent_after_by() if any(words[i] == "by" for i in lexical_indices) else None
++            agent_marker = next((i for i in lexical_indices if words[i] == "by"), None)
++            has_passive_support = (being_i is not None or agent is not None or
++                                   finite_surface in {"was", "were"})
++            if passive_i is not None and has_passive_support:
++                lexical = words[passive_i]
++                pp_rows = past_participle_rows(lexical)
++                lexical_span = [matches[passive_i].start(), matches[passive_i].end()]
++                ambiguous_state = agent is None and any(row.pos.lower() in {"adj", "adjective"}
++                                                        for row in _lookup(lexical, "en"))
++                voice = "AMBIGUOUS" if ambiguous_state else "PASSIVE"
+                 chain = {"finite_auxiliary": {"surface": surface, "lemma": "be", "span": aux_span},
+-                    "lexical_part": {"surface": attr, "lemma": attr, "form": "adjective"},
+-                    "aspect": "COPULAR", "tense": "PAST" if finite_surface in {"was", "were"} else "PRESENT"}
+-        elif family == "do":
+-            lexical = next((w for w in remainder if w != "not"), None)
++                    "lexical_part": {"surface": lexical,
++                        "lemma": next(iter(sorted({row.lemma for row in pp_rows}))) if len({row.lemma for row in pp_rows}) == 1 else None,
++                        "lemma_candidates": sorted({row.lemma for row in pp_rows}),
++                        "form": "past_participle", "span": lexical_span,
++                        "morphological_analyses": [row.to_dict() for row in pp_rows]},
++                    "voice": voice,
++                    "aspect": "PROGRESSIVE_PASSIVE" if being_i is not None else
++                              "AMBIGUOUS" if ambiguous_state else "SIMPLE_PASSIVE",
++                    "tense": "PAST" if finite_surface in {"was", "were"} else "PRESENT",
++                    "agent": {"text": agent["text"], "span": agent["span"],
++                              "head": agent["head"], "head_token_ref": agent["head_token_ref"],
++                              "status": "SOURCE_BOUND"} if agent else None,
++                    "patient": None if ambiguous_state else subject_descriptor,
++                    "by_token_span": ([matches[agent_marker].start(), matches[agent_marker].end()]
++                                      if agent_marker is not None else None)}
++                if being_i is not None:
++                    chain["middle_auxiliary"] = {"surface": "being", "lemma": "be", "form": "present_participle",
++                        "span": [matches[being_i].start(), matches[being_i].end()]}
++                if ambiguous_state:
++                    alternatives.append({"kind": "PASSIVE_EVENT_OR_RESULT_STATE",
++                        "span": lexical_span, "selected": None,
++                        "candidates": [{"voice": "PASSIVE", "patient_candidate": subject_descriptor,
++                                        "agent": None},
++                                       {"voice": "COPULAR", "attribute": lexical}],
++                        "verified_fact": False})
++            else:
++                attr = next((word for word in reversed(remainder) if word not in _NEGATORS), None)
++                attr_rows = _lookup(attr, "en") if attr else ()
++                participle_rows = [row for row in attr_rows if row.pos.lower() == "verb"
++                                   and row.mood == "participle" and row.tense == "present"]
++                adjective_rows = [row for row in attr_rows
++                                  if row.pos.lower() in {"adj", "adjective"}]
++                pp_rows = past_participle_rows(attr) if attr else ()
++                past_verb_lemmas = {row.lemma for row in attr_rows
++                                    if row.pos.lower() == "verb" and row.tense == "past"}
++                pp_lemmas = {row.lemma for row in pp_rows}
++                if (attr and pp_rows and adjective_rows and len(pp_lemmas) == 1
++                        and past_verb_lemmas == pp_lemmas):
++                    lexical_span = next((token["span"] for token in tokens
++                                         if token["normalized"] == attr), None)
++                    pp_lemmas = sorted(pp_lemmas)
++                    adjective_lemmas = sorted({row.lemma for row in adjective_rows})
++                    token_ref = next((token["id"] for token in tokens
++                                      if token["span"] == lexical_span), None)
++                    chain = {"finite_auxiliary": {"surface": surface, "lemma": "be", "span": aux_span},
++                        "lexical_part": {"surface": attr,
++                            "lemma": pp_lemmas[0] if len(pp_lemmas) == 1 else None,
++                            "lemma_candidates": pp_lemmas, "form": "past_participle_or_adjective",
++                            "span": lexical_span,
++                            "morphological_analyses": [row.to_dict() for row in pp_rows + adjective_rows]},
++                        "aspect": "AMBIGUOUS",
++                        "tense": "PAST" if finite_surface in {"was", "were"} else "PRESENT",
++                        "voice": "AMBIGUOUS", "agent": None, "patient": None}
++                    alternatives.append({"kind": "PASSIVE_EVENT_OR_RESULT_STATE",
++                        "token_ref": token_ref, "span": lexical_span, "selected": None,
++                        "candidates": [{"voice": "PASSIVE", "patient_candidate": subject_descriptor,
++                                        "agent": None},
++                                       {"voice": "COPULAR", "attribute": attr,
++                                        "lemma_candidates": adjective_lemmas}],
++                        "verified_fact": False})
++                elif attr and participle_rows:
++                    lexical_span = next((token["span"] for token in tokens
++                                         if token["normalized"] == attr), None)
++                    lexical_lemmas = sorted({row.lemma for row in participle_rows})
++                    chain = {"finite_auxiliary": {"surface": surface, "lemma": "be", "span": aux_span},
++                        "lexical_part": {"surface": attr,
++                            "lemma": lexical_lemmas[0] if len(lexical_lemmas) == 1 else None,
++                            "lemma_candidates": lexical_lemmas, "form": "present_participle",
++                            "span": lexical_span,
++                            "morphological_analyses": [row.to_dict() for row in participle_rows]},
++                        "aspect": "PROGRESSIVE",
++                        "tense": "PAST" if finite_surface in {"was", "were"} else "PRESENT",
++                        "voice": "ACTIVE", "agent": None, "patient": None}
++                    if adjective_rows:
++                        token_ref = next((token["id"] for token in tokens
++                                          if token["span"] == lexical_span), None)
++                        alternatives.append({"kind": "PROGRESSIVE_OR_ADJECTIVAL_PREDICATION",
++                            "token_ref": token_ref, "span": lexical_span, "selected": None,
++                            "candidates": [
++                                {"aspect": "PROGRESSIVE", "form": "present_participle",
++                                 "lemma_candidates": lexical_lemmas},
++                                {"aspect": "COPULAR", "form": "adjective",
++                                 "lemma_candidates": sorted({row.lemma for row in adjective_rows})}],
++                            "verified_fact": False})
++                elif attr and adjective_rows:
++                    chain = {"finite_auxiliary": {"surface": surface, "lemma": "be", "span": aux_span},
++                        "lexical_part": {"surface": attr, "lemma": attr, "form": "adjective"},
++                        "aspect": "COPULAR", "tense": "PAST" if finite_surface in {"was", "were"} else "PRESENT",
++                        "voice": "COPULAR", "agent": None, "patient": None}
++        elif family in {"do", "modal"}:
++            lexical = next((word for word in remainder if word not in _NEGATORS), None)
+             lexical_rows = _lookup(lexical, "en") if lexical else ()
+-            if lexical and any(r.pos.lower() == "verb" and r.mood == "infinitive" for r in lexical_rows):
+-                chain = {"finite_auxiliary": {"surface": surface, "lemma": "do", "span": aux_span},
+-                    "lexical_part": {"surface": lexical, "lemma": lexical, "form": "base"},
+-                    "aspect": "SIMPLE", "tense": "PAST" if finite_surface == "did" else "PRESENT"}
+-        elif family == "have" and remainder[:1] == ["been"] and len(remainder) > 1:
+-            lexical = remainder[1]
+-            lexical_rows = _lookup(lexical, "en")
+-            lemmas = {r.lemma for r in lexical_rows if r.pos.lower() == "verb"
+-                      and r.mood == "participle" and r.tense == "present"}
+-            if lemmas:
++            verb_rows = [row for row in lexical_rows if row.pos.lower() == "verb"]
++            base_rows = [row for row in verb_rows if row.mood == "infinitive"]
++            if lexical and verb_rows:
++                complement_status = "COMPATIBLE" if base_rows else "INCOMPATIBLE"
++                lexical_lemmas = sorted({row.lemma for row in (base_rows or verb_rows)})
++                lexical_span = next((token["span"] for token in tokens
++                                     if token["normalized"] == lexical), None)
++                chain = {"finite_auxiliary": {"surface": surface, "lemma": aux_lemma, "span": aux_span},
++                    "lexical_part": {"surface": lexical,
++                        "lemma": lexical_lemmas[0] if len(lexical_lemmas) == 1 else None,
++                        "lemma_candidates": lexical_lemmas, "form": "base" if base_rows else "non_base_after_operator",
++                        "span": lexical_span, "morphological_analyses": [row.to_dict() for row in verb_rows]},
++                    "aspect": "MODAL" if family == "modal" else "SIMPLE",
++                    "tense": "MODAL" if family == "modal" else "PAST" if finite_surface == "did" else "PRESENT"}
++                agreements.append({"kind": "AUXILIARY_COMPLEMENT", "auxiliary": surface,
++                    "complement": lexical, "status": complement_status,
++                    "expected_form": "BASE", "observed_forms": sorted({row.mood for row in verb_rows}),
++                    "evidence": "english_base_form_after_do_or_modal", "verified_fact": False})
++        elif family == "have":
++            if remainder[:1] == ["been"] and len(remainder) > 1 and past_participle_rows(remainder[1]):
++                lexical = remainder[1]
++                pp_rows = past_participle_rows(lexical)
++                lexical_index = next((i for i in range(aux_word_i + 1, len(words))
++                                      if words[i] == lexical), None)
++                agent = agent_after_by()
++                adjective_rows = [row for row in _lookup(lexical, "en")
++                                  if row.pos.lower() in {"adj", "adjective"}]
++                ambiguous_state = agent is None and bool(adjective_rows)
++                lexical_span = ([matches[lexical_index].start(), matches[lexical_index].end()]
++                                if lexical_index is not None else None)
++                by_marker_i = next((i for i in range(aux_word_i + 1, len(words))
++                                    if words[i] == "by"), None)
+                 chain = {"finite_auxiliary": {"surface": surface, "lemma": "have", "span": aux_span},
+-                    "middle_auxiliary": {"surface": "been", "lemma": "be", "form": "past_participle"},
+-                    "lexical_part": {"surface": lexical, "lemma": next(iter(lemmas)) if len(lemmas) == 1 else None,
+-                                     "lemma_candidates": sorted(lemmas),
+-                                     "form": "present_participle"},
+-                    "aspect": "PERFECT_PROGRESSIVE", "tense": "PRESENT"}
++                    "middle_auxiliary": {"surface": "been", "lemma": "be", "form": "past_participle",
++                        "span": [matches[aux_word_i + 1].start(), matches[aux_word_i + 1].end()]},
++                    "lexical_part": {"surface": lexical,
++                        "lemma": next(iter(sorted({row.lemma for row in pp_rows}))) if len({row.lemma for row in pp_rows}) == 1 else None,
++                        "lemma_candidates": sorted({row.lemma for row in pp_rows}),
++                        "form": "past_participle", "span": lexical_span,
++                        "morphological_analyses": [row.to_dict() for row in pp_rows]},
++                    "voice": "AMBIGUOUS" if ambiguous_state else "PASSIVE",
++                    "aspect": "AMBIGUOUS" if ambiguous_state else "PERFECT_PASSIVE",
++                    "tense": "PAST" if finite_surface == "had" else "PRESENT",
++                    "agent": {"text": agent["text"], "span": agent["span"],
++                              "head": agent["head"], "head_token_ref": agent["head_token_ref"],
++                              "status": "SOURCE_BOUND"} if agent else None,
++                    "patient": None if ambiguous_state else subject_descriptor,
++                    "by_token_span": ([matches[by_marker_i].start(), matches[by_marker_i].end()]
++                                      if by_marker_i is not None else None)}
++                if ambiguous_state:
++                    alternatives.append({"kind": "PASSIVE_EVENT_OR_RESULT_STATE",
++                        "span": lexical_span, "selected": None,
++                        "candidates": [{"voice": "PASSIVE", "patient_candidate": subject_descriptor,
++                                        "agent": None},
++                                       {"voice": "COPULAR", "attribute": lexical}],
++                        "verified_fact": False})
++            elif remainder[:1] == ["been"] and len(remainder) > 1:
++                lexical = remainder[1]
++                lexical_rows = _lookup(lexical, "en")
++                lemmas = {row.lemma for row in lexical_rows if row.pos.lower() == "verb"
++                          and row.mood == "participle" and row.tense == "present"}
++                if lemmas:
++                    chain = {"finite_auxiliary": {"surface": surface, "lemma": "have", "span": aux_span},
++                        "middle_auxiliary": {"surface": "been", "lemma": "be", "form": "past_participle"},
++                        "lexical_part": {"surface": lexical, "lemma": next(iter(lemmas)) if len(lemmas) == 1 else None,
++                                         "lemma_candidates": sorted(lemmas), "form": "present_participle"},
++                        "aspect": "PERFECT_PROGRESSIVE", "tense": "PRESENT"}
++            else:
++                lexical = next((word for word in remainder if word not in _NEGATORS), None)
++                lexical_rows = _lookup(lexical, "en") if lexical else ()
++                participles = [row for row in lexical_rows if row.pos.lower() == "verb"
++                               and row.mood == "participle" and row.tense == "past"]
++                if lexical and participles:
++                    lemmas = sorted({row.lemma for row in participles})
++                    lexical_span = next((token["span"] for token in tokens
++                                         if token["normalized"] == lexical), None)
++                    chain = {"finite_auxiliary": {"surface": surface, "lemma": "have", "span": aux_span},
++                        "lexical_part": {"surface": lexical,
++                            "lemma": lemmas[0] if len(lemmas) == 1 else None,
++                            "lemma_candidates": lemmas, "form": "past_participle", "span": lexical_span,
++                            "morphological_analyses": [row.to_dict() for row in participles]},
++                        "aspect": "PERFECT", "tense": "PAST" if finite_surface == "had" else "PRESENT"}
++
++    if chain is None and aux_word_i is None:
++        candidate_i = next((i for i in range(subj_i + 1, len(words))
++            if not (i > 0 and words[i - 1] in _DETERMINERS)
++            and any(row.pos.lower() == "verb" and row.mood in {"indicative", "infinitive"}
++                   for row in rows_by_word.get(words[i], ()))), None)
++        if candidate_i is not None:
++            lexical = words[candidate_i]
++            lexical_rows = [row for row in rows_by_word.get(lexical, ()) if row.pos.lower() == "verb"]
++            present_rows = [row for row in lexical_rows if row.mood == "indicative" and row.tense == "present"]
++            past_rows = [row for row in lexical_rows if row.mood == "indicative" and row.tense == "past"]
++            base_rows = [row for row in lexical_rows if row.mood == "infinitive"]
++            finite_rows = present_rows or past_rows
++            lexical_span = tokens[candidate_i]["span"]
++            lemmas = sorted({row.lemma for row in (finite_rows or base_rows or lexical_rows)})
++            tense_candidates = []
++            if present_rows:
++                tense_candidates = ["PRESENT"]
++                pairs = {(row.person, row.number) for row in present_rows if row.person and row.number}
++                status = ("COMPATIBLE" if expected in pairs else "INCOMPATIBLE") if pairs else "UNKNOWN"
++            elif past_rows and base_rows:
++                tense_candidates = ["PAST", "PRESENT"] if expected[0] != "3" or expected[1] != "sg" else ["PAST"]
++                status = "COMPATIBLE" if len(tense_candidates) > 1 else "UNKNOWN"
++            elif past_rows:
++                tense_candidates = ["PAST"]
++                status = "COMPATIBLE"  # English simple past is invariant for person/number.
++            elif base_rows:
++                tense_candidates = ["PRESENT"]
++                status = "INCOMPATIBLE" if expected == ("3", "sg") else "COMPATIBLE"
++            else:
++                status = "UNKNOWN"
++            if lexical_rows:
++                chain = {"finite_verb": {"surface": lexical, "lemma": lemmas[0] if len(lemmas) == 1 else None,
++                                         "lemma_candidates": lemmas, "span": lexical_span},
++                    "lexical_part": {"surface": lexical, "lemma": lemmas[0] if len(lemmas) == 1 else None,
++                                     "form": "FINITE" if finite_rows else "BASE_FORM",
++                                     "span": lexical_span,
++                                     "morphological_analyses": [row.to_dict() for row in lexical_rows]},
++                    "aspect": "SIMPLE", "tense": tense_candidates[0] if len(tense_candidates) == 1 else "AMBIGUOUS"}
++                active_predicate_i = candidate_i
++                if len(tense_candidates) > 1:
++                    chain["tense_candidates"] = tense_candidates
++                    alternatives.append({"kind": "TENSE_AMBIGUITY", "span": lexical_span,
++                        "token_ref": f"t{candidate_i + 1}", "selected": None,
++                        "candidates": tense_candidates, "verified_fact": False})
++                agreements.append({"kind": "SUBJECT_VERB", "subject": subject,
++                    "expected_person": expected[0], "expected_number": expected[1],
++                    "observed_verb": lexical, "status": status,
++                    "evidence": "english_corpus_finite_or_base_form_and_closed_subject_agreement",
++                    "verified_fact": False})
++
++    if (chain is not None and active_predicate_i is None
++            and chain.get("voice") not in {"PASSIVE", "AMBIGUOUS", "COPULAR"}):
++        lexical_span = chain.get("lexical_part", {}).get("span")
++        if lexical_span:
++            active_predicate_i = next((i for i, match in enumerate(matches)
++                                       if [match.start(), match.end()] == lexical_span), None)
++
++    if chain is not None and active_predicate_i is not None:
++        verb_lemmas = set(chain.get("finite_verb", {}).get("lemma_candidates", ()))
++        object_extent = nominal_extent(active_predicate_i + 1)
++        if object_extent is None and verb_lemmas in ({"show"}, {"offer"}):
++            first_name = source_bound_unattested_name_extent(active_predicate_i + 1)
++            second_extent = nominal_extent(first_name["end_i"]) if first_name else None
++            if first_name is not None and second_extent is not None:
++                object_extent = first_name
++        temporal_adjuncts = [
++            {"text": words[i], "span": [matches[i].start(), matches[i].end()],
++             "source_rule": "english_closed_class_temporal_adverb", "verified_fact": False}
++            for i in range(active_predicate_i + 1, len(words)) if words[i] in _TIME_ADVERBIALS]
++        if object_extent is not None and object_extent["head"] in _TIME_ADVERBIALS:
++            object_extent = None
++        if verb_lemmas == {"show"} and words[active_predicate_i + 1:active_predicate_i + 2] == ["up"]:
++            object_extent = None
++        recipient_extent = None
++        recipient_function = None
++        recipient_marker_i = None
++        trailing = lambda end_i: all(word in punctuation or word in _TIME_ADVERBIALS
++                                     for word in words[end_i:])
++        if object_extent is not None and trailing(object_extent["end_i"]):
++            pass
++        elif object_extent is not None and verb_lemmas in ({"give"}, {"show"}, {"offer"}):
++            next_i = object_extent["end_i"]
++            if next_i < len(words) and words[next_i] == "to":
++                recipient_extent = nominal_extent(next_i + 1)
++                if recipient_extent is None and verb_lemmas in ({"show"}, {"offer"}):
++                    recipient_extent = source_bound_unattested_name_extent(next_i + 1)
++                if recipient_extent is not None and trailing(recipient_extent["end_i"]):
++                    recipient_function = "RECIPIENT"
++                    recipient_marker_i = next_i
++                else:
++                    object_extent = None
++            else:
++                second_object = nominal_extent(next_i)
++                if second_object is not None and trailing(second_object["end_i"]):
++                    recipient_extent = object_extent
++                    object_extent = second_object
++                    recipient_function = "INDIRECT_OBJECT"
++                else:
++                    object_extent = None
++        else:
++            object_extent = None
++
++        if object_extent is not None:
++            chain["voice"] = "ACTIVE"
++            chain["patient"] = nominal_descriptor(object_extent)
++            chain["direct_object"] = nominal_descriptor(object_extent)
++            chain["transferred_object"] = nominal_descriptor(object_extent) if verb_lemmas == {"give"} else None
++            chain["agent"] = subject_descriptor
++        if recipient_extent is not None and recipient_function:
++            chain["recipient"] = nominal_descriptor(recipient_extent)
++            chain["recipient_function"] = recipient_function
++            chain["recipient_role_selected"] = False
++            chain["recipient_semantic_resolution"] = False
++            if recipient_marker_i is not None:
++                chain["recipient_marker_span"] = [matches[recipient_marker_i].start(),
++                                                   matches[recipient_marker_i].end()]
++        if temporal_adjuncts:
++            chain["temporal_adjuncts"] = temporal_adjuncts
++    unresolved = []
++    if nominal_subject and nominal_subject.get("source_name_candidate"):
++        unresolved.append({"kind": "UNATTESTED_NOMINAL_IDENTITY",
++            "grammatical_role": "SUBJECT", "source_span": nominal_subject["span"],
++            "semantic_resolution": False, "verified_fact": False})
++    if chain is not None and active_predicate_i is not None:
++        if verb_lemmas == {"show"} and words[active_predicate_i + 1:active_predicate_i + 2] == ["up"]:
++            unresolved.append({"kind": "SHOW_PARTICLE_OR_COMPLEMENT_UNRESOLVED",
++                "source_span": [matches[active_predicate_i + 1].start(), matches[active_predicate_i + 1].end()],
++                "semantic_resolution": False, "verified_fact": False})
++        if (verb_lemmas == {"offer"} and words[active_predicate_i + 1:active_predicate_i + 2] == ["to"]
++                and active_predicate_i + 2 < len(words)
++                and any(row.pos.lower() == "verb" and row.mood == "infinitive"
++                        for row in rows_by_word.get(words[active_predicate_i + 2], ()))):
++            unresolved.append({"kind": "INFINITIVE_COMPLEMENT_UNRESOLVED",
++                "source_span": [matches[active_predicate_i + 1].start(), matches[active_predicate_i + 2].end()],
++                "semantic_resolution": False, "verified_fact": False})
++        if chain.get("recipient") and chain["recipient"].get("source_name_candidate"):
++            unresolved.append({"kind": "UNATTESTED_NOMINAL_IDENTITY",
++                "grammatical_role": "RECIPIENT", "source_span": chain["recipient"]["span"],
++                "semantic_resolution": False, "verified_fact": False})
++        tail = [word for word in words[active_predicate_i + 1:] if word not in punctuation]
++        if (tail and tail[0] not in _PREPOSITIONS and tail[0] not in _TIME_ADVERBIALS
++                and chain.get("patient") is None
++                and not (verb_lemmas == {"show"} and tail[0] == "up")):
++            unresolved.append({"kind": "NOMINAL_ARGUMENT_UNRESOLVED",
++                               "source_span": [matches[active_predicate_i + 1].start(),
++                                               matches[-1].end()]})
+ 
+     if chain is not None:
+-        chain.update(language="en", subject=subject, negative=negated,
+-            agreement=agreement, source_text=raw, verified_fact=False,
+-            authority="KX108_ONLY", selected_referent=None)
+-        aux_surface = chain["finite_auxiliary"]["surface"]
+-        for token in tokens:
+-            if token["normalized"] == aux_surface:
+-                token["selected_nature"] = "AUXILIARY"
+-                if "FINITE_AUXILIARY" not in token["functions"]:
++        unselected_token_refs = {row.get("token_ref") for row in alternatives
++                                 if row.get("selected") is None and row.get("token_ref")}
++        chain.setdefault("voice", "ACTIVE")
++        chain.setdefault("agent", None)
++        chain.setdefault("patient", None)
++        chain.update(language="en", subject=subject, grammatical_subject=subject_descriptor, negative=negative,
++            agreement=subject_agreement if chain.get("finite_auxiliary") else
++                      next((row["status"] for row in agreements if row["kind"] == "SUBJECT_VERB"), "UNKNOWN"),
++            source_text=raw, verified_fact=False, authority="KX108_ONLY", selected_referent=None)
++        if chain.get("finite_auxiliary"):
++            aux_surface = chain["finite_auxiliary"]["surface"]
++            aux_span = chain["finite_auxiliary"]["span"]
++            for token in tokens:
++                if token["span"] == aux_span:
++                    token["selected_nature"] = "AUXILIARY"
+                     token["functions"].append("FINITE_AUXILIARY")
+-            if token["normalized"] == chain.get("middle_auxiliary", {}).get("surface"):
+-                token["selected_nature"] = "AUXILIARY"
+-                if "AUXILIARY_PARTICIPLE" not in token["functions"]:
++        for adjunct in chain.get("temporal_adjuncts", ()):
++            for token in tokens:
++                if token["span"] == adjunct["span"]:
++                    token["selected_nature"] = "ADVERB"
++                    token["functions"].append("TEMPORAL_ADJUNCT")
++        if chain.get("finite_verb"):
++            finite_span = chain["finite_verb"]["span"]
++            for token in tokens:
++                if token["span"] == finite_span:
++                    token["selected_nature"] = "VERB"
++                    token["functions"].append("FINITE_PREDICATE")
++        if chain.get("middle_auxiliary"):
++            for token in tokens:
++                if token["normalized"] == chain["middle_auxiliary"]["surface"]:
++                    token["selected_nature"] = "AUXILIARY"
+                     token["functions"].append("AUXILIARY_PARTICIPLE")
+-            if token["normalized"] == chain["lexical_part"]["surface"]:
++        for token in tokens:
++            if chain.get("lexical_part", {}).get("span") == token["span"] or (
++                    chain.get("lexical_part", {}).get("span") is None
++                    and token["normalized"] == chain["lexical_part"]["surface"]):
++                if token["id"] in unselected_token_refs:
++                    token["selected_nature"] = "UNKNOWN"
++                    continue
+                 part_form = chain["lexical_part"]["form"]
+-                if part_form in {"base", "present_participle"}:
++                if part_form not in {"adjective"}:
+                     token["selected_nature"] = "VERB"
+-                    token["functions"].append("LEXICAL_PREDICATE" if part_form == "base"
+-                                               else "LEXICAL_PARTICIPLE")
+-        for i in range(subj_i + 1, len(tokens)):
+-            if tokens[i]["normalized"] in _CONTRACTIONS or tokens[i]["normalized"] == "not":
+-                tokens[i]["functions"].append("NEGATION")
++                    token["functions"].append("LEXICAL_PARTICIPLE" if "participle" in part_form
++                                               else "LEXICAL_PREDICATE")
++            if token["normalized"] in _NEGATORS:
++                token["functions"].append("NEGATION")
+     if chain is None:
+         status = "PARTIAL"
+         groups = [{"id": "g1", "kind": "UTTERANCE", "span": [0, len(raw)],
+                    "raw": raw, "function": "UTTERANCE", "status": "GROUNDED_IN_SOURCE"}]
+-        dependencies, agreements = [], []
++        dependencies = []
+         unresolved = [{"kind": "VERBAL_CHAIN_UNRESOLVED", "source_span": [0, len(raw)]}]
+     else:
+-        status = "STRUCTURALLY_ANALYZED"
+-        start, end = matches[subj_i].start(), len(raw.rstrip(".!?;:"))
++        status = "PARTIAL" if unresolved else "STRUCTURALLY_ANALYZED"
++        start = (matches[leading_aux_i].start() if leading_aux_i is not None else
++                 matches[nominal_subject["start_i"]].start() if nominal_subject else matches[subj_i].start())
++        end = len(raw.rstrip(".!?;:"))
+         groups = [{"id": "g1", "kind": "UTTERANCE", "span": [0, len(raw)], "raw": raw,
+                    "function": "UTTERANCE", "status": "GROUNDED_IN_SOURCE"},
+                   {"id": "g2", "kind": "CLAUSE", "span": [start, end], "raw": raw[start:end],
+@@ -194,23 +695,123 @@ def parse_english_utterance(raw: str) -> UtteranceFrame:
+                   {"id": "g3", "kind": "VERBAL_CHAIN", "span": [start, end], "raw": raw[start:end],
+                    "function": "VERBAL_CHAIN", "parent": "g2", "status": status,
+                    "verbal_chain": chain}]
+-        dependencies = [{"relation": "SUBJECT", "head": "g3", "dependent": f"t{subj_i + 1}",
+-                         "source_rule": "english_written_subject_pronoun"}]
+-        agreements = [{"kind": "SUBJECT_AUXILIARY", "subject": subject,
+-            "expected_person": expected[0], "expected_number": expected[1],
+-            "observed_auxiliary": chain["finite_auxiliary"]["surface"],
+-            "status": agreement, "verified_fact": False,
+-            "evidence": "closed_english_auxiliary_paradigm"}]
+-        unresolved = []
++        if nominal_subject:
++            subject_group = {"id": "g4", "kind": "NP", "span": subject_descriptor["span"],
++                "raw": subject_descriptor["text"], "head": subject_descriptor["head"],
++                "head_token_ref": subject_descriptor["head_token_ref"],
++                "function": "GRAMMATICAL_SUBJECT", "parent": "g2", "children": [],
++                "predicate_ref": None,
++                "status": "SOURCE_BOUND_UNATTESTED" if subject_descriptor.get("source_name_candidate") else "SOURCE_BOUND",
++                "lexical_status": subject_descriptor.get("lexical_status", "ATTESTED"),
++                "entity_identity": subject_descriptor.get("entity_identity", "NOT_RESOLVED"),
++                "verified_fact": False}
++            groups.append(subject_group)
++            dependencies = [{"relation": "SUBJECT", "head": "g3", "dependent": subject_group["id"],
++                             "source_rule": "english_written_nominal_subject"}]
++            head_index = nominal_subject["head_i"]
++            if not nominal_subject.get("source_name_candidate"):
++                tokens[head_index]["selected_nature"] = "NOUN"
++                tokens[head_index]["functions"].append("NOMINAL_HEAD")
++            else:
++                tokens[head_index]["functions"].append("UNATTESTED_NOMINAL_HEAD_CANDIDATE")
++            if nominal_subject["start_i"] != head_index:
++                det_token = tokens[nominal_subject["start_i"]]
++                det_token["selected_nature"] = "DETERMINER"
++                det_token["functions"].append("NOMINAL_DETERMINER")
++        else:
++            dependencies = [{"relation": "SUBJECT", "head": "g3", "dependent": f"t{subj_i + 1}",
++                             "source_rule": "english_written_subject_pronoun"}]
++            subject_group = None
++        role_groups = {}
++        if chain.get("voice") == "PASSIVE" and chain.get("patient"):
++            role_groups["patient"] = subject_group["id"] if subject_group else f"t{subj_i + 1}"
++            dependencies.append({"relation": "PATIENT", "head": "g3", "dependent": role_groups["patient"],
++                                 "source_rule": "english_be_past_participle_passive"})
++        if chain.get("voice") == "ACTIVE" and chain.get("agent") and chain.get("patient"):
++            role_groups["agent"] = subject_group["id"] if subject_group else f"t{subj_i + 1}"
++            dependencies.append({"relation": "AGENT", "head": "g3", "dependent": role_groups["agent"],
++                                 "source_rule": "english_active_subject_agent"})
++        if chain.get("agent") and chain.get("voice") == "PASSIVE":
++            agent_desc = chain["agent"]
++            agent_group = {"id": "g" + str(len(groups) + 1), "kind": "NP", "span": agent_desc["span"],
++                "raw": agent_desc["text"], "head": agent_desc["head"],
++                "head_token_ref": agent_desc["head_token_ref"], "function": "AGENT", "parent": "g2",
++                "children": [], "predicate_ref": None, "status": "SOURCE_BOUND", "verified_fact": False}
++            groups.append(agent_group)
++            dependencies.append({"relation": "AGENT", "head": "g3", "dependent": agent_group["id"],
++                                 "source_rule": "english_by_phrase_agent"})
++            agent_index = int(agent_desc["head_token_ref"][1:]) - 1
++            tokens[agent_index]["selected_nature"] = "NOUN"
++            tokens[agent_index]["functions"].append("NOMINAL_HEAD")
++            by_span = chain.get("by_token_span")
++            if by_span:
++                by_token = next((token for token in tokens if token["span"] == by_span), None)
++                if by_token:
++                    by_token["selected_nature"] = "PREPOSITION"
++                    by_token["functions"].append("AGENT_MARKER")
++        if chain.get("voice") == "ACTIVE" and chain.get("patient"):
++            patient_desc = chain["patient"]
++            patient_group = {"id": "g" + str(len(groups) + 1), "kind": "NP", "span": patient_desc["span"],
++                "raw": patient_desc["text"], "head": patient_desc["head"],
++                "head_token_ref": patient_desc["head_token_ref"], "function": "DIRECT_OBJECT", "parent": "g2",
++                "children": [], "predicate_ref": None, "status": "SOURCE_BOUND", "verified_fact": False}
++            groups.append(patient_group)
++            dependencies.append({"relation": "DIRECT_OBJECT", "head": "g3", "dependent": patient_group["id"],
++                                 "source_rule": "english_active_object_np"})
++            dependencies.append({"relation": "PATIENT", "head": "g3", "dependent": patient_group["id"],
++                                 "source_rule": "english_active_direct_object_patient"})
++            object_index = int(patient_desc["head_token_ref"][1:]) - 1
++            tokens[object_index]["selected_nature"] = "NOUN"
++            tokens[object_index]["functions"].append("NOMINAL_HEAD")
++        if chain.get("recipient"):
++            recipient_desc = chain["recipient"]
++            recipient_group_id = "g" + str(len(groups) + 1)
++            groups.append({"id": recipient_group_id, "kind": "NP", "span": recipient_desc["span"],
++                "raw": recipient_desc["text"], "head": recipient_desc["head"],
++                "head_token_ref": recipient_desc["head_token_ref"],
++                "function": chain["recipient_function"], "parent": "g2", "children": [],
++                "predicate_ref": None,
++                "status": "SOURCE_BOUND_UNATTESTED" if recipient_desc.get("source_name_candidate") else "SOURCE_BOUND",
++                "lexical_status": recipient_desc.get("lexical_status", "ATTESTED"),
++                "entity_identity": recipient_desc.get("entity_identity", "NOT_RESOLVED"),
++                "role_selected": False, "verified_fact": False})
++            if verb_lemmas in ({"show"}, {"offer"}):
++                source_rule = ("english_show_offer_double_object_recipient"
++                               if chain["recipient_function"] == "INDIRECT_OBJECT"
++                               else "english_show_offer_to_recipient")
++            else:
++                source_rule = ("english_give_double_object_recipient"
++                               if chain["recipient_function"] == "INDIRECT_OBJECT"
++                               else "english_give_to_recipient")
++            dependencies.append({"relation": chain["recipient_function"], "head": "g3",
++                "dependent": recipient_group_id, "source_rule": source_rule})
++            recipient_index = int(recipient_desc["head_token_ref"][1:]) - 1
++            if not recipient_desc.get("source_name_candidate"):
++                tokens[recipient_index]["selected_nature"] = "NOUN"
++                tokens[recipient_index]["functions"].append("NOMINAL_HEAD")
++            else:
++                tokens[recipient_index]["functions"].append("UNATTESTED_NOMINAL_HEAD_CANDIDATE")
++            marker_span = chain.get("recipient_marker_span")
++            if marker_span:
++                marker = next((token for token in tokens if token["span"] == marker_span), None)
++                if marker:
++                    marker["selected_nature"] = "PREPOSITION"
++                    marker["functions"].append("RECIPIENT_MARKER")
+     return UtteranceFrame(raw=raw, normalized=" ".join(words),
+         missing=tuple(item["kind"] for item in unresolved),
+         structural_analysis={"schema": "BRODY_STRUCTURAL_LANGUAGE_ANALYSIS_V1",
+             "original": raw, "language": "en", "status": status, "tokens": tokens,
+             "groups": groups, "dependencies": dependencies, "agreements": agreements,
+-            "unresolved": unresolved, "verbal_chain": chain,
++            "unresolved": unresolved, "verbal_chain": chain, "alternatives": alternatives,
++            "surface_act": "interrogative" if raw.rstrip().endswith("?") else "declarative",
+             "provenance": {"language_selection": "explicit_caller_argument",
+                 "source_sha256": digest, "corpus_identity": identity,
+                 "analysis_sources": "english_only_corpus_rows_and_closed_auxiliary_paradigm"},
++            "rule_definitions": [{"id": "english_show_offer_ditransitive_frames",
++                "input": "corpus-attested finite lemma show or offer with source-bound noun phrase pattern",
++                "output": "theme as DIRECT_OBJECT; recipient as INDIRECT_OBJECT in double-object pattern or RECIPIENT after to",
++                "conditions": "allowlist show/offer only; source spans retained; no corpus valency claim; proper-name candidates remain lexically unattested and identity-unverified; no semantic selection or authority",
++                "authority_created": False, "semantic_truth_created": False}],
+             "authority": "KX108_ONLY", "verified_fact": False,
+             "boundary": {"readonly": True, "decision_authority": "KX108_ONLY",
+                 "memory_write": False, "emits_act": False}})
+diff --git a/app/semantic/lattice/french_grammar.py b/app/semantic/lattice/french_grammar.py
+index 2a6e3a72..488aadd0 100644
+--- a/app/semantic/lattice/french_grammar.py
++++ b/app/semantic/lattice/french_grammar.py
+@@ -107,6 +107,8 @@ class _Tok:
+     accentless_ambiguous: bool = False
+     raw_form: str | None = None  # source case, never a resolved entity identity
+     nominal_subject_evidence: dict | None = None  # local syntactic selection, not identity
++    nominal_object_evidence: dict | None = None  # local corpus-backed object slot, not identity
++    predicative_complement_evidence: dict | None = None  # corpus-backed, non-authoritative alternative
+ 
+     @property
+     def is_punct(self) -> bool:
+@@ -262,7 +264,7 @@ def _bare_nominal_subject_evidence(toks, i, readings):
+     from periphery.language.lexical_corpus import corpus_identity
+     tok=toks[i]
+     raw=tok.raw_form or ''
+-    boundary=i==0 or toks[i-1].low in {'.','!','?',';',':',',','que',"qu'",'si','quand','lorsque'}
++    boundary=i==0 or toks[i-1].low in {'.','!','?',';',':',',','que',"qu'",'si','quand','lorsque','et','mais'}
+     nouns=[r for r in readings if r.pos in {'noun','NOM','nom'} and r.number=='sg']
+     if (not boundary or tok.hyphen_before or len(raw)<2 or not raw[0].isupper()
+             or not raw[1:].islower() or not nouns):return None
+@@ -587,6 +589,11 @@ def _is_verb(toks: list[_Tok], i: int) -> bool:
+     t = toks[i]
+     if not t.analyses:
+         return False
++    # A corpus noun/verb homograph may already have been selected in the
++    # direct-object slot by _build_drafts. Keep its lexical analyses for the
++    # structural record, while preventing a second predicate from being made.
++    if t.nominal_object_evidence is not None:
++        return False
+     prev = toks[i - 1] if i > 0 else None
+     # A demonstrative before its finite predicate is a subject, not the
+     # corpus homograph CELER ("que cela fasse"). Real "il cela un secret"
+@@ -1440,8 +1447,17 @@ def _relative_chain_end(toks: list, j: int, raw: str, has_object: bool) -> int:
+             # head) and keep the remainder as explicit unresolved content
+             return s + 2
+         return nxt
+-    if _pred(toks[j]) in {"HAVE", "BE"} and j + 1 < len(toks) and _is_verb(toks, j + 1) \
+-            and "PP" in _feats(toks[j + 1]):
++    has_attested_participle = False
++    if j + 1 < len(toks) and "PP" not in _feats(toks[j + 1]):
++        try:
++            from periphery.language.lexical_corpus import corpus_identity, lookup_surface_form
++            has_attested_participle = (corpus_identity().get("status") == "READY" and any(
++                row.pos == "verb" and row.mood == "participle" and row.tense == "past"
++                for row in lookup_surface_form(toks[j + 1].low, lang="fr")))
++        except (OSError, RuntimeError):
++            has_attested_participle = False
++    if _pred(toks[j]) in {"HAVE", "BE"} and j + 1 < len(toks) \
++            and ("PP" in _feats(toks[j + 1]) or has_attested_participle):
+         j += 1
+     end = obj(j + 1)
+     while True:
+@@ -1744,6 +1760,28 @@ def _oblique_members(toks: list, k: int, end: int):
+     return marker, role, args, links
+ 
+ 
++def _bounded_french_a_complement_role(lemma: str, marker: str, argument: Argument,
++                                      direct_objects: tuple[Argument, ...]):
++    """Return a role only for the three F10h-attested verb constructions.
++
++    This is a narrow grammatical valency rule, not a general mapping from the
++    preposition ``a`` to an indirect object. The PP and its source span remain
++    the primary parse; semantic recipient interpretation is still a candidate.
++    """
++    if marker != "à" or argument.kind != "NP" or argument.span is None:
++        return None
++    if lemma == "prêter" and any(
++        obj.span is not None and obj.span[1] <= argument.span[0]
++        for obj in direct_objects
++    ):
++        return "RECIPIENT"
++    if lemma == "penser":
++        return "INDIRECT_OBJECT"
++    if lemma == "écrire":
++        return "RECIPIENT"
++    return None
++
++
+ _TOTALITY_QUANTIFIERS = {"tous", "toutes", "tout", "toute"}  # + determiner NP
+ _TONIC_AGENT = {"moi": "SPEAKER", "toi": "ADDRESSEE"}
+ _SUBJECT_INTRODUCERS = {"si", "que", "qu'", "comme", "dès", "pendant", "lorsque", "lorsqu'", "quand", "depuis"}
+@@ -2021,7 +2059,7 @@ def _segment(toks: list[_Tok]) -> tuple[list[_Clause], bool]:
+                 i = close + 1
+                 continue
+ 
+-        if low in _CONNECTIVES and low not in {"si", "if"}:
++        if low in _CONNECTIVES and low not in {"si", "if", "que", "qu'"}:
+             conn = _CONNECTIVES[low]
+             # "et puis" / ", puis": keep the most informative connective.
+             if not cur().toks and cur().conn in {"et"} and conn == "puis":
+@@ -2064,8 +2102,20 @@ def _segment(toks: list[_Tok]) -> tuple[list[_Clause], bool]:
+             comparative = any(x.low in {"plus", "moins", "mieux", "autant", "pire"}
+                               for x in c.toks) and not has_ne
+             governor_at = None if embedding else _unresolved_governor_index(c.toks)
++            # A corpus-ambiguous noun at the end of a complete nominal carrier
++            # must not become a complement governor for the following relative
++            # "que" (for example, "Les lettres qu'elle a ecrites"). Preserve
++            # the existing complement-head exception such as "le fait que".
++            lows_c = [x.low for x in c.toks]
++            nominal = prev is None or prev.low in _ANTECEDENT_PRONOUNS or (
++                len(c.toks) >= 2 and c.toks[-2].low in _DETERMINERS) or bool(
++                {"c'", "ce"} & set(lows_c) or _DEGREE_WORDS & set(lows_c[1:]))
++            nominal_relative = nominal and (len(lows_c) < 2 or tuple(lows_c[-2:]) not in _COMPLEMENT_HEADS)
+             if embedding:
+                 open_clause("que", [t], parent=len(clauses) - 1)
++            elif nominal_relative:
++                open_clause("rel", [t], parent=len(clauses) - 1)
++                cur().governor_lost = False
+             elif governor_at is not None:
+                 c.unresolved_governor = governor_at
+                 open_clause("que", [t], parent=len(clauses) - 1)
+@@ -2088,10 +2138,6 @@ def _segment(toks: list[_Tok]) -> tuple[list[_Clause], bool]:
+                 # recognised; it must stay subordinated (see pragmatics).
+                 # Clefts ("c'est Paul que") and degree consecutives ("si rapide
+                 # que") are not complements either.
+-                lows_c = [x.low for x in c.toks]
+-                nominal = prev is None or prev.low in _ANTECEDENT_PRONOUNS or (
+-                    len(c.toks) >= 2 and c.toks[-2].low in _DETERMINERS) or bool(
+-                    {"c'", "ce"} & set(lows_c) or _DEGREE_WORDS & set(lows_c[1:]))
+                 open_clause("rel", [t], parent=len(clauses) - 1)
+                 cur().governor_lost = not nominal
+             i += 1
+@@ -2196,6 +2242,7 @@ class _Draft:
+     directive: bool = False              # under a written directive operator ("veuillez" + inf)
+     compound_modal: bool = False         # "a pu / a dû / a voulu V": compound-tense modal chain
+     possible_request: bool = False       # ambiguous attachment with one addressee-request reading
++    intermediate_auxiliary_indices: tuple[int, ...] = ()  # nested auxiliary source token indices
+ 
+ 
+ _MODALITY = {"ABLE": "ABILITY_OR_PERMISSION", "MUST": "OBLIGATION",
+@@ -2290,6 +2337,103 @@ def _build_drafts(toks: list[_Tok], interrogative: bool = False) -> list[_Draft]
+         t = toks[k]
+         cls, pred, feats = _cls(t), _pred(t), _feats(t)
+         subj, person = _subject_before(toks, k)
++        # A finite predicate with an established written subject opens its
++        # immediate postverbal slot to an attested nominal object. If the next
++        # token is also a verb homograph, retain its lexical alternatives but
++        # do not promote that occurrence into an independent predicate.
++        # This is local to a syntactically governed slot; it does not suppress
++        # genuine uses such as "Paul marie Alice" or "Il marie Paul".
++        preceding = drafts[-1] if drafts else None
++        # A corpus-attested adjective/participle homograph immediately after
++        # rester can be its predicative complement. Do not promote that
++        # complement to a second event when subject/adjective agreement is
++        # supported; preserve both lexical readings as an unselected alternative.
++        if (preceding is not None and preceding.lex_index == k - 1
++                and _lemma(preceding.lex) == "rester"
++                and preceding.verb_form in {"FINITE", "PARTICIPLE"}
++                and preceding.subject is not None):
++            try:
++                from app.semantic.lattice.lexical_corpus import lookup_surface_form
++                from periphery.language.lexical_corpus import corpus_identity
++                identity = corpus_identity()
++                readings = (lookup_surface_form(t.low, lang="fr")
++                            if identity.get("status") == "READY" else ())
++                subject_readings = lookup_surface_form(preceding.subject, lang="fr") \
++                    if identity.get("status") == "READY" else ()
++            except (OSError, RuntimeError):
++                identity, readings, subject_readings = {"status": "UNAVAILABLE"}, (), ()
++            adjective_rows = [row for row in readings if row.pos in {"adj", "adjective"}
++                              and row.gender in {"fem", "masc"} and row.number in {"sg", "pl"}]
++            participle_rows = [row for row in readings if row.pos == "verb"
++                               and row.mood == "participle" and row.tense == "past"]
++            subject_pairs = {(row.gender, row.number) for row in subject_readings
++                             if row.pos in {"noun", "nom", "NOM"}
++                             and row.gender in {"fem", "masc"} and row.number in {"sg", "pl"}}
++            adjective_pairs = {(row.gender, row.number) for row in adjective_rows}
++            matching_pairs = subject_pairs & adjective_pairs
++            if identity.get("status") == "READY" and participle_rows and adjective_rows and matching_pairs:
++                t.predicative_complement_evidence = {
++                    "rule": "CORPUS_BACKED_RESTER_PREDICATIVE_COMPLEMENT",
++                    "status": "UNSELECTED_PREDICATIVE_COMPLEMENT",
++                    "span": [t.start, t.end],
++                    "governor": {"lemma": "rester", "span": [preceding.lex.start, preceding.lex.end]},
++                    "subject": preceding.subject,
++                    "matching_subject_adjective_features": sorted([list(pair) for pair in matching_pairs]),
++                    "adjective_evidence": [row.to_dict() for row in adjective_rows],
++                    "verbal_participle_alternatives": [row.to_dict() for row in participle_rows],
++                    "corpus": identity,
++                    "semantic_resolution": False,
++                    "verified_fact": False,
++                    "authority": "KX108_ONLY",
++                }
++                k += 1
++                continue
++        if (subj is None and preceding is not None
++                and preceding.verb_form == "FINITE"
++                and preceding.subject is not None
++                and preceding.lex_index == k - 1):
++            try:
++                from app.semantic.lattice.lexical_corpus import lookup_surface_form
++                from periphery.language.lexical_corpus import corpus_identity
++                noun_readings = [row for row in lookup_surface_form(t.low, lang="fr")
++                                 if row.pos in {"noun", "nom", "NOM"}]
++                corpus_ready = corpus_identity().get("status") == "READY"
++            except (OSError, RuntimeError):
++                noun_readings, corpus_ready = [], False
++            if noun_readings and corpus_ready:
++                tok_evidence = {
++                    "rule": "CORPUS_NOMINAL_OBJECT_AFTER_FINITE_PREDICATE",
++                    "status": "SYNTAX_SELECTED",
++                    "span": [t.start, t.end],
++                    "governor_span": [toks[preceding.lex_index].start,
++                                      toks[preceding.lex_index].end],
++                    "subject": preceding.subject,
++                    "noun_evidence": [row.to_dict() for row in noun_readings],
++                    "verbal_alternatives": [
++                        {"lemma": lemma, "features": sorted(features)}
++                        for lemma, features in t.analyses
++                    ],
++                    "semantic_resolution": False,
++                    "verified_fact": False,
++                    "entity_identity_verified": False,
++                }
++                t.nominal_object_evidence = tok_evidence
++                k += 1
++                continue
++        # A corpus homograph after a written determiner is nominal evidence,
++        # not a subjectless command. Preserve the nominal phrase and leave the
++        # remainder to the existing parser without asserting a relative link;
++        # do not manufacture an imperative such as ``lettrer`` from ``Les lettres``.
++        if (subj is None and k > 0 and toks[k - 1].low in _DETERMINERS
++                and not ({'INF', 'PP'} & feats)):
++            try:
++                from app.semantic.lattice.lexical_corpus import lookup_surface_form
++                nominal_readings = lookup_surface_form(t.low, lang='fr')
++            except (OSError, RuntimeError):
++                nominal_readings = ()
++            if any(row.pos in {'noun', 'nom', 'NOM'} for row in nominal_readings):
++                k += 1
++                continue
+         inverted = False
+         nxt = toks[k + 1] if k + 1 < len(toks) else None
+         epenthetic = nxt is not None and nxt.low == "t'" and nxt.hyphen_before and k + 2 < len(toks) \
+@@ -2388,6 +2532,43 @@ def _build_drafts(toks: list[_Tok], interrogative: bool = False) -> list[_Draft]
+             v = _next_verb(toks, after, skip)
+             if v is not None and "PP" in _feats(toks[v]):
+                 lex = toks[v]
++                if pred == "HAVE" and _pred(lex) == "BE":
++                    # A finite HAVE + attested BE past participle + an
++                    # attested lexical past participle is one nested chain
++                    # ("a été fermé"). Non-participial/copular "a été ..."
++                    # remains on the existing path.
++                    try:
++                        from app.semantic.lattice.lexical_corpus import lookup_surface_form
++                        from periphery.language.lexical_corpus import corpus_identity
++                        corpus = corpus_identity()
++                        be_rows = (lookup_surface_form(lex.low, lang="fr")
++                                   if corpus.get("status") == "READY" else ())
++                        nested_lexical_index = _next_verb(toks, v + 1, skip)
++                        nested_rows = (lookup_surface_form(toks[nested_lexical_index].low, lang="fr")
++                                       if nested_lexical_index is not None
++                                       and corpus.get("status") == "READY" else ())
++                    except (OSError, RuntimeError):
++                        corpus, be_rows, nested_rows, nested_lexical_index = (
++                            {"status": "UNAVAILABLE"}, (), (), None)
++                    be_is_attested_participle = any(
++                        row.pos == "verb" and row.mood == "participle" and row.tense == "past"
++                        for row in be_rows)
++                    nested_is_attested_participle = any(
++                        row.pos == "verb" and row.mood == "participle" and row.tense == "past"
++                        for row in nested_rows)
++                    if (corpus.get("status") == "READY" and be_is_attested_participle
++                            and nested_lexical_index is not None
++                            and "PP" in _feats(toks[nested_lexical_index])
++                            and nested_is_attested_participle):
++                        aux_t = _tense_of(feats)
++                        tense = {"PRESENT": "PAST", "PAST": "PLUPERFECT", "FUTURE": "FUTURE",
++                                 "CONDITIONAL": "CONDITIONAL"}.get(aux_t, "PAST")
++                        drafts.append(_Draft(toks[nested_lexical_index], nested_lexical_index, k,
++                            "PARTICIPLE", tense, subject=subj, subject_person=person, inverted=inverted,
++                            intermediate_auxiliary_indices=(v,)))
++                        consumed.update({k, v, nested_lexical_index})
++                        k = nested_lexical_index + 1
++                        continue
+                 if _pred(lex) == "NEARLY":
+                     w = _next_verb(toks, v + 1, skip)
+                     if w is not None:
+@@ -2500,6 +2681,16 @@ def _build_drafts(toks: list[_Tok], interrogative: bool = False) -> list[_Draft]
+                 consumed.update({k, v})
+                 k = v + 1
+                 continue
++            if subj is not None and v is None and feats.intersection(
++                    {"PRES", "IMPF", "FUT", "COND", "PAST_SIMPLE", "PST"}):
++                # A bare finite venir is lexical COME, not a recent-past periphrasis.
++                # The corpus supplies its finite paradigm; preserve the written subject
++                # so structural agreement can compare the attested person/number cell.
++                drafts.append(_Draft(t, k, k, "FINITE", _tense_of(feats),
++                                     subject=subj, subject_person=person, inverted=inverted))
++                consumed.add(k)
++                k += 1
++                continue
+             consumed.add(k)
+             k += 1
+             continue
+@@ -2637,6 +2828,7 @@ def _np_from(toks: list[_Tok], j: int, *, _nominal_depth: int = 0) -> tuple[Argu
+     while j < len(toks):
+         w = toks[j]
+         nominal_closed_homograph = False
++        licensed_noun_verb_homograph = False
+         if det is not None and not words and w.low in _DETERMINERS:
+             try:
+                 from app.semantic.lattice.lexical_corpus import lookup_surface_form
+@@ -2645,12 +2837,20 @@ def _np_from(toks: list[_Tok], j: int, *, _nominal_depth: int = 0) -> tuple[Argu
+                     and any(a.pos in {"noun", "nom", "NOM"} for a in lookup_surface_form(w.low, lang="fr")))
+             except (OSError, RuntimeError):
+                 pass
++        if det is not None and not words and _is_verb(toks, j):
++            try:
++                from app.semantic.lattice.lexical_corpus import lookup_surface_form
++                from periphery.language.lexical_corpus import corpus_identity
++                licensed_noun_verb_homograph = (corpus_identity().get("status") == "READY"
++                    and any(a.pos in {"noun", "nom", "NOM"} for a in lookup_surface_form(w.low, lang="fr")))
++            except (OSError, RuntimeError):
++                licensed_noun_verb_homograph = False
+         if (w.low in _PREPOSITIONS or w.low in _TIME_ADVERBS or w.low in _CONNECTIVES
+                 or w.low in {"que", "qu'", "qui", "ne", "n'"} or w.low in _WH_WORDS
+                 or (words and (w.low in _FR_NEGATORS or w.low in _EN_NEGATORS))
+                 or (w.low in _DETERMINERS and not nominal_closed_homograph)
+                 or w.low in _SUBJECT_PRONOUNS or w.low in _RESTRICTION_ADVERBS
+-                or w.is_punct or _is_verb(toks, j)
++                or w.is_punct or (_is_verb(toks, j) and not licensed_noun_verb_homograph)
+                 or (words and w.low in _MANNER_ADVERBS)  # D5-N7: a modifier never extends the object
+                 or (w.low == "s'" and _politeness_formula(toks, j))  # "le test s'il te plaît"
+                 or w.low in _OBJECT_BOUNDARY_PREPOSITIONS
+@@ -4265,6 +4465,10 @@ def parse_utterance(raw: str, *, language: str = "fr") -> UtteranceFrame:
+                 for n, a in enumerate(args):
+                     # SOURCE never over a temporal cue ("à partir de demain"): no guessed temporal relation
+                     role = "UNRESOLVED" if licensed == "SOURCE" and a.reference == "DEICTIC" else licensed
++                    bounded_a_role = _bounded_french_a_complement_role(
++                        u.lemma, marker, a, u.objects)
++                    if role == "UNRESOLVED" and bounded_a_role is not None:
++                        role = bounded_a_role
+                     start = clause.toks[k].start if n == 0 else a.span[0]
+                     oblique_arguments.append(ObliqueArgumentRef(
+                         f"b{len(oblique_arguments) + 1}", u.id, role, marker, a, (start, a.span[1]), group))
+@@ -5275,6 +5479,10 @@ def _structural_language_projection(frame, toks, clauses):
+         if t.nominal_subject_evidence:
+             r['nominal_subject_evidence']=t.nominal_subject_evidence
+             r['morphological_alternatives']=t.nominal_subject_evidence['verbal_alternatives']
++        if t.nominal_object_evidence:
++            r['nominal_object_evidence']=t.nominal_object_evidence
++        if t.predicative_complement_evidence:
++            r['predicative_complement_evidence']=t.predicative_complement_evidence
+         records.append(r); token_by_span[(t.start, t.end)] = r
+     groups, dependencies, alternatives, unresolved, agreements = [], [], [], [], []
+     constituent_contrasts=[];nominal_fragments=[]
+@@ -5286,6 +5494,21 @@ def _structural_language_projection(frame, toks, clauses):
+                 'selected_reading':None,'source_rule':e['rule'],
+                 'following_finite_span':e['following_finite_span'],
+                 'semantic_resolution':False,'verified_fact':False})
++        e=t.predicative_complement_evidence
++        if e:
++            record=token_by_span.get((t.start,t.end))
++            alternatives.append({'kind':'PREDICATIVE_ATTRIBUTE_OR_PARTICIPLE',
++                'span':list(e['span']),'source_text':frame.raw[slice(*e['span'])],
++                'token_ref':record['id'] if record else None,'selected':None,
++                'interpretations':[
++                    {'kind':'ADJECTIVAL_PREDICATIVE_COMPLEMENT_CANDIDATE',
++                     'features':e['matching_subject_adjective_features'],'semantic_resolution':False},
++                    {'kind':'VERBAL_PARTICIPLE_CANDIDATE',
++                     'lemmas':sorted({row['lemma'] for row in e['verbal_participle_alternatives']}),
++                     'semantic_resolution':False}],
++                'governor':e['governor'],'source_rule':e['rule'],
++                'evidence_refs':{'subject':e['subject'],'corpus':e['corpus']},
++                'semantic_resolution':False,'verified_fact':False})
+     group_ids = {}
+     def selected_tokens(span):
+         return [r for r in records if span[0] <= r['span'][0] and r['span'][1] <= span[1]]
+@@ -5339,9 +5562,67 @@ def _structural_language_projection(frame, toks, clauses):
+     # RelationKind exists. Keep this descriptive graph separate from the
+     # unchanged semantic frame.relations. Never choose an antecedent by rank.
+     structural_clause_relations=[]
++    preposed_object_candidates={}
++    if identity.get('status') == 'READY':
++        for ci, c in enumerate(clauses):
++            if c.conn != 'rel' or not c.conn_toks or c.conn_toks[0].low not in {'que', "qu'"}:
++                continue
++            relatives=[u for u in frame.units if u.clause == ci]
++            if len(relatives) != 1 or relatives[0].objects:
++                continue
++            unit=relatives[0]
++            draft_info=draft_by_unit.get(unit.id)
++            if draft_info is None:
++                continue
++            source_clause, draft=draft_info
++            if not (draft.head_index < draft.lex_index and 0 <= draft.head_index < len(source_clause.toks)
++                    and 0 <= draft.lex_index < len(source_clause.toks)):
++                continue
++            auxiliary, participle=source_clause.toks[draft.head_index], source_clause.toks[draft.lex_index]
++            if _pred(auxiliary) != 'HAVE' or 'PP' not in _feats(participle):
++                continue
++            carriers=[]
++            for prev_i, prev in enumerate(clauses):
++                if prev_i >= ci or prev.units or not prev.toks:
++                    continue
++                arg, end=_np_from(prev.toks,0)
++                if arg is None or arg.kind != 'NP' or arg.span is None or end != len(prev.toks):
++                    continue
++                between=[t for t in toks if prev.toks[-1].end <= t.start < c.conn_toks[0].start]
++                if between or prev.toks[-1].end > c.conn_toks[0].start:
++                    continue
++                head_rows=[row for row in lookup_surface_form(arg.head or '',lang='fr')
++                           if row.pos.lower() in {'noun','nom'} and row.number]
++                # A written determiner can establish only its own number/gender
++                # features; noun identity and provenance remain corpus-bound.
++                det=prev.toks[0].low
++                det_features={'les':(None,'pl'),'des':(None,'pl'),'le':('masc','sg'),
++                              'un':('masc','sg'),'la':('fem','sg'),'une':('fem','sg')}.get(det)
++                if det_features:
++                    dg,dn=det_features
++                    expected={(row.gender if row.gender in {'fem','masc'} else dg,row.number)
++                              for row in head_rows if row.number==dn
++                              and (row.gender in {'fem','masc'} or dg in {'fem','masc'})}
++                else:
++                    expected={(row.gender,row.number) for row in head_rows
++                              if row.gender in {'fem','masc'} and row.number in {'sg','pl'}}
++                if not expected:
++                    continue
++                part_record=token_by_span.get((participle.start,participle.end))
++                observed={(row.get('gender'),row.get('number'))
++                          for row in (part_record or {}).get('nature_analyses',[])
++                          if row.get('pos')=='verb' and row.get('mood')=='participle'
++                          and row.get('tense')=='past' and row.get('gender') in {'fem','masc'}
++                          and row.get('number') in {'sg','pl'}}
++                if observed:
++                    carriers.append((prev_i,prev,arg,unit,auxiliary,participle,expected,observed,head_rows))
++            if len(carriers)==1:
++                preposed_object_candidates[ci]=carriers[0]
+     for ci,c in enumerate(clauses):
+         rg=clause_groups.get(ci)
+         if c.conn!='rel' or rg is None:continue
++        if ci in preposed_object_candidates:
++            continue
+         refs=[u for u in frame.units if u.clause==ci and u.subject_ref is not None and u.subject_ref.span]
+         spans={u.subject_ref.span for u in refs}
+         if len(spans)!=1:
+@@ -5493,6 +5774,25 @@ def _structural_language_projection(frame, toks, clauses):
+             dependence('NOMINAL_COMPLEMENT',g['id'],cg['id'],predicate,'existing_np_nominal_complement_span')
+             break
+         return g
++    preposed_object_groups={}
++    preposed_object_details={}
++    for ci,(carrier_i,carrier_clause,arg,unit,auxiliary,participle,expected,observed,head_rows) in preposed_object_candidates.items():
++        antecedent=nominal(arg.span,'PREPOSED_DIRECT_OBJECT',clause_groups[carrier_i]['id'],unit.id,
++                           arg.kind,arg.reference,arg.head)
++        antecedent['source_rule']='existing_relative_object_gap'
++        antecedent['antecedent_for_relative_clause']=clause_groups[ci]['id']
++        preposed_object_groups[ci]=antecedent
++        lexical_token=token_by_span.get((participle.start,participle.end))
++        antecedent_token=antecedent.get('head_token_ref')
++        if not antecedent_token:
++            continue
++        preposed_object_details[ci]=(unit,auxiliary,participle,expected,observed,antecedent_token,
++                                     lexical_token.get('id') if lexical_token else None)
++        structural_clause_relations.append({'kind':'RELATIVE_OBJECT_ANTECEDENT',
++            'source':clause_groups[ci]['id'],'target':antecedent['id'],
++            'antecedent_span':list(arg.span),'predicate_refs':[unit.id],
++            'source_rule':'existing_relative_object_gap','status':'SOURCE_BOUND',
++            'semantic_resolution':False,'verified_fact':False})
+     def projected_subject(u):
+         # Native coordination already owns the subject's full extent. Never
+         # replace it with the nearest/last member or synthesize a group entity.
+@@ -5592,16 +5892,34 @@ def _structural_language_projection(frame, toks, clauses):
+                     'finite_auxiliary': {'surface': aux_tok.raw_form or aux_tok.low,
+                         'lemma': _lemma(aux_tok), 'span': [aux_tok.start, aux_tok.end],
+                         'analyses': aux_rows},
++                    'intermediate_auxiliaries': [
++                        {'surface': source_clause.toks[index].raw_form or source_clause.toks[index].low,
++                         'lemma': _lemma(source_clause.toks[index]),
++                         'span': [source_clause.toks[index].start, source_clause.toks[index].end],
++                         'form': 'PARTICIPLE',
++                         'analyses': [a for a in (token_by_span.get((source_clause.toks[index].start,
++                                                                      source_clause.toks[index].end)) or {}).get(
++                             'nature_analyses', []) if a.get('pos') == 'verb']}
++                        for index in draft.intermediate_auxiliary_indices],
+                     'lexical_part': {'surface': lexical_tok.raw_form or lexical_tok.low,
+                         'lemma': _lemma(lexical_tok), 'span': [lexical_tok.start, lexical_tok.end],
+                         'form': 'PARTICIPLE' if 'PP' in _feats(lexical_tok) else draft.verb_form,
+                         'analyses': lexical_rows},
+                     'tense_aspect': 'COMPOUND_PAST' if 'PP' in _feats(lexical_tok) else draft.tense,
+-                    'source_rule': 'existing_native_auxiliary_chain',
++                    'source_rule': ('existing_nested_auxiliary_chain'
++                                    if draft.intermediate_auxiliary_indices
++                                    else 'existing_native_auxiliary_chain'),
+                     'verified_fact': False,
+                 }
+                 if aux_record is not None and 'AUXILIARY' not in aux_record['functions']:
+                     aux_record['functions'].append('AUXILIARY')
++                for index in draft.intermediate_auxiliary_indices:
++                    middle = token_by_span.get((source_clause.toks[index].start,
++                                                source_clause.toks[index].end))
++                    if middle is not None:
++                        middle['selected_nature'] = 'AUXILIARY'
++                        if 'AUXILIARY_PARTICIPLE' not in middle['functions']:
++                            middle['functions'].append('AUXILIARY_PARTICIPLE')
+         verbs = [r for r in selected_tokens(u.span) if r['normalized'] == u.surface]
+         if verbs:
+             vg['head_token_ref'] = verbs[-1]['id']
+@@ -5649,6 +5967,71 @@ def _structural_language_projection(frame, toks, clauses):
+                     'observed_person_number':sorted([list(pair) for pair in observed_pairs]),
+                     'finite_form_surface': agreement_record['raw'] if agreement_record else None,
+                     'verified_fact':False,'evidence':'written_subject_or_determiner_and_corpus_alternatives'})
++                # In a supported être + past-participle chain, project the
++                # corpus-attested gender/number agreement separately from the
++                # finite auxiliary agreement above. Reflexive clitics are
++                # deliberately excluded: their COD/COI status is not resolved
++                # by this parser path, so subject agreement cannot be assumed.
++                if draft_info is not None:
++                    source_clause, draft = draft_info
++                    if (0 <= draft.head_index < draft.lex_index < len(source_clause.toks)
++                            and 'PP' in _feats(source_clause.toks[draft.lex_index])):
++                        aux_tok = source_clause.toks[draft.head_index]
++                        lexical_tok = source_clause.toks[draft.lex_index]
++                        if _pred(aux_tok) == 'BE':
++                            subject_end = sg.get('span', [None, None])[1]
++                            reflexive_clitics = {'me', "m'", 'te', "t'", 'se', "s'", 'nous', 'vous'}
++                            aux_start = aux_tok.start
++                            has_reflexive_clitic = subject_end is None or any(
++                                token.low in reflexive_clitics
++                                and subject_end <= token.start < aux_start
++                                for token in source_clause.toks
++                            )
++                            subject_pairs = {
++                                (analysis.get('gender'), analysis.get('number'))
++                                for analysis in (subject_head or {}).get('nature_analyses', [])
++                                if analysis.get('pos') in {'noun', 'nom', 'NOM'}
++                                and analysis.get('gender') in {'fem', 'masc'}
++                                and analysis.get('number') in {'sg', 'pl'}
++                            }
++                            lexical_record = token_by_span.get((lexical_tok.start, lexical_tok.end))
++                            participle_pairs = {
++                                (analysis.get('gender'), analysis.get('number'))
++                                for analysis in (lexical_record or {}).get('nature_analyses', [])
++                                if analysis.get('pos') == 'verb'
++                                and analysis.get('mood') == 'participle'
++                                and analysis.get('tense') == 'past'
++                                and analysis.get('gender') in {'fem', 'masc'}
++                                and analysis.get('number') in {'sg', 'pl'}
++                            }
++                            if not has_reflexive_clitic and subject_pairs and participle_pairs:
++                                matched = subject_pairs & participle_pairs
++                                candidate_pairs = {(subject_pair, participle_pair)
++                                                   for subject_pair in subject_pairs
++                                                   for participle_pair in participle_pairs}
++                                matching_pairs = {(subject_pair, participle_pair)
++                                                  for subject_pair, participle_pair in candidate_pairs
++                                                  if subject_pair == participle_pair}
++                                agreement_status = ('COMPATIBLE' if matching_pairs == candidate_pairs else
++                                                    ('INCOMPATIBLE' if not matching_pairs else 'UNKNOWN'))
++                                agreements.append({
++                                    'kind': 'SUBJECT_PARTICIPLE', 'head': sg['id'], 'dependent': vg['id'],
++                                    'status': agreement_status,
++                                    'expected_gender': next(iter({pair[0] for pair in subject_pairs}))
++                                                       if len({pair[0] for pair in subject_pairs}) == 1 else None,
++                                    'expected_number': next(iter({pair[1] for pair in subject_pairs}))
++                                                       if len({pair[1] for pair in subject_pairs}) == 1 else None,
++                                    'expected_gender_number': sorted([list(pair) for pair in subject_pairs]),
++                                    'observed_gender_number': sorted([list(pair) for pair in participle_pairs]),
++                                    'matching_gender_number': sorted([list(pair) for pair in matched]),
++                                    'auxiliary_surface': aux_tok.raw_form or aux_tok.low,
++                                    'participle_surface': lexical_tok.raw_form or lexical_tok.low,
++                                    'evidence_refs': {'subject_token': subject_head.get('id') if subject_head else None,
++                                                      'participle_token': lexical_record.get('id') if lexical_record else None},
++                                    'evidence': 'existing_etre_participle_corpus_agreement',
++                                    'source_rule': 'existing_etre_participle_corpus_agreement',
++                                    'verified_fact': False,
++                                })
+         elif u.verb_form=='IMPERATIVE':
+             unresolved.append({'kind':'IMPLICIT_SUBJECT','predicate_ref':u.id,'written_subject_invented':False})
+         for a in u.objects:
+@@ -5656,14 +6039,57 @@ def _structural_language_projection(frame, toks, clauses):
+                 parent = vg['id'] if vg['span'][0] <= a.span[0] and a.span[1] <= vg['span'][1] else containing(a.span,u.clause)
+                 ng=nominal(a.span,'DIRECT_OBJECT',parent,u.id,a.kind,a.reference,a.head)
+                 dependence('DIRECT_OBJECT',vg['id'],ng['id'],u.id,'existing_predicate_object')
++    for ci,(unit,auxiliary,participle,expected,observed,antecedent_token,participle_token) in preposed_object_details.items():
++        antecedent=preposed_object_groups[ci]
++        vp=predicate_groups.get(unit.id)
++        if vp is None:
++            continue
++        dependence('PREPOSED_DIRECT_OBJECT',vp['id'],antecedent['id'],unit.id,'existing_relative_object_gap')
++        candidate_pairs={(want,seen) for want in expected for seen in observed}
++        matching={(want,seen) for want,seen in candidate_pairs if want==seen}
++        status=('COMPATIBLE' if candidate_pairs and matching==candidate_pairs else
++                ('INCOMPATIBLE' if candidate_pairs and not matching else 'UNKNOWN'))
++        agreements.append({'kind':'ANTECEDENT_PARTICIPLE','head':antecedent['id'],'dependent':vp['id'],
++            'status':status,
++            'expected_gender':next(iter({pair[0] for pair in expected})) if len({pair[0] for pair in expected})==1 else None,
++            'expected_number':next(iter({pair[1] for pair in expected})) if len({pair[1] for pair in expected})==1 else None,
++            'expected_gender_number':sorted([list(pair) for pair in expected]),
++            'observed_gender_number':sorted([list(pair) for pair in observed]),
++            'matching_gender_number':sorted([list(want) for want,seen in matching]),
++            'auxiliary_surface':auxiliary.raw_form or auxiliary.low,
++            'participle_surface':participle.raw_form or participle.low,
++            'evidence_refs':{'antecedent_token':antecedent_token,'participle_token':participle_token,
++                             'auxiliary_span':[auxiliary.start,auxiliary.end]},
++            'evidence':'existing_avoir_preposed_object_participle_agreement',
++            'source_rule':'existing_avoir_preposed_object_participle_agreement',
++            'verified_fact':False})
+     for o in frame.oblique_arguments:
+         if o.span:
+             pg=group('PP',o.span,'OBLIQUE',containing(o.span),o.unit,
+                      'UNRESOLVED' if o.role=='UNRESOLVED' else 'GROUNDED_IN_PARSE',head=o.marker)
+-            pg['semantic_role']=o.role
++            typed_indirect = o.role in {'INDIRECT_OBJECT', 'RECIPIENT'}
++            pg['semantic_role'] = 'UNRESOLVED'
++            if typed_indirect:
++                pg['syntactic_role'] = 'INDIRECT_OBJECT'
++                pg['source_rule'] = 'bounded_french_verb_specific_a_complement'
++                pg['role_selected'] = False
++                pg['verified_fact'] = False
++                if o.role == 'RECIPIENT':
++                    pg['semantic_role_candidate'] = 'RECIPIENT'
+             if o.argument.span:
+-                ng=nominal(o.argument.span,'OBLIQUE_COMPLEMENT',pg['id'],o.unit,o.argument.kind,o.argument.reference,o.argument.head)
++                ng=nominal(o.argument.span,
++                           'INDIRECT_OBJECT' if typed_indirect else 'OBLIQUE_COMPLEMENT',
++                           pg['id'],o.unit,o.argument.kind,o.argument.reference,o.argument.head)
++                if typed_indirect:
++                    ng['source_rule'] = 'bounded_french_verb_specific_a_complement'
++                    ng['syntactic_role'] = 'INDIRECT_OBJECT'
++                    ng['semantic_role_candidate'] = 'RECIPIENT' if o.role == 'RECIPIENT' else None
++                    ng['role_selected'] = False
++                    ng['verified_fact'] = False
+                 dependence('OBLIQUE_COMPLEMENT',pg['id'],ng['id'],o.unit,'existing_oblique_argument')
++                if typed_indirect and o.unit in predicate_groups:
++                    dependence('INDIRECT_OBJECT',predicate_groups[o.unit]['id'],ng['id'],o.unit,
++                               'bounded_french_verb_specific_a_complement')
+             if o.unit in predicate_groups:dependence('OBLIQUE',predicate_groups[o.unit]['id'],pg['id'],o.unit,'existing_oblique_argument')
+     for m in frame.manner_modifiers:
+         if m.span:
+@@ -5948,6 +6374,89 @@ def _structural_language_projection(frame, toks, clauses):
+                                  'native_chain_indices':[draft.head_index,draft.lex_index],
+                                  'corpus':identity},
+                 'semantic_resolution':False,'verified_fact':False})
++    for unit_id, (source_clause, draft) in draft_by_unit.items():
++        if not draft.intermediate_auxiliary_indices:
++            continue
++        unit = by_unit.get(unit_id)
++        subject_group = subjects.get(unit_id)
++        if unit is None:
++            continue
++        auxiliary = source_clause.toks[draft.head_index]
++        lexical = source_clause.toks[draft.lex_index]
++        par_pp_groups = [g for g in groups
++            if g.get('kind') == 'PP' and g.get('function') == 'OBLIQUE'
++            and g.get('head') == 'par' and g.get('predicate_ref') == unit_id]
++        groups_by_id = {g.get('id'): g for g in groups}
++        agent_candidates = []
++        unresolved_par_complements = []
++        for pp in par_pp_groups:
++            complement_groups = [groups_by_id[ref] for ref in pp.get('children', [])
++                                 if ref in groups_by_id
++                                 and groups_by_id[ref].get('kind') == 'NP'
++                                 and groups_by_id[ref].get('function') == 'OBLIQUE_COMPLEMENT']
++            if len(complement_groups) != 1:
++                unresolved_par_complements.append({
++                    'pp_group_ref': pp['id'], 'complement_group_ref': None,
++                    'role_candidates': ['AGENT', 'INSTRUMENT'],
++                    'selected_role': None, 'status': 'UNRESOLVED_PAR_COMPLEMENT',
++                    'verified_fact': False})
++                continue
++            complement = complement_groups[0]
++            complement_text = complement.get('raw', '')
++            token_refs = complement.get('token_refs', [])
++            complement_tokens = [record for record in records if record.get('id') in token_refs]
++            bare_name_shape = (len(complement_tokens) == 1
++                               and complement_text == complement_tokens[0].get('raw')
++                               and complement_text[:1].isupper()
++                               and complement_text[1:].islower())
++            if bare_name_shape:
++                agent_candidates.append({
++                    'pp_group_ref': pp['id'],
++                    'complement_group_ref': complement['id'],
++                    'role': 'AGENT', 'role_selected': False,
++                    'source_shape': 'BARE_CAPITALIZED_NP',
++                    'source_rule': 'source_bound_par_agent_candidate',
++                    'verified_fact': False})
++            else:
++                unresolved_par_complements.append({
++                    'pp_group_ref': pp['id'],
++                    'complement_group_ref': complement['id'],
++                    'role_candidates': ['AGENT', 'INSTRUMENT'],
++                    'selected_role': None,
++                    'status': 'UNRESOLVED_AGENT_OR_INSTRUMENT',
++                    'source_rule': 'source_bound_par_role_unresolved',
++                    'verified_fact': False})
++        agent_pp_candidate_refs = [item['pp_group_ref'] for item in agent_candidates]
++        alternatives.append({'kind':'PASSIVE_EVENT_OR_RESULT_STATE',
++            'span':[auxiliary.start, lexical.end],
++            'source_text':frame.raw[auxiliary.start:lexical.end],
++            'predicate_ref':unit_id,'selected':None,
++            'interpretations':[
++                {'kind':'PASSIVE_EVENT_CANDIDATE',
++                 'patient_group_ref':subject_group.get('id') if subject_group else None,
++                 'patient_role_selected':False,
++                 'patient_role_candidate':{
++                     'group_ref':subject_group.get('id') if subject_group else None,
++                     'role':'PATIENT', 'role_selected':False, 'verified_fact':False},
++                 'agent_candidates':agent_candidates,
++                 'agent_pp_candidate_refs':agent_pp_candidate_refs,
++                 'unresolved_par_complements':unresolved_par_complements,
++                 'agent_role_selected':False,'semantic_resolution':False},
++                {'kind':'RESULT_STATE_OR_ATTRIBUTE_CANDIDATE',
++                 'subject_group_ref':subject_group.get('id') if subject_group else None,
++                 'semantic_resolution':False}],
++            'evidence_refs':{'finite_auxiliary_span':[auxiliary.start, auxiliary.end],
++                'intermediate_auxiliary_spans':[
++                    [source_clause.toks[index].start, source_clause.toks[index].end]
++                    for index in draft.intermediate_auxiliary_indices],
++                'lexical_participle_span':[lexical.start, lexical.end],
++                'subject_group_ref':subject_group.get('id') if subject_group else None,
++                'agent_pp_candidate_refs':agent_pp_candidate_refs,
++                'agent_candidates':agent_candidates,
++                'unresolved_par_complements':unresolved_par_complements,
++                'corpus':identity},
++            'source_rule':'source_bound_compound_passive_role_candidates',
++            'semantic_resolution':False,'verified_fact':False})
+     for r in records:
+         if len(r['nature_candidates'])>1:
+             alternatives.append({'token_ref':r['id'],'candidates':r['nature_candidates'],
+@@ -5967,10 +6476,17 @@ def _structural_language_projection(frame, toks, clauses):
+         'existing_argument_span':('Argument span/head/reference','NP or pronoun group','original argument head, no noun by linear last position','_np_from/_objects_for'),
+         'existing_parser_span_projection':('existing token/clause/modifier spans','source-aligned group','no invented source span','_tokenize/_segment'),
+         'existing_native_relative_structure':('native relative subject_ref and main_after_relative.after_rel','descriptive clause hierarchy and nominal attachment','unique native reference/carrier; semantic relations untouched','_Clause/PredicateUnit.subject_ref'),
++        'existing_relative_object_gap':('source-bound relative que/qu\' with a complete immediately preceding NP and native HAVE + past-participle chain','descriptive preposed direct-object dependency and participle agreement','unique contiguous carrier, corpus-backed nominal/participle features, no semantic unit mutation or antecedent selection beyond the relative gap','_segment/_np_from/_structural_language_projection'),
+         'existing_subject_coordination':('CoordinationRef host/span/member_spans','one subject NP and member NPs','native coordinated_subject only; no new group entity','CoordinationRef'),
+         'existing_subject_argument_span':('native subject cue and existing NP or subject_ref span','full subject NP with separate head','unique maximal source NP; legacy subject unchanged','_np_from/PredicateUnit.subject_ref'),
+         'existing_source_locution_or_infinitive':('licensed SOURCE marker, complete parsed suffix and native infinitive','two unselected construction readings','no final SOURCE role selected; native units/closure untouched','_LICENSED_OBLIQUES/_oblique_members/PredicateUnit'),
+         'existing_participle_attribute_alternative':('native participial chain with unique BE and attested adjective','two unselected construction readings','HAVE-only is not BE; no semantic unit or closure replaced','_Clause/_Draft/lookup_surface_form'),
++        'existing_nested_auxiliary_chain':('finite HAVE + corpus-attested BE past participle + corpus-attested lexical past participle','one lexical PredicateUnit with finite and intermediate auxiliary source tokens','non-participial/copular "a été" remains unchanged; no authority or semantic truth','_build_drafts/_structural_language_projection/lookup_surface_form'),
++        'existing_compound_passive_event_state_alternative':('source-bound nested HAVE/BE/participle chain, its grammatical subject and any existing `par` oblique PP','unselected passive-event vs result-state alternatives with patient/agent role candidates','subject and `par` PP remain unselected; no agent/patient dependency, truth claim, action, or authority','_structural_language_projection/lookup_surface_form'),
++        'source_bound_compound_passive_role_candidates':('source-bound compound passive candidate, grammatical subject NP, and existing `par` PP with its NP child','patient role candidate and linked agentive or unresolved agent/instrument candidates','role candidates remain unselected; proper-name surface shape is not identity authentication; no semantic truth or authority','_structural_language_projection/lookup_surface_form'),
++        'CORPUS_BACKED_RESTER_PREDICATIVE_COMPLEMENT':('immediate complement after native rester predicate, READY corpus adjective and past-participle readings, and subject/adjective feature agreement','unselected adjective/participle candidate; no independent complement event','preserve both lexical readings; no semantic resolution, passive selection, truth claim, or authority','_build_drafts/_structural_language_projection/lookup_surface_form'),
++        'existing_etre_participle_corpus_agreement':('written subject gender/number and corpus-attested past-participle readings in a non-reflexive BE chain','descriptive SUBJECT_PARTICIPLE agreement status','no correction, passive/attribute selection, semantic truth, or authority; reflexive chains without COD/COI analysis remain unassessed','_build_drafts/_structural_language_projection/lookup_surface_form'),
++        'existing_avoir_preposed_object_participle_agreement':('corpus-backed relative object antecedent and HAVE + past participle chain','descriptive ANTECEDENT_PARTICIPLE agreement status','source-bound relative gap only; no semantic argument mutation, correction application, truth claim, or authority','_segment/_np_from/_structural_language_projection/lookup_surface_form'),
+         'existing_corpus_copular_construction':('native BE/modal chain and corpus adjective alternatives','descriptive copular construction/attribute','not a semantic predicate; participial ambiguity excluded; no closure','_subject_before/_feats/lookup_surface_form'),
+         'written_copula_and_finite_corpus_alternatives':('written copula subject and finite corpus person/number analyses','descriptive SUBJECT_VERB agreement status','INCOMPATIBLE only when the finite cell contradicts the written subject; no semantic proposition or truth value','_structural_language_projection/lookup_surface_form'),
+         'existing_predicate_subject':('PredicateUnit.subject and matching source span','SUBJECT dependency','unique written match or subject_ref; no implicit subject token','_subject_before'),
+@@ -5978,6 +6494,7 @@ def _structural_language_projection(frame, toks, clauses):
+         'existing_np_span_and_corpus_adjective':('existing NP prefix and corpus adjective analyses','ADJP modifier dependency','outside nested nominal complement; no semantic claim','_np_from/_disambiguate_nominal_context'),
+         'existing_np_nominal_complement_span':('Argument.span/head and _np_from child','nominal PP/NP hierarchy','child already contained in original argument span','_np_from'),
+         'existing_oblique_argument':('ObliqueArgumentRef','PP and dependency','SOURCE/INSTRUMENT/UNRESOLVED preserved','ObliqueArgumentRef'),
++        'bounded_french_verb_specific_a_complement':('French predicate lemma, written `à` PP and its source-bound NP; `prêter` additionally requires a preceding direct object','INDIRECT_OBJECT dependency for only `prêter à`, `penser à`, and `écrire à`; recipient remains an unselected candidate','exact verb whitelist; `prêter` requires its direct object; no blanket `à` mapping, no semantic role selection, no verified fact or authority','_bounded_french_a_complement_role/_structural_language_projection'),
+         'existing_manner_modifier':('MannerRef','ADVP modifier dependency','existing typed modifier only','MannerRef'),
+         'written_negator_before_np':('written oral negator immediately before NP','CONSTITUENT_NEGATION dependency','written constituent only; no event negation or preference invention','_np_from/_structural_language_projection'),
+         'existing_predicate_embedded_under':('PredicateUnit.embedded_under','nested CLAUSE groups','existing link, no proximity binding or cycle','PredicateUnit.embedded_under'),
+diff --git a/app/semantic/lattice/lexical_corpus.py b/app/semantic/lattice/lexical_corpus.py
+index be47ac3c..34e4abec 100644
+--- a/app/semantic/lattice/lexical_corpus.py
++++ b/app/semantic/lattice/lexical_corpus.py
+@@ -38,7 +38,12 @@ def _get_connection() -> sqlite3.Connection | None:
+         return None
+     conn = getattr(_local, "conn", None)
+     if conn is None:
+-        conn = sqlite3.connect(str(DB_PATH), check_same_thread=False)
++        conn = sqlite3.connect(
++            DB_PATH.resolve().as_uri() + "?mode=ro&immutable=1",
++            uri=True,
++            check_same_thread=False,
++        )
++        conn.execute("PRAGMA query_only=ON")
+         conn.row_factory = sqlite3.Row
+         _local.conn = conn
+     return conn
+@@ -230,7 +235,8 @@ def realize_inflection(
+             return row["surface_form"]
+ 
+     # Regular English past-tense morphological rule when lemma is attested in corpus
+-    if target_lang == "en" and pos == "verb" and tense in ("past", "simple_past"):
++    if target_lang == "en" and pos == "verb" and mood == "indicative" \
++            and tense in ("past", "simple_past"):
+         if is_known_lexical_item(clean_lemma, lang="en"):
+             low = clean_lemma.lower()
+             if low.endswith("e"):
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/README.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/README.md
+deleted file mode 100644
+index 317ff724..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/README.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# 06 — Arbre de la Compréhension
+-
+-Famille : `II_COGNITIFS`.
+-
+-Rôle : dimension de lecture cognitive, non décisionnelle.
+-
+-Contrat : Tree34 ↛ ACT ; Decision = KX108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/__init__.py b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/__init__.py
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/activation_rules.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/activation_rules.md
+deleted file mode 100644
+index 0e6a1aae..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/activation_rules.md
++++ /dev/null
+@@ -1,6 +0,0 @@
+-# Règles d’activation — Arbre de la Compréhension
+-
+-- Activation par mots-clés liés à `comprehension`.
+-- Activation par contexte narratif associé à la famille `II_COGNITIFS`.
+-- Valeur normalisée dans `[0,1]`.
+-- Seuil dominant par défaut : `θ = 0.15`.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/arbre.schema.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/arbre.schema.json
+deleted file mode 100644
+index fbc17e77..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/arbre.schema.json
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  "type": "object",
+-  "required": [
+-    "id",
+-    "name",
+-    "family",
+-    "non_decision"
+-  ],
+-  "properties": {
+-    "id": {
+-      "type": "string"
+-    },
+-    "name": {
+-      "type": "string"
+-    },
+-    "family": {
+-      "type": "string"
+-    },
+-    "non_decision": {
+-      "type": "boolean"
+-    }
+-  }
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/definition.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/definition.md
+deleted file mode 100644
+index 22031a2a..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/definition.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Définition — Arbre de la Compréhension
+-
+-Cet arbre représente une dimension de lecture du monde humain. Il sert à activer, classer et contextualiser des événements sans produire de décision.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/examples_events.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/examples_events.md
+deleted file mode 100644
+index b1ba4830..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/examples_events.md
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Événements exemples — Arbre de la Compréhension
+-
+-- Exemple à valider humainement : événement activant `Arbre de la Compréhension`.
+-- Les exemples ne constituent pas une preuve et ne déclenchent aucune action.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/links_to_other_trees.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/links_to_other_trees.json
+deleted file mode 100644
+index e49d674e..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/links_to_other_trees.json
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  "tree_id": "06",
+-  "related_trees": [
+-    "04",
+-    "05"
+-  ],
+-  "status": "PROVISIONAL",
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/node_registry.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/node_registry.json
+deleted file mode 100644
+index 1427d145..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/node_registry.json
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{
+-  "tree_id": "06",
+-  "nodes": [
+-    {
+-      "id": "T06_N01",
+-      "label": "Comprehension",
+-      "status": "NEEDS_HUMAN_VALIDATION"
+-    }
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/non_decision_contract.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/non_decision_contract.md
+deleted file mode 100644
+index 04cbcd80..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/non_decision_contract.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Contrat de non-décision
+-
+-Tree34 ↛ ACT.
+-
+-Cet arbre produit uniquement contexte, activation ou signal. Toute décision finale appartient à X-108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/risks_confusions.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/risks_confusions.md
+deleted file mode 100644
+index d0658d66..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/risks_confusions.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Risques de confusion — Arbre de la Compréhension
+-
+-- Confondre arbre de sens avec domaine métier.
+-- Confondre activation avec vérité.
+-- Confondre proximité tensorielle avec causalité.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/tensor_coordinates.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/tensor_coordinates.json
+deleted file mode 100644
+index 7b97329e..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/tensor_coordinates.json
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  "tree_id": "06",
+-  "dimensions": 34,
+-  "basis_vector": [
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    1.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/tests.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/tests.md
+deleted file mode 100644
+index 5607250d..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_06__Arbre_de_la_Comprehension/tests.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Tests — Arbre de la Compréhension
+-
+-- Présence des fichiers requis.
+-- Vecteur 34 dimensions.
+-- Aucune sortie ACT.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/README.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/README.md
+deleted file mode 100644
+index b1c4cd5a..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/README.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# 07 — Arbre de l’Organisation
+-
+-Famille : `II_COGNITIFS`.
+-
+-Rôle : dimension de lecture cognitive, non décisionnelle.
+-
+-Contrat : Tree34 ↛ ACT ; Decision = KX108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/__init__.py b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/__init__.py
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/activation_rules.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/activation_rules.md
+deleted file mode 100644
+index 1c606496..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/activation_rules.md
++++ /dev/null
+@@ -1,6 +0,0 @@
+-# Règles d’activation — Arbre de l’Organisation
+-
+-- Activation par mots-clés liés à `organisation`.
+-- Activation par contexte narratif associé à la famille `II_COGNITIFS`.
+-- Valeur normalisée dans `[0,1]`.
+-- Seuil dominant par défaut : `θ = 0.15`.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/arbre.schema.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/arbre.schema.json
+deleted file mode 100644
+index fbc17e77..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/arbre.schema.json
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  "type": "object",
+-  "required": [
+-    "id",
+-    "name",
+-    "family",
+-    "non_decision"
+-  ],
+-  "properties": {
+-    "id": {
+-      "type": "string"
+-    },
+-    "name": {
+-      "type": "string"
+-    },
+-    "family": {
+-      "type": "string"
+-    },
+-    "non_decision": {
+-      "type": "boolean"
+-    }
+-  }
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/definition.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/definition.md
+deleted file mode 100644
+index 33654bfa..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/definition.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Définition — Arbre de l’Organisation
+-
+-Cet arbre représente une dimension de lecture du monde humain. Il sert à activer, classer et contextualiser des événements sans produire de décision.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/examples_events.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/examples_events.md
+deleted file mode 100644
+index 497f0fb0..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/examples_events.md
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Événements exemples — Arbre de l’Organisation
+-
+-- Exemple à valider humainement : événement activant `Arbre de l’Organisation`.
+-- Les exemples ne constituent pas une preuve et ne déclenchent aucune action.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/links_to_other_trees.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/links_to_other_trees.json
+deleted file mode 100644
+index 49d854e2..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/links_to_other_trees.json
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  "tree_id": "07",
+-  "related_trees": [
+-    "05",
+-    "06"
+-  ],
+-  "status": "PROVISIONAL",
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/node_registry.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/node_registry.json
+deleted file mode 100644
+index 507aa169..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/node_registry.json
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{
+-  "tree_id": "07",
+-  "nodes": [
+-    {
+-      "id": "T07_N01",
+-      "label": "Organisation",
+-      "status": "NEEDS_HUMAN_VALIDATION"
+-    }
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/non_decision_contract.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/non_decision_contract.md
+deleted file mode 100644
+index 04cbcd80..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/non_decision_contract.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Contrat de non-décision
+-
+-Tree34 ↛ ACT.
+-
+-Cet arbre produit uniquement contexte, activation ou signal. Toute décision finale appartient à X-108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/risks_confusions.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/risks_confusions.md
+deleted file mode 100644
+index fa713d3a..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/risks_confusions.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Risques de confusion — Arbre de l’Organisation
+-
+-- Confondre arbre de sens avec domaine métier.
+-- Confondre activation avec vérité.
+-- Confondre proximité tensorielle avec causalité.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/tensor_coordinates.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/tensor_coordinates.json
+deleted file mode 100644
+index 8190af24..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/tensor_coordinates.json
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  "tree_id": "07",
+-  "dimensions": 34,
+-  "basis_vector": [
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    1.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/tests.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/tests.md
+deleted file mode 100644
+index 0f49cf73..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_07__Arbre_de_l_Organisation/tests.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Tests — Arbre de l’Organisation
+-
+-- Présence des fichiers requis.
+-- Vecteur 34 dimensions.
+-- Aucune sortie ACT.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/README.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/README.md
+deleted file mode 100644
+index 0762cb16..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/README.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# 09 — Arbre de l’Intelligence
+-
+-Famille : `II_COGNITIFS`.
+-
+-Rôle : dimension de lecture cognitive, non décisionnelle.
+-
+-Contrat : Tree34 ↛ ACT ; Decision = KX108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/__init__.py b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/__init__.py
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/activation_rules.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/activation_rules.md
+deleted file mode 100644
+index 13ddd3a0..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/activation_rules.md
++++ /dev/null
+@@ -1,6 +0,0 @@
+-# Règles d’activation — Arbre de l’Intelligence
+-
+-- Activation par mots-clés liés à `intelligence`.
+-- Activation par contexte narratif associé à la famille `II_COGNITIFS`.
+-- Valeur normalisée dans `[0,1]`.
+-- Seuil dominant par défaut : `θ = 0.15`.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/arbre.schema.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/arbre.schema.json
+deleted file mode 100644
+index fbc17e77..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/arbre.schema.json
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  "type": "object",
+-  "required": [
+-    "id",
+-    "name",
+-    "family",
+-    "non_decision"
+-  ],
+-  "properties": {
+-    "id": {
+-      "type": "string"
+-    },
+-    "name": {
+-      "type": "string"
+-    },
+-    "family": {
+-      "type": "string"
+-    },
+-    "non_decision": {
+-      "type": "boolean"
+-    }
+-  }
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/definition.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/definition.md
+deleted file mode 100644
+index a73f405e..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/definition.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Définition — Arbre de l’Intelligence
+-
+-Cet arbre représente une dimension de lecture du monde humain. Il sert à activer, classer et contextualiser des événements sans produire de décision.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/examples_events.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/examples_events.md
+deleted file mode 100644
+index 02ebefb9..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/examples_events.md
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Événements exemples — Arbre de l’Intelligence
+-
+-- Exemple à valider humainement : événement activant `Arbre de l’Intelligence`.
+-- Les exemples ne constituent pas une preuve et ne déclenchent aucune action.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/links_to_other_trees.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/links_to_other_trees.json
+deleted file mode 100644
+index 9da9c545..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/links_to_other_trees.json
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  "tree_id": "09",
+-  "related_trees": [
+-    "07",
+-    "08"
+-  ],
+-  "status": "PROVISIONAL",
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/node_registry.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/node_registry.json
+deleted file mode 100644
+index 387d2bb8..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/node_registry.json
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{
+-  "tree_id": "09",
+-  "nodes": [
+-    {
+-      "id": "T09_N01",
+-      "label": "Intelligence",
+-      "status": "NEEDS_HUMAN_VALIDATION"
+-    }
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/non_decision_contract.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/non_decision_contract.md
+deleted file mode 100644
+index 04cbcd80..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/non_decision_contract.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Contrat de non-décision
+-
+-Tree34 ↛ ACT.
+-
+-Cet arbre produit uniquement contexte, activation ou signal. Toute décision finale appartient à X-108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/risks_confusions.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/risks_confusions.md
+deleted file mode 100644
+index 0336a121..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/risks_confusions.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Risques de confusion — Arbre de l’Intelligence
+-
+-- Confondre arbre de sens avec domaine métier.
+-- Confondre activation avec vérité.
+-- Confondre proximité tensorielle avec causalité.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/tensor_coordinates.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/tensor_coordinates.json
+deleted file mode 100644
+index b5d2786a..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/tensor_coordinates.json
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  "tree_id": "09",
+-  "dimensions": 34,
+-  "basis_vector": [
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    1.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/tests.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/tests.md
+deleted file mode 100644
+index 30a490fb..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_09__Arbre_de_l_Intelligence/tests.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Tests — Arbre de l’Intelligence
+-
+-- Présence des fichiers requis.
+-- Vecteur 34 dimensions.
+-- Aucune sortie ACT.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/README.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/README.md
+deleted file mode 100644
+index f1b6dd41..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/README.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# 14 — Arbre de la Philosophie
+-
+-Famille : `III_CONNAISSANCE`.
+-
+-Rôle : dimension de lecture cognitive, non décisionnelle.
+-
+-Contrat : Tree34 ↛ ACT ; Decision = KX108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/__init__.py b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/__init__.py
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/activation_rules.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/activation_rules.md
+deleted file mode 100644
+index d551dc30..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/activation_rules.md
++++ /dev/null
+@@ -1,6 +0,0 @@
+-# Règles d’activation — Arbre de la Philosophie
+-
+-- Activation par mots-clés liés à `philosophie`.
+-- Activation par contexte narratif associé à la famille `III_CONNAISSANCE`.
+-- Valeur normalisée dans `[0,1]`.
+-- Seuil dominant par défaut : `θ = 0.15`.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/arbre.schema.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/arbre.schema.json
+deleted file mode 100644
+index fbc17e77..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/arbre.schema.json
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  "type": "object",
+-  "required": [
+-    "id",
+-    "name",
+-    "family",
+-    "non_decision"
+-  ],
+-  "properties": {
+-    "id": {
+-      "type": "string"
+-    },
+-    "name": {
+-      "type": "string"
+-    },
+-    "family": {
+-      "type": "string"
+-    },
+-    "non_decision": {
+-      "type": "boolean"
+-    }
+-  }
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/definition.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/definition.md
+deleted file mode 100644
+index 6c5a3f80..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/definition.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Définition — Arbre de la Philosophie
+-
+-Cet arbre représente une dimension de lecture du monde humain. Il sert à activer, classer et contextualiser des événements sans produire de décision.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/examples_events.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/examples_events.md
+deleted file mode 100644
+index c0d8aac2..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/examples_events.md
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Événements exemples — Arbre de la Philosophie
+-
+-- Exemple à valider humainement : événement activant `Arbre de la Philosophie`.
+-- Les exemples ne constituent pas une preuve et ne déclenchent aucune action.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/links_to_other_trees.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/links_to_other_trees.json
+deleted file mode 100644
+index 96019b82..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/links_to_other_trees.json
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  "tree_id": "14",
+-  "related_trees": [
+-    "12",
+-    "13"
+-  ],
+-  "status": "PROVISIONAL",
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/node_registry.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/node_registry.json
+deleted file mode 100644
+index 3c9ce541..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/node_registry.json
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{
+-  "tree_id": "14",
+-  "nodes": [
+-    {
+-      "id": "T14_N01",
+-      "label": "Philosophie",
+-      "status": "NEEDS_HUMAN_VALIDATION"
+-    }
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/non_decision_contract.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/non_decision_contract.md
+deleted file mode 100644
+index 04cbcd80..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/non_decision_contract.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Contrat de non-décision
+-
+-Tree34 ↛ ACT.
+-
+-Cet arbre produit uniquement contexte, activation ou signal. Toute décision finale appartient à X-108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/risks_confusions.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/risks_confusions.md
+deleted file mode 100644
+index 17d97fdb..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/risks_confusions.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Risques de confusion — Arbre de la Philosophie
+-
+-- Confondre arbre de sens avec domaine métier.
+-- Confondre activation avec vérité.
+-- Confondre proximité tensorielle avec causalité.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/tensor_coordinates.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/tensor_coordinates.json
+deleted file mode 100644
+index 9d0b822a..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/tensor_coordinates.json
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  "tree_id": "14",
+-  "dimensions": 34,
+-  "basis_vector": [
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    1.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/tests.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/tests.md
+deleted file mode 100644
+index 809348a6..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_14__Arbre_de_la_Philosophie/tests.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Tests — Arbre de la Philosophie
+-
+-- Présence des fichiers requis.
+-- Vecteur 34 dimensions.
+-- Aucune sortie ACT.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/README.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/README.md
+deleted file mode 100644
+index d511f456..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/README.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# 15 — Arbre de la Spiritualité
+-
+-Famille : `III_CONNAISSANCE`.
+-
+-Rôle : dimension de lecture cognitive, non décisionnelle.
+-
+-Contrat : Tree34 ↛ ACT ; Decision = KX108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/__init__.py b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/__init__.py
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/activation_rules.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/activation_rules.md
+deleted file mode 100644
+index d56af1a4..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/activation_rules.md
++++ /dev/null
+@@ -1,6 +0,0 @@
+-# Règles d’activation — Arbre de la Spiritualité
+-
+-- Activation par mots-clés liés à `spiritualite`.
+-- Activation par contexte narratif associé à la famille `III_CONNAISSANCE`.
+-- Valeur normalisée dans `[0,1]`.
+-- Seuil dominant par défaut : `θ = 0.15`.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/arbre.schema.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/arbre.schema.json
+deleted file mode 100644
+index fbc17e77..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/arbre.schema.json
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  "type": "object",
+-  "required": [
+-    "id",
+-    "name",
+-    "family",
+-    "non_decision"
+-  ],
+-  "properties": {
+-    "id": {
+-      "type": "string"
+-    },
+-    "name": {
+-      "type": "string"
+-    },
+-    "family": {
+-      "type": "string"
+-    },
+-    "non_decision": {
+-      "type": "boolean"
+-    }
+-  }
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/definition.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/definition.md
+deleted file mode 100644
+index 748cfc2a..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/definition.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Définition — Arbre de la Spiritualité
+-
+-Cet arbre représente une dimension de lecture du monde humain. Il sert à activer, classer et contextualiser des événements sans produire de décision.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/examples_events.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/examples_events.md
+deleted file mode 100644
+index f87bfa03..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/examples_events.md
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Événements exemples — Arbre de la Spiritualité
+-
+-- Exemple à valider humainement : événement activant `Arbre de la Spiritualité`.
+-- Les exemples ne constituent pas une preuve et ne déclenchent aucune action.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/links_to_other_trees.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/links_to_other_trees.json
+deleted file mode 100644
+index 917cc503..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/links_to_other_trees.json
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  "tree_id": "15",
+-  "related_trees": [
+-    "13",
+-    "14"
+-  ],
+-  "status": "PROVISIONAL",
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/node_registry.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/node_registry.json
+deleted file mode 100644
+index b7f6fe47..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/node_registry.json
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{
+-  "tree_id": "15",
+-  "nodes": [
+-    {
+-      "id": "T15_N01",
+-      "label": "Spiritualite",
+-      "status": "NEEDS_HUMAN_VALIDATION"
+-    }
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/non_decision_contract.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/non_decision_contract.md
+deleted file mode 100644
+index 04cbcd80..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/non_decision_contract.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Contrat de non-décision
+-
+-Tree34 ↛ ACT.
+-
+-Cet arbre produit uniquement contexte, activation ou signal. Toute décision finale appartient à X-108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/risks_confusions.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/risks_confusions.md
+deleted file mode 100644
+index 8de8f371..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/risks_confusions.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Risques de confusion — Arbre de la Spiritualité
+-
+-- Confondre arbre de sens avec domaine métier.
+-- Confondre activation avec vérité.
+-- Confondre proximité tensorielle avec causalité.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/tensor_coordinates.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/tensor_coordinates.json
+deleted file mode 100644
+index 260e5ce7..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/tensor_coordinates.json
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  "tree_id": "15",
+-  "dimensions": 34,
+-  "basis_vector": [
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    1.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/tests.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/tests.md
+deleted file mode 100644
+index 1d48b468..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_15__Arbre_de_la_Spiritualite/tests.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Tests — Arbre de la Spiritualité
+-
+-- Présence des fichiers requis.
+-- Vecteur 34 dimensions.
+-- Aucune sortie ACT.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/README.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/README.md
+deleted file mode 100644
+index 6e4a5a91..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/README.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# 18 — Arbre de la Transmission
+-
+-Famille : `IV_RELATIONNELS_SOCIAUX`.
+-
+-Rôle : dimension de lecture cognitive, non décisionnelle.
+-
+-Contrat : Tree34 ↛ ACT ; Decision = KX108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/__init__.py b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/__init__.py
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/activation_rules.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/activation_rules.md
+deleted file mode 100644
+index 82d1d1b1..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/activation_rules.md
++++ /dev/null
+@@ -1,6 +0,0 @@
+-# Règles d’activation — Arbre de la Transmission
+-
+-- Activation par mots-clés liés à `transmission`.
+-- Activation par contexte narratif associé à la famille `IV_RELATIONNELS_SOCIAUX`.
+-- Valeur normalisée dans `[0,1]`.
+-- Seuil dominant par défaut : `θ = 0.15`.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/arbre.schema.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/arbre.schema.json
+deleted file mode 100644
+index fbc17e77..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/arbre.schema.json
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  "type": "object",
+-  "required": [
+-    "id",
+-    "name",
+-    "family",
+-    "non_decision"
+-  ],
+-  "properties": {
+-    "id": {
+-      "type": "string"
+-    },
+-    "name": {
+-      "type": "string"
+-    },
+-    "family": {
+-      "type": "string"
+-    },
+-    "non_decision": {
+-      "type": "boolean"
+-    }
+-  }
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/definition.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/definition.md
+deleted file mode 100644
+index 7fb26316..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/definition.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Définition — Arbre de la Transmission
+-
+-Cet arbre représente une dimension de lecture du monde humain. Il sert à activer, classer et contextualiser des événements sans produire de décision.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/examples_events.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/examples_events.md
+deleted file mode 100644
+index ae1e66a5..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/examples_events.md
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Événements exemples — Arbre de la Transmission
+-
+-- Exemple à valider humainement : événement activant `Arbre de la Transmission`.
+-- Les exemples ne constituent pas une preuve et ne déclenchent aucune action.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/links_to_other_trees.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/links_to_other_trees.json
+deleted file mode 100644
+index 62c41f5b..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/links_to_other_trees.json
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  "tree_id": "18",
+-  "related_trees": [
+-    "16",
+-    "17"
+-  ],
+-  "status": "PROVISIONAL",
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/node_registry.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/node_registry.json
+deleted file mode 100644
+index f964a67d..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/node_registry.json
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{
+-  "tree_id": "18",
+-  "nodes": [
+-    {
+-      "id": "T18_N01",
+-      "label": "Transmission",
+-      "status": "NEEDS_HUMAN_VALIDATION"
+-    }
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/non_decision_contract.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/non_decision_contract.md
+deleted file mode 100644
+index 04cbcd80..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/non_decision_contract.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Contrat de non-décision
+-
+-Tree34 ↛ ACT.
+-
+-Cet arbre produit uniquement contexte, activation ou signal. Toute décision finale appartient à X-108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/risks_confusions.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/risks_confusions.md
+deleted file mode 100644
+index a947045e..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/risks_confusions.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Risques de confusion — Arbre de la Transmission
+-
+-- Confondre arbre de sens avec domaine métier.
+-- Confondre activation avec vérité.
+-- Confondre proximité tensorielle avec causalité.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/tensor_coordinates.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/tensor_coordinates.json
+deleted file mode 100644
+index 9426da1a..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/tensor_coordinates.json
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  "tree_id": "18",
+-  "dimensions": 34,
+-  "basis_vector": [
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    1.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/tests.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/tests.md
+deleted file mode 100644
+index 16436b6d..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_18__Arbre_de_la_Transmission/tests.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Tests — Arbre de la Transmission
+-
+-- Présence des fichiers requis.
+-- Vecteur 34 dimensions.
+-- Aucune sortie ACT.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/README.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/README.md
+deleted file mode 100644
+index 8e8ad369..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/README.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# 22 — Arbre de la Transformation
+-
+-Famille : `V_ACTION_TRANSFORMATION`.
+-
+-Rôle : dimension de lecture cognitive, non décisionnelle.
+-
+-Contrat : Tree34 ↛ ACT ; Decision = KX108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/__init__.py b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/__init__.py
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/activation_rules.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/activation_rules.md
+deleted file mode 100644
+index 62b8cdd7..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/activation_rules.md
++++ /dev/null
+@@ -1,6 +0,0 @@
+-# Règles d’activation — Arbre de la Transformation
+-
+-- Activation par mots-clés liés à `transformation`.
+-- Activation par contexte narratif associé à la famille `V_ACTION_TRANSFORMATION`.
+-- Valeur normalisée dans `[0,1]`.
+-- Seuil dominant par défaut : `θ = 0.15`.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/arbre.schema.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/arbre.schema.json
+deleted file mode 100644
+index fbc17e77..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/arbre.schema.json
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  "type": "object",
+-  "required": [
+-    "id",
+-    "name",
+-    "family",
+-    "non_decision"
+-  ],
+-  "properties": {
+-    "id": {
+-      "type": "string"
+-    },
+-    "name": {
+-      "type": "string"
+-    },
+-    "family": {
+-      "type": "string"
+-    },
+-    "non_decision": {
+-      "type": "boolean"
+-    }
+-  }
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/definition.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/definition.md
+deleted file mode 100644
+index adb600ee..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/definition.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Définition — Arbre de la Transformation
+-
+-Cet arbre représente une dimension de lecture du monde humain. Il sert à activer, classer et contextualiser des événements sans produire de décision.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/examples_events.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/examples_events.md
+deleted file mode 100644
+index 24ca1c89..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/examples_events.md
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Événements exemples — Arbre de la Transformation
+-
+-- Exemple à valider humainement : événement activant `Arbre de la Transformation`.
+-- Les exemples ne constituent pas une preuve et ne déclenchent aucune action.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/links_to_other_trees.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/links_to_other_trees.json
+deleted file mode 100644
+index 9301b0da..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/links_to_other_trees.json
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  "tree_id": "22",
+-  "related_trees": [
+-    "20",
+-    "21"
+-  ],
+-  "status": "PROVISIONAL",
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/node_registry.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/node_registry.json
+deleted file mode 100644
+index 43050e24..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/node_registry.json
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{
+-  "tree_id": "22",
+-  "nodes": [
+-    {
+-      "id": "T22_N01",
+-      "label": "Transformation",
+-      "status": "NEEDS_HUMAN_VALIDATION"
+-    }
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/non_decision_contract.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/non_decision_contract.md
+deleted file mode 100644
+index 04cbcd80..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/non_decision_contract.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Contrat de non-décision
+-
+-Tree34 ↛ ACT.
+-
+-Cet arbre produit uniquement contexte, activation ou signal. Toute décision finale appartient à X-108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/risks_confusions.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/risks_confusions.md
+deleted file mode 100644
+index 8ab0b950..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/risks_confusions.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Risques de confusion — Arbre de la Transformation
+-
+-- Confondre arbre de sens avec domaine métier.
+-- Confondre activation avec vérité.
+-- Confondre proximité tensorielle avec causalité.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/tensor_coordinates.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/tensor_coordinates.json
+deleted file mode 100644
+index cfcf1bcd..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/tensor_coordinates.json
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  "tree_id": "22",
+-  "dimensions": 34,
+-  "basis_vector": [
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    1.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/tests.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/tests.md
+deleted file mode 100644
+index 4035a002..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_22__Arbre_de_la_Transformation/tests.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Tests — Arbre de la Transformation
+-
+-- Présence des fichiers requis.
+-- Vecteur 34 dimensions.
+-- Aucune sortie ACT.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/README.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/README.md
+deleted file mode 100644
+index dcb326ba..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/README.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# 33 — Arbre de l’Optimisation
+-
+-Famille : `VIII_OBSIDIA_AGI`.
+-
+-Rôle : dimension de lecture cognitive, non décisionnelle.
+-
+-Contrat : Tree34 ↛ ACT ; Decision = KX108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/__init__.py b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/__init__.py
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/activation_rules.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/activation_rules.md
+deleted file mode 100644
+index dd81bf4e..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/activation_rules.md
++++ /dev/null
+@@ -1,6 +0,0 @@
+-# Règles d’activation — Arbre de l’Optimisation
+-
+-- Activation par mots-clés liés à `optimisation`.
+-- Activation par contexte narratif associé à la famille `VIII_OBSIDIA_AGI`.
+-- Valeur normalisée dans `[0,1]`.
+-- Seuil dominant par défaut : `θ = 0.15`.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/arbre.schema.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/arbre.schema.json
+deleted file mode 100644
+index fbc17e77..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/arbre.schema.json
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  "type": "object",
+-  "required": [
+-    "id",
+-    "name",
+-    "family",
+-    "non_decision"
+-  ],
+-  "properties": {
+-    "id": {
+-      "type": "string"
+-    },
+-    "name": {
+-      "type": "string"
+-    },
+-    "family": {
+-      "type": "string"
+-    },
+-    "non_decision": {
+-      "type": "boolean"
+-    }
+-  }
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/definition.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/definition.md
+deleted file mode 100644
+index 9a53e08d..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/definition.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Définition — Arbre de l’Optimisation
+-
+-Cet arbre représente une dimension de lecture du monde humain. Il sert à activer, classer et contextualiser des événements sans produire de décision.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/examples_events.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/examples_events.md
+deleted file mode 100644
+index fa09e2b1..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/examples_events.md
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Événements exemples — Arbre de l’Optimisation
+-
+-- Exemple à valider humainement : événement activant `Arbre de l’Optimisation`.
+-- Les exemples ne constituent pas une preuve et ne déclenchent aucune action.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/links_to_other_trees.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/links_to_other_trees.json
+deleted file mode 100644
+index 141614a5..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/links_to_other_trees.json
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  "tree_id": "33",
+-  "related_trees": [
+-    "31",
+-    "32"
+-  ],
+-  "status": "PROVISIONAL",
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/node_registry.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/node_registry.json
+deleted file mode 100644
+index 0daaa9e8..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/node_registry.json
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{
+-  "tree_id": "33",
+-  "nodes": [
+-    {
+-      "id": "T33_N01",
+-      "label": "Optimisation",
+-      "status": "NEEDS_HUMAN_VALIDATION"
+-    }
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/non_decision_contract.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/non_decision_contract.md
+deleted file mode 100644
+index 04cbcd80..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/non_decision_contract.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Contrat de non-décision
+-
+-Tree34 ↛ ACT.
+-
+-Cet arbre produit uniquement contexte, activation ou signal. Toute décision finale appartient à X-108.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/risks_confusions.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/risks_confusions.md
+deleted file mode 100644
+index 40fae9fc..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/risks_confusions.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Risques de confusion — Arbre de l’Optimisation
+-
+-- Confondre arbre de sens avec domaine métier.
+-- Confondre activation avec vérité.
+-- Confondre proximité tensorielle avec causalité.
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/tensor_coordinates.json b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/tensor_coordinates.json
+deleted file mode 100644
+index 5560ae9a..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/tensor_coordinates.json
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  "tree_id": "33",
+-  "dimensions": 34,
+-  "basis_vector": [
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    0.0,
+-    1.0,
+-    0.0
+-  ],
+-  "non_decision": true
+-}
+\ No newline at end of file
+diff --git a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/tests.md b/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/tests.md
+deleted file mode 100644
+index a3bc5d68..00000000
+--- a/periphery/OBSIDIA_MMONDE_REVERSE_OS_34ARBRES_AGENTS_P2PLUS_V1/04_ARBRES_34_TENSOR_MATRIX/ARBRE_33__Arbre_de_l_Optimisation/tests.md
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Tests — Arbre de l’Optimisation
+-
+-- Présence des fichiers requis.
+-- Vecteur 34 dimensions.
+-- Aucune sortie ACT.
