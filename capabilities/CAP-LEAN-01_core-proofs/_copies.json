@@ -1,0 +1,600 @@
+{
+ "snapshot": "kx108-x108proofs-epine-A-494d8c1c7 (proofs/lean)",
+ "copies": [
+  {
+   "path": "proofs/lean/lake-manifest.json",
+   "source_sha256": "0fb4b5c22aa298a7a93e0139d994f459ac11435a391a58960537fa93d88d415b",
+   "bytes": 113
+  },
+  {
+   "path": "proofs/lean/lakefile.lean",
+   "source_sha256": "89821c9cb272362f3443560d95612a00f3fee4e66ea41db2d9354fe832bb35fc",
+   "bytes": 131
+  },
+  {
+   "path": "proofs/lean/Obsidia/Audit.lean",
+   "source_sha256": "3928908fe86830ee04402ac6135507d3564e9b85f153488511dd0b73225cc967",
+   "bytes": 983
+  },
+  {
+   "path": "proofs/lean/Obsidia/AuditConsensusRoots.lean",
+   "source_sha256": "179490b226a4a33f3a32638fb7c82998398e8354065cdc7326c102d1e423ac9b",
+   "bytes": 149
+  },
+  {
+   "path": "proofs/lean/Obsidia/AuditCryptoRoots.lean",
+   "source_sha256": "21eb7177e2001e66df27d1786605ded05f5479d23daab2751db6f56de9bc8ba5",
+   "bytes": 448
+  },
+  {
+   "path": "proofs/lean/Obsidia/AuditRoots.lean",
+   "source_sha256": "9ab924a5d4684be0e5eafa0bc9f23f9abc03d4fe4bde98e5fa70bdbcb714e662",
+   "bytes": 1243
+  },
+  {
+   "path": "proofs/lean/Obsidia/AuditSystemRoots.lean",
+   "source_sha256": "fed603f2cf963cc0893795e34114807dc1d31e6911a2c5efccb5ea01911ff089",
+   "bytes": 236
+  },
+  {
+   "path": "proofs/lean/Obsidia/AuditX108Roots.lean",
+   "source_sha256": "a5d89f1e5b44f3783f0dcb4924739d095a44c5c77b3706dfddcf68c0c8bb6481",
+   "bytes": 209
+  },
+  {
+   "path": "proofs/lean/Obsidia/Basic.lean",
+   "source_sha256": "948772817ef25913c292c5804b6f7c99963ffa998e012a8ea101db252bd4e6aa",
+   "bytes": 3624
+  },
+  {
+   "path": "proofs/lean/Obsidia/Consensus.lean",
+   "source_sha256": "ee0f10f44da76481a1217fc69a8888c9b8dac798876f62070ff6193a9e825fc3",
+   "bytes": 4288
+  },
+  {
+   "path": "proofs/lean/Obsidia/CryptoAssumptions.lean",
+   "source_sha256": "5a5bebd3d2fe36fcde3d795d0bb5be0f1f659bcc0d43e1bcde16438c26b16b6d",
+   "bytes": 3941
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Architecture_DualLayer.lean",
+   "source_sha256": "0d203b391f2ac31dcdcd251cd1884c183a49313cdf6a5b5cb5c0adb5ceb711cc",
+   "bytes": 1606
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Architecture_L_Theta_Omega.lean",
+   "source_sha256": "cb5771e0e13d9f03a3bf43cbe6b26837c68920db47bee5fa378f734f21cc2d57",
+   "bytes": 4384
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Bassins_Attraction_Theories.lean",
+   "source_sha256": "8b0c2253f04c03f2323e5e93c8e49f482ad4533ca0b4a3af73dba198fc0fe3ac",
+   "bytes": 4049
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Cadre_Variationnel_Complet.lean",
+   "source_sha256": "0c1e160fac0a153b3b463578cab11fdc1de6829876d5d8e6da7ac4e90233de87",
+   "bytes": 4244
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Consensus_Cognitif_Multi.lean",
+   "source_sha256": "1840635cf6745b917d52464203412db43dd608626da2bb6b88dbb2ab339ca9bb",
+   "bytes": 1673
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Conservation_Informationnelle_Basic.lean",
+   "source_sha256": "7376cb1e212a95b3565196cfba94f28cf393a0f8ca89626acc6df272b0fcf7ab",
+   "bytes": 3679
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Conservation_Informationnelle_Formelle.lean",
+   "source_sha256": "f8a42355ef8cd5f51067a4836e3a49c99f03df273f61b1e7770287266998b2aa",
+   "bytes": 4525
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Dette_Cognitive_Dc.lean",
+   "source_sha256": "34e6a1351cc898bbf55e3eff0e5f352d2ba850dc98769a473e06ac593a8b6f54",
+   "bytes": 1484
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Economie_Interne_Cognitive.lean",
+   "source_sha256": "d77108d5ae057c93b4e1cec2e37faebb7fcf8ff1e0d459deb40a4bf4ceb60ec1",
+   "bytes": 1449
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Espace_Invariants_Omega.lean",
+   "source_sha256": "6e52749b18d4fcc948f2307f11e1779aaa40d9527c106f6cbc85e6995d96ebd7",
+   "bytes": 4055
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Flux_Dissipatif_Gouverne.lean",
+   "source_sha256": "d3dd09f8e50a7f8bdb8ca0387e74c1d1924fb532ec79803ca66e36b635308580",
+   "bytes": 4469
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Fractalite_OS0_OS4.lean",
+   "source_sha256": "dcc966f006663f6f592f857b6528381e419e52122018655c5321bc85e7afd429",
+   "bytes": 1554
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Geometrie_Theories.lean",
+   "source_sha256": "f6b83b5893b77b776cab6e1a05550bcf65743bb2ac8844736dec649779f170bc",
+   "bytes": 4075
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/IST_Indice_Stabilite_Trajectoire.lean",
+   "source_sha256": "6ad2a9675a0513ca1f7a07b57e16494733f6ca1376d01b2c65b1161d3e4bf3c4",
+   "bytes": 4776
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Lyapunov_Candidate_L_Basic.lean",
+   "source_sha256": "fdae66454087a511b9c4da5ab70e8c35502e61d4c5c768854a8be308214b0d3c",
+   "bytes": 4001
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/M1_Sigma_Proprietes_Formelles.lean",
+   "source_sha256": "a03ca6e34467debacd4eb00871fda9bd0a39b7da526e21ffa2a5199b1b7aaf38",
+   "bytes": 3266
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Machine_Decouverte_Lois.lean",
+   "source_sha256": "e5a7896faad8726d69bdec4e967461d2f3ef58acbd84b1dc9b29bd5990d388bb",
+   "bytes": 1476
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Maturite_Cognitive_Metriques.lean",
+   "source_sha256": "0a342771c76e3e511eef7a6ce66f5b6c1970d9cfb8b36af21b87cb0a0bf1779d",
+   "bytes": 1760
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P107_LyapunovDeltaEpsilon.lean",
+   "source_sha256": "d9ec7a12f2b0595eac6960003d213e20a1197ed9eb40e37f34b53688f0b9ef01",
+   "bytes": 1121
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P161_CalibrationEnergetique.lean",
+   "source_sha256": "c69d26732da2b6b08b0c12aeba550d0f038fd8d34ca8f79c8d12310122ddd9c0",
+   "bytes": 1278
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_CandidateCorrection_RequiresValidation.lean",
+   "source_sha256": "5e54228346016854bd8601db81c922f58ff8e7251e3f99e78b9f3d2655e0301e",
+   "bytes": 608
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_CanonicalMemoryWrite_Blocked.lean",
+   "source_sha256": "3bbcacf0c4cf2c6401fbef6e4b60ef4b71240f67045fa91675d7495b9407f082",
+   "bytes": 482
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_DomainKernel_EntropyRisk_RequiresHold.lean",
+   "source_sha256": "8d5582696fd3fc5f3e0e1fde0a5ca886341637298d72d0c829fb30b592356035",
+   "bytes": 514
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_DomainKernel_PathFidelity_RequiresCoherence.lean",
+   "source_sha256": "015149723c594871c97153eb07fcac44f477bdb1b50eb81b88d3ae245595da5a",
+   "bytes": 556
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_DomainKernel_SignedReceipt_KX108Only.lean",
+   "source_sha256": "4e390adf55a727601f1d922866c6c431ad51148ac6cc5053a9249bb4233662bb",
+   "bytes": 545
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_GraphitiReadonly_NoWrite.lean",
+   "source_sha256": "7ace0480172d1cafd1b445a353006dfe09555d4a91fbdbf16d01e7c497621190",
+   "bytes": 438
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_MemoryWriteInvariant_Readonly.lean",
+   "source_sha256": "7e73cac183b6ade46b627be317ab5618038584fc9afe1607d8dfcf5e2754e455",
+   "bytes": 718
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_ObsidureBoundary_NonDecision.lean",
+   "source_sha256": "d1639e563db68ed33d3fdcd54c83bec04fc30b34031bb1939b58b30d0cca2599",
+   "bytes": 452
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_ObsidureCodeSurveillance_NonSovereign.lean",
+   "source_sha256": "07cf84790a132938af5d3e0a54ea0c16790a5e60eb10247cbc14352ae2f197c1",
+   "bytes": 569
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/P_ProtectedRuntimeMutation_Blocked.lean",
+   "source_sha256": "d062906aa034e24e89daf60a2968fbc0ac6083193edf95664e5535cd791cd74c",
+   "bytes": 584
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Phi_t_Structure_Formelle.lean",
+   "source_sha256": "e090926a0dc900d7659b1db6ab40d5b3e30d2e6835820cbb1fe0f365e7130bd3",
+   "bytes": 2936
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Principe_Variationnel_J_pi_Basic.lean",
+   "source_sha256": "71161d3e208d7c378440fc7e89f5a0e52be1518a5563cb61ac7b468f1f0929e5",
+   "bytes": 4002
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Proof_of_Governance_Formel.lean",
+   "source_sha256": "5acbd799bd584e74e5512fe62f04886ed4d7581a288435b7c011b01707cb9750",
+   "bytes": 1557
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Renormalisation_Theories.lean",
+   "source_sha256": "5c3c0ccb549cb50e5e3afe85c90a84332bff4cc8b28cd7239e4a822f9d07c10c",
+   "bytes": 4004
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Sigma_Cannot_Authorize.lean",
+   "source_sha256": "a009c132450d563b0e50c077d22bf9402535e68b320d99171ecc8e5923dd9684",
+   "bytes": 1006
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Spectre_Points_Fixes.lean",
+   "source_sha256": "adff9620bf40f43db7b83a5929e0e0ab1c7be5b6b1591a4ce9256ee893536980",
+   "bytes": 4467
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Stratification_Gouvernee.lean",
+   "source_sha256": "17e6bc66fd4f0de5049819c52fb535002f48ddc9c8ca71e4ee4913479ddd77f6",
+   "bytes": 4043
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Theoremes_Stabilite_Formels.lean",
+   "source_sha256": "5ff8452297a19737cb1d8319e7bce047cdd2ec783064ff6754897c9ae050f35f",
+   "bytes": 4295
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral/Valeur_Cognitive_Vc.lean",
+   "source_sha256": "57897512b88c52a93a7790a97c1152db9ac08eab80873f443bfd2b361ce2187f",
+   "bytes": 1440
+  },
+  {
+   "path": "proofs/lean/Obsidia/GeneratedPeripheral.lean",
+   "source_sha256": "1ce17414524b7fdaa5ee2228f2596ebfeac8be6ae0a94fec785eac443d4faa34",
+   "bytes": 2890
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/lean_theorem_external_input_non_sovereignty.lean",
+   "source_sha256": "9af7c9c50a1fe632a33cf20bd284fd119baefabdcf02d65c5d80ba2aafcec05e",
+   "bytes": 321
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/lean_theorem_faithful_path_existence.lean",
+   "source_sha256": "e72ef6929773ccfccc832a4a56a3b28a6ef1d9449d57b9881d813fd762d36a8d",
+   "bytes": 481
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/lean_theorem_hold_preservation.lean",
+   "source_sha256": "bd2b8ffb3eaaf893324be2664c4a253c7e6ba5cf4ce63e343fa292e859418281",
+   "bytes": 350
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/lean_theorem_memory_non_sovereignty.lean",
+   "source_sha256": "b32ab7f585af9e036af4f40833e0f4e57dee6e818d9b1bce765549076b46cfcf",
+   "bytes": 388
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/lean_theorem_order_error_prevention.lean",
+   "source_sha256": "61421919ed91811eaee65caabaea188922e50f037974074cfa9f8268c6b114ef",
+   "bytes": 393
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/lean_theorem_pre_cognitive_elimination.lean",
+   "source_sha256": "085c3f3bf0abba3f024f29703743729de2672a11e96d4a5cfb3f2371c0bf9ef5",
+   "bytes": 516
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/lean_theorem_stability_before_action.lean",
+   "source_sha256": "0a1ddffb9181a3522ba846abe606b6113bdce86f368f13edc62f111fbb291cf2",
+   "bytes": 377
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P107_Lyapunov_scaffold.lean",
+   "source_sha256": "125da53c70942bc534da44f969392e997e75934b4abe0bca71186d9413f17b1c",
+   "bytes": 830
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P149_Narration.lean",
+   "source_sha256": "96a3cf54b5191197cffe6dad3ff809f9e05861f8b8cb03630e9f8607c0576ce9",
+   "bytes": 773
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P155_Metaphore_Analogie.lean",
+   "source_sha256": "cd8b32a565164f3adc3dbcaaeba895bcdcf460c42e9a47b91398efa6d3c685b2",
+   "bytes": 847
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P161.lean",
+   "source_sha256": "7f33b8fe5ecb5fb52b6dfce5a3b5a7145b78211614b6ea86fda3f22854b16a21",
+   "bytes": 569
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P36.lean",
+   "source_sha256": "181dad58e867732fe2bdf1e3a26d1b0e07105bf9f601497e054732f0de51fd8f",
+   "bytes": 380
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P37.lean",
+   "source_sha256": "97b69c975c6627aa252c7f10acd1f9ba5f0dae310e47adb4ce6b4e9618159859",
+   "bytes": 778
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P47_Couplage_dR_dt.lean",
+   "source_sha256": "134be5cb9750f2b0996fcf917c67e5b689f0bad297f69bb93265c87fd047d9ee",
+   "bytes": 787
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P50_Recursivite_Fondamentale.lean",
+   "source_sha256": "1809d41373626e294ef300b3665e56cb98471bfd27188b4f3d28008b1965f474",
+   "bytes": 1990
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P51_Structure_Fractale.lean",
+   "source_sha256": "e468135b0c2f5e2c19fb459336cbb1ec644bbb470da5215b1c7e236a33b2f6d2",
+   "bytes": 730
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P52_Principe_Holographique.lean",
+   "source_sha256": "65ab1a9c17e2244241f30d20f205253ec216fc8e8ef33a938694aad3101d0efd",
+   "bytes": 2019
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P53_Resonance.lean",
+   "source_sha256": "fc6d3f5d56e42256d320a16f42ff00ed4f74bc1a8bd7f177662632ec9cfd1bf6",
+   "bytes": 2022
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P54_Temps_Absolu.lean",
+   "source_sha256": "a516f974a02be53ddb1f13cde1489b135be72e5bb8d8b8dcfa6ea67768f5a957",
+   "bytes": 532
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P55_Espace_Geometrique.lean",
+   "source_sha256": "6c7c14614a6cea165c772176cdd5dbb431b55cc4d98d6d63f6ff9c07b709f0cd",
+   "bytes": 708
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P56_Causalite.lean",
+   "source_sha256": "4c3e72170116422a9159601acd5ff45612a0f50808458b2c24fd77a004ffc7c7",
+   "bytes": 840
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P57_Shannon_Entropy.lean",
+   "source_sha256": "3fcdf4e403040d9af5a0899697d9e0450a238fa81ff93c5141e0c12380d223a8",
+   "bytes": 671
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P59_Kolmogorov_Complexity.lean",
+   "source_sha256": "80c959cab14bc4bbb1c089bed1178268deb2254608cfa1becda1ba7dd0b31625",
+   "bytes": 808
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P60_Auto_Organisation.lean",
+   "source_sha256": "a27a3d8c2e5cde209d212551f5488db0ab1b876eded253f5ed839182aef2b36c",
+   "bytes": 680
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P61_Bifurcation.lean",
+   "source_sha256": "d341453f12d82a3177c135c59d9d03673b9c9dcdcdaf48ac5ae5294894e4ab70",
+   "bytes": 772
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/P62_Attracteur.lean",
+   "source_sha256": "11d378e597a3574e878ab53d9bed4dc6beb680cb286cf8d705b3fa76270cd661",
+   "bytes": 801
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral/Plan_Assaut_Final.lean",
+   "source_sha256": "16cd67a00374314d1c0638f247a9b1fde210e0c6018d7db4c6052abf0b854bb1",
+   "bytes": 7537
+  },
+  {
+   "path": "proofs/lean/Obsidia/LegacyPeripheral.lean",
+   "source_sha256": "43e897919cc5920c4faa005a21a2728d3a020e61ad0e5f5f7d1b0cbaaf8a487f",
+   "bytes": 1482
+  },
+  {
+   "path": "proofs/lean/Obsidia/Main.lean",
+   "source_sha256": "1ea2246c525a3b9fc64c13971479eeeeba431c9418ad5d7128562d5ffd386625",
+   "bytes": 403
+  },
+  {
+   "path": "proofs/lean/Obsidia/Merkle.lean",
+   "source_sha256": "81d50a9a2891e0d9cdf73c2992858d87ba97dee9715ed574d3e073db2351f035",
+   "bytes": 462
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority/ActionWitness.lean",
+   "source_sha256": "1dd01c2c7ac6f5848d5fdffe10adea88e45af60dbe558b654f8ee52bca93c673",
+   "bytes": 3922
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority/ConformanceVectors.lean",
+   "source_sha256": "2c1daeb56249f228961ab6b6979e01c8497e65a97aee8b669e4c36d5d2ca615e",
+   "bytes": 13185
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority/Invariants.lean",
+   "source_sha256": "aa4341bfd2892a4626afb458a268fbf9bde8a36bee25f900136c7ec782446c87",
+   "bytes": 11280
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority/MissionAuthorization.lean",
+   "source_sha256": "d89a7731ceefd587668c86a6f41308429b78be89c28beba97f69e506c7bceb9d",
+   "bytes": 3210
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority/Proofs.lean",
+   "source_sha256": "7c8e70d47285cfcdb7f79dbce5a283f8b118863b557691800b02ebd11778c94f",
+   "bytes": 11525
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority/Refinement.lean",
+   "source_sha256": "dab4857691ae84802e6d40909d0c9c63064870b383b75739c8c1ce00164ba9c7",
+   "bytes": 3782
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority/Scope.lean",
+   "source_sha256": "0bcb1668dc11580cb552890edbd0a9ea47e5ed7728216aece9407d4c6c8d53de",
+   "bytes": 3092
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority/Transition.lean",
+   "source_sha256": "045b65a575710921aacc3cdee316c5713e036c6a3bcbefb5178864d04cc6231d",
+   "bytes": 4407
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority/Types.lean",
+   "source_sha256": "9f508c3280e10748443335ccecdc359de4e6a9ebe2717e3469325f4aa9adc4c1",
+   "bytes": 5028
+  },
+  {
+   "path": "proofs/lean/Obsidia/MissionAuthority.lean",
+   "source_sha256": "78ec0c62dedbf21ea5600bf48a6c41914b0d72415c6af74fe0832a2d5f8cd7c8",
+   "bytes": 1717
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/Algorithme_Balance.lean",
+   "source_sha256": "171d07cdd1df5513bd93969f8c221a4c404b6b254b73dd92c8d61df51527eb55",
+   "bytes": 1725
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/Cout_Canonique_P161.lean",
+   "source_sha256": "c4cf4fa046da0675a24f35f022ce72180c9e344a864cc6b191a98fad782244c2",
+   "bytes": 3400
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/DecisionTicket_Formel.lean",
+   "source_sha256": "8e9461cdc9b3c5549c04bbd70a11390538182789c87dac2cd1a88dd795e03884",
+   "bytes": 3527
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/Espace_Etat_StateCore.lean",
+   "source_sha256": "a134c728a6bb4dd09933de6fb7037f430d2a04d7fd26667de48274c1785362f9",
+   "bytes": 2253
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/Gouvernance_ExAnte.lean",
+   "source_sha256": "feb78d23274259dd37ccb1df4ff4b40bddff7769a7879de3cfcb498f12a6bd73",
+   "bytes": 899
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/Lyapunov_Complet_5termes.lean",
+   "source_sha256": "a1e22175c8ae8e1144f08dc6067f0e01cfd12987c1788a62a1950b270f4e4a3e",
+   "bytes": 4326
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/M1_Sigma_Proprietes.lean",
+   "source_sha256": "a79972a26f37df8c3b5045da60e286ec6191a39988ae3d4e148dc28d5fa5b645",
+   "bytes": 1590
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/Marge_Securite.lean",
+   "source_sha256": "d06629a22380d3f2046aee49c02019acd7c341762e2241a54e7ec8187b35f279",
+   "bytes": 1847
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/Omega_Invariants.lean",
+   "source_sha256": "8be45c9421cfac25d64eeb6f309a36ba33fe4ba672fa0d8aca4352ab1cb941bf",
+   "bytes": 1942
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/P100_LyapunovDecroissance.lean",
+   "source_sha256": "7e23a1a913d32aeee219735c6f9e6e7b0b39876bde9965ee87290b7d5c011bf4",
+   "bytes": 622
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/P36_DomainState.lean",
+   "source_sha256": "8e5c8a67f3d4bd4bbfa5f621efcd8e9f5747ffaf5605219e8c5a465d17516b0c",
+   "bytes": 729
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/P42_SeuilG1.lean",
+   "source_sha256": "dcc26a8224bc365388bde8035f624ccde75faa0928c6f01363f7a4419eb76313",
+   "bytes": 687
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/P88_NonContradiction.lean",
+   "source_sha256": "760818a4595227299c20eaaa03fb9626368585fcf68c0b1a4c2c8ebeba6afeb0",
+   "bytes": 604
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/Phi_t_Structure.lean",
+   "source_sha256": "f0db9542c73d04935e5f2f1fe2f4245d5cf81140a4e1296ca05bc848b97ca6c2",
+   "bytes": 1325
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral/Quintuplet_Formel_O.lean",
+   "source_sha256": "f57871ede7db5ff496c31d21949e699ba5c2fc0a7eb4e2444e38ad6ef77a2bc3",
+   "bytes": 4107
+  },
+  {
+   "path": "proofs/lean/Obsidia/Peripheral.lean",
+   "source_sha256": "49745c4b070a6fa0c54d781c366a979475c06cabc3a030845c63ec753508683e",
+   "bytes": 680
+  },
+  {
+   "path": "proofs/lean/Obsidia/Refinement.lean",
+   "source_sha256": "4db8986a9e140ccdfcac79a5c803612a9323496f1b9973b7cda6da4def67ad28",
+   "bytes": 949
+  },
+  {
+   "path": "proofs/lean/Obsidia/Seal.lean",
+   "source_sha256": "d0ed5d53d026e616e0ad03fa9534d8ef0d578309c5e0069a92a5dfaf67fbb7a2",
+   "bytes": 945
+  },
+  {
+   "path": "proofs/lean/Obsidia/Sensitivity.lean",
+   "source_sha256": "c1d76699a23032fd60a7bce67143a6135071a7805a1da492ee2025007e42b7a5",
+   "bytes": 1647
+  },
+  {
+   "path": "proofs/lean/Obsidia/SystemModel.lean",
+   "source_sha256": "50244799fb7f3561faf8fdda8c5be6dd09028ec2e79e9902478b162be4b615c7",
+   "bytes": 2396
+  },
+  {
+   "path": "proofs/lean/Obsidia/TemporalBridge.lean",
+   "source_sha256": "f96e02d9388c155ace08f3bb364698fbb0318de736499335fd0dcd59f08a1caa",
+   "bytes": 1462
+  },
+  {
+   "path": "proofs/lean/Obsidia/TemporalKernel.lean",
+   "source_sha256": "81cb257a3d2204e1957a1c6a4f2a5224c78852dd9fe615a9b52c2cd3e2f43422",
+   "bytes": 2671
+  },
+  {
+   "path": "proofs/lean/Obsidia/TemporalRaw.lean",
+   "source_sha256": "4036164c4bbee6346e72ed1ad67d55183ab0c9f5bde2ea07b72ce26bf8b9d4fb",
+   "bytes": 279
+  },
+  {
+   "path": "proofs/lean/Obsidia/TemporalX108.lean",
+   "source_sha256": "7cfb5cd7e56652cc2b1548add1bd61cdb2b6772d3586a6ad045c5cd366d2ce21",
+   "bytes": 547
+  },
+  {
+   "path": "proofs/lean/Obsidia/TemporalX108_3Layers.lean",
+   "source_sha256": "7cfb5cd7e56652cc2b1548add1bd61cdb2b6772d3586a6ad045c5cd366d2ce21",
+   "bytes": 547
+  },
+  {
+   "path": "proofs/lean/Obsidia.lean",
+   "source_sha256": "b263468b5d5fd7e2d0cfc73e00da6a7486ebb536990ceda5c04b29b0a8e5a65f",
+   "bytes": 49
+  },
+  {
+   "path": "proofs/lean/README_LEAN.md",
+   "source_sha256": "d951cc367f573c5925c74088d85ff85359df11a45d043c4522d154011df85242",
+   "bytes": 106
+  }
+ ],
+ "modified": [],
+ "excluded": [
+  "wip/ (travaux en cours)",
+  ".lake/"
+ ]
+}
