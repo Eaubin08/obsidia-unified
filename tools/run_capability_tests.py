@@ -38,6 +38,14 @@ def run(cap_id: str, root: Path = ROOT, timeout: int = 600) -> dict:
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dst)
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+        # Isolement des secrets de la machine : variables retirées par préfixe (lab.json "clear_env_prefix"), et variables fixées
+        # (lab.json "env"), où "{EMPTY_DIR}" désigne un dossier vide créé pour l'essai (ex. LOCALAPPDATA : la vraie clé DPAPI n'est pas vue).
+        for prefix in cfg.get("clear_env_prefix", []):
+            env = {k: v for k, v in env.items() if not k.upper().startswith(prefix.upper())}
+        empty = lab.parent / "_empty"
+        empty.mkdir(exist_ok=True)
+        for name, value in cfg.get("env", {}).items():
+            env[name] = value.replace("{EMPTY_DIR}", str(empty))
         deselect = [a for d in cfg.get("deselect", []) for a in ("--deselect", d["test"])]
         proc = subprocess.run([sys.executable, "-m", "pytest", *cfg["tests"], *deselect, "-q", "-p", "no:cacheprovider", "--tb=line"],
                               cwd=lab, capture_output=True, text=True, env=env, timeout=timeout)

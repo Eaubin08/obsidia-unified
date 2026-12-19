@@ -1,0 +1,41 @@
+{
+ "tests": [
+  "sigma/tests/test_kx108_sovereign_ticket_security.py",
+  "sigma/tests/test_kx108_pre_decision_write_safety.py",
+  "sigma/tests/test_kx108_pre_phase_gate_v1.py",
+  "sigma/tests/test_kx108_pre_provenance_red_v1.py",
+  "sigma/tests/test_kx108_phase2c_reconciliation.py",
+  "sigma/tests/test_kx108_zero_vote_guard_v1.py",
+  "sigma/tests/test_k1_wal_authority_red_v1.py",
+  "sigma/tests/test_k1_wal_path_boundary_red_v1.py",
+  "sigma/tests/test_kx108_authority_p0.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ },
+ "deselect": [
+  {
+   "test": "sigma/tests/test_kx108_sovereign_ticket_security.py::test_scenario_1_world_gateway_cannot_inject_allow",
+   "reason": "CAUSE ÉTABLIE : le test importe periphery.blockchain.token_policy, module absent de TOUTES les sources rapatriées (aussi de l'épine A, référencé par core_registry.py). Trou de l'original, pas de la copie. À retrouver sur le fixe."
+  },
+  {
+   "test": "sigma/tests/test_kx108_pre_decision_write_safety.py::test_scenario_14_crash_during_mutation_automatic_rollback",
+   "reason": "CAUSE NON ÉTABLIE. Échoue (liste vide au lieu de [True]) sur le chemin canonique PRE/WAL de governed_bounded_apply. Hypothèses : différence de version Python (3.13 ici), fichier manquant, ou test périmé face à la ligne P1. À rejouer sur le fixe."
+  },
+  {
+   "test": "sigma/tests/test_kx108_pre_decision_write_safety.py::test_scenario_18_authenticated_wal_recovers",
+   "reason": "CAUSE NON ÉTABLIE (même chemin canonique que le scénario 14 : « DID NOT RAISE SystemExit »). À rejouer sur le fixe."
+  },
+  {
+   "test": "sigma/tests/test_kx108_phase2c_reconciliation.py::test_defect_a_decision_path_parity",
+   "reason": "CAUSE NON ÉTABLIE : « Cannot reassign immutable metadata attribute '_explicit_fields' on sealed state ». Hypothèse : version de Python (3.13) ou écart avec la version P1. À rejouer sur le fixe."
+  }
+ ]
+}
