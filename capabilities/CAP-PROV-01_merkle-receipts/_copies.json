@@ -1,0 +1,646 @@
+{
+ "snapshot": "kx108-x108proofs-epine-A-494d8c1c7",
+ "copies": [
+  {
+   "path": "apps/obsidia_api/__init__.py",
+   "source_sha256": "0b559116852cc77ad17ddb2e7a08da56eda1c466751edee66b32fdaa237a77f6",
+   "bytes": 81
+  },
+  {
+   "path": "apps/obsidia_api/cic/__init__.py",
+   "source_sha256": "58c213f903dcb4985d585e81f9b9f4ab155ca6bbe29f8dd5d21eec4fb5777e9b",
+   "bytes": 118
+  },
+  {
+   "path": "apps/obsidia_api/cic/cic_ncp_readonly_stub.py",
+   "source_sha256": "3d7afb07064ca3e18c17bf61d807f594650ba416c3a6c0f24738e98d4ced6fcf",
+   "bytes": 1848
+  },
+  {
+   "path": "apps/obsidia_api/cic/cic_readonly_pack_provider.py",
+   "source_sha256": "d3587484a2764219e6d6970e1747e52f3ed64291974e6706f7e803b320c50a39",
+   "bytes": 5798
+  },
+  {
+   "path": "apps/obsidia_api/cic/cic_receipt_pack.py",
+   "source_sha256": "d017dcc397cebd782de788de4ef3cf28534ea9e5964752e6665052abced5fd61",
+   "bytes": 2635
+  },
+  {
+   "path": "apps/obsidia_api/cic/cic_scraping_readonly_stub.py",
+   "source_sha256": "2c00ee0a61947ada4f96ca4e0c471fa298a27fc97b0c16f65707452e31c51959",
+   "bytes": 2267
+  },
+  {
+   "path": "apps/obsidia_api/inference_economy/__init__.py",
+   "source_sha256": "0efdfe88ef2c7c52ddb3f01c57a378f1ddbefbfc7c365be80dda2ff3dea0629e",
+   "bytes": 622
+  },
+  {
+   "path": "apps/obsidia_api/inference_economy/baselines.py",
+   "source_sha256": "0dbe7f3759d726fb92fa0b29faf4ded52192a3f1450c21b853017777bf578f19",
+   "bytes": 499
+  },
+  {
+   "path": "apps/obsidia_api/inference_economy/cost_receipt.py",
+   "source_sha256": "a78a24f7f06a4f6c983d88fa0b3681705e400aac1a6ae3734b87d08ce0a49ad4",
+   "bytes": 5375
+  },
+  {
+   "path": "apps/obsidia_api/inference_economy/domain_metrics.py",
+   "source_sha256": "cd7c20ee61e19018423c6077e7c85da7393252757731801f8c2ede4b151c4109",
+   "bytes": 4745
+  },
+  {
+   "path": "apps/obsidia_api/inference_economy/meter.py",
+   "source_sha256": "7c763aec424a279266d8e2c0a2dd516ee26dfa292386ddf0f1dc2cd3d531d1ad",
+   "bytes": 2117
+  },
+  {
+   "path": "audit_merkle.py",
+   "source_sha256": "c84d014dee0a8df44035a17619ef35a122085d2c0796ffe8e70a89e5091cf481",
+   "bytes": 2147
+  },
+  {
+   "path": "audit_merkle_v2.py",
+   "source_sha256": "0c275b96a4b122a5fcfe04e1d43aa77fbf54738828ea4bd77f35c5cab537032b",
+   "bytes": 23741
+  },
+  {
+   "path": "connectors/aviation_robo.py",
+   "source_sha256": "1770c398edd76fd11fbb9f4474c24385e50eec0fa1449b46539246170b43a1b1",
+   "bytes": 34777
+  },
+  {
+   "path": "domains/gps/gps_x108_gate.py",
+   "source_sha256": "584fa200e4520040b645332339c663f02381a0b3901e9d14c405e5fccc4acbf6",
+   "bytes": 16128
+  },
+  {
+   "path": "domains/gps/nuisance_registry.py",
+   "source_sha256": "3cb98da840fec8a461aab5cb183d5aa0f240bb4175f79dc1f0302728b4b27995",
+   "bytes": 5681
+  },
+  {
+   "path": "periphery/__init__.py",
+   "source_sha256": "045bfbeb67de5048f0e848f55217f6ac24a3aa24a1cb7195d7a46676e75b4ffc",
+   "bytes": 11
+  },
+  {
+   "path": "periphery/cognitive_trees/__init__.py",
+   "source_sha256": "0a3f7d25ba1e76b911aa701ba66c18d8f7fd3ed5b08fae479a5d35d851404c86",
+   "bytes": 92
+  },
+  {
+   "path": "periphery/cognitive_trees/dominant_trees.py",
+   "source_sha256": "c7de085e18504c722411b8f9d691b19d40b3290020aeae5eac283a606a0f05c2",
+   "bytes": 3500
+  },
+  {
+   "path": "periphery/cognitive_trees/tree_activation_vector.py",
+   "source_sha256": "3ae1971d4001e9927c3c9eda5bad51d65ee64b4a8d848d0f0832623caa142a70",
+   "bytes": 1506
+  },
+  {
+   "path": "periphery/cognitive_trees/tree_registry.py",
+   "source_sha256": "895e709af679e7ea7f9806b9051d139878a743a4228db643a20c3c23198b3154",
+   "bytes": 8118
+  },
+  {
+   "path": "periphery/common.py",
+   "source_sha256": "0e1c8dffd416495fa884f8468182ff71bf41ac1ca230e39dcce8b5753e399bd0",
+   "bytes": 1271
+  },
+  {
+   "path": "periphery/os3_ticket.py",
+   "source_sha256": "c17eaa70c982c8ea64abb7c3f4f81011069958326d16a2ad5766cb8eda05a2d5",
+   "bytes": 1563
+  },
+  {
+   "path": "periphery/provenance_gate.py",
+   "source_sha256": "df75f40997b42655b0f6de92890be8919a6119fc8fd84cf9ebc1026d4a82f01a",
+   "bytes": 656
+  },
+  {
+   "path": "periphery/world_calls/__init__.py",
+   "source_sha256": "67624199b95765835afd7fa517a39e5e3de8e64ecd94a5d8ba038e9329a2b614",
+   "bytes": 131
+  },
+  {
+   "path": "periphery/world_calls/world_action_bus.py",
+   "source_sha256": "72a87fd28ea7bf15c9f1e430f1f15f429ba88cfdaa2d5562bb5e77a3456c008c",
+   "bytes": 2026
+  },
+  {
+   "path": "proofs/compute_merkle_root.py",
+   "source_sha256": "c32ecd24ae60414e35ed35370666f3b81a633a2dd6be2e206979883af2162ffa",
+   "bytes": 353
+  },
+  {
+   "path": "proofs/compute_merkle_standalone.py",
+   "source_sha256": "c38e51cca9c5ff4c13e3c5458f810d00a00e749c92e27f3cadc9c593960e00f3",
+   "bytes": 299
+  },
+  {
+   "path": "proofs/verifiers/verify_merkle.py",
+   "source_sha256": "cb778226bef819fec105c9b814b6ba6a5f3978aa19e00d739bb895cc5eace000",
+   "bytes": 2482
+  },
+  {
+   "path": "scripts/kernel/canonical_decision_envelope_v1.py",
+   "source_sha256": "fe22e2366ad3cbb713d7a7031e092a70d079c4321478ba373d910ffee6bc86c8",
+   "bytes": 1661
+  },
+  {
+   "path": "scripts/kernel/kernel_decision_candidate_receipt_v1.py",
+   "source_sha256": "61503ee242aba7f91d04b9aabf989717fcb58d48915639bbfcfeb8b3ed440796",
+   "bytes": 1554
+  },
+  {
+   "path": "scripts/kernel/kernel_decision_resolver_receipt_v1.py",
+   "source_sha256": "82ba04b9be5ac21b2d21ae72ab9e7de8aa218285bcea553f21c86c825b239f5f",
+   "bytes": 1496
+  },
+  {
+   "path": "scripts/kernel/kx108_act_receipt_v1.py",
+   "source_sha256": "6598aa0b44d92425b22d4858f290df39b8b746f6c6f89ffa3d30eea23b060f4a",
+   "bytes": 1358
+  },
+  {
+   "path": "scripts/kernel/kx108_canonical_domain_state_receipt_v1.py",
+   "source_sha256": "3f21062c011c31bf7d68d00d4e1cf3959d3c6406f9f3086bf42656ef93e3ddce",
+   "bytes": 1823
+  },
+  {
+   "path": "scripts/kernel/kx108_canonical_meta_state_receipt_v1.py",
+   "source_sha256": "2cb2101c35fe89c0ce9fdc20f8f445325b560fa7f07ee88cf4f826433178cb98",
+   "bytes": 2108
+  },
+  {
+   "path": "scripts/kernel/kx108_context_calibration_receipt_v1.py",
+   "source_sha256": "aa28c9f59db18b9e4911b40862761141b881732f5b8bede20ee58be715fd3be1",
+   "bytes": 1480
+  },
+  {
+   "path": "scripts/kernel/kx108_decision_receipt_v1.py",
+   "source_sha256": "3c5a4053dfa037950d03dc8b93c0deeb053f1aa99967b9c0d63c1fd2bd5a4a2f",
+   "bytes": 1391
+  },
+  {
+   "path": "scripts/kernel/kx108_domain_state_receipt_v1.py",
+   "source_sha256": "be9866b7bdb8ce02b116d15a3c2180ec442ec1c2fb6e3318148ba662cfa06574",
+   "bytes": 1649
+  },
+  {
+   "path": "scripts/kernel/kx108_evidence_receipt_v1.py",
+   "source_sha256": "f7cbc70d41b8c2b34032505e55556aed547aec610c6561692a7282cc0bd7d1ab",
+   "bytes": 1750
+  },
+  {
+   "path": "scripts/kernel/kx108_execution_receipt_v1.py",
+   "source_sha256": "971ae51dfd9a1d81e9105f4497f03ddb21e19ea421e6424d6006d89fcd444117",
+   "bytes": 1282
+  },
+  {
+   "path": "scripts/kernel/kx108_operational_loop_receipt_v1.py",
+   "source_sha256": "94c4143d3d980f7705fde13dfe25843815b0bddb49d835b508c3e879867c5e79",
+   "bytes": 1355
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_agent_receipt_closure_v1.py",
+   "source_sha256": "13d7cb697d5bdd60296d3401c7eeac1afed67c30dc5b8d8ce664df74b061f68e",
+   "bytes": 6302
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_canonical_receipt_flow_v1.py",
+   "source_sha256": "7750f238de127d1ce5488d5a1beaba14306f225c45fefc56b8df3bcaca071d2e",
+   "bytes": 2974
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_contradiction_resolution_receipt_v1.py",
+   "source_sha256": "653b8b84ae4005707c62266aa65b41aa97a8a7cc2ad869de02c8f342f6e0d08d",
+   "bytes": 1783
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_provenance_audit_v1.py",
+   "source_sha256": "60bdf97f3cd444013e69ea540b4e0c483b26684555c0702f03a93f6cb547e125",
+   "bytes": 1243
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_provenance_chain_boundary_v1.py",
+   "source_sha256": "96decdc17b94c24acf4bca49103a5e93c45f4d5a7b3f169b32745afa02cf4a5b",
+   "bytes": 1961
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_provenance_receipt_v1.py",
+   "source_sha256": "51d306ad63b43ee929fdb875454dccd3dc7c7906da1ecb0f794090c4c2b9eb6b",
+   "bytes": 1637
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_receipt_chain_v1.py",
+   "source_sha256": "8169a5aca30b74b00d255d3d6b98388a616b133f092da93e721ce78a56f2a9f9",
+   "bytes": 4360
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_receipt_validation_v1.py",
+   "source_sha256": "06402f4301279d8011ae7e0e62dbb02eb35b26ee66d92a213072a1659f88e61e",
+   "bytes": 4199
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_runtime_validation_v1.py",
+   "source_sha256": "3c62ef361035fb8eba7935a18c42c5ff5441b899ad3c0fd5eac79dbf797dcd83",
+   "bytes": 2506
+  },
+  {
+   "path": "scripts/kernel/kx108_proof_verification_receipt_v1.py",
+   "source_sha256": "629180d5032c887ffc2ea3a02b984047c0120e9b426fb9de48eb2b1eebebac30",
+   "bytes": 1666
+  },
+  {
+   "path": "scripts/kernel/kx108_recursive_meta_governance_receipt_v1.py",
+   "source_sha256": "2228e4d77f16eeb811c9eb5e32624ada2600d167b998c29ec0427bdc8e6714bd",
+   "bytes": 2717
+  },
+  {
+   "path": "scripts/kernel/kx108_recursive_meta_validation_receipt_v1.py",
+   "source_sha256": "680f38bdc1d5f65bcbf8bd4cb259131b2f058fbeb6383e69be34f6e8f605d2a4",
+   "bytes": 1516
+  },
+  {
+   "path": "scripts/kernel/kx108_recursive_state_receipt_v1.py",
+   "source_sha256": "e2885b7f147196d0bbede70339fad2e4dfe25b9cbe85c6bb7409cfbc35c54b36",
+   "bytes": 2151
+  },
+  {
+   "path": "scripts/providers/brody_runtime_adapter_v1.py",
+   "source_sha256": "319b0a4d579639c6f89018beedba42f3e21827347b745dcc141f21cc48dea399",
+   "bytes": 1705
+  },
+  {
+   "path": "scripts/providers/brody_runtime_contract_v1.py",
+   "source_sha256": "4fbe26dd0b0bbc239e8b85bb29f4b7f6e31778d1d79c6d6a9ad0147b86be5e48",
+   "bytes": 1524
+  },
+  {
+   "path": "scripts/providers/brody_runtime_engine_v1.py",
+   "source_sha256": "2e13556a7c1e72b681b520096efed9ae4510fcb8ca71ea61d717d33cc98620c5",
+   "bytes": 1256
+  },
+  {
+   "path": "scripts/providers/brody_runtime_flow_adapter_v1.py",
+   "source_sha256": "e144fc4933053d35c2dbc1f6489f75079f85a642a62e699be962c30a451b1a52",
+   "bytes": 1356
+  },
+  {
+   "path": "scripts/providers/brody_runtime_receipt_adapter_v1.py",
+   "source_sha256": "0488a8a0fe5b2fd03f6446f2145bf91a07d60f8534a14e5e85ceff855b0c45c4",
+   "bytes": 1723
+  },
+  {
+   "path": "scripts/providers/canonical_execution_envelope_v1.py",
+   "source_sha256": "8d16008855e4067dfe20a3e1edda8e0586f335c97bfd401ded9d1a0ed4d87caf",
+   "bytes": 1187
+  },
+  {
+   "path": "scripts/providers/canonical_execution_flow_v1.py",
+   "source_sha256": "70f34d72156c8cbf363867349010b075c883ec800cf8b24043c5a2f34a6ff3b0",
+   "bytes": 1389
+  },
+  {
+   "path": "scripts/providers/canonical_execution_orchestrator_v1.py",
+   "source_sha256": "27a42dc1765078d9cac94cdd845ac247ecf94a0a005266134288b5ed60ff45b8",
+   "bytes": 1849
+  },
+  {
+   "path": "scripts/providers/canonical_runtime_receipt_flow_v1.py",
+   "source_sha256": "3a744d772c6b349f8e88138200b653fd96e4024fe476c340efd1fcfc283a6e2b",
+   "bytes": 2511
+  },
+  {
+   "path": "scripts/providers/mission_execution_router_v1.py",
+   "source_sha256": "98ca4d1d45b517172b99122e22d7b388aeb57bafe4ba1660663623e3dc867ba0",
+   "bytes": 1539
+  },
+  {
+   "path": "scripts/providers/mission_execution_session_v1.py",
+   "source_sha256": "cee1edff4cfbb4418dfc74a4f3f440e4fa6d2e291ad3e08c138bbd03379031ab",
+   "bytes": 1208
+  },
+  {
+   "path": "scripts/providers/mission_sequencer_v1.py",
+   "source_sha256": "f68eb27867369e7251aff872e8f75e1e25fbdc63fb34785b05a494797e2fce65",
+   "bytes": 1374
+  },
+  {
+   "path": "scripts/providers/obsidure_runtime_contract_v1.py",
+   "source_sha256": "804dfcbb532d0ec13de1dd006dd5150cff454a6393469a41fbfae9cc273622c9",
+   "bytes": 1777
+  },
+  {
+   "path": "scripts/providers/obsidure_runtime_engine_v1.py",
+   "source_sha256": "4feb0a346f919497aeefa05bdd11be07c2a10ff52bb650e971fbaa6514aa6b1e",
+   "bytes": 1146
+  },
+  {
+   "path": "scripts/providers/obsidure_runtime_flow_adapter_v1.py",
+   "source_sha256": "7c40db461b86a0d98cf93f4942ea32c505156925436fe6c8a896a5116b3973d6",
+   "bytes": 1334
+  },
+  {
+   "path": "scripts/providers/obsidure_runtime_receipt_adapter_v1.py",
+   "source_sha256": "cf5d96495073884bb9973fd47a5bb237953c2323417a5e38675f073bbe2f204e",
+   "bytes": 1627
+  },
+  {
+   "path": "scripts/providers/provider_execution_session_v0.py",
+   "source_sha256": "f6294274c06e3ec4cbb14f03a06e6203da44debd329e9c27243740bbb0b1a6d4",
+   "bytes": 3448
+  },
+  {
+   "path": "scripts/providers/provider_flow_runner_v0.py",
+   "source_sha256": "f89c92af8df2707d25017a711e714482191a7f6899cd30ba0ea61f0b5b22a310",
+   "bytes": 1726
+  },
+  {
+   "path": "scripts/providers/provider_invocation_authorization_receipt_v0.py",
+   "source_sha256": "9b3d728d0e46376e9a9dc3167420de975545ca33e077d9c3bf2fcd50d5dfebd8",
+   "bytes": 1703
+  },
+  {
+   "path": "scripts/providers/provider_invocation_envelope_v0.py",
+   "source_sha256": "67ec16c35c486c3995e5d3ae435bb76806a4bbf3cc1103fc0733ecb9b494812d",
+   "bytes": 2280
+  },
+  {
+   "path": "scripts/providers/provider_invocation_receipt_binding_v0.py",
+   "source_sha256": "3a59212fc09a78f1ec5683f41ce648eba1c26e17ad90525bde0aa85f27b52b14",
+   "bytes": 1676
+  },
+  {
+   "path": "scripts/providers/provider_performance_receipt_v1.py",
+   "source_sha256": "28f033492c10eae728973983330becaab8bb18a913b19b75dfe56375ae7225e9",
+   "bytes": 2275
+  },
+  {
+   "path": "scripts/providers/provider_reliability_receipt_v1.py",
+   "source_sha256": "b109d812cd3851026b1f0cdd7020727f6dc07d8ed8badf0b248ad81da79a248e",
+   "bytes": 2123
+  },
+  {
+   "path": "scripts/providers/provider_result_binding_v0.py",
+   "source_sha256": "83be2d3d5b36b7ce9b8d522dfbd41097d53ecd0aaf07cd6096769ef793f7bb58",
+   "bytes": 1769
+  },
+  {
+   "path": "scripts/providers/provider_runtime_receipt_binding_v1.py",
+   "source_sha256": "1949dfc46503d5c29702a065bc8f2e4204bba99c528ae38b2861366c363eb329",
+   "bytes": 1767
+  },
+  {
+   "path": "scripts/providers/provider_runtime_receipt_v1.py",
+   "source_sha256": "5592a150321510ba8e56333e111062e97476ee032804fdf868a26246c2d28251",
+   "bytes": 2049
+  },
+  {
+   "path": "tests/cli/kernel/test_cg23_kx108_proof_provenance_final_system_conformance_v1.py",
+   "source_sha256": "d53d3d7e758cf42bf141d3b7a305a60d94d9a48c60b82132b5369f1eae475a91",
+   "bytes": 1895
+  },
+  {
+   "path": "tests/cli/kernel/test_kernel_decision_candidate_receipt_v1.py",
+   "source_sha256": "b7479203491fd7445e28b47af705a774c6d66a455fab87d3e05029bce10ff9e6",
+   "bytes": 1246
+  },
+  {
+   "path": "tests/cli/kernel/test_kernel_decision_resolver_receipt_v1.py",
+   "source_sha256": "b8222fbf12d4adfbe7b46e44c1a134df2b8f0d0a8c988a56935d48b02ad3c589",
+   "bytes": 1318
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_act_receipt_v1.py",
+   "source_sha256": "12df56500a3af088787397a8f60029a623affe4672394871d915f96e24f83806",
+   "bytes": 1132
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_canonical_domain_state_receipt_v1.py",
+   "source_sha256": "32bfa1063542aa85ed269f5f6b8a86ba8a4cb1c3f44a8e464af1cdeb2c3e8f26",
+   "bytes": 1785
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_canonical_meta_state_receipt_v1.py",
+   "source_sha256": "5021b8227d5ef1b6751f237c1158b9c48eb3ee5965f07b59918f70a18d48d782",
+   "bytes": 2007
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_context_calibration_receipt_v1.py",
+   "source_sha256": "0d2bb8694f02001ff260823264a9c6eb4be50e6c568b20645790da62cce1f6ba",
+   "bytes": 1494
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_decision_receipt_v1.py",
+   "source_sha256": "4c7a98db9b879d8d0834c57999d41aa81728a783e2f3f60dd3a5e9abc80fb21f",
+   "bytes": 1278
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_domain_state_receipt_v1.py",
+   "source_sha256": "9298b3014c5e8ee386fc49f9f7d111a16fd4c44d7c16569f614bffaaf6c76584",
+   "bytes": 1361
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_evidence_receipt_v1.py",
+   "source_sha256": "ec5fa8a56720726366df9991f1524283acd3f708fae6c6706d00cc51fd0968cf",
+   "bytes": 1818
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_execution_receipt_v1.py",
+   "source_sha256": "77943725fa18a90acacd47ffa2628e3f2c6f1a56e93c07676b9811ae09526716",
+   "bytes": 1222
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_operational_loop_receipt_v1.py",
+   "source_sha256": "f6434df1ca89523f7cd6765561ac680bbe0fe45eb00a5f91abd6e474188b18d8",
+   "bytes": 1641
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_proof_agent_receipt_closure_v1.py",
+   "source_sha256": "ee262bb07d6ccf2626d2e6a46df789160b0c23aee15440df8288bc5ffe677064",
+   "bytes": 3610
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_proof_canonical_receipt_flow_v1.py",
+   "source_sha256": "e59d40afc65109eacd688c091b55cd5547ad900aa8dcc0b414baf3247fb59f9f",
+   "bytes": 1700
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_proof_contradiction_resolution_receipt_v1.py",
+   "source_sha256": "e002fa959fe0819d89d74e5791bc398e7aeae5c34ba57a84e6a4cb16582769df",
+   "bytes": 1298
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_proof_provenance_audit_v1.py",
+   "source_sha256": "a89f4da90f91f179ce4ee92e9e9743098c7e06e0e03162265adf65682eff37e6",
+   "bytes": 1591
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_proof_provenance_chain_boundary_v1.py",
+   "source_sha256": "7049661f0884c89b16b4b4f6a1b0a5f64bf4b419fbabf688a730a818c8f2d8ff",
+   "bytes": 1114
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_proof_provenance_receipt_v1.py",
+   "source_sha256": "ceff212dfad587818d8c6389f845565c86a0f5d6e074590b8677e8032696483c",
+   "bytes": 1376
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_proof_receipt_chain_v1.py",
+   "source_sha256": "0e7a2ba22836ec9ba1115a6ac0a0a357fbbabe5f156b197cd05947ad065ff72b",
+   "bytes": 2014
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_proof_receipt_validation_v1.py",
+   "source_sha256": "8149524524863b50b07fcba2c66632c0ad183ff2a1d8c7b094b1b101967f3b84",
+   "bytes": 1739
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_proof_verification_receipt_v1.py",
+   "source_sha256": "1aa41d8e281907f01e9668f34507d0df7542145242aa3c9379331e14fa4a2184",
+   "bytes": 1598
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_recursive_meta_governance_receipt_v1.py",
+   "source_sha256": "02eb5c70fd5d779d9de1c9cd96e83fec4355d269774fc1abf45a143d1ffd13c6",
+   "bytes": 2188
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_recursive_meta_validation_receipt_v1.py",
+   "source_sha256": "acb5efcc545c3716fe15dec755de9b0af9fe0da906c4bea6a42ca675f47213df",
+   "bytes": 1313
+  },
+  {
+   "path": "tests/cli/kernel/test_kx108_recursive_state_receipt_v1.py",
+   "source_sha256": "16e8ad9d732b3bac5334b72e0c689584b3250a2a99e28e52edcba2f725454873",
+   "bytes": 1959
+  },
+  {
+   "path": "tests/cli/providers/test_brody_runtime_receipt_adapter_v1.py",
+   "source_sha256": "ff2c9e2f5b0032cc5008970ae56154b4b48d89270a83210e496763afad71fea7",
+   "bytes": 1463
+  },
+  {
+   "path": "tests/cli/providers/test_brody_runtime_receipt_flow_v1.py",
+   "source_sha256": "2b600a52509536cdf378c57e2b0d9798ae198efa2bc632dbbc8e72998fd32374",
+   "bytes": 2939
+  },
+  {
+   "path": "tests/cli/providers/test_canonical_runtime_receipt_flow_v1.py",
+   "source_sha256": "a8372dc2b83e04a4ead82a5624f5bc81b4ce6240219ccda715e77de6a45c3926",
+   "bytes": 1882
+  },
+  {
+   "path": "tests/cli/providers/test_canonical_runtime_receipt_lifecycle_v1.py",
+   "source_sha256": "37be1a0a527060a3e885f652b6ad1f9af12239ebeccb7825701b92b430b3158a",
+   "bytes": 4694
+  },
+  {
+   "path": "tests/cli/providers/test_obsidure_runtime_receipt_adapter_v1.py",
+   "source_sha256": "a83455aaeb27d73732373aa19cc2e8aa5c98f324bbee21d272727ba552f09ea1",
+   "bytes": 1465
+  },
+  {
+   "path": "tests/cli/providers/test_provider_invocation_authorization_receipt_v0.py",
+   "source_sha256": "23a48f74eaba06157661609dea1c797fea949db16619008e2eebf91bc74005e0",
+   "bytes": 1930
+  },
+  {
+   "path": "tests/cli/providers/test_provider_invocation_receipt_binding_v0.py",
+   "source_sha256": "19732d8bf7a8b799768dc06acdafb827e7565dd832b4ab1caecc0aa5d18ec62e",
+   "bytes": 2004
+  },
+  {
+   "path": "tests/cli/providers/test_provider_performance_receipt_v1.py",
+   "source_sha256": "62ed12c1d97fd2d5744bee201cb1926d2af427429d5ff7e2d52ce8991890bbc9",
+   "bytes": 1900
+  },
+  {
+   "path": "tests/cli/providers/test_provider_reliability_receipt_v1.py",
+   "source_sha256": "27e6ca0ccb1a1fa8cbae68d1aa7573a5d357fcfbfa2452df0e29ae70b9c017e4",
+   "bytes": 1374
+  },
+  {
+   "path": "tests/cli/providers/test_provider_runtime_receipt_binding_v1.py",
+   "source_sha256": "f80d8203f0d03a1b00dce98a85d02fc556d7ff3de37cda820084c8c83a7af82d",
+   "bytes": 1623
+  },
+  {
+   "path": "tests/cli/providers/test_provider_runtime_receipt_v1.py",
+   "source_sha256": "45fa496d96ffcabe46a9dc24fd00e0c55015719d638a50ed2452df8c12323869",
+   "bytes": 1409
+  },
+  {
+   "path": "tests/periphery/conftest.py",
+   "source_sha256": "b2d6eb91aea9549b5f52c2aa276cbc1f6210a42ebf75990a7a0d43c7444c105a",
+   "bytes": 3040
+  },
+  {
+   "path": "tests/periphery/test_g1_world_bus_event_provenance_v1.py",
+   "source_sha256": "0a3e37ff66192ecbd8f588ade5651b8ca3a88589bc5a2dcbdff2a20932e02b0f",
+   "bytes": 1859
+  },
+  {
+   "path": "tests/periphery/test_provenance_gate.py",
+   "source_sha256": "ffc1362beffac9faf388e9311f6a3534968467281fbc5b3ecdd8492c350557bd",
+   "bytes": 282
+  },
+  {
+   "path": "tests/periphery/test_tree_registry_provenance.py",
+   "source_sha256": "df846286c5ba6ef45c3c80f4bddaae80aff6ff3c98815dc3fe85d6bac29f71b3",
+   "bytes": 54571
+  },
+  {
+   "path": "tests/test_cic_receipt_replay_v0.py",
+   "source_sha256": "6dfb7aadfd6938e84840c9a003c53f9edbde49425efa09b35df9ddb9671b2cb8",
+   "bytes": 3215
+  },
+  {
+   "path": "tests/test_gps_p3_09_contract_and_receipts.py",
+   "source_sha256": "eaaa48363701620c262013aaa75c8fce4e802af469c64e7860d913fc36a0346d",
+   "bytes": 2390
+  },
+  {
+   "path": "tests/test_gps_v01_p4_07_receipt_manifest.py",
+   "source_sha256": "d6f601811df6164c1cb600b5c6991f42d2362a85ebe3878ff2d63ad621a27d49",
+   "bytes": 1611
+  },
+  {
+   "path": "tests/test_inference_economy_cost_receipt.py",
+   "source_sha256": "619824f0b13c1568a9210868473311c8cd2f6771e55987b04a5822c83ee8195f",
+   "bytes": 10981
+  },
+  {
+   "path": "tests/test_merkle_collision.py",
+   "source_sha256": "6d9c46cd5555e1d67964885b8ea1cd69680e802e6211c78856fddc2d1ead8450",
+   "bytes": 4234
+  },
+  {
+   "path": "tests/test_seal_tamper.py",
+   "source_sha256": "b5dbd8693a9e91a35b4db83b444084ac39ff89c4ad4d1d55f212c6d247d6e0c7",
+   "bytes": 4414
+  },
+  {
+   "path": "tools/generate_gps_v01_receipts.py",
+   "source_sha256": "0600322262cbb18c3a6cf7a9fdb861593448f0cd93d176bd06f40f4e20415fcf",
+   "bytes": 2266
+  },
+  {
+   "path": "tools/gps_v01_p4_07_receipt_manifest.py",
+   "source_sha256": "1b3cea4ca79344e95e6e18f6bb7456f6ac82d076dac30370b2cce09f5dcbc8a1",
+   "bytes": 2410
+  },
+  {
+   "path": "domain_packets/gps_defense_aviation_decisional_form_v0.yaml",
+   "source_sha256": "23547b98416c8879fe1d5b15062cfd2fda56358b635b9f23b98aa5996e253150",
+   "bytes": 3166
+  }
+ ],
+ "modified": []
+}
