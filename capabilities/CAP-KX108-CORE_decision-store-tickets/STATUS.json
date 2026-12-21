@@ -1,14 +1,10 @@
 {
  "capability": "CAP-KX108-CORE_decision-store-tickets",
- "when": "2026-12-19T16:12:10+00:00",
- "passed": 109,
+ "when": "2026-12-21T15:36:13+00:00",
+ "passed": 110,
  "failed": 0,
  "failed_tests": [],
  "deselected": [
-  {
-   "test": "sigma/tests/test_kx108_sovereign_ticket_security.py::test_scenario_1_world_gateway_cannot_inject_allow",
-   "reason": "CAUSE ÉTABLIE : le test importe periphery.blockchain.token_policy, module absent de TOUTES les sources rapatriées (aussi de l'épine A, référencé par core_registry.py). Trou de l'original, pas de la copie. À retrouver sur le fixe."
-  },
   {
    "test": "sigma/tests/test_kx108_pre_decision_write_safety.py::test_scenario_14_crash_during_mutation_automatic_rollback",
    "reason": "CAUSE NON ÉTABLIE. Échoue (liste vide au lieu de [True]) sur le chemin canonique PRE/WAL de governed_bounded_apply. Hypothèses : différence de version Python (3.13 ici), fichier manquant, ou test périmé face à la ligne P1. À rejouer sur le fixe."

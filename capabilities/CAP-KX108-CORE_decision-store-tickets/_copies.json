@@ -862,5 +862,21 @@
    "bytes": 35004
   }
  ],
- "modified": []
+ "modified": [],
+ "extra_copies": [
+  {
+   "path": "periphery/blockchain/token_policy.py",
+   "from_snapshot": "x138-ucr25-integration-canonique-20261130 (archive de l'export du fixe, exact_canonical_copy/periphery/blockchain/token_policy.py)",
+   "source_sha256": "6d133fae1c1473c52ae1184a2d960bce7e38c63152c5467014a8ddbc1edaf74d",
+   "bytes": 2120,
+   "why": "absent des sources A/P1 ; écarté de l'import automatique à cause du mot « token » dans son nom (faux positif : module de règles qui bloque tout jeton, sans secret)"
+  },
+  {
+   "path": "periphery/world_calls/secret_boundary.py",
+   "from_snapshot": "x138-ucr25-integration-canonique-20261130 (archive de l'export du fixe, exact_canonical_copy/periphery/world_calls/secret_boundary.py)",
+   "source_sha256": "7879273aeaa78bb26d7720407aa6d2c191ab28e9a91beb05ae081762b8102ee4",
+   "bytes": 1022,
+   "why": "absent des sources A/P1 ; écarté de l'import automatique à cause du mot « secret » dans son nom (faux positif : module qui MASQUE les secrets, il n'en contient pas)"
+  }
+ ]
 }

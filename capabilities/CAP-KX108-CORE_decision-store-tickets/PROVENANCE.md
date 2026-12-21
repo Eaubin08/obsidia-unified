@@ -23,3 +23,11 @@ Sans clé en variable d'environnement, le noyau charge la clé K1 **réelle** de
 - Version de l'**épine A** (21/11). La règle D5 retient P1 pour le noyau et Sigma : la comparaison A/P1 reste à faire sur ces 172 fichiers.
 - **Aucun adaptateur P1, volontairement** : c'est le noyau, et le frontend n'a aucune autorité (`FRONTEND_AUTHORITY=NONE`). Rien de cette capacité n'est exposé dans l'interface.
 - Python 3.13 ici ; la version d'origine n'est pas connue.
+
+## Ajout du 21/12/2026 — deux modules venus de l'export du fixe
+Les scénarios 1 (passerelle monde) manquaient de `periphery/blockchain/token_policy.py` et `periphery/world_calls/secret_boundary.py`.
+Absents des sources A/P1, ils ont été retrouvés dans l'archive `x138-ucr25-integration-canonique` de l'export du fixe
+(importée en lecture seule : `sources/x138-ucr25-integration-canonique-20261130`). L'import automatique les avait écartés
+à cause des mots « token » et « secret » dans leur nom : ce sont des faux positifs (l'un bloque toute création de jeton,
+l'autre masque les secrets ; aucun ne contient de secret). Copiés tels quels, empreintes dans `_copies.json` (`extra_copies`).
+Résultat : scénario 1 réussi ; 110 réussis, 0 échec, 3 mis à part (scénarios 14, 18 et parité du chemin de décision : cause toujours non établie).
