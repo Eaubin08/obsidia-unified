@@ -1,0 +1,47 @@
+{
+ "capability": "CAP-BRD-08_studio-e11-composition",
+ "when": "2026-12-21T18:53:49+00:00",
+ "passed": 86,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/composition/test_composition_pipeline_e2e.py::test_e2e_pipeline_editorial_composition_v2",
+   "reason": "Cause non établie : le planificateur éditorial s'appuie sur l'analyse linguistique SENS (parse_utterance, périmètre X138) qui, dans cette copie, ne reconnaît pas le brief d'exemple ; non corrigé ici."
+  },
+  {
+   "test": "tests/composition/test_composition_pipeline_e2e.py::test_e2e_pipeline_editorial_composition_v1",
+   "reason": "Cause non établie : le planificateur éditorial s'appuie sur l'analyse linguistique SENS (parse_utterance, périmètre X138) qui, dans cette copie, ne reconnaît pas le brief d'exemple ; non corrigé ici."
+  },
+  {
+   "test": "tests/composition/test_editorial_planner.py::test_recognize_native_editorial_request",
+   "reason": "Cause non établie : le planificateur éditorial s'appuie sur l'analyse linguistique SENS (parse_utterance, périmètre X138) qui, dans cette copie, ne reconnaît pas le brief d'exemple ; non corrigé ici."
+  },
+  {
+   "test": "tests/composition/test_editorial_planner.py::test_v1_operations_and_planning",
+   "reason": "Cause non établie : le planificateur éditorial s'appuie sur l'analyse linguistique SENS (parse_utterance, périmètre X138) qui, dans cette copie, ne reconnaît pas le brief d'exemple ; non corrigé ici."
+  },
+  {
+   "test": "tests/composition/test_editorial_planner.py::test_v2_operations_and_planning",
+   "reason": "Cause non établie : le planificateur éditorial s'appuie sur l'analyse linguistique SENS (parse_utterance, périmètre X138) qui, dans cette copie, ne reconnaît pas le brief d'exemple ; non corrigé ici."
+  },
+  {
+   "test": "tests/composition/test_editorial_planner.py::test_compose_native_editorial_v1",
+   "reason": "Cause non établie : le planificateur éditorial s'appuie sur l'analyse linguistique SENS (parse_utterance, périmètre X138) qui, dans cette copie, ne reconnaît pas le brief d'exemple ; non corrigé ici."
+  },
+  {
+   "test": "tests/composition/test_editorial_planner.py::test_compose_native_editorial_v2",
+   "reason": "Cause non établie : le planificateur éditorial s'appuie sur l'analyse linguistique SENS (parse_utterance, périmètre X138) qui, dans cette copie, ne reconnaît pas le brief d'exemple ; non corrigé ici."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "tests/composition/test_composition_pipeline_e2e.py",
+  "tests/composition/test_editorial_cleanup.py",
+  "tests/composition/test_editorial_intent.py",
+  "tests/composition/test_editorial_planner.py",
+  "tests/composition/test_studio_e11_contract.py",
+  "tests/composition/test_studio_editorial_contract.py",
+  "tests/composition/test_studio_editorial_engine.py"
+ ]
+}

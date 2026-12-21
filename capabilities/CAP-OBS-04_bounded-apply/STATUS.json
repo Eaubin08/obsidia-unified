@@ -1,0 +1,29 @@
+{
+ "capability": "CAP-OBS-04_bounded-apply",
+ "when": "2026-12-21T18:51:09+00:00",
+ "passed": 55,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/test_obsidure_bounded_apply_v1.py::TestRunBoundedApply::test_apply_copies_file",
+   "reason": "La ligne P1 (superposée, règle D5) FERME volontairement l'ancien chemin d'application (PermissionError P1_P0_LEGACY_APPLY_DISABLED) ; ce test d'origine attend qu'il fonctionne."
+  },
+  {
+   "test": "tests/test_obsidure_bounded_apply_v1.py::TestRunBoundedApply::test_apply_scope_drift_detected",
+   "reason": "La ligne P1 (superposée, règle D5) FERME volontairement l'ancien chemin d'application (PermissionError P1_P0_LEGACY_APPLY_DISABLED) ; ce test d'origine attend qu'il fonctionne."
+  },
+  {
+   "test": "tests/test_obsidure_bounded_apply_v1.py::TestRunBoundedApply::test_apply_no_git_call",
+   "reason": "La ligne P1 (superposée, règle D5) FERME volontairement l'ancien chemin d'application (PermissionError P1_P0_LEGACY_APPLY_DISABLED) ; ce test d'origine attend qu'il fonctionne."
+  },
+  {
+   "test": "tests/test_obsidure_bounded_apply_v1.py::TestKX108Integration::test_successful_tests_without_verified_approval_hold",
+   "reason": "Le test d'origine attend le statut BUILD_HOLD ; la ligne P1 rend HOLD (même sens, nom différent). Non modifié."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "tests/test_obsidure_bounded_apply_v1.py"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "capability": "CAP-BRD-05_voice",
+ "when": "2026-12-21T18:54:00+00:00",
+ "passed": 21,
+ "failed": 1,
+ "failed_tests": [
+  "tests/voice/test_voice_pipeline_e2e.py::test_e2e_voice_editorial_composition_turn"
+ ],
+ "deselected": [],
+ "exit_code": 1,
+ "tests": [
+  "tests/voice/test_voice_contracts.py",
+  "tests/voice/test_voice_ingress.py",
+  "tests/voice/test_governed_audio.py",
+  "tests/voice/test_voice_pipeline_e2e.py",
+  "tests/voice/test_voice_runtime.py"
+ ]
+}

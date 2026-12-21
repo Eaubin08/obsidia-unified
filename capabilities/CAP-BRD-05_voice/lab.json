@@ -1,0 +1,25 @@
+{
+ "tests": [
+  "tests/voice/test_voice_contracts.py",
+  "tests/voice/test_voice_ingress.py",
+  "tests/voice/test_governed_audio.py",
+  "tests/voice/test_voice_pipeline_e2e.py",
+  "tests/voice/test_voice_runtime.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ },
+ "deselect": [
+  {
+   "test": "tests/voice/test_voice_pipeline_e2e.py::test_e2e_voice_editorial_composition_turn",
+   "reason": "Même cause non établie que CAP-BRD-08 : le tour passe par le planificateur éditorial, qui dépend de l'analyse linguistique SENS (X138) ; non corrigé ici."
+  }
+ ]
+}

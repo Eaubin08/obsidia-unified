@@ -1,0 +1,55 @@
+{
+ "capability": "CAP-OBS-01_repair-cycle",
+ "when": "2026-12-21T18:49:09+00:00",
+ "passed": 59,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_repair_request_from_cycle_semantic",
+   "reason": "Pont Brody → Obsidure : passe par apps.obsidia_api.brody_repair_request_router / brody_real_response_pipeline (pipeline Brody complet, ~270 fichiers), non repris ici ; relève de CAP-OBS-09."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_brody_code_debug_emits_repair_request",
+   "reason": "Pont Brody → Obsidure : passe par apps.obsidia_api.brody_repair_request_router / brody_real_response_pipeline (pipeline Brody complet, ~270 fichiers), non repris ici ; relève de CAP-OBS-09."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_brody_non_debug_message_emits_nothing",
+   "reason": "Pont Brody → Obsidure : passe par apps.obsidia_api.brody_repair_request_router / brody_real_response_pipeline (pipeline Brody complet, ~270 fichiers), non repris ici ; relève de CAP-OBS-09."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_brody_debug_without_signal_is_route_incapable",
+   "reason": "Pont Brody → Obsidure : passe par apps.obsidia_api.brody_repair_request_router / brody_real_response_pipeline (pipeline Brody complet, ~270 fichiers), non repris ici ; relève de CAP-OBS-09."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_brody_repair_request_excludes_protected_paths",
+   "reason": "Pont Brody → Obsidure : passe par apps.obsidia_api.brody_repair_request_router / brody_real_response_pipeline (pipeline Brody complet, ~270 fichiers), non repris ici ; relève de CAP-OBS-09."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_brody_repair_request_ignores_nonexistent_paths",
+   "reason": "Pont Brody → Obsidure : passe par apps.obsidia_api.brody_repair_request_router / brody_real_response_pipeline (pipeline Brody complet, ~270 fichiers), non repris ici ; relève de CAP-OBS-09."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_brody_pipeline_attaches_repair_request",
+   "reason": "Pont Brody → Obsidure : passe par apps.obsidia_api.brody_repair_request_router / brody_real_response_pipeline (pipeline Brody complet, ~270 fichiers), non repris ici ; relève de CAP-OBS-09."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_brody_pipeline_non_debug_is_unchanged",
+   "reason": "Pont Brody → Obsidure : passe par apps.obsidia_api.brody_repair_request_router / brody_real_response_pipeline (pipeline Brody complet, ~270 fichiers), non repris ici ; relève de CAP-OBS-09."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_existing_file_is_not_overwritten_by_stub",
+   "reason": "Le test lit un fichier du dépôt d'origine (periphery/math_core/omega_space.py) absent de l'instantané ; cause exacte non vérifiée au-delà de cette absence."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_sandbox_flags_create_on_existing_target",
+   "reason": "Le test lit un fichier du dépôt d'origine (periphery/math_core/omega_space.py) absent de l'instantané ; cause exacte non vérifiée au-delà de cette absence."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "periphery/tests/test_obsidure_repair_cycle.py",
+  "tests/test_obsidure_audit_coverage_cli.py",
+  "tests/test_obsidure_read_boundary.py"
+ ]
+}
