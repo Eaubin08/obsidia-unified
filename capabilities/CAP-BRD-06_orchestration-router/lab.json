@@ -1,0 +1,23 @@
+{
+ "tests": [
+  "tests/orchestration/test_advanced_multi_turn_dialogue.py",
+  "tests/orchestration/test_cognitive_dataflow_v3.py",
+  "tests/test_adapter_p1.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ },
+ "deselect": [
+  {
+   "test": "tests/orchestration/test_advanced_multi_turn_dialogue.py::test_mixed_voice_and_text_multi_turn",
+   "reason": "Le test passe par brody.composition.engine (moteur Studio E11), cité par session_orchestrator mais absent de tous les instantanés importés : rattaché à CAP-BRD-08, pas encore rapatrié."
+  }
+ ]
+}

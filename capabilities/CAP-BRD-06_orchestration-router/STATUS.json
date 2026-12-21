@@ -1,0 +1,19 @@
+{
+ "capability": "CAP-BRD-06_orchestration-router",
+ "when": "2026-12-21T18:33:30+00:00",
+ "passed": 8,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/orchestration/test_advanced_multi_turn_dialogue.py::test_mixed_voice_and_text_multi_turn",
+   "reason": "Le test passe par brody.composition.engine (moteur Studio E11), cité par session_orchestrator mais absent de tous les instantanés importés : rattaché à CAP-BRD-08, pas encore rapatrié."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "tests/orchestration/test_advanced_multi_turn_dialogue.py",
+  "tests/orchestration/test_cognitive_dataflow_v3.py",
+  "tests/test_adapter_p1.py"
+ ]
+}

@@ -48,7 +48,7 @@ def run(cap_id: str, root: Path = ROOT, timeout: int = 600) -> dict:
             env[name] = value.replace("{EMPTY_DIR}", str(empty))
         deselect = [a for d in cfg.get("deselect", []) for a in ("--deselect", d["test"])]
         proc = subprocess.run([sys.executable, "-m", "pytest", *cfg["tests"], *deselect, "-q", "-p", "no:cacheprovider", "--tb=line"],
-                              cwd=lab, capture_output=True, text=True, env=env, timeout=timeout)
+                              cwd=lab, capture_output=True, text=True, encoding="utf-8", errors="replace", env=dict(env, PYTHONUTF8="1"), timeout=timeout)
     out = proc.stdout + proc.stderr
     summary = re.findall(r"(\d+) (passed|failed|error|errors|skipped)", out)
     counts = {k: int(n) for n, k in summary}
