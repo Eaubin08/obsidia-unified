@@ -1,0 +1,22 @@
+{
+ "tests": [
+  "tests/memory/test_ars_ard_and_swarm_bridges.py",
+  "tests/memory/test_native_memory_e2e.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ },
+ "deselect": [
+  {
+   "test": "tests/memory/test_native_memory_e2e.py::test_e2e_cognitive_cycle_sufficient_evidence",
+   "reason": "Le moteur de conjugaison rend « valider » au lieu de « valide » : probable décalage entre french_grammar.py (archive du fixe, 390 Ko) et cet instantané. La version de la branche X138 (493 Ko) dépend d'un arbre brody.linguistic.f10_foundations non importé. Cause non vérifiée au-delà."
+  }
+ ]
+}

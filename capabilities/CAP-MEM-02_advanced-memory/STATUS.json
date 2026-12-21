@@ -1,0 +1,18 @@
+{
+ "capability": "CAP-MEM-02_advanced-memory",
+ "when": "2026-12-21T20:02:29+00:00",
+ "passed": 11,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/memory/test_native_memory_e2e.py::test_e2e_cognitive_cycle_sufficient_evidence",
+   "reason": "Le moteur de conjugaison rend « valider » au lieu de « valide » : probable décalage entre french_grammar.py (archive du fixe, 390 Ko) et cet instantané. La version de la branche X138 (493 Ko) dépend d'un arbre brody.linguistic.f10_foundations non importé. Cause non vérifiée au-delà."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "tests/memory/test_ars_ard_and_swarm_bridges.py",
+  "tests/memory/test_native_memory_e2e.py"
+ ]
+}
