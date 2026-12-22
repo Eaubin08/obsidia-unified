@@ -1,0 +1,3 @@
+# CAP-OBS-08 — formalisation Lean par l'agent (reprise partielle du 22/12/2026)
+Base : `sources/obsidure-portable-reorg-20261125/SOURCES_GIT_WORKTREES/G575_OBSIDURE_PC2_VERIFY` (120 fichiers). Copies manuelles tracées (`_copies.json`) : `scripts/obsidia_cli.py` (400 Ko, depuis le clone `OBSIDIA_X138_BRODY`) ; modules d'appui de l'instantané `x138-brody-native-convergence` (guidance, sigma_guidance, law_registry, family_wiring) copiés sans modification.
+Tests rejoués : stratégie de frontière et jeu de théorèmes de surveillance du code, 62 réussis. 4 tests de compilation Lean mis à part (projet Lean absent). Test du panneau de preuve Lean non repris : il exige `scripts/obsidia_registry.yaml`.

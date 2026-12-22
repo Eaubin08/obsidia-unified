@@ -1,0 +1,34 @@
+{
+ "tests": [
+  "tests/test_obsidure_boundary_strategy_regression.py",
+  "tests/test_obsidure_code_surveillance_theorem_set.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ },
+ "deselect": [
+  {
+   "test": "tests/test_obsidure_boundary_strategy_regression.py::test_boundary_lean_compiles",
+   "reason": "Le test lance la compilation Lean (lake) dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé sur ce PC (elan) ; il faut rapatrier le projet Lean (dossier proofs/) pour rejouer ce test."
+  },
+  {
+   "test": "tests/test_obsidure_code_surveillance_theorem_set.py::test_cs_a_lean_compiles",
+   "reason": "Le test lance la compilation Lean (lake) dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé sur ce PC (elan) ; il faut rapatrier le projet Lean (dossier proofs/) pour rejouer ce test."
+  },
+  {
+   "test": "tests/test_obsidure_code_surveillance_theorem_set.py::test_cs_b_lean_compiles",
+   "reason": "Le test lance la compilation Lean (lake) dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé sur ce PC (elan) ; il faut rapatrier le projet Lean (dossier proofs/) pour rejouer ce test."
+  },
+  {
+   "test": "tests/test_obsidure_code_surveillance_theorem_set.py::test_cs_c_lean_compiles",
+   "reason": "Le test lance la compilation Lean (lake) dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé sur ce PC (elan) ; il faut rapatrier le projet Lean (dossier proofs/) pour rejouer ce test."
+  }
+ ]
+}

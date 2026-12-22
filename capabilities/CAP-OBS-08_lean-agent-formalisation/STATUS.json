@@ -1,0 +1,30 @@
+{
+ "capability": "CAP-OBS-08_lean-agent-formalisation",
+ "when": "2026-12-22T12:59:42+00:00",
+ "passed": 62,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/test_obsidure_boundary_strategy_regression.py::test_boundary_lean_compiles",
+   "reason": "Le test lance la compilation Lean (lake) dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé sur ce PC (elan) ; il faut rapatrier le projet Lean (dossier proofs/) pour rejouer ce test."
+  },
+  {
+   "test": "tests/test_obsidure_code_surveillance_theorem_set.py::test_cs_a_lean_compiles",
+   "reason": "Le test lance la compilation Lean (lake) dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé sur ce PC (elan) ; il faut rapatrier le projet Lean (dossier proofs/) pour rejouer ce test."
+  },
+  {
+   "test": "tests/test_obsidure_code_surveillance_theorem_set.py::test_cs_b_lean_compiles",
+   "reason": "Le test lance la compilation Lean (lake) dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé sur ce PC (elan) ; il faut rapatrier le projet Lean (dossier proofs/) pour rejouer ce test."
+  },
+  {
+   "test": "tests/test_obsidure_code_surveillance_theorem_set.py::test_cs_c_lean_compiles",
+   "reason": "Le test lance la compilation Lean (lake) dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé sur ce PC (elan) ; il faut rapatrier le projet Lean (dossier proofs/) pour rejouer ce test."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "tests/test_obsidure_boundary_strategy_regression.py",
+  "tests/test_obsidure_code_surveillance_theorem_set.py"
+ ]
+}
