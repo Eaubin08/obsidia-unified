@@ -1,0 +1,21 @@
+{
+ "tests": [
+  "tests/test_r8_build_real_candidate_resume_v1.py",
+  "tests/test_r8_build_real_candidate_v1.py",
+  "tests/test_r8_obsidure_candidate_export_v1.py",
+  "tests/test_r8_obsidure_tooling_candidate_v1.py",
+  "tests/test_action_meaning_validator_c278.py",
+  "tests/test_cic_receipt_replay_v0.py",
+  "periphery/tests/test_proposal_meaning_validator_c278.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ }
+}
