@@ -53,13 +53,21 @@ def run(cap_id: str, root: Path = ROOT, timeout: int = 600) -> dict:
         deselect = [a for d in cfg.get("deselect", []) for a in ("--deselect", d["test"])]
         if cfg.get("pythonpath"):   # dossiers (relatifs au laboratoire) ajoutés à PYTHONPATH, comme le faisait la CI d'origine
             env["PYTHONPATH"] = os.pathsep.join(str(lab / p) for p in cfg["pythonpath"])
-        if cfg.get("runner") == "node":
+        if cfg.get("runner") == "lake":   # projet Lean : `lake build <cibles>` sans réseau (aucune dépendance externe)
+            proc = subprocess.run(["lake", "build", *cfg["tests"]], cwd=lab, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=max(timeout, 1700))
+        elif cfg.get("runner") == "node":
             proc = subprocess.run(["node", "--test", *cfg["tests"]], cwd=lab, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=timeout)
         else:
             proc = subprocess.run([sys.executable, "-m", "pytest", *cfg["tests"], *deselect, "-q", "-p", "no:cacheprovider", "--tb=line"],
                                   cwd=lab, capture_output=True, text=True, encoding="utf-8", errors="replace", env=dict(env, PYTHONUTF8="1"), timeout=timeout)
     out = proc.stdout + proc.stderr
-    if cfg.get("runner") == "node":
+    if cfg.get("runner") == "lake":
+        built = len(re.findall(r"^[✔✓] \[\d+/\d+\] Built", out, re.M))
+        errors = len(re.findall(r"error:", out))
+        counts = {"passed": built if "Build completed successfully" in out else 0, "failed": errors or (0 if "Build completed successfully" in out else 1)}
+        failed = re.findall(r"^error: (.+)$", out, re.M)[:20]
+        counts["axioms_free"] = len(re.findall(r"does not depend on any axioms", out))
+    elif cfg.get("runner") == "node":
         counts = {"passed": int((re.search(r"ℹ pass (\d+)", out) or [0, 0])[1]), "failed": int((re.search(r"ℹ fail (\d+)", out) or [0, 0])[1])}
         failed = re.findall(r"^not ok \d+ - (.+)$", out, re.M)
     else:

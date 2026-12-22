@@ -476,11 +476,15 @@ def cmd_demo(a) -> int:
         out()
         code = main(e["argv"])
         ok += code == 0
+        if e.get("sens"):
+            out("\n   → CE QUE CELA REPRÉSENTE : " + e["sens"])
         if a.pause and i < len(g["etapes"]):
             try:
                 input("\n   [Entrée pour continuer] ")
             except EOFError:
                 pass
+    if g.get("bilan"):
+        out(f"\n{'─' * 72}\nBILAN — {g['bilan']}")
     out(f"\n{'=' * 72}\nDémonstration terminée : {ok}/{len(g['etapes'])} étapes réussies. Rien n'a été exécuté dans le monde : le noyau reste en HOLD.")
     return 0 if ok == len(g["etapes"]) else 1
 

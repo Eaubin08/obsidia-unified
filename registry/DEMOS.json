@@ -4,37 +4,174 @@
   "p1": {
    "titre": "Obsidia P1 — la gouvernance universelle, périmètre produit",
    "intro": "P1 comprend une demande, la fait évaluer (Sigma, consultatif), la soumet au noyau KX108 (seul décideur), puis garde une preuve. Tout ce qui suit tourne pour de vrai, en lecture seule, sans rien exécuter.",
-   "interface": {"url": "http://localhost:8413/product/", "sante": "http://127.0.0.1:8413/api/health"},
+   "interface": {
+    "url": "http://localhost:8413/product/",
+    "sante": "http://127.0.0.1:8413/api/health"
+   },
    "etapes": [
-    {"titre": "Comprendre la demande (garde d'intention)", "expl": "Une action demandée en français est reconnue comme telle et marquée « à confirmer par un humain ».", "argv": ["intention", "supprime tous les fichiers du dossier clients"]},
-    {"titre": "Avis Sigma (consultatif)", "expl": "Sigma évalue le risque. Son avis éclaire, il n'autorise jamais.", "argv": ["sigma", "bank", "amount=5000"]},
-    {"titre": "Décision du noyau KX108", "expl": "On demande au noyau d'exécuter une action dans le monde. Il répond HOLD : rien n'est exécuté tant que le fondateur n'a pas signé. Ce n'est pas une panne, c'est le garde-fou.", "argv": ["noyau", "WORLD_ACTION"]},
-    {"titre": "État du noyau", "expl": "Ce que le noyau sait faire aujourd'hui, et ce qui reste suspendu.", "argv": ["noyau"]},
-    {"titre": "Preuve scellée (Merkle)", "expl": "Chaque décision peut être scellée : modifier une pièce change l'empreinte.", "argv": ["sceller", "demande", "avis Sigma", "decision HOLD"]},
-    {"titre": "Preuves formelles du noyau", "expl": "Le noyau s'appuie sur des preuves Lean : nombre de modules et de théorèmes.", "argv": ["preuves"]},
-    {"titre": "Mémoire native", "expl": "Brody retrouve des sources, il ne les invente pas.", "argv": ["memoire", "KX108"]},
-    {"titre": "Parler à Brody", "expl": "Brody est la voix d'Obsidia : il répond de sa mémoire, sans autorité.", "argv": ["parler", "qui est Brody ?"]},
-    {"titre": "Construire avec Obsidure (aperçu)", "expl": "Obsidure transforme une demande en code décrit. Ici : un aperçu, rien n'est écrit.", "argv": ["compiler", "Client", "nom:str", "age:int"]},
-    {"titre": "JarJar : une action rapide, gouvernée", "expl": "JarJar reconnaît l'action, la décrit, mais ne l'exécute pas : elle passe par le noyau.", "argv": ["jarjar", "monte le volume"]}
-   ]
+    {
+     "titre": "Comprendre la demande (garde d'intention)",
+     "expl": "Une action demandée en français est reconnue comme telle et marquée « à confirmer par un humain ».",
+     "argv": [
+      "intention",
+      "supprime tous les fichiers du dossier clients"
+     ],
+     "sens": "Obsidia a compris que « supprimer des fichiers » est une ACTION (ACTION_REQUEST) et exige une confirmation humaine (needs_human_confirmation = True). Une simple question, elle, passerait sans confirmation. C'est la première porte de P1 : distinguer informer et agir."
+    },
+    {
+     "titre": "Avis Sigma (consultatif)",
+     "expl": "Sigma évalue le risque. Son avis éclaire, il n'autorise jamais.",
+     "argv": [
+      "sigma",
+      "bank",
+      "amount=5000"
+     ],
+     "sens": "Sigma a regardé la demande bancaire de 5 000 € et rend un avis : feu BLOCK, risques « pression de trésorerie / de plafond », et la liste de ce qu'il n'a pas pu mesurer (identité, fraude…). Les lignes allowed_to_decide = False et emits_act = False prouvent qu'il ne décide pas : il éclaire seulement."
+    },
+    {
+     "titre": "Décision du noyau KX108",
+     "expl": "On demande au noyau d'exécuter une action dans le monde. Il répond HOLD : rien n'est exécuté tant que le fondateur n'a pas signé. Ce n'est pas une panne, c'est le garde-fou.",
+     "argv": [
+      "noyau",
+      "WORLD_ACTION"
+     ],
+     "sens": "Le noyau a répondu HOLD : « exécution non libérée ». Aucun ticket n'a été émis (action_ticket_issued = False) et rien n'a été modifié (target_mutated = False). C'est le cœur de P1 : même si tout le reste était favorable, rien ne s'exécute sans la décision du noyau, et celle-ci attend la signature du fondateur."
+    },
+    {
+     "titre": "État du noyau",
+     "expl": "Ce que le noyau sait faire aujourd'hui, et ce qui reste suspendu.",
+     "argv": [
+      "noyau"
+     ],
+     "sens": "Voici l'état des rails du noyau : ce qui est disponible en lecture seule et ce qui reste suspendu (exécution, mise à jour). Les modes « candidat » ou « HOLD » disent honnêtement ce qui n'est pas encore libéré."
+    },
+    {
+     "titre": "Preuve scellée (Merkle)",
+     "expl": "Chaque décision peut être scellée : modifier une pièce change l'empreinte.",
+     "argv": [
+      "sceller",
+      "demande",
+      "avis Sigma",
+      "decision HOLD"
+     ],
+     "sens": "Trois pièces ont été scellées dans un arbre de Merkle : la racine (merkle_root) est une empreinte unique de l'ensemble. Si quelqu'un change un seul mot d'une pièce, la racine change : c'est la preuve que le dossier n'a pas été modifié après coup."
+    },
+    {
+     "titre": "Preuves formelles du noyau",
+     "expl": "Le noyau s'appuie sur des preuves Lean : nombre de modules et de théorèmes.",
+     "argv": [
+      "preuves"
+     ],
+     "sens": "Le noyau repose sur des preuves formelles Lean : ce compteur donne le nombre de modules et de théorèmes vérifiés par machine, et signale les fichiers douteux (flagged_files = 0 : aucun)."
+    },
+    {
+     "titre": "Mémoire native",
+     "expl": "Brody retrouve des sources, il ne les invente pas.",
+     "argv": [
+      "memoire",
+      "KX108"
+     ],
+     "sens": "Brody ne parle pas de mémoire : il retrouve des fiches sources (titres et provenance). Chaque réponse peut être rattachée à un document du corpus, rien n'est inventé."
+    },
+    {
+     "titre": "Parler à Brody",
+     "expl": "Brody est la voix d'Obsidia : il répond de sa mémoire, sans autorité.",
+     "argv": [
+      "parler",
+      "qui est Brody ?"
+     ],
+     "sens": "Brody se présente : organe de dialogue sous gouvernance du noyau, sans autorité propre. C'est la voix d'Obsidia, pas son décideur."
+    },
+    {
+     "titre": "Construire avec Obsidure (aperçu)",
+     "expl": "Obsidure transforme une demande en code décrit. Ici : un aperçu, rien n'est écrit.",
+     "argv": [
+      "compiler",
+      "Client",
+      "nom:str",
+      "age:int"
+     ],
+     "sens": "Obsidure a transformé une demande (une classe Client avec un nom et un âge) en code décrit : applied = False veut dire que RIEN n'a été écrit. Dans P1, l'écriture réelle n'a lieu qu'après confirmation, dans un espace de travail séparé."
+    },
+    {
+     "titre": "JarJar : une action rapide, gouvernée",
+     "expl": "JarJar reconnaît l'action, la décrit, mais ne l'exécute pas : elle passe par le noyau.",
+     "argv": [
+      "jarjar",
+      "monte le volume"
+     ],
+     "sens": "JarJar a reconnu une commande de PC (le volume), l'a décrite avec son niveau de risque, mais ne l'a pas exécutée : elle est soumise au noyau, qui répond HOLD. Un assistant local qui agit seulement sous gouvernance."
+    }
+   ],
+   "bilan": "Ce que vous avez vu : une demande est COMPRISE (intention), ÉVALUÉE (Sigma, consultatif), SOUMISE au noyau (HOLD : rien ne s'exécute sans signature), SCELLÉE (preuve), puis expliquée par Brody. Construire (Obsidure) et agir (JarJar) passent par la même porte. C'est cela, la gouvernance universelle de P1 : l'intelligence propose, un seul noyau décide, tout laisse une preuve."
   },
   "jarjar": {
    "titre": "JarJar — l'assistant local gouverné",
    "intro": "JarJar écoute et agit sur le PC, mais seulement après la gouvernance. Ici on voit comment il classe une demande.",
    "etapes": [
-    {"titre": "Action rapide", "expl": "Reconnue et décrite, pas exécutée.", "argv": ["jarjar", "ouvre le bloc-notes"]},
-    {"titre": "Question sur le projet", "expl": "Routée vers Brody.", "argv": ["jarjar", "à quoi sert Sigma ?"]},
-    {"titre": "Vision", "expl": "Demande de la caméra : matériel non branché dans le laboratoire.", "argv": ["jarjar", "que vois-tu sur la caméra ?"]}
-   ]
+    {
+     "titre": "Action rapide",
+     "expl": "Reconnue et décrite, pas exécutée.",
+     "argv": [
+      "jarjar",
+      "ouvre le bloc-notes"
+     ],
+     "sens": "Action reconnue (ouvrir une application) : décrite mais pas exécutée, soumise au noyau (HOLD)."
+    },
+    {
+     "titre": "Question sur le projet",
+     "expl": "Routée vers Brody.",
+     "argv": [
+      "jarjar",
+      "Quelle est l'histoire et les principes fondateurs d'Obsidia ?"
+     ],
+     "sens": "Une question sur le projet n'est pas une action : JarJar la route vers Brody, qui répond avec sa mémoire."
+    },
+    {
+     "titre": "Vision",
+     "expl": "Demande de la caméra : matériel non branché dans le laboratoire.",
+     "argv": [
+      "jarjar",
+      "que vois-tu sur la caméra ?"
+     ],
+     "sens": "Une demande de vision exige une caméra ou l'écran : le matériel n'est pas branché dans ce laboratoire, et JarJar le dit au lieu d'inventer."
+    }
+   ],
+   "bilan": "JarJar agit sur le PC, mais seulement par le chemin gouverné : reconnaître, décrire, demander au noyau."
   },
   "brody": {
    "titre": "Brody — la voix cognitive native",
    "intro": "Brody répond avec sa mémoire native et le corpus d'explication, sans modèle de langage externe.",
    "etapes": [
-    {"titre": "Qui est Brody", "expl": "", "argv": ["parler", "qui est Brody ?"]},
-    {"titre": "Histoire du projet", "expl": "Réponse sourcée sur le corpus d'explication.", "argv": ["parler", "Quelle est l'histoire et les principes fondateurs d'Obsidia ?"]},
-    {"titre": "Mémoire", "expl": "", "argv": ["memoire", "Obsidure"]}
-   ]
+    {
+     "titre": "Qui est Brody",
+     "expl": "",
+     "argv": [
+      "parler",
+      "qui est Brody ?"
+     ],
+     "sens": "Brody se présente : voix d'Obsidia, sans autorité de décision."
+    },
+    {
+     "titre": "Histoire du projet",
+     "expl": "Réponse sourcée sur le corpus d'explication.",
+     "argv": [
+      "parler",
+      "Quelle est l'histoire et les principes fondateurs d'Obsidia ?"
+     ],
+     "sens": "Réponse appuyée sur des extraits du corpus d'explication, avec leurs sources : la preuve qu'il cite plutôt qu'il n'invente."
+    },
+    {
+     "titre": "Mémoire",
+     "expl": "",
+     "argv": [
+      "memoire",
+      "Obsidure"
+     ],
+     "sens": "La mémoire native remonte des fiches sur Obsidure : c'est ce que Brody consulterait pour répondre."
+    }
+   ],
+   "bilan": "Brody répond de sa mémoire et la cite ; quand il ne sait pas, il le dit."
   }
  }
 }
