@@ -1,0 +1,47 @@
+{
+ "tests": [
+  "tests/api/test_f37_multi_domain_user_scenarios_readonly.py",
+  "tests/api/test_f38_multi_domain_live_api_route_readonly.py",
+  "tests/cli/kernel/test_cg16_kx108_domain_final_system_conformance_v1.py",
+  "tests/cli/kernel/test_cg16_kx108_domain_global_conformance_v1.py",
+  "tests/cli/kernel/test_cg17_kx108_multi_domain_final_system_conformance_v1.py",
+  "tests/cli/kernel/test_cg17_kx108_multi_domain_global_conformance_v1.py",
+  "tests/cli/kernel/test_kx108_canonical_domain_state_receipt_v1.py",
+  "tests/cli/kernel/test_kx108_domain_adaptation_boundary_v1.py",
+  "tests/cli/kernel/test_kx108_domain_state_audit_v1.py",
+  "tests/cli/kernel/test_kx108_domain_state_receipt_v1.py",
+  "tests/cli/kernel/test_kx108_meta_domain_audit_v1.py",
+  "tests/cli/kernel/test_kx108_meta_domain_coordination_boundary_v1.py",
+  "tests/cli/kernel/test_kx108_multi_domain_aggregation_boundary_v1.py",
+  "tests/cli/kernel/test_kx108_multi_domain_audit_v1.py",
+  "tests/integration/test_canonical_governed_runtime_cross_domain_isolation_v1.py",
+  "tests/integration/test_canonical_governed_runtime_multidomain_v1.py",
+  "tests/integration/test_full_stack_static_bank.py",
+  "tests/integration/test_full_stack_static_trading.py",
+  "tests/integration/test_sigma_bridge_bank.py",
+  "tests/integration/test_sigma_bridge_trading.py",
+  "tests/integration/test_v3_full_pipeline_bank.py",
+  "tests/integration/test_v3_full_pipeline_trading.py",
+  "tests/test_p56c_d_all_domains_core_rigor_audit.py",
+  "tests/test_top4_v3_guard_domain_enum_false_act.py"
+ ],
+ "data": [
+  {
+   "from": "x108-proofs-head-4f1a02be-fixe/docs/core_import/P56C_D_ALL_DOMAINS_CORE_RIGOR_AUDIT.json",
+   "to": "docs/core_import/P56C_D_ALL_DOMAINS_CORE_RIGOR_AUDIT.json"
+  },
+  {
+   "from": "x108-proofs-head-4f1a02be-fixe/docs/core_import/P56C_D_ALL_DOMAINS_CORE_RIGOR_AUDIT.md",
+   "to": "docs/core_import/P56C_D_ALL_DOMAINS_CORE_RIGOR_AUDIT.md"
+  }
+ ],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ }
+}

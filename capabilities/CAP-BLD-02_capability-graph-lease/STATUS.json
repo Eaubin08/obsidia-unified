@@ -1,9 +1,11 @@
 {
  "capability": "CAP-BLD-02_capability-graph-lease",
- "when": "2026-12-22T13:44:49+00:00",
- "passed": 169,
- "failed": 43,
+ "when": "2026-12-22T13:56:50+00:00",
+ "passed": 187,
+ "failed": 46,
  "failed_tests": [
+  "tests/api/test_capability_path_preview_p36.py::test_ir_query_returns_reverse_os_interlanguage_canon",
+  "tests/api/test_capability_path_preview_p36.py::test_action_query_returns_blocked",
   "tests/cli/providers/test_provider_capability_manifest_v0.py::test_manifest_load",
   "tests/cli/providers/test_provider_capability_manifest_v0.py::test_engineering_capability_exists",
   "tests/cli/providers/test_provider_capability_manifest_v0.py::test_unknown_capability_rejected",
@@ -46,7 +48,8 @@
   "tests/periphery/test_operational_source_catalog.py::test_w2_037_doc_index_agent_domain_integrator_blocked",
   "tests/periphery/test_operational_source_catalog.py::test_w2_038_doc_index_ps1_linked_to_python",
   "tests/periphery/test_operational_source_catalog.py::test_w2_039_doc_index_agents_detected_documented",
-  "tests/periphery/test_operational_source_catalog.py::test_w2_040_doc_index_md_files_all_documented"
+  "tests/periphery/test_operational_source_catalog.py::test_w2_040_doc_index_md_files_all_documented",
+  "tests/test_capability_router_provider_cutover_c2b_m4d3b_b3c2a.py::test_live_write_path_provider_zero"
  ],
  "deselected": [],
  "exit_code": 1,
@@ -60,6 +63,8 @@
   "tests/cli/test_mission_capability_scope_cgc2_v0.py",
   "tests/periphery/test_operational_source_catalog.py",
   "tests/test_capability_path_router_p36.py",
-  "tests/test_critical_capability_binding_p44.py"
+  "tests/test_critical_capability_binding_p44.py",
+  "tests/api/test_critical_capability_os_map_p44.py",
+  "tests/test_capability_router_provider_cutover_c2b_m4d3b_b3c2a.py"
  ]
 }

@@ -1,0 +1,3 @@
+# CAP-DOM-01 — domaines métier gouvernés (reprise du 22/12/2026)
+Source : `sources/x108-proofs-head-4f1a02be-fixe`. 468 fichiers + `french_grammar.py` + 2 fichiers de garde non retenus par le filtre d'import à cause de leur nom (`periphery/blockchain/token_policy.py`, `periphery/world_calls/secret_boundary.py` : codes de politique/garde, aucun motif de clé ni de secret) ; copies tracées avec empreinte. Donnée de test : audit de rigueur P56C-D (JSON).
+Tests rejoués : 24 fichiers (conformité des domaines et multi-domaines du noyau, reçus d'état de domaine, frontières d'adaptation, isolation inter-domaines, bancaire/trading en pile statique et pipeline v3, pont Sigma), 161 réussis, 0 échec. Simulation seulement : aucun effet réel.
