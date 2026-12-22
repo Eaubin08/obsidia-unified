@@ -47,12 +47,19 @@ def run(cap_id: str, root: Path = ROOT, timeout: int = 600) -> dict:
         for name, value in cfg.get("env", {}).items():
             env[name] = value.replace("{EMPTY_DIR}", str(empty))
         deselect = [a for d in cfg.get("deselect", []) for a in ("--deselect", d["test"])]
-        proc = subprocess.run([sys.executable, "-m", "pytest", *cfg["tests"], *deselect, "-q", "-p", "no:cacheprovider", "--tb=line"],
-                              cwd=lab, capture_output=True, text=True, encoding="utf-8", errors="replace", env=dict(env, PYTHONUTF8="1"), timeout=timeout)
+        if cfg.get("runner") == "node":
+            proc = subprocess.run(["node", "--test", *cfg["tests"]], cwd=lab, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=timeout)
+        else:
+            proc = subprocess.run([sys.executable, "-m", "pytest", *cfg["tests"], *deselect, "-q", "-p", "no:cacheprovider", "--tb=line"],
+                                  cwd=lab, capture_output=True, text=True, encoding="utf-8", errors="replace", env=dict(env, PYTHONUTF8="1"), timeout=timeout)
     out = proc.stdout + proc.stderr
-    summary = re.findall(r"(\d+) (passed|failed|error|errors|skipped)", out)
-    counts = {k: int(n) for n, k in summary}
-    failed = re.findall(r"^FAILED (\S+)", out, re.M)
+    if cfg.get("runner") == "node":
+        counts = {"passed": int((re.search(r"ℹ pass (\d+)", out) or [0, 0])[1]), "failed": int((re.search(r"ℹ fail (\d+)", out) or [0, 0])[1])}
+        failed = re.findall(r"^not ok \d+ - (.+)$", out, re.M)
+    else:
+        summary = re.findall(r"(\d+) (passed|failed|error|errors|skipped)", out)
+        counts = {k: int(n) for n, k in summary}
+        failed = re.findall(r"^FAILED (\S+)", out, re.M)
     status = {"capability": cap.name, "when": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "passed": counts.get("passed", 0), "failed": counts.get("failed", 0) + counts.get("error", 0) + counts.get("errors", 0),
               "failed_tests": failed, "deselected": cfg.get("deselect", []), "exit_code": proc.returncode, "tests": cfg["tests"]}
