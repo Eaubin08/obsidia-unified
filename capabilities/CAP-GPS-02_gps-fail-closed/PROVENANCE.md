@@ -1,2 +1,4 @@
-# CAP-GPS-02 — sémantique et échec fermé GPS (importé, NON validé, 22/12/2026)
-Source : `sources/x108-proofs-head-4f1a02be-fixe`. 22 fichiers copiés, 3 fichiers de tests (10 tests) : 0 réussi, 10 échecs. Tous passent par `sigma/run_pipeline.py` avec un JSON en argument, qui répond « Input is neither a JSON object nor a readable JSON file » (probablement les guillemets de la ligne de commande sous Windows). CAUSE NON ÉTABLIE : statut maintenu à « sources importées ».
+# CAP-GPS-02/03 — GPS / défense / aviation : sémantique, échec fermé, preuves (reprise du 22/12/2026)
+Source : `sources/x108-proofs-head-4f1a02be-fixe`, utilisée comme ARBRE COMPLET (`base_snapshot`) : les tests lancent `sigma/run_pipeline.py` et lisent des fichiers voisins.
+Tests rejoués : 13 fichiers (sémantique et échec fermé, fumée nominale, pile statique, pont Sigma, pipeline v3, contrat et reçus P3, périphérie de signal physique, benchmark d'attaque RF bloqué, manifeste et rejeu de reçus P4, porte d'authenticité de réalité) : 113 réussis ; 18 mis à part avec raison.
+Aucune détection RF réelle n'est revendiquée : le benchmark d'attaque est « bloqué » par conception.

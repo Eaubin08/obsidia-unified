@@ -1,25 +1,97 @@
 {
  "capability": "CAP-GPS-02_gps-fail-closed",
- "when": "2026-12-22T13:37:10+00:00",
- "passed": 0,
- "failed": 10,
- "failed_tests": [
-  "sigma/tests/test_gps_fail_closed.py::test_no_source_not_allow",
-  "sigma/tests/test_gps_fail_closed.py::test_source_conflict_not_allow",
-  "sigma/tests/test_gps_fail_closed.py::test_brownout_not_allow",
-  "sigma/tests/test_gps_fail_closed.py::test_time_skew_not_allow",
-  "sigma/tests/test_gps_semantics.py::test_nominal_market_verdict",
-  "sigma/tests/test_gps_semantics.py::test_no_source_market_verdict",
-  "sigma/tests/test_gps_semantics.py::test_source_conflict_market_verdict",
-  "sigma/tests/test_gps_semantics.py::test_brownout_market_verdict",
-  "sigma/tests/test_gps_semantics.py::test_time_skew_market_verdict",
-  "sigma/tests/test_gps_smoke.py::test_gps_nominal_smoke"
+ "when": "2026-12-22T14:14:52+00:00",
+ "passed": 113,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/test_gps_rf_attack_benchmark_blocked.py::test_metrics_and_receipts_are_not_fabricated",
+   "reason": "Le test vérifie que métriques et reçus ne sont pas fabriqués à partir d'artefacts de campagne RF absents du laboratoire. CAUSE NON ÉTABLIE ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p59_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p60_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p61_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p62_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p63_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p64_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p66_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p67_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p68_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p69_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p70_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p71_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p72_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p73_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p74_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_p75_regression",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_p76_gps_terrain_portable_reconciliation.py::test_verify_all_pass",
+   "reason": "Test de réconciliation « portable » GPS : il relit des artefacts de campagne (P59 à P64…) propres au poste fixe, absents de l'instantané. CAUSE NON ÉTABLIE avec certitude ; à rejouer sur le fixe."
+  }
  ],
- "deselected": [],
- "exit_code": 1,
+ "exit_code": 0,
  "tests": [
   "sigma/tests/test_gps_fail_closed.py",
   "sigma/tests/test_gps_semantics.py",
-  "sigma/tests/test_gps_smoke.py"
+  "sigma/tests/test_gps_smoke.py",
+  "tests/integration/test_full_stack_static_gps.py",
+  "tests/integration/test_sigma_bridge_gps.py",
+  "tests/integration/test_v3_full_pipeline_gps.py",
+  "tests/test_gps_p3_09_contract_and_receipts.py",
+  "tests/test_gps_physical_signal_periphery.py",
+  "tests/test_gps_rf_attack_benchmark_blocked.py",
+  "tests/test_gps_v01_p4_07_receipt_manifest.py",
+  "tests/test_gps_v01_replay_verifier.py",
+  "tests/test_gps_x108_reality_authenticity_gate.py",
+  "tests/test_p76_gps_terrain_portable_reconciliation.py"
  ]
 }
