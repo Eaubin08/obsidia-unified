@@ -32,3 +32,9 @@ def test_jarjar_action_decrite_jamais_executee(capsys):
     assert obsidia.main(["jarjar", "monte le volume"]) == 0
     out = capsys.readouterr().out
     assert "NON exécutée" in out and "HOLD" in out
+
+
+def test_demo_liste_et_groupe_inconnu(capsys):
+    assert obsidia.main(["demo", "liste"]) == 0
+    assert "p1" in capsys.readouterr().out
+    assert obsidia.main(["demo", "inconnu"]) == 1

@@ -19,6 +19,7 @@ l'autorité reste KX108 (HOLD = pas encore libéré, ce n'est pas une panne).
   python obsidia.py preuves                   # état des preuves du noyau
   python obsidia.py compiler Classe nom:str   # aperçu Obsidure (rien n'est écrit)
   python obsidia.py jarjar "phrase"           # JarJar classe, Brody répond, une action va au noyau (HOLD)
+  python obsidia.py demo p1 [--pause] [--interface]   # tout le périmètre P1 en une commande (autres groupes : demo liste)
   python obsidia.py noyau [OPERATION]         # demande au noyau (HOLD attendu) ou son état
   python obsidia.py lire CAP-KX108-CORE       # ce que contient une capacité sans adaptateur
   python obsidia.py parler "..." --qwen       # secours local Qwen (non attesté)
@@ -414,6 +415,76 @@ def cmd_jarjar(a) -> int:
     return cmd_parler(argparse.Namespace(phrase=a.phrase, qwen=False, libre=False, json=False))
 
 
+def _interface(cfg: dict) -> None:
+    """Ouvre l'interface du produit ; la lance seulement si elle ne répond pas déjà (ne redémarre jamais un serveur en marche)."""
+    import time
+    import urllib.request
+    import webbrowser
+
+    def up() -> bool:
+        try:
+            with urllib.request.urlopen(cfg["sante"], timeout=3) as r:
+                return r.status == 200
+        except Exception:  # noqa: BLE001
+            return False
+
+    if up():
+        out(f"Interface déjà en marche : {cfg['url']}")
+    else:
+        script = next(iter((Path.home() / "obsidia-p1-product-engineering").rglob("START_P1_PRODUCT.ps1")), None)
+        if script is None:
+            out("✗ START_P1_PRODUCT.ps1 introuvable : lancez l'interface P1 à la main.")
+            return
+        out("Lancement de l'interface P1 (patientez, ~20 s)…")
+        subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x00000008 if os.name == "nt" else 0)
+        for _ in range(30):
+            time.sleep(2)
+            if up():
+                break
+        else:
+            out("✗ L'interface ne répond pas encore ; ouvrez " + cfg["url"] + " dans un instant.")
+            return
+    webbrowser.open(cfg["url"])
+    out(f"Navigateur ouvert sur {cfg['url']}")
+
+
+def cmd_demo(a) -> int:
+    path = ROOT / "registry" / "DEMOS.json"
+    groupes = json.loads(path.read_text(encoding="utf-8"))["groupes"]
+    if a.groupe in (None, "liste"):
+        out("Groupes de démonstration (obsidia demo <groupe>) :")
+        for k, g in groupes.items():
+            out(f"  {k:<8} {g['titre']}  ({len(g['etapes'])} étapes)")
+        return 0
+    g = groupes.get(a.groupe)
+    if g is None:
+        out(f"✗ groupe inconnu : {a.groupe} (essayez : obsidia demo liste)")
+        return 1
+    out("=" * 72)
+    out(g["titre"])
+    out("=" * 72)
+    out(g["intro"])
+    if a.interface and g.get("interface"):
+        out()
+        _interface(g["interface"])
+    ok = 0
+    for i, e in enumerate(g["etapes"], 1):
+        out(f"\n── Étape {i}/{len(g['etapes'])} — {e['titre']}")
+        if e.get("expl"):
+            out(f"   {e['expl']}")
+        out("   $ obsidia " + " ".join(f'"{x}"' if " " in x else x for x in e["argv"]))
+        out()
+        code = main(e["argv"])
+        ok += code == 0
+        if a.pause and i < len(g["etapes"]):
+            try:
+                input("\n   [Entrée pour continuer] ")
+            except EOFError:
+                pass
+    out(f"\n{'=' * 72}\nDémonstration terminée : {ok}/{len(g['etapes'])} étapes réussies. Rien n'a été exécuté dans le monde : le noyau reste en HOLD.")
+    return 0 if ok == len(g["etapes"]) else 1
+
+
 def _simple(cap: str, fn: str, **kw):
     def run(a) -> int:
         result, error = call(cap, fn, **{k: getattr(a, v) if isinstance(v, str) else v for k, v in kw.items()})
@@ -481,6 +552,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("preuves").set_defaults(fn=_simple("CAP-LEAN-01", "proof_status"))
     p = sub.add_parser("compiler"); p.add_argument("classe"); p.add_argument("champs", nargs="*"); p.add_argument("--fichier", default="demo.py"); p.set_defaults(fn=cmd_compiler)
     p = sub.add_parser("jarjar"); p.add_argument("phrase"); p.set_defaults(fn=cmd_jarjar)
+    p = sub.add_parser("demo"); p.add_argument("groupe", nargs="?"); p.add_argument("--pause", action="store_true", help="attend Entrée entre les étapes (pour présenter)"); p.add_argument("--interface", action="store_true", help="ouvre aussi l'interface du produit"); p.set_defaults(fn=cmd_demo)
     p = sub.add_parser("noyau"); p.add_argument("operation", nargs="?", help="CREATE_TARGET_FROM_SOURCE | UPDATE_TARGET_FROM_SOURCE | WORLD_ACTION"); p.set_defaults(fn=cmd_noyau)
     p = sub.add_parser("lire"); p.add_argument("id"); p.add_argument("--max", type=int, default=15); p.set_defaults(fn=cmd_lire)
     p = sub.add_parser("sources"); p.add_argument("--verifier", action="store_true"); p.set_defaults(fn=cmd_sources)
