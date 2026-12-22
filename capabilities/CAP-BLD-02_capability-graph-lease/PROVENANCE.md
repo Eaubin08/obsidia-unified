@@ -1,0 +1,3 @@
+# CAP-BLD-02 — graphe, sélection, bail et portée des capacités (importé, reprise PARTIELLE non validée, 22/12/2026)
+Source : `sources/x108-proofs-head-4f1a02be-fixe`. 450 fichiers. Tests : 10 fichiers rejoués, 169 réussis, 43 échecs (manifeste des fournisseurs, graphe de capacités, bail cognitif…) dont la cause n'est pas encore établie (fichiers de données du manifeste probablement absents). 3 fichiers non rejoués : deux exigent `periphery/blockchain/token_policy.py` (probablement écarté par le filtre « secret » à cause du mot « token »), un exige `obsidia_cli`.
+Statut maintenu à « sources importées » : 43 échecs inexpliqués.
