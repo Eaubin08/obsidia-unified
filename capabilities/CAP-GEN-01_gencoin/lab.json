@@ -1,0 +1,28 @@
+{
+ "tests": [
+  "tests/api/test_brody_f4_gencoin_shadow_value_layer.py",
+  "tests/api/test_f20b_gencoin_cognitive_ledger.py",
+  "tests/cli/test_f20c_terminal_gencoin_ledger_display.py",
+  "tests/integration/test_gencoin_bridge_brody_output.py",
+  "tests/integration/test_os3_gencoin_chain.py",
+  "tests/integration/test_v4_gencoin_world_action_bus_chain.py",
+  "tests/non_sovereignty/test_gencoin_cannot_authorize.py",
+  "tests/non_sovereignty/test_gencoin_no_authority_v3.py",
+  "tests/periphery/test_false_on_blocks_gencoin.py",
+  "tests/periphery/test_gencoin.py",
+  "tests/periphery/test_gencoin_debt_model.py",
+  "tests/periphery/test_gencoin_distribution_human_priority.py",
+  "tests/periphery/test_gencoin_ledger_append_only.py",
+  "tests/periphery/test_gencoin_sandbox_engine.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ }
+}
