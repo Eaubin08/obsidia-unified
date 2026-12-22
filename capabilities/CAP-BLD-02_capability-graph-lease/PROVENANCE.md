@@ -1,3 +1,4 @@
-# CAP-BLD-02 — graphe, sélection, bail et portée des capacités (importé, reprise PARTIELLE non validée, 22/12/2026)
-Source : `sources/x108-proofs-head-4f1a02be-fixe`. 450 fichiers. Tests : 10 fichiers rejoués, 169 réussis, 43 échecs (manifeste des fournisseurs, graphe de capacités, bail cognitif…) dont la cause n'est pas encore établie (fichiers de données du manifeste probablement absents). 3 fichiers non rejoués : deux exigent `periphery/blockchain/token_policy.py` (probablement écarté par le filtre « secret » à cause du mot « token »), un exige `obsidia_cli`.
-Statut maintenu à « sources importées » : 43 échecs inexpliqués.
+# CAP-BLD-02 / CAP-CAT-01 — graphe, sélection, bail, portée et catalogue des capacités (reprise du 22/12/2026)
+Source : `sources/x108-proofs-head-4f1a02be-fixe`. Les tests lisent beaucoup de fichiers voisins : le laboratoire utilise l'ARBRE COMPLET de l'instantané comme base (`base_snapshot` dans `lab.json`) avec la capacité par-dessus. 2 fichiers de garde non retenus par le filtre d'import (`token_policy.py`, `secret_boundary.py`) copiés à la main, contrôlés sans secret.
+Tests rejoués : 13 fichiers (graphe de capacités, arbitrage/manifeste/routeur des fournisseurs, bail cognitif, portée de mission, aperçu et routeur de chemin, catalogue de sources opérationnel, liaison critique) : 229 réussis ; 4 mis à part avec raison (CAUSE NON ÉTABLIE).
+Non rejoué : `test_obsidia_capability_graph_v3` (exige `obsidia_cli`).

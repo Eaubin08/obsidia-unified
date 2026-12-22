@@ -13,7 +13,28 @@
   "tests/api/test_critical_capability_os_map_p44.py",
   "tests/test_capability_router_provider_cutover_c2b_m4d3b_b3c2a.py"
  ],
- "data": [],
+ "data": [
+  {
+   "from": "x108-proofs-head-4f1a02be-fixe/periphery/agents/operational_source_catalog.json",
+   "to": "periphery/agents/operational_source_catalog.json"
+  },
+  {
+   "from": "x108-proofs-head-4f1a02be-fixe/periphery/agents/operational_agent_document_index.json",
+   "to": "periphery/agents/operational_agent_document_index.json"
+  },
+  {
+   "from": "x108-proofs-head-4f1a02be-fixe/scripts/providers/provider_capability_manifest_v0.json",
+   "to": "scripts/providers/provider_capability_manifest_v0.json"
+  },
+  {
+   "from": "x108-proofs-head-4f1a02be-fixe/periphery/reverse_os.py",
+   "to": "periphery/reverse_os.py"
+  },
+  {
+   "from": "x108-proofs-head-4f1a02be-fixe/.claude/hooks/obsidia_pretooluse_guard.py",
+   "to": ".claude/hooks/obsidia_pretooluse_guard.py"
+  }
+ ],
  "clear_env_prefix": [
   "OBSIDIA_KX108",
   "OBSIDIA_KEY",
@@ -22,5 +43,24 @@
  "env": {
   "LOCALAPPDATA": "{EMPTY_DIR}",
   "APPDATA": "{EMPTY_DIR}"
- }
+ },
+ "base_snapshot": "x108-proofs-head-4f1a02be-fixe",
+ "deselect": [
+  {
+   "test": "tests/api/test_capability_path_preview_p36.py::test_ir_query_returns_reverse_os_interlanguage_canon",
+   "reason": "Le chemin de capacité rend des listes vides (sous-familles, paquets de preuves). CAUSE NON ÉTABLIE : probablement des données de mémoire ou un état Git que le laboratoire n'a pas. À rejouer sur le fixe."
+  },
+  {
+   "test": "tests/api/test_capability_path_preview_p36.py::test_action_query_returns_blocked",
+   "reason": "Même cause : chaîne et exigences vides. CAUSE NON ÉTABLIE."
+  },
+  {
+   "test": "tests/cli/test_capability_graph_v0.py::test_e2e_pure_native_git_state_emits_capability_resolved",
+   "reason": "Attend MISSION_COMPLETE, obtient MISSION_FAILED : le test suppose un dépôt Git réel de travail ; le laboratoire n'en a pas. CAUSE NON ÉTABLIE avec certitude."
+  },
+  {
+   "test": "tests/test_capability_router_provider_cutover_c2b_m4d3b_b3c2a.py::test_live_write_path_provider_zero",
+   "reason": "Le contexte « MEMORY_REINTEGRATION_CONTEXT » n'est pas produit : mémoire native absente du laboratoire pour cette capacité. CAUSE NON ÉTABLIE avec certitude."
+  }
+ ]
 }

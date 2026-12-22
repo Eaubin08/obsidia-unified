@@ -31,7 +31,11 @@ def run(cap_id: str, root: Path = ROOT, timeout: int = 600) -> dict:
     cfg = json.loads((cap / "lab.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as tmp:
         lab = Path(tmp) / "lab"
-        shutil.copytree(cap, lab, ignore=shutil.ignore_patterns("STATUS.json", "__pycache__", "PROVENANCE.md", "lab.json"))
+        if cfg.get("base_snapshot"):   # arbre complet de l'instantané comme base (les tests lisent des fichiers de données voisins)
+            shutil.copytree(root / "sources" / cfg["base_snapshot"], lab, ignore=shutil.ignore_patterns("MANIFEST.json", ".git"), copy_function=shutil.copyfile)
+            shutil.copytree(cap, lab, dirs_exist_ok=True, ignore=shutil.ignore_patterns("STATUS.json", "__pycache__", "PROVENANCE.md", "lab.json"), copy_function=shutil.copyfile)
+        else:
+            shutil.copytree(cap, lab, ignore=shutil.ignore_patterns("STATUS.json", "__pycache__", "PROVENANCE.md", "lab.json"))
         for item in cfg.get("data", []):
             src = root / "sources" / item["from"]
             dst = lab / item["to"]
