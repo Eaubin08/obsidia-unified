@@ -19,7 +19,7 @@ l'autorité reste KX108 (HOLD = pas encore libéré, ce n'est pas une panne).
   python obsidia.py preuves                   # état des preuves du noyau
   python obsidia.py compiler Classe nom:str   # aperçu Obsidure (rien n'est écrit)
   python obsidia.py jarjar "phrase"           # JarJar classe, Brody répond, une action va au noyau (HOLD)
-  python obsidia.py demo p1 [--pause] [--interface]   # tout le périmètre P1 en une commande (autres groupes : demo liste)
+  python obsidia.py demo p1 [--pause]            # la gouvernance du produit P1 (constitution, noyau, décisions) ; autres : demo corpus, jarjar, brody, liste
   python obsidia.py noyau [OPERATION]         # demande au noyau (HOLD attendu) ou son état
   python obsidia.py lire CAP-KX108-CORE       # ce que contient une capacité sans adaptateur
   python obsidia.py parler "..." --qwen       # secours local Qwen (non attesté)
@@ -448,6 +448,58 @@ def _interface(cfg: dict) -> None:
     out(f"Navigateur ouvert sur {cfg['url']}")
 
 
+def _p1_cli() -> Path | None:
+    return next(iter((Path.home() / "obsidia-p1-product-engineering").rglob("p1_governance_console/cli/obsidia_p1.py")), None)
+
+
+def _p1_serveur(cfg: dict) -> bool:
+    """S'assure que le serveur local du produit P1 répond ; le lance s'il est éteint (jamais de redémarrage)."""
+    import time
+    import urllib.request
+
+    def up() -> bool:
+        try:
+            with urllib.request.urlopen(cfg["sante"], timeout=3) as r:
+                return r.status == 200
+        except Exception:  # noqa: BLE001
+            return False
+
+    if up():
+        out("Serveur du produit P1 : en marche (local, 127.0.0.1).")
+        return True
+    script = next(iter((Path.home() / "obsidia-p1-product-engineering").rglob("START_P1_PRODUCT.ps1")), None)
+    if script is None:
+        out("✗ START_P1_PRODUCT.ps1 introuvable.")
+        return False
+    out("Serveur du produit P1 éteint : lancement (~20 s)…")
+    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x00000008 if os.name == "nt" else 0)
+    for _ in range(30):
+        time.sleep(2)
+        if up():
+            out("Serveur du produit P1 : en marche.")
+            return True
+    out("✗ Le serveur ne répond pas.")
+    return False
+
+
+def _etape_p1(e: dict) -> int:
+    """Étape qui interroge le VRAI produit P1 : sa propre ligne de commande, ou une route de son API (lecture seule)."""
+    if e.get("p1"):
+        cli = _p1_cli()
+        if cli is None:
+            out("✗ obsidia_p1.py introuvable.")
+            return 1
+        r = subprocess.run([sys.executable, "-X", "utf8", str(cli), *e["p1"]], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+        out((r.stdout or "") + (r.stderr or ""))
+        return r.returncode
+    import urllib.request
+    with urllib.request.urlopen("http://127.0.0.1:8413" + e["api"], timeout=30) as resp:
+        data = json.loads(resp.read())
+    for k in e.get("cles", list(data)[:12]):
+        out(f"{k} : {data.get(k)}")
+    return 0
+
+
 def cmd_demo(a) -> int:
     path = ROOT / "registry" / "DEMOS.json"
     groupes = json.loads(path.read_text(encoding="utf-8"))["groupes"]
@@ -464,17 +516,24 @@ def cmd_demo(a) -> int:
     out(g["titre"])
     out("=" * 72)
     out(g["intro"])
-    if a.interface and g.get("interface"):
+    if g.get("serveur") and not _p1_serveur(g["serveur"]):
+        return 1
+    if a.interface and (g.get("interface") or g.get("serveur")):
         out()
-        _interface(g["interface"])
+        _interface(g.get("interface") or g["serveur"])
     ok = 0
     for i, e in enumerate(g["etapes"], 1):
         out(f"\n── Étape {i}/{len(g['etapes'])} — {e['titre']}")
         if e.get("expl"):
             out(f"   {e['expl']}")
-        out("   $ obsidia " + " ".join(f'"{x}"' if " " in x else x for x in e["argv"]))
-        out()
-        code = main(e["argv"])
+        if e.get("argv"):
+            out("   $ obsidia " + " ".join(f'"{x}"' if " " in x else x for x in e["argv"]))
+            out()
+            code = main(e["argv"])
+        else:
+            out("   $ " + ("obsidia-p1 " + " ".join(e["p1"]) if e.get("p1") else "GET " + e["api"]))
+            out()
+            code = _etape_p1(e)
         ok += code == 0
         if e.get("sens"):
             out("\n   → CE QUE CELA REPRÉSENTE : " + e["sens"])

@@ -2,12 +2,108 @@
  "_note": "Groupes de démonstration : chaque groupe = une suite d'étapes du terminal obsidia, expliquées en français. Ajouter un groupe = ajouter un bloc ici.",
  "groupes": {
   "p1": {
-   "titre": "Obsidia P1 — la gouvernance universelle, périmètre produit",
-   "intro": "P1 comprend une demande, la fait évaluer (Sigma, consultatif), la soumet au noyau KX108 (seul décideur), puis garde une preuve. Tout ce qui suit tourne pour de vrai, en lecture seule, sans rien exécuter.",
-   "interface": {
+   "titre": "Obsidia P1 — la gouvernance du produit (constitution, autorités, noyau, décisions)",
+   "intro": "P1 est le produit de gouvernance universelle : constitution, séparation des pouvoirs, noyau KX108 (seul décideur), approbations humaines, journal et preuves. Cette démonstration interroge le VRAI produit P1 depuis le terminal (son serveur local doit tourner ; il est lancé s'il est éteint, jamais redémarré).",
+   "serveur": {
     "url": "http://localhost:8413/product/",
     "sante": "http://127.0.0.1:8413/api/health"
    },
+   "etapes": [
+    {
+     "titre": "Le produit et ses autorités",
+     "expl": "On interroge le produit P1 : qui décide, que peut faire l'interface, où en est la mise en production.",
+     "p1": [
+      "sante"
+     ],
+     "sens": "Le produit répond : la décision appartient à KX108 seul (KX108_ONLY), l'interface n'a aucune autorité (NONE), et la mise en production est en HOLD. Ces trois lignes sont la règle d'or de P1 : l'interface montre et propose, le noyau décide, et rien n'est encore libéré."
+    },
+    {
+     "titre": "La constitution : 105 dispositions vérifiées",
+     "expl": "On lit la constitution telle que le produit la charge (source : le document constitutionnel P1 V0.3, vérifié par empreinte).",
+     "api": "/api/v8/constitution/overview",
+     "cles": [
+      "schema",
+      "source_status",
+      "manifest_verified",
+      "constitution_mutation_allowed",
+      "entries_count",
+      "source_docx_sha256"
+     ],
+     "sens": "La constitution est chargée depuis sa source officielle, dont l'empreinte (sha256) est vérifiée (manifest_verified = True) : 105 articles/dispositions inventoriés. constitution_mutation_allowed = False : personne, pas même une IA, ne peut la modifier en cours de route. C'est le socle de toute décision."
+    },
+    {
+     "titre": "État des 27 fonctions de la gouvernance",
+     "expl": "Chaque fonction de P1 (constitution, séparation des pouvoirs, noyau, Sigma, mandats, délégations…) a un statut honnête.",
+     "p1": [
+      "etat"
+     ],
+     "sens": "C'est le tableau de bord de vérité : combien de fonctions sont construites et qualifiées en bac à sable (8), partiellement qualifiées (12), non établies (4) ou seulement envisagées (3). « Production : HOLD » signifie qu'aucune n'est autorisée en réel. Rien n'est survendu : les limites sont écrites."
+    },
+    {
+     "titre": "Zoom sur une fonction : la décision PRE du noyau (C04)",
+     "expl": "On ouvre la fiche de la fonction qui décide ALLOW, HOLD ou BLOCK.",
+     "p1": [
+      "etat",
+      "--detail",
+      "C04"
+     ],
+     "sens": "La fiche dit ce qui est OBSERVÉ (un PRE falsifié est refusé ; un PRE authentique donne HOLD) et la LIMITE (un BLOCK authentique n'est pas établi ; un ALLOW authentique exige une attestation indépendante). C'est la raison pour laquelle le noyau reste en HOLD : l'attestation indépendante n'existe pas encore."
+    },
+    {
+     "titre": "Les rails du noyau KX108",
+     "expl": "Ce que le noyau peut faire aujourd'hui et ce qui reste suspendu.",
+     "p1": [
+      "noyau"
+     ],
+     "sens": "Chaque ligne est un rail : Sigma disponible en conseil, Obsidure en simple pré-admission sans exécution, « apply : HOLD » (l'application réelle est suspendue), « world_action : EVIDENCE_ONLY » (le monde réel n'est jamais touché), « merkle : lecture seule ». Le noyau est joignable mais volontairement retenu."
+    },
+    {
+     "titre": "Demander une action au noyau",
+     "expl": "On soumet une opération « agir dans le monde ». Le noyau tranche seul.",
+     "p1": [
+      "demande",
+      "WORLD_ACTION"
+     ],
+     "sens": "Réponse du noyau : HOLD, avec la raison « exécution non libérée ». Aucune action autorisée, aucune cible modifiée, aucun ticket émis, et une trace (OP-…) est écrite : même un refus laisse une preuve. NB : cette demande ajoute une ligne de trace dans le journal du produit."
+    },
+    {
+     "titre": "Qui gouverne : l'organisation",
+     "expl": "Les personnes, services, assistants et processus déclarés dans l'espace.",
+     "p1": [
+      "organisation"
+     ],
+     "sens": "L'organisation réelle de l'espace : un fondateur, des assistants (IA) et des processus déclarés. La gouvernance s'applique à des rôles précis : on sait qui a le droit de demander quoi."
+    },
+    {
+     "titre": "Les approbations humaines",
+     "expl": "Toute action sensible passe par une approbation humaine explicite.",
+     "p1": [
+      "approbations"
+     ],
+     "sens": "Liste des demandes en attente de validation par un humain. Vide = rien n'attend ; une IA ne peut jamais s'approuver elle-même."
+    },
+    {
+     "titre": "Le travail en cours : les chantiers gouvernés",
+     "expl": "Les chantiers du projet, avec leur avancement en capacités reprises.",
+     "p1": [
+      "chantiers"
+     ],
+     "sens": "Le pilotage concret : chaque chantier (les « MEGA ») compte combien de ses capacités sont reprises dans OBSIDIA_UNIFIED. C'est le lien entre la gouvernance de P1 et le travail de réunification."
+    },
+    {
+     "titre": "Le journal des décisions",
+     "expl": "Chaque action proposée et sa décision, avec empreinte de preuve.",
+     "p1": [
+      "journal"
+     ],
+     "sens": "Chaque ligne = une action proposée, la décision du noyau (HOLD = suspendue) et l'empreinte de sa preuve. Le journal permet de rejouer et de contrôler après coup : rien ne se fait sans trace."
+    }
+   ],
+   "bilan": "Ce que vous avez vu, c'est la gouvernance de P1 elle-même : une CONSTITUTION vérifiée et non modifiable, des AUTORITÉS séparées (noyau décideur, interface sans pouvoir), un état de vérité des fonctions, des DEMANDES que le noyau suspend (HOLD) tant que la signature du fondateur et l'attestation indépendante manquent, des APPROBATIONS humaines et un JOURNAL de preuves. Le reste d'Obsidia (Brody, Obsidure, JarJar, preuves Lean…) se montre avec : obsidia demo corpus."
+  },
+  "corpus": {
+   "titre": "Corpus Obsidia — ce que le projet sait faire (capacités reprises dans OBSIDIA_UNIFIED)",
+   "intro": "Démonstration du CORPUS : les capacités reprises dans le dépôt de réunification (intention, Sigma, noyau, preuves, mémoire, Brody, Obsidure, JarJar). Ce n'est PAS la gouvernance du produit P1 (voir : demo p1).",
    "etapes": [
     {
      "titre": "Comprendre la demande (garde d'intention)",
