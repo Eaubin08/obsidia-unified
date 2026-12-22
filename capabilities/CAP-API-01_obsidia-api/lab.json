@@ -1,0 +1,19 @@
+{
+ "tests": [
+  "tests/api/test_obsidia_api_status.py",
+  "tests/api/test_no_memory_write_api.py",
+  "tests/api/test_no_real_action_api.py",
+  "tests/api/test_os_map_api_p38.py",
+  "tests/api/test_agent_x108_context_route.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ }
+}
