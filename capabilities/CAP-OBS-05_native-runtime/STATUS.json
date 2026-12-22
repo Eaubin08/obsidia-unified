@@ -1,0 +1,41 @@
+{
+ "capability": "CAP-OBS-05_native-runtime",
+ "when": "2026-12-22T12:52:17+00:00",
+ "passed": 170,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_brody_pipeline_attaches_repair_request",
+   "reason": "Ce test traverse le pipeline conversationnel complet de Brody (BrodyConversationalPipeline), non repris dans cette capacité : il se rejoue avec CAP-BRD-06/BRD-08 (voir CAP-OBS-01, même famille)."
+  },
+  {
+   "test": "periphery/tests/test_obsidure_repair_cycle.py::test_brody_pipeline_non_debug_is_unchanged",
+   "reason": "Ce test traverse le pipeline conversationnel complet de Brody (BrodyConversationalPipeline), non repris dans cette capacité : il se rejoue avec CAP-BRD-06/BRD-08 (voir CAP-OBS-01, même famille)."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "periphery/tests/test_brody_obsidure_modify_existing_sandbox_e2e.py",
+  "periphery/tests/test_brody_obsidure_modify_field_sandbox_e2e.py",
+  "periphery/tests/test_brody_obsidure_modify_method_sandbox_e2e.py",
+  "periphery/tests/test_brody_obsidure_multistep_sandbox_e2e.py",
+  "periphery/tests/test_brody_obsidure_native_sandbox_e2e.py",
+  "periphery/tests/test_obsidure_c278_runtime_gate.py",
+  "periphery/tests/test_obsidure_desired_state_bridge.py",
+  "periphery/tests/test_obsidure_desired_state_consumer.py",
+  "periphery/tests/test_obsidure_native_decomposer.py",
+  "periphery/tests/test_obsidure_native_engineering_consumer.py",
+  "periphery/tests/test_obsidure_native_executor.py",
+  "periphery/tests/test_obsidure_native_executor_field_fail_closed.py",
+  "periphery/tests/test_obsidure_native_executor_function_fail_closed.py",
+  "periphery/tests/test_obsidure_native_executor_method_fail_closed.py",
+  "periphery/tests/test_obsidure_native_plan.py",
+  "periphery/tests/test_obsidure_native_program_executor.py",
+  "periphery/tests/test_obsidure_native_repair_proposal.py",
+  "periphery/tests/test_obsidure_native_semantic_logic.py",
+  "periphery/tests/test_obsidure_python_route.py",
+  "periphery/tests/test_obsidure_reasoning_e2e.py",
+  "periphery/tests/test_obsidure_repair_cycle.py"
+ ]
+}
