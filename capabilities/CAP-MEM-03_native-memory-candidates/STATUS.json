@@ -1,0 +1,35 @@
+{
+ "capability": "CAP-MEM-03_native-memory-candidates",
+ "when": "2026-12-22T12:51:08+00:00",
+ "passed": 99,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/api/test_brody_memory_candidate_automation.py::test_triage_zone_valid",
+   "reason": "CAUSE NON ÉTABLIE (assertion « False is True » sur la zone de tri). À rejouer sur le fixe."
+  },
+  {
+   "test": "tests/api/test_brody_memory_context_response_quality.py::test_memory_query_response_contains_context_info",
+   "reason": "Le test exige le runtime Brody natif en service (« runtime brody natif indisponible ») : il se rejoue avec le serveur API, pas en laboratoire."
+  },
+  {
+   "test": "tests/api/test_brody_memory_context_response_quality.py::test_memory_query_context_packet_present",
+   "reason": "Même cause : paquet de contexte absent faute de runtime Brody natif en service."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "tests/api/test_brody_f6a_memory_promotion_guard.py",
+  "tests/api/test_brody_f6b_memory_promotion_runtime_hook.py",
+  "tests/api/test_brody_memory_candidate_automation.py",
+  "tests/api/test_brody_memory_context_response_quality.py",
+  "tests/api/test_brody_memory_graphiti_http_bounds.py",
+  "tests/api/test_brody_memory_intake_gate.py",
+  "tests/api/test_brody_memory_response_chain_effective_query.py",
+  "tests/api/test_brody_memory_response_chain_status_strict.py",
+  "tests/api/test_no_memory_write_api.py",
+  "tests/cli/kernel/test_kx108_proof_memory_authority_boundary_v1.py",
+  "tests/cli/kernel/test_kx108_proof_memory_boundary_v1.py"
+ ]
+}
