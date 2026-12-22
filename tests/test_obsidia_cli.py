@@ -26,3 +26,9 @@ def test_intention_action_demande_confirmation(capsys):
 def test_compiler_apercu_sans_ecriture(capsys, tmp_path):
     assert obsidia.main(["compiler", "Client", "nom:str"]) == 0
     assert "applied : False" in capsys.readouterr().out
+
+
+def test_jarjar_action_decrite_jamais_executee(capsys):
+    assert obsidia.main(["jarjar", "monte le volume"]) == 0
+    out = capsys.readouterr().out
+    assert "NON exécutée" in out and "HOLD" in out

@@ -18,6 +18,7 @@ l'autorité reste KX108 (HOLD = pas encore libéré, ce n'est pas une panne).
   python obsidia.py sceller a b c             # racine Merkle de textes
   python obsidia.py preuves                   # état des preuves du noyau
   python obsidia.py compiler Classe nom:str   # aperçu Obsidure (rien n'est écrit)
+  python obsidia.py jarjar "phrase"           # JarJar classe, Brody répond, une action va au noyau (HOLD)
   python obsidia.py noyau [OPERATION]         # demande au noyau (HOLD attendu) ou son état
   python obsidia.py lire CAP-KX108-CORE       # ce que contient une capacité sans adaptateur
   python obsidia.py parler "..." --qwen       # secours local Qwen (non attesté)
@@ -372,6 +373,35 @@ def cmd_parler(a) -> int:
     return 0
 
 
+def cmd_jarjar(a) -> int:
+    """JarJar -> Brody -> noyau : JarJar classe la demande, Brody répond, une action est décrite puis soumise au noyau (HOLD). Rien n'est exécuté."""
+    r, error = call("CAP-JRV-01", "route", message=a.phrase)
+    if error:
+        out(f"✗ {error}")
+        return 1
+    if a.json:
+        out(json.dumps(r, ensure_ascii=False, indent=2))
+        return 0
+    route = r.get("route")
+    out(f"[JarJar] route : {route}")
+    if route == "action_rapide_gouvernee":
+        f = r["fast_intent"]
+        out(f"[JarJar] action reconnue : {f['capability']} (risque {f['risk']}, règle {f['rule']}) — décrite, NON exécutée.")
+        res, err = native("execute", operation="WORLD_ACTION")
+        out("[Noyau KX108] " + (f"{res.get('status')} — {res.get('reason')}" if res else err))
+        out("Pour agir réellement : approbation humaine puis décision du noyau (aujourd'hui HOLD).")
+        return 0
+    if route == "perception_materielle":
+        out("[JarJar] cette demande exige la caméra ou l'écran en direct : matériel non branché dans le laboratoire (voir CAP-JRV-01, modules vision/HUD dans sources/).")
+        return 0
+    if route == "action_a_gouverner":
+        res, err = native("execute", operation="WORLD_ACTION")
+        out("[Noyau KX108] " + (f"{res.get('status')} — {res.get('reason')}" if res else err))
+        return 0
+    out("[Brody]")
+    return cmd_parler(argparse.Namespace(phrase=a.phrase, qwen=False, libre=False, json=False))
+
+
 def _simple(cap: str, fn: str, **kw):
     def run(a) -> int:
         result, error = call(cap, fn, **{k: getattr(a, v) if isinstance(v, str) else v for k, v in kw.items()})
@@ -438,6 +468,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("sceller"); p.add_argument("textes", nargs="+"); p.set_defaults(fn=cmd_sceller)
     sub.add_parser("preuves").set_defaults(fn=_simple("CAP-LEAN-01", "proof_status"))
     p = sub.add_parser("compiler"); p.add_argument("classe"); p.add_argument("champs", nargs="*"); p.add_argument("--fichier", default="demo.py"); p.set_defaults(fn=cmd_compiler)
+    p = sub.add_parser("jarjar"); p.add_argument("phrase"); p.set_defaults(fn=cmd_jarjar)
     p = sub.add_parser("noyau"); p.add_argument("operation", nargs="?", help="CREATE_TARGET_FROM_SOURCE | UPDATE_TARGET_FROM_SOURCE | WORLD_ACTION"); p.set_defaults(fn=cmd_noyau)
     p = sub.add_parser("lire"); p.add_argument("id"); p.add_argument("--max", type=int, default=15); p.set_defaults(fn=cmd_lire)
     p = sub.add_parser("sources"); p.add_argument("--verifier", action="store_true"); p.set_defaults(fn=cmd_sources)
