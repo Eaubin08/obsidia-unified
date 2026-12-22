@@ -1,0 +1,2 @@
+# CAP-GPS-02 — sémantique et échec fermé GPS (importé, NON validé, 22/12/2026)
+Source : `sources/x108-proofs-head-4f1a02be-fixe`. 22 fichiers copiés, 3 fichiers de tests (10 tests) : 0 réussi, 10 échecs. Tous passent par `sigma/run_pipeline.py` avec un JSON en argument, qui répond « Input is neither a JSON object nor a readable JSON file » (probablement les guillemets de la ligne de commande sous Windows). CAUSE NON ÉTABLIE : statut maintenu à « sources importées ».

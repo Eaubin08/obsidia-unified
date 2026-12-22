@@ -1,0 +1,25 @@
+{
+ "capability": "CAP-GPS-02_gps-fail-closed",
+ "when": "2026-12-22T13:37:10+00:00",
+ "passed": 0,
+ "failed": 10,
+ "failed_tests": [
+  "sigma/tests/test_gps_fail_closed.py::test_no_source_not_allow",
+  "sigma/tests/test_gps_fail_closed.py::test_source_conflict_not_allow",
+  "sigma/tests/test_gps_fail_closed.py::test_brownout_not_allow",
+  "sigma/tests/test_gps_fail_closed.py::test_time_skew_not_allow",
+  "sigma/tests/test_gps_semantics.py::test_nominal_market_verdict",
+  "sigma/tests/test_gps_semantics.py::test_no_source_market_verdict",
+  "sigma/tests/test_gps_semantics.py::test_source_conflict_market_verdict",
+  "sigma/tests/test_gps_semantics.py::test_brownout_market_verdict",
+  "sigma/tests/test_gps_semantics.py::test_time_skew_market_verdict",
+  "sigma/tests/test_gps_smoke.py::test_gps_nominal_smoke"
+ ],
+ "deselected": [],
+ "exit_code": 1,
+ "tests": [
+  "sigma/tests/test_gps_fail_closed.py",
+  "sigma/tests/test_gps_semantics.py",
+  "sigma/tests/test_gps_smoke.py"
+ ]
+}

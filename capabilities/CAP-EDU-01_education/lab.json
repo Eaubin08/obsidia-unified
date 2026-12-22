@@ -1,0 +1,17 @@
+{
+ "tests": [
+  "tests/periphery/test_education_score.py",
+  "tests/test_brody_education_pack_v1_readonly_adapter.py",
+  "tests/test_brody_v3_memory_education_packet.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ }
+}

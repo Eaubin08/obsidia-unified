@@ -1,0 +1,29 @@
+{
+ "tests": [
+  "tests/cli/test_mission_authority_conformance_v0.py",
+  "tests/cli/test_mission_authority_integration_v0.py",
+  "tests/cli/test_mission_authority_pre_integration_v0.py",
+  "tests/cli/test_mission_authority_seam_repair_v0.py",
+  "tests/cli/test_mission_authority_v0.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ },
+ "deselect": [
+  {
+   "test": "tests/cli/test_mission_authority_conformance_v0.py::test_lean_runtime_canonical_conformance",
+   "reason": "Le test compile la preuve Lean dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé (elan) ; rapatrier le projet Lean pour rejouer."
+  },
+  {
+   "test": "tests/cli/test_mission_authority_conformance_v0.py::test_scope_le_conformance",
+   "reason": "Le test compile la preuve Lean dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé (elan) ; rapatrier le projet Lean pour rejouer."
+  }
+ ]
+}

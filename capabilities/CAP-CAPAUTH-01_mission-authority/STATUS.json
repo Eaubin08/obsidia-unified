@@ -1,0 +1,25 @@
+{
+ "capability": "CAP-CAPAUTH-01_mission-authority",
+ "when": "2026-12-22T13:36:28+00:00",
+ "passed": 98,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/cli/test_mission_authority_conformance_v0.py::test_lean_runtime_canonical_conformance",
+   "reason": "Le test compile la preuve Lean dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé (elan) ; rapatrier le projet Lean pour rejouer."
+  },
+  {
+   "test": "tests/cli/test_mission_authority_conformance_v0.py::test_scope_le_conformance",
+   "reason": "Le test compile la preuve Lean dans un dossier de projet Lean absent de l'instantané (NotADirectoryError). Lean est installé (elan) ; rapatrier le projet Lean pour rejouer."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "tests/cli/test_mission_authority_conformance_v0.py",
+  "tests/cli/test_mission_authority_integration_v0.py",
+  "tests/cli/test_mission_authority_pre_integration_v0.py",
+  "tests/cli/test_mission_authority_seam_repair_v0.py",
+  "tests/cli/test_mission_authority_v0.py"
+ ]
+}

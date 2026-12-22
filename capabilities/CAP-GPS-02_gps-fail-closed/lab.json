@@ -1,0 +1,17 @@
+{
+ "tests": [
+  "sigma/tests/test_gps_fail_closed.py",
+  "sigma/tests/test_gps_semantics.py",
+  "sigma/tests/test_gps_smoke.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ }
+}
