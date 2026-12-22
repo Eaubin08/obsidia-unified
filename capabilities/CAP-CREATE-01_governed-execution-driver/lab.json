@@ -1,0 +1,33 @@
+{
+ "tests": [
+  "tests/cli/test_governed_execution_driver_v0.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ },
+ "deselect": [
+  {
+   "test": "tests/cli/test_governed_execution_driver_v0.py::test_06_positive_real_stack_keep",
+   "reason": "Ce test attend une décision ALLOW du noyau réel (chemin « stack réelle »). Dans ce laboratoire KX108 répond HOLD (PRE_EXECUTION_REJECTED) : la levée du HOLD est la signature du fondateur, pas un défaut du code."
+  },
+  {
+   "test": "tests/cli/test_governed_execution_driver_v0.py::test_07_negative_real_stack_rollback_to_A",
+   "reason": "Ce test attend une décision ALLOW du noyau réel (chemin « stack réelle »). Dans ce laboratoire KX108 répond HOLD (PRE_EXECUTION_REJECTED) : la levée du HOLD est la signature du fondateur, pas un défaut du code."
+  },
+  {
+   "test": "tests/cli/test_governed_execution_driver_v0.py::test_08_receipt_seal_failure_routes_to_d2",
+   "reason": "Ce test attend une décision ALLOW du noyau réel (chemin « stack réelle »). Dans ce laboratoire KX108 répond HOLD (PRE_EXECUTION_REJECTED) : la levée du HOLD est la signature du fondateur, pas un défaut du code."
+  },
+  {
+   "test": "tests/cli/test_governed_execution_driver_v0.py::test_09_third_party_C_preserved_quarantine",
+   "reason": "Ce test attend une décision ALLOW du noyau réel (chemin « stack réelle »). Dans ce laboratoire KX108 répond HOLD (PRE_EXECUTION_REJECTED) : la levée du HOLD est la signature du fondateur, pas un défaut du code."
+  }
+ ]
+}
