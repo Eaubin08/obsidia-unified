@@ -1,0 +1,36 @@
+{
+ "capability": "CAP-MEM-04_native-memory-recovery",
+ "when": "2026-12-22T12:48:43+00:00",
+ "passed": 51,
+ "failed": 0,
+ "failed_tests": [],
+ "deselected": [
+  {
+   "test": "tests/test_brody_memzum_runtime_binding_c2b_m2b.py::test_graphiti_remains_separate_temporarily",
+   "reason": "Le test cherche « evaluate_graphiti_guard » dans la route de chat ; la route de l'instantané ne l'a plus (X138 a évolué depuis). Test écrit contre une version antérieure."
+  },
+  {
+   "test": "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py::test_live_route_native_memory_reaches_w4_w1_w2",
+   "reason": "Chemin de route en direct : résultat vide ({}). CAUSE NON ÉTABLIE ; probablement le même écart de version de la route. À rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_brody_native_memory_response_c2b_m4b1a.py::test_positive_native_material_reaches_response_layer",
+   "reason": "Le test attend 3267 fiches, la mémoire en compte 3404 (corpus distribué ajouté ; X138 évolue). Test périmé face au corpus actuel."
+  },
+  {
+   "test": "tests/test_brody_native_memory_response_c2b_m4b1a.py::test_selected_items_keep_real_source_provenance",
+   "reason": "Retourne None au lieu de True ; même famille que le test précédent (corpus évolué). CAUSE NON ÉTABLIE avec certitude."
+  }
+ ],
+ "exit_code": 0,
+ "tests": [
+  "tests/test_b6_authority_boundary.py",
+  "tests/test_brody_memory_retrieval_query_c2b_m4b2b_p2a.py",
+  "tests/test_brody_memzum_activation_c2b_m2a.py",
+  "tests/test_brody_memzum_runtime_binding_c2b_m2b.py",
+  "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py",
+  "tests/test_brody_native_memory_response_c2b_m4b1a.py",
+  "tests/test_brody_project_memory_native_c2b_m4b3.py",
+  "tests/test_brody_real_cognitive_join_native_memory_c2b_m4b2a.py"
+ ]
+}

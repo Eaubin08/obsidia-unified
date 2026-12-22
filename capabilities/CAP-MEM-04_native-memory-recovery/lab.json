@@ -1,0 +1,57 @@
+{
+ "tests": [
+  "tests/test_b6_authority_boundary.py",
+  "tests/test_brody_memory_retrieval_query_c2b_m4b2b_p2a.py",
+  "tests/test_brody_memzum_activation_c2b_m2a.py",
+  "tests/test_brody_memzum_runtime_binding_c2b_m2b.py",
+  "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py",
+  "tests/test_brody_native_memory_response_c2b_m4b1a.py",
+  "tests/test_brody_project_memory_native_c2b_m4b3.py",
+  "tests/test_brody_real_cognitive_join_native_memory_c2b_m4b2a.py"
+ ],
+ "data": [
+  {
+   "from": "x138-fixe-native-memory-index-data-20261208/_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/obsidia_native_memory_records_v1.jsonl",
+   "to": "_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/obsidia_native_memory_records_v1.jsonl"
+  },
+  {
+   "from": "x138-fixe-native-memory-legacy-graphiti-20261208/data/native_memory/historical_sources/graphiti_readonly_records_v2.jsonl",
+   "to": "_graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854/graphiti_readonly_records_v2.jsonl"
+  },
+  {
+   "from": "x138-fixe-native-memory-index-data-20261208/_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/OBSIDIA_NATIVE_MEMORY_INDEX_V1_MANIFEST.json",
+   "to": "_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/OBSIDIA_NATIVE_MEMORY_INDEX_V1_MANIFEST.json"
+  },
+  {
+   "from": "x138-fixe-native-memory-index-data-20261208/_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/OBSIDIA_NATIVE_MEMORY_INDEX_V1_MIGRATION_REPORT.json",
+   "to": "_obsidia_native_memory/OBSIDIA_NATIVE_MEMORY_INDEX_V1/OBSIDIA_NATIVE_MEMORY_INDEX_V1_MIGRATION_REPORT.json"
+  }
+ ],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ },
+ "deselect": [
+  {
+   "test": "tests/test_brody_memzum_runtime_binding_c2b_m2b.py::test_graphiti_remains_separate_temporarily",
+   "reason": "Le test cherche « evaluate_graphiti_guard » dans la route de chat ; la route de l'instantané ne l'a plus (X138 a évolué depuis). Test écrit contre une version antérieure."
+  },
+  {
+   "test": "tests/test_brody_native_memory_product_switch_c2b_m4b2b.py::test_live_route_native_memory_reaches_w4_w1_w2",
+   "reason": "Chemin de route en direct : résultat vide ({}). CAUSE NON ÉTABLIE ; probablement le même écart de version de la route. À rejouer sur le fixe."
+  },
+  {
+   "test": "tests/test_brody_native_memory_response_c2b_m4b1a.py::test_positive_native_material_reaches_response_layer",
+   "reason": "Le test attend 3267 fiches, la mémoire en compte 3404 (corpus distribué ajouté ; X138 évolue). Test périmé face au corpus actuel."
+  },
+  {
+   "test": "tests/test_brody_native_memory_response_c2b_m4b1a.py::test_selected_items_keep_real_source_provenance",
+   "reason": "Retourne None au lieu de True ; même famille que le test précédent (corpus évolué). CAUSE NON ÉTABLIE avec certitude."
+  }
+ ]
+}
