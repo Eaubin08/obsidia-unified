@@ -124,6 +124,18 @@ def call(cap_id: str, function: str, timeout: int = 60, **kwargs):
     home.mkdir(parents=True, exist_ok=True)
     env = {"PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8", "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""),
            "USERPROFILE": str(home), "HOME": str(home)}
+    lab_json = folder / "lab.json"
+    if lab_json.is_file() and json.loads(lab_json.read_text(encoding="utf-8")).get("local_data_root"):
+        # La mémoire de Brody lit ses documents d'explication sous « <dossier personnel>/Desktop » : on lui en fournit un, vide de tout le reste.
+        import shutil
+        brody_home = lab / "_brody_home"
+        desk = brody_home / "Desktop"
+        desk.mkdir(parents=True, exist_ok=True)
+        for sub in (p for p in lab.iterdir() if p.is_dir() and p.name.startswith("OBSIDIA_EXPLICATION")):
+            if not (desk / sub.name).is_dir():
+                shutil.copytree(sub, desk / sub.name)
+        env["USERPROFILE"] = env["HOME"] = str(brody_home)
+        env["OBSIDIA_LOCAL_DATA_ROOT"] = str(desk)
     try:
         done = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", RUNNER, str(lab), function], input=json.dumps(kwargs, ensure_ascii=False),
                               capture_output=True, text=True, encoding="utf-8", timeout=timeout, cwd=str(lab), env=env)

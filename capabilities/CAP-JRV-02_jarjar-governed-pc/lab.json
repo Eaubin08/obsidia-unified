@@ -1,0 +1,21 @@
+{
+ "tests": [
+  "tests/test_jarjar_bridge_g3.py",
+  "tests/test_jarjar_bridge_v0.py",
+  "tests/test_jarjar_contract_unification_g7.py",
+  "tests/test_jarjar_governed_patch_rollback_g5.py",
+  "tests/test_jarjar_governed_rollback_g4.py",
+  "tests/test_pc_capabilities_v1_mutation.py",
+  "tests/test_pc_capabilities_v2_governed_ops.py"
+ ],
+ "data": [],
+ "clear_env_prefix": [
+  "OBSIDIA_KX108",
+  "OBSIDIA_KEY",
+  "OBSIDIA_ENV"
+ ],
+ "env": {
+  "LOCALAPPDATA": "{EMPTY_DIR}",
+  "APPDATA": "{EMPTY_DIR}"
+ }
+}

@@ -1,0 +1,2443 @@
+{
+ "snapshot": "x138-fixe-unified-runtime-20261208",
+ "overlay": "jarjar-governance-g7-20261002",
+ "copies": [
+  {
+   "path": "app/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "app/cognition/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a0f73344b78cfdf764cef10236192129ad81cefccfa4a63d24466041cc6d56e2",
+   "bytes": 83
+  },
+  {
+   "path": "app/cognition/b11/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6a9a6e08d4c3472a2cacd0b733196edb78b723d78911066a92c85c96e11e6917",
+   "bytes": 302
+  },
+  {
+   "path": "app/cognition/b11/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4360bcf145bef25b595f71f54c1e73f62fb658a683c3e9cb975ac8a93c2f2d25",
+   "bytes": 11398
+  },
+  {
+   "path": "app/cognition/b11/external_data_assistance.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e94085baffc2a3509635fd80219d1b919522a396ba32cf068397ca00bd22d364",
+   "bytes": 32811
+  },
+  {
+   "path": "app/cognition/b7/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "02cf80f976358949f1873be6ea59b08b9e1bad7015bc699bfe47ae49714fb831",
+   "bytes": 2183
+  },
+  {
+   "path": "app/cognition/b7/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2d0f12b11b5cc398815e1407c87ce4ab745223f61be7193834b82754a885693d",
+   "bytes": 10986
+  },
+  {
+   "path": "app/cognition/b7/detector.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d48fcc020c1f19b2c4f4cd157f803cda2cdd0d3d89f8a9538d78d42c3efdc3e7",
+   "bytes": 5505
+  },
+  {
+   "path": "app/cognition/b7/router.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "53a61b02561b3190cf71616c24840319e7537240f25d7de6ba94b3decd27ab48",
+   "bytes": 1250
+  },
+  {
+   "path": "app/cognition/b7/translator.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "251ad7ccd488ae7a4080564c2b2adb63e7562952ae6dae70ef6f6f780ca3fb0c",
+   "bytes": 4073
+  },
+  {
+   "path": "app/cognition/b7/validation.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "438cc32604a567e11b468d6f9365cc1e87ee427a17c1f751115fa4e75f4e3f22",
+   "bytes": 18567
+  },
+  {
+   "path": "app/gates/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "app/gates/gates.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e76fb95d2542fff5b928d6d48aec53af9499bc1df36336d4c16b020c0bc128ec",
+   "bytes": 5283
+  },
+  {
+   "path": "app/harness/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "90267c7f82cabb1731282446dc9d398d54c062d768cedea3b88fd01621fdcc40",
+   "bytes": 99
+  },
+  {
+   "path": "app/harness/state_explicit/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "776f9e4090679db29797093ca67f3fbbcf6508c7f614db5b998365d280b54513",
+   "bytes": 1417
+  },
+  {
+   "path": "app/harness/state_explicit/capabilities.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "03d2fd40ec6b91e91d93f1cfe657871b542ad7a032e4a0adc7d0314f2d817e7b",
+   "bytes": 1531
+  },
+  {
+   "path": "app/harness/state_explicit/context_assembly.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "42abcdd4489f26f33ce605a1f46987fa1e28721fe8a94ffffef868047f991545",
+   "bytes": 7302
+  },
+  {
+   "path": "app/harness/state_explicit/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "65333233e529d66839628dc1ec46d4d48e35c307edafbe09ab052b2fc4a9fbb0",
+   "bytes": 8384
+  },
+  {
+   "path": "app/harness/state_explicit/instructions.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ed76277c80234c356a5293167d25236e335cfe28bf4bb891248216fb401bbc10",
+   "bytes": 3451
+  },
+  {
+   "path": "app/harness/state_explicit/memory_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "8bbe9392db68f23364fb17ed04274ae297d8199f4c8a2d5b5d607db7fbbf199a",
+   "bytes": 2529
+  },
+  {
+   "path": "app/harness/state_explicit/projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6d1e8de3982666e7367d3baa7ad5e8a809879acd6221c273cc7de63ed4e3fc39",
+   "bytes": 4371
+  },
+  {
+   "path": "app/harness/state_explicit/registry.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "85711ff26e04d8c12b96cf687e8b907a3f9552f24de367c31515b2efa3557823",
+   "bytes": 1401
+  },
+  {
+   "path": "app/harness/state_explicit/sens_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4114634187e3d5656259b4685d63ec7094f2776d1bbf5ff8b289f1836ec18f9e",
+   "bytes": 6400
+  },
+  {
+   "path": "app/integration/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "49752bf84a64401e8a12a1e424f8a860ceeaf1ca3cc2fa892858e33fa605fd75",
+   "bytes": 107
+  },
+  {
+   "path": "app/integration/cognition_shadow_memory_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5ebdc757fdcb4916e6d258e54e46b35e19536c99e7f6a7a71d56c241459d12a5",
+   "bytes": 3497
+  },
+  {
+   "path": "app/integration/cognition_shadow_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9cb0307a89e1dadeaef6bbae5dfbcd45a804db202fd3793bae3f6e22833a4a34",
+   "bytes": 1503
+  },
+  {
+   "path": "app/ir/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "app/ir/unified_ir.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "322e68bd66c1189060e9bba5f48bbe8ada76f600c524cbc75c7612e653ffba1f",
+   "bytes": 11638
+  },
+  {
+   "path": "app/knowledge/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f79c03dc81d3d666d7ce649f1ed85824c8641083ead3a3cff890f5e4b20799f2",
+   "bytes": 107
+  },
+  {
+   "path": "app/knowledge/b8/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2d794e6432b39cd7e8cb4cd0a900c08e676d28c5cff038551bad7e0e27584bf7",
+   "bytes": 1977
+  },
+  {
+   "path": "app/knowledge/b8/artifacts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7b8388ea45b1b0149ae48263f981be3de8bdcdecc69958bfc8a191e00615908c",
+   "bytes": 3998
+  },
+  {
+   "path": "app/knowledge/b8/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f62191271ab8bab460fa6cffcab95f64f227fc21fb83aeabd9710f842b919c72",
+   "bytes": 5485
+  },
+  {
+   "path": "app/knowledge/b8/core.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "8d8efe1400eb9e84c5e90f32938f3ef05ebfee6efa5ab3206090e26b4162b06c",
+   "bytes": 31831
+  },
+  {
+   "path": "app/knowledge/b8/serialization.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4b555f45d256501ab3c81eb7afaf5f50da5f0fb598b1ced000d3093779cfd781",
+   "bytes": 5074
+  },
+  {
+   "path": "app/knowledge/b8/temporal.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "cb28204f89bddf0811707a4b4a53ed341e98337e1d38b4680fceeab3c2267346",
+   "bytes": 2222
+  },
+  {
+   "path": "app/router/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "app/router/decision.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "dce83eab15f7ec39a3ef73fc71c8165045a6cdf456f59a914def458b70d154b2",
+   "bytes": 9052
+  },
+  {
+   "path": "app/router/fact_resolver.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "873cbc784da5ea80d5b560d66b51a92e7d4a0da33534d12672bc1c046df4dec0",
+   "bytes": 3594
+  },
+  {
+   "path": "app/router/local_solvers.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "215d6e2da86a32f9d66d2b9be73be40c79674cf20c0af415247f89d065f0e5bf",
+   "bytes": 58206
+  },
+  {
+   "path": "app/router/model_triage.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "325c2bba370343afb3ed1025cf4a3ed878dc0361b1161483243a5dc769749f05",
+   "bytes": 6141
+  },
+  {
+   "path": "app/router/semantic_topics.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a11b7dd253aeb9886926aa5c32a00f4f5953c1d9e6429f0267b066bb8e585c3e",
+   "bytes": 2058
+  },
+  {
+   "path": "app/semantic/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ac5a61d711980c651139041f6af5c51ba92ed1fac7cfcd04a0a4d3f634b6bfe5",
+   "bytes": 783
+  },
+  {
+   "path": "app/semantic/closure.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "56985a7e0cbc4f0501ae5f682df80e52988cca6f2548383a262529a0e09b0ce4",
+   "bytes": 1393
+  },
+  {
+   "path": "app/semantic/constraints.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "df374facff2cef867f4320924e9266fe82373c2452f62e4e27403678847e3b27",
+   "bytes": 6086
+  },
+  {
+   "path": "app/semantic/frame.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d3f1220b3050f7f5bb55a8b3430cacc2687242e29d86f8038aefe85bcc77840e",
+   "bytes": 2379
+  },
+  {
+   "path": "app/semantic/lattice/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "3488ec32df27506056cdcec7b629d6b3136571742fbfc19ec96c2e8f781bdcbb",
+   "bytes": 869
+  },
+  {
+   "path": "app/semantic/lattice/communication.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "3c35aac56b0701c5a46ec50b572208b57e19051d0f59432828b22173c07faa08",
+   "bytes": 42390
+  },
+  {
+   "path": "app/semantic/lattice/complement_commitment.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "faaca000a866df5d41104906b3aa8d10cb489ea3feb1e8ecc74d59e810dcae41",
+   "bytes": 13149
+  },
+  {
+   "path": "app/semantic/lattice/event_coreference.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6726b1de8f8340855c84288fcc8425faeccbaba7cbc9c25ef489a6f896738f83",
+   "bytes": 5794
+  },
+  {
+   "path": "app/semantic/lattice/event_extraction.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "87ba7aaaaf50af241e4482e628decc84990d1942c2a2009eec11678eea1bb6a0",
+   "bytes": 13103
+  },
+  {
+   "path": "app/semantic/lattice/event_index.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ab968ffedd167700962048668e3d0d8bddddf35ed31d9f229316de22584777b9",
+   "bytes": 7218
+  },
+  {
+   "path": "app/semantic/lattice/event_reference_resolution.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "98cc75f8129f193232e2216ff6f4560d88a3b4b66d1821176e46c354dfaf0b70",
+   "bytes": 16806
+  },
+  {
+   "path": "app/semantic/lattice/events.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7917f0a94aca310ae0f021fad4366947c396b6d442c53cdd0e14b426d7837f92",
+   "bytes": 5332
+  },
+  {
+   "path": "app/semantic/lattice/flow_validators.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "68305cb65adaef201bc9311e41713a80a6cca50b4728a0eb5f048c80398f2614",
+   "bytes": 5951
+  },
+  {
+   "path": "app/semantic/lattice/ir_projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "972f244545913ac4d073545ea4703ecd737581809b3bb6ed9af80699ce5af28b",
+   "bytes": 4723
+  },
+  {
+   "path": "app/semantic/lattice/knowledge_event_extraction.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "35f781809d25e96744b54d41fcf9322cdf08cd277f32f1ead3a96cf0e8fc450d",
+   "bytes": 11876
+  },
+  {
+   "path": "app/semantic/lattice/language_flow_projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "753dcd6c12cd2aeff023af8d7518c20970024fcf298678f3ca39288707514ee1",
+   "bytes": 11927
+  },
+  {
+   "path": "app/semantic/lattice/lexical_corpus.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d174cb2eb7bd5f633b9bc238c0ec80b981adbab218292141bbd50cf94b93a99d",
+   "bytes": 12683
+  },
+  {
+   "path": "app/semantic/lattice/meta_event_relations.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "564542f8217189f735d99df6567a913d705c7f7822ee00528aa27763f77fc666",
+   "bytes": 17774
+  },
+  {
+   "path": "app/semantic/lattice/native_realization.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "822cb30a04942a5ef9658a3cbd47422aea42fdad7391dc51cd97bcce698b8a6d",
+   "bytes": 16209
+  },
+  {
+   "path": "app/semantic/lattice/observation_event_extraction.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d6a97b582f5d5cab420a9d939636101ed66aec4f04e38c208464b542755de041",
+   "bytes": 14098
+  },
+  {
+   "path": "app/semantic/lattice/occurrence_derivation.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "bb33a0b0a5f436a07f1b2e6516dee379459a4363d7cbd2e31a32041f08a8cd9c",
+   "bytes": 10560
+  },
+  {
+   "path": "app/semantic/lattice/occurrence_projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "84d1acabd9cb9d192b6926287a30a80e3533592c9730bc6619117c0b12ee8d39",
+   "bytes": 24442
+  },
+  {
+   "path": "app/semantic/lattice/ordered_meaning_flow.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1aae058df1ce713cc733d061241b24419ca6beeeedafc73179b470ea43b650b8",
+   "bytes": 10939
+  },
+  {
+   "path": "app/semantic/lattice/primitives.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "99e266885010948201ccf981faf88f9f862511d3a5b7b1efad2139acdcae1e35",
+   "bytes": 18064
+  },
+  {
+   "path": "app/semantic/lattice/projections.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "997a607bc89636b7cb1b5e831c2ee3d3d82f5a11c7887d8afedd460381b1da23",
+   "bytes": 7079
+  },
+  {
+   "path": "app/semantic/lattice/review_join.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "73c1b6caf03428c51bfb5f58ad1d9e468ed9ee783285e5c624666f487d1bfbf8",
+   "bytes": 15353
+  },
+  {
+   "path": "app/semantic/lattice/review_join_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2c6131194e2c72ff0dc17e3794d0da0c14a7aff1362c46980162e51ed15c6f9f",
+   "bytes": 25627
+  },
+  {
+   "path": "app/semantic/lattice/semantic_closure.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "06b8b702af2dc4ea569da567d100c0a1c3e660eb41af0263e51b0405641790e4",
+   "bytes": 3490
+  },
+  {
+   "path": "app/semantic/task_kind.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5860ed7803a28f99eae5e268ce7f973c967bbe71355e1bc0c1b201334b9a7e23",
+   "bytes": 5841
+  },
+  {
+   "path": "apps/obsidia_api/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f62b29841ec69f342dfb3abbbe4ea168f5e0ab93a7cde8e7ffc91c4ab7dc0685",
+   "bytes": 82
+  },
+  {
+   "path": "apps/obsidia_api/brody_adaptive_response_policy.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "3de7193c8a4eddbec8c9963dfbe9511fdd4c5f364e312a86c9134ced3b9fc2ec",
+   "bytes": 7625
+  },
+  {
+   "path": "apps/obsidia_api/brody_code_state.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "49d8e82db24c5bb80fc2fe0ea7a9ca7ffce423c347021a2b143e604d3943cc52",
+   "bytes": 15537
+  },
+  {
+   "path": "apps/obsidia_api/brody_cognitive_micro_core.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e9760910d4d76a89255e12586d2c8c19aeeb43af2cb4cf6af17c1e5ff8b98e65",
+   "bytes": 22295
+  },
+  {
+   "path": "apps/obsidia_api/brody_cognitive_resolution.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c612a2a9bdb186dbd3c60032edb60dfabfe7ffc30fd08607dd749e832ef3e42d",
+   "bytes": 13970
+  },
+  {
+   "path": "apps/obsidia_api/brody_desired_state_contract.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f3e17eb463c0e4196a55d03d50f9b11a25b43e6aff828c657193c86e597b9315",
+   "bytes": 7641
+  },
+  {
+   "path": "apps/obsidia_api/brody_desired_state_planner.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a47da88bcb844e18ba283df1471e880f5b95c2b1dc12d454f8aafe0a9d2063de",
+   "bytes": 13451
+  },
+  {
+   "path": "apps/obsidia_api/brody_domain_raccord_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "99f260e1036504b55dade51d349aa874694be20d1296656b65794d2a7f8d4dc6",
+   "bytes": 20449
+  },
+  {
+   "path": "apps/obsidia_api/brody_editorial_composition.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b9b45a155e2603228cc1fbb1d8d49682089cf07352894ad448260b128089a770",
+   "bytes": 67136
+  },
+  {
+   "path": "apps/obsidia_api/brody_existing_reverse_os_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "469f7db28226990c29d559047a5a2d20e8580e62efab419539dbc8d6f7eca4e8",
+   "bytes": 10417
+  },
+  {
+   "path": "apps/obsidia_api/brody_full_runtime_orchestrator.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "81b6cd76f2cf10cc668d415d5843396d6cb007dd6c6531f53c83b331558953b0",
+   "bytes": 16154
+  },
+  {
+   "path": "apps/obsidia_api/brody_gencoin_transverse_interface.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9973446dbd2339e0eb96af9b678d34bddb94411b3e93070a16aa30e21e507e80",
+   "bytes": 18996
+  },
+  {
+   "path": "apps/obsidia_api/brody_internal_observation_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7614487c934e2e118b13ae0e3fc61b5fbb65a7d5bb683cf2c9153697965158df",
+   "bytes": 12144
+  },
+  {
+   "path": "apps/obsidia_api/brody_memory_candidate_builder.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d7da88bdd10c308dce059a6bf3ff3cd1d6ad02196d60259da376c0a226fe0f80",
+   "bytes": 16710
+  },
+  {
+   "path": "apps/obsidia_api/brody_memory_education_packet.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "168a5e416d799d2aef7446206197a99eb1c297f185994ab8fc60779f6be122ab",
+   "bytes": 16086
+  },
+  {
+   "path": "apps/obsidia_api/brody_memory_human_validation_gate.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5ab2e6635bced8c45634758ebd164a630ea56c0f2b8d83a6504ad3946c55a4ac",
+   "bytes": 14789
+  },
+  {
+   "path": "apps/obsidia_api/brody_memory_readonly_packet.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "55134b77aa37e46b7530faceb4e25777917c020082b54020e0fa9359e9d07590",
+   "bytes": 6296
+  },
+  {
+   "path": "apps/obsidia_api/brody_memory_replay_packet.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f5da7074de99d7c03ff87311d9cda3981fb100783b6b8a0341923948c4162b5a",
+   "bytes": 16312
+  },
+  {
+   "path": "apps/obsidia_api/brody_memory_trace_extractor.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2073722ef1b07bfb683408957d91c7c4e31a4fcc957840109e64479cdf595f46",
+   "bytes": 20518
+  },
+  {
+   "path": "apps/obsidia_api/brody_memzum_activation_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "60acd82a94b4f1670b2e5b7299c671fa30bfaad0e4e407ff65bfeef6581886b6",
+   "bytes": 5002
+  },
+  {
+   "path": "apps/obsidia_api/brody_neural_generation_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "accac90eefe5dc3038b8d3d4753d88641b70b272e548854c72c79927d67590d3",
+   "bytes": 23144
+  },
+  {
+   "path": "apps/obsidia_api/brody_obsidia_native_memory.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "56d63675fbdc6271bedea2b02427ef90166cb96bb2881c715cb5e8c73f158fd5",
+   "bytes": 32438
+  },
+  {
+   "path": "apps/obsidia_api/brody_operational_proposition_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "0de3d9557415a5395dad159787aa1ec0006c59d04ab0a27be3fb8b3ef1f1c166",
+   "bytes": 40173
+  },
+  {
+   "path": "apps/obsidia_api/brody_pre_reasoning_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "76d85240645b419b0482ef33ca34432a1ec38d9d284898f939ca2a4a802c6a4d",
+   "bytes": 10581
+  },
+  {
+   "path": "apps/obsidia_api/brody_readonly_intent_guard.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "79f40d0e6f9ce5339fffda8772a54e93546fb0dfcccb64c09661843226e85a60",
+   "bytes": 5343
+  },
+  {
+   "path": "apps/obsidia_api/brody_real_cognitive_join.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4a4c495ba225beb90e9ddeeee5f5b4fb3ee99f0e8f97a8c5f481d5913200484e",
+   "bytes": 55794
+  },
+  {
+   "path": "apps/obsidia_api/brody_real_response_cognitive_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b1dc50a3fef08da777106241bbf4c9b4b850c55387352c4acc7275145cb904f6",
+   "bytes": 4699
+  },
+  {
+   "path": "apps/obsidia_api/brody_rights_authority_matrix.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "933bce4208673a17949cf0fc7965a796f89775c039de8abf13f1d541f30b0d85",
+   "bytes": 21573
+  },
+  {
+   "path": "apps/obsidia_api/brody_semantic_query_router.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b0b66560f8da43cf314842c93ffacb3a7f670383d239595498526e5ad7b86f3b",
+   "bytes": 24783
+  },
+  {
+   "path": "apps/obsidia_api/brody_structured_response_engine_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "dd6197fff1b755f0f43cb267166561141b33e4d47e478a7a96734aa23291833b",
+   "bytes": 6416
+  },
+  {
+   "path": "apps/obsidia_api/brody_tree_signal_packet.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "35ba2c8fece45ca94eb369698e4d468dc90f3855b8ba4bae8ce33f4095e388a5",
+   "bytes": 4904
+  },
+  {
+   "path": "apps/obsidia_api/brody_true_voice_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "bee0d2eab53e2691c801aec865ace439e89fc8be5221f285b1fe4dcb499953c4",
+   "bytes": 185669
+  },
+  {
+   "path": "apps/obsidia_api/brody_user_expression_calibration.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9dcd8541ebad851487bd4e241f4466240bccb2f674a813d3c42f7bf22ce15334",
+   "bytes": 56455
+  },
+  {
+   "path": "apps/obsidia_api/brody_v1_4_12a_final_answer_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "752a94af26ac7f45ace4acb1cdc6f4a03f6ba4df6c7fd57e8d0091f6a6c435c2",
+   "bytes": 59713
+  },
+  {
+   "path": "apps/obsidia_api/routes/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "08a880cf47823a6018d49f988fea584ebfb3606588cba3284130e42a13f4577b",
+   "bytes": 38
+  },
+  {
+   "path": "apps/obsidia_api/routes/os_trad_ir_reverse.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5293249435173f168f8a02dd6d70117099acd49df384c840d0e6b022570e6061",
+   "bytes": 15084
+  },
+  {
+   "path": "apps/obsidia_api/safe_response.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "217201b126fdee4794be7ba3aedaa80282a4a4adcfb5ce97d8c674378f918de4",
+   "bytes": 5141
+  },
+  {
+   "path": "brody/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c93efefc5ea03bad9761248093cae79aad8c9e5d8111816e4007b061f3904c75",
+   "bytes": 92
+  },
+  {
+   "path": "brody/agents/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "eb88d0a9a4dc91dade4cc44e59ec76b2a5d2e9937e9ad029c338d74c94502826",
+   "bytes": 1858
+  },
+  {
+   "path": "brody/agents/agent_contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "89ce63dae31e411c75be3f6d1e673c358f527d7b37aceb8564e6a330cde98380",
+   "bytes": 1883
+  },
+  {
+   "path": "brody/agents/common.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "8a0d1107ae240b4f665995e0eb71b6e6d68f6e9aea97aee2b424cf65b5f4cd14",
+   "bytes": 214
+  },
+  {
+   "path": "brody/agents/obsidure_decomposer.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d2c3adbfc449a783efa6296295968d9b9044bdc4e9507ace46aa6a6be94b6944",
+   "bytes": 4444
+  },
+  {
+   "path": "brody/agents/obsidure_desired_state_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9ef110cef76fd551de5175624b39c68d74c7da178953f3b5e3b998809013883c",
+   "bytes": 8946
+  },
+  {
+   "path": "brody/agents/obsidure_math_memory.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "cecd9212123af1cb8fa9c2956b3b073af8f67bd42b02f5e01e9f33e782fc7024",
+   "bytes": 3680
+  },
+  {
+   "path": "brody/agents/obsidure_native_engineering_consumer.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7e24f8bf63f8430045611f6231bc06e72e9220e261b1a9722b734fc122e8683c",
+   "bytes": 46861
+  },
+  {
+   "path": "brody/agents/obsidure_native_executor.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e49652809cc577d977bbe976a3a685d7e144de40c723a5140f5c907176c319f8",
+   "bytes": 7896
+  },
+  {
+   "path": "brody/agents/obsidure_plan.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "611724188b4ceea909095ad691e0597bcac062e084c38552d7d0a22c5f49ff3b",
+   "bytes": 6497
+  },
+  {
+   "path": "brody/agents/obsidure_repair_contract.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5e9841917270c4b2180f7018101bb66062843921f9f09781b61c6c0f4b7e1be1",
+   "bytes": 16567
+  },
+  {
+   "path": "brody/api_server.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "dd57b0834e466730a9e30327dfe90d3dc55d9863d8c317a36e7b86dc02af68c8",
+   "bytes": 14806
+  },
+  {
+   "path": "brody/cognition/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7e0ea8f09a2cb5f7b50b62f079cd2cde6bc67a2be7f4edd07cc2535dd1a0b1a4",
+   "bytes": 11482
+  },
+  {
+   "path": "brody/cognition/balance_engine.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ad410ab4308622a0492c83d05cbe904729c087e0246e9d60629cdd29063ef5fd",
+   "bytes": 15521
+  },
+  {
+   "path": "brody/cognition/ltcu_plus.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "17b46e169374c4c25c57ae1ecf1cc249093fb7a81dbf2e5f5239b13644eb14c2",
+   "bytes": 2933
+  },
+  {
+   "path": "brody/cognition/micro_core.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e9760910d4d76a89255e12586d2c8c19aeeb43af2cb4cf6af17c1e5ff8b98e65",
+   "bytes": 22295
+  },
+  {
+   "path": "brody/cognition/point_cloud_21d.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "fe64e165c40dd6bace5077211759b0ca4c27f23eb88e6c3c0359c6fc91d7d198",
+   "bytes": 15504
+  },
+  {
+   "path": "brody/cognition/pre_reasoning_calibrator.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "eba30299efd62bc42062b6796f23603d3b4c1350d0d2e422785a029deb738f6f",
+   "bytes": 5404
+  },
+  {
+   "path": "brody/cognition/pre_response_calibrator.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4167773ed45c903bec66de71f4744c927cb422469569fdcacaff2f6db16ac82d",
+   "bytes": 5071
+  },
+  {
+   "path": "brody/cognition/shazam.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b0a2616fb1de25f8cfe1be3b1c8803f60237b42c6adf8d6580b2ccffdcb53b55",
+   "bytes": 5728
+  },
+  {
+   "path": "brody/cognition/trees/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "85f59cf65b96a0fc3dd1b1aed64ab197ac6dfe4f136a428da4db52f00a061e63",
+   "bytes": 1253
+  },
+  {
+   "path": "brody/cognition/trees/dominant_trees.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5a08a1432f5cfa2cac3b60d55cfed7635a98f6b3b83b1acd4c3818c87ba88487",
+   "bytes": 3586
+  },
+  {
+   "path": "brody/cognition/trees/memory_world_mapper.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2a845bf1e5516f5f634e7e00be41a0759c57ba3e244545dade2ceaaba52a8208",
+   "bytes": 2622
+  },
+  {
+   "path": "brody/cognition/trees/shazam_cognitif.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "32693af6141fe9617556f5c5b703d7f509aceb7165db0c66cd57b5337a40830f",
+   "bytes": 2071
+  },
+  {
+   "path": "brody/cognition/trees/tree_activation_vector.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "bbed677d404aac548e9b46d9f09b8b134ab4f081092ac2938c57d8b15392fb55",
+   "bytes": 1555
+  },
+  {
+   "path": "brody/cognition/trees/tree_registry.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "26aab27459e0554817d08aaabe2d377f8e8d07696b7b5833d602d9e65f8a9097",
+   "bytes": 8271
+  },
+  {
+   "path": "brody/cognition/trees/tree_signal_packet.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "587a03e4926a9b14576f1af220f91132c40a02ec0968291c870090841e4e5617",
+   "bytes": 4164
+  },
+  {
+   "path": "brody/composition/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "14f4533abe60595c2eaedd4c3a0ae6684079872df9bad442e482d9a9f87577cb",
+   "bytes": 3102
+  },
+  {
+   "path": "brody/composition/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ed6ab8c78a9d4c8fed158fb610e71df7c66a15c8d7c828726fc194dd221b2b41",
+   "bytes": 3724
+  },
+  {
+   "path": "brody/composition/e11_consumer.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "8001fbabf35884fcd24eefaa914630bc1c6db7c8948c2c51bef772bba07be446",
+   "bytes": 13635
+  },
+  {
+   "path": "brody/composition/e11_receipt_diagnostics.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "0164c5f443516f2f5f4ea85ac6047671ed26520659ad728de16e8dd7b6fe551d",
+   "bytes": 9155
+  },
+  {
+   "path": "brody/composition/editorial_cleanup.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a7f75daafc62a826db2169239dca4654a081707332bd5f748b16d5f036583de7",
+   "bytes": 1941
+  },
+  {
+   "path": "brody/composition/editorial_intent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "658c1052eea7018cb2a369699f3406d8269af62d603f7e119902f9c6ae6f182d",
+   "bytes": 903
+  },
+  {
+   "path": "brody/composition/editorial_planner.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c0af5c14c3d2e1ffd86d60f66c3feae80caf728a2993e8deaab0a2bf14b754b7",
+   "bytes": 28508
+  },
+  {
+   "path": "brody/composition/local_engine.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c3068f7a743934a8a2567d8b00a7350d59d021864301e0b4736e6fd404573a82",
+   "bytes": 4707
+  },
+  {
+   "path": "brody/composition/qwen_executor.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5dd68527f0b2163e1e87195f3bd7eeb48ba6e78a2e76d8874bb30b9d84ee35c8",
+   "bytes": 5218
+  },
+  {
+   "path": "brody/composition/studio_contract.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6ee6f5cd8a4eac337f315a61945d9e7848ee69fd6ea306bdc1b229a53498ff87",
+   "bytes": 1851
+  },
+  {
+   "path": "brody/composition/true_voice_epistemic.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e504ac12ea8b850a40a4f5274ac09cbac017bd8862bc545006e081ac2b82beb8",
+   "bytes": 16029
+  },
+  {
+   "path": "brody/context/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "8e7d9eb14d991d40abec9993df96e0f586ec9210c0e69244de87444c89461aad",
+   "bytes": 3160
+  },
+  {
+   "path": "brody/context/agent_result_cognitive_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "23e327ebe23e1be7b76912c0f5a24a2db5ce7dc43e29e2affa675922cae05a29",
+   "bytes": 4383
+  },
+  {
+   "path": "brody/context/brody_cognitive_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "568dd91ba3c1ac8208f0f85cefc6ef81be38f16a5f575773f31abee588ffa761",
+   "bytes": 4101
+  },
+  {
+   "path": "brody/context/brody_response_contract.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a7470189efca34c6f4b2f1f101e2e1a6f6653c3f764067a72ada826a5f2297a4",
+   "bytes": 3006
+  },
+  {
+   "path": "brody/context/capabilities.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "864a8583bb8d28fd5010b82468d12a82e8b1155660ea148e8a5b8f6c0fe80b09",
+   "bytes": 1493
+  },
+  {
+   "path": "brody/context/cognitive_context_to_runtime.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "bcf9e1210a7d5b92cdaf0c9b1081697162f1b1360ce9ba39ddb715243e794e59",
+   "bytes": 3967
+  },
+  {
+   "path": "brody/context/cognitive_x108_admission.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "43082ff529f76bbeddf2a4fe7f7a5d70e85eaa6c7146cf5f2f49e809e7c20f56",
+   "bytes": 3615
+  },
+  {
+   "path": "brody/context/context_assembly.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e5e27dcadd2d56f3470dae34c7371a9f78dfff353790b020518c8c3412cc663d",
+   "bytes": 7237
+  },
+  {
+   "path": "brody/context/context_packet_v2.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "0dfb3ec11225c24877e77a81193eb133068b8087d81e3e0eb658aa5990af6d58",
+   "bytes": 4212
+  },
+  {
+   "path": "brody/context/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "65333233e529d66839628dc1ec46d4d48e35c307edafbe09ab052b2fc4a9fbb0",
+   "bytes": 8384
+  },
+  {
+   "path": "brody/context/instructions.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "03f9ae3834ec8780e50b6c286ed40a31a090489f459cff9b840861334dd03099",
+   "bytes": 3438
+  },
+  {
+   "path": "brody/context/memory_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7ed5cc1f44871d1343c5514315913930927c7a48ce663337546645f0b641e015",
+   "bytes": 2832
+  },
+  {
+   "path": "brody/context/memory_retrieval_cognitive_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "846f4749c2cd66a4bfd95fe6383b43aee9f43279783fccc66998e316cda82c03",
+   "bytes": 10425
+  },
+  {
+   "path": "brody/context/model_evidence_cognitive_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "81ac81c2b56ebfdb3238b811c038f7b723208a813f3fa816db43e8ff9d8024ac",
+   "bytes": 6102
+  },
+  {
+   "path": "brody/context/projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9583c7221cd9072352a587131fa70d9d1f4e3fcd43d78b62534ec077ab0a4432",
+   "bytes": 5599
+  },
+  {
+   "path": "brody/context/registry.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a0f784805e2fe9c8b86c9907abaf622dbc9c77739dd09d2923ccef086c70f257",
+   "bytes": 1388
+  },
+  {
+   "path": "brody/context/rights_matrix.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "933bce4208673a17949cf0fc7965a796f89775c039de8abf13f1d541f30b0d85",
+   "bytes": 21573
+  },
+  {
+   "path": "brody/context/sens_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2b5af7f564e4282478b7c52615c65d22593ed8197e35570a897109810c958ba8",
+   "bytes": 12503
+  },
+  {
+   "path": "brody/context/session_followup.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f62ab7d3977c07dad70373ff7c4e97a5d2ad33fa00d41b353fa6e3d9af1c7990",
+   "bytes": 15528
+  },
+  {
+   "path": "brody/context/sigma_readonly_signal_cognitive_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "22346184fdf5364e081b8e0f6e3a7a95ffccb6e5ce0c354a39a15a979069d34d",
+   "bytes": 4439
+  },
+  {
+   "path": "brody/context/tree_signal_cognitive_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ec5b9612bd7754c4e8d6467cb76f64dd40b0bf319a05f60897db76f0dbf9ba6e",
+   "bytes": 3306
+  },
+  {
+   "path": "brody/core/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4513b636818791f3aca9ebcbcaaf59943c6ab74270497547508dff9035d7e4fc",
+   "bytes": 727
+  },
+  {
+   "path": "brody/core/exceptions.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ddcc1757002c41dcbfa05e56a6d28534b2e9d764f3b6c578585cc7bd47d9c940",
+   "bytes": 676
+  },
+  {
+   "path": "brody/core/paths.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2b6bf86b85051dd0d5c7fb3af67f06bd4950c6f64c2e28bae3516406e905f100",
+   "bytes": 1941
+  },
+  {
+   "path": "brody/graph/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6dafb2a6b41696bce1f00b0bc2b504769260e3973324b01f876a51cbe65f6b9e",
+   "bytes": 1318
+  },
+  {
+   "path": "brody/graph/cognitive_graph.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ff516510002529a34c6bd110556288fcd00d57da16fea057006e94a2e9e3231c",
+   "bytes": 4610
+  },
+  {
+   "path": "brody/graph/native_csg.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1f2c9c86b306c5a3a8249221ebbf4c61d065e8218928b769d2f3ad3e44a721ae",
+   "bytes": 4482
+  },
+  {
+   "path": "brody/graph/relational.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "844a03bab0507fa5c657ee879c4a74379a5f146a4822da647f046da7a3778e82",
+   "bytes": 3967
+  },
+  {
+   "path": "brody/ir/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9fd863fc07e8f289f06d054ed5caa22365b0af50c51fbb9d22ad91deb137f00d",
+   "bytes": 534
+  },
+  {
+   "path": "brody/ir/hanzi_canon.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "bdf1e0263bdc232a3233052e7fb92b5be6058bde93eca27983af3b852d08d609",
+   "bytes": 4211
+  },
+  {
+   "path": "brody/ir/obsidia_os0_ir.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "3a2a4b45aa6f32063ae7b867a4fad093fd040ca392fd8a890ebb85aef6bb9771",
+   "bytes": 6216
+  },
+  {
+   "path": "brody/ir/os_trad_ir.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "94edefa4e6fc37e6305d8a0dbfcf74d60876acce6b44e429afd8879924055d9f",
+   "bytes": 11197
+  },
+  {
+   "path": "brody/ir/reverse_os.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "72c2edbdd91ad99a39011c3636b96eb4d8f1829575fbed3bbb307bbd29ed1061",
+   "bytes": 1492
+  },
+  {
+   "path": "brody/linguistic/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ade5205df189ff3df569bc641994931dbf628fe97851eaa7ad2881330f48fa8a",
+   "bytes": 3465
+  },
+  {
+   "path": "brody/linguistic/adverbial_domain.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e21b40ff913453779beae5d4d906e9af9996f938dd32f2b4c374b89c1db1d6d7",
+   "bytes": 1488
+  },
+  {
+   "path": "brody/linguistic/communication.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b892f7a5d0cfc23ae8eaa38f0a56de0867cf845b30995ea60e7c302a755d7f67",
+   "bytes": 42525
+  },
+  {
+   "path": "brody/linguistic/complement_commitment.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "faaca000a866df5d41104906b3aa8d10cb489ea3feb1e8ecc74d59e810dcae41",
+   "bytes": 13149
+  },
+  {
+   "path": "brody/linguistic/english_grammar.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "954f66e3cb1dcedc5268751db5dbb93470016c811f7ffa05c11f9b81b118b9dc",
+   "bytes": 98059
+  },
+  {
+   "path": "brody/linguistic/event_coreference.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6726b1de8f8340855c84288fcc8425faeccbaba7cbc9c25ef489a6f896738f83",
+   "bytes": 5794
+  },
+  {
+   "path": "brody/linguistic/event_extraction.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "45060f9fd89e2f4b5215b1bb8b8557fa9d4218e1d6205c23f295edce7857ab0e",
+   "bytes": 13083
+  },
+  {
+   "path": "brody/linguistic/event_index.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7e8ded50619ab8fd2d3feaecd0c0161e63a03c0060c2df581aa253272de1c1f0",
+   "bytes": 7198
+  },
+  {
+   "path": "brody/linguistic/event_reference_resolution.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f55d26b6a424cd1ac4136acac9c92ee2b7a9ee5d010c1d71f3961db9c22763d4",
+   "bytes": 16782
+  },
+  {
+   "path": "brody/linguistic/events.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7917f0a94aca310ae0f021fad4366947c396b6d442c53cdd0e14b426d7837f92",
+   "bytes": 5332
+  },
+  {
+   "path": "brody/linguistic/f10_foundations/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "38c80bfe732e504cd91a2915e84dd07832a258cec14d2c26315a846a871089b0",
+   "bytes": 42
+  },
+  {
+   "path": "brody/linguistic/f10_foundations/native_forge/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "97d1ca022b6d6abed77f53eb2c785db3c713fe48f75ef3f56900243575ecfada",
+   "bytes": 52
+  },
+  {
+   "path": "brody/linguistic/f10_foundations/native_forge/x61_x80_scientific/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "bd9303e03e25421c3e1349a0569d136fa77d65c42a603cfca7929d16243857bd",
+   "bytes": 44
+  },
+  {
+   "path": "brody/linguistic/f10_foundations/native_forge/x61_x80_scientific/x66_clause_scope.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "220f4856bed44b30aeb8c55c4af64755ac5a2096a3575e3d4dcf167fdc5f537e",
+   "bytes": 2142
+  },
+  {
+   "path": "brody/linguistic/f10_foundations/native_forge/x61_x80_scientific/x66_x68_producer_projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "974ea9a0039f5cc44e2e206038903b73c0251c88819a8825da2699c39baa3708",
+   "bytes": 6521
+  },
+  {
+   "path": "brody/linguistic/f10_foundations/native_forge/x61_x80_scientific/x68_reference_candidates.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "433ab6c4b5a1e07ed30f705b98b7bcbf56628aa06bdfe652c32f31aff234d7ce",
+   "bytes": 7229
+  },
+  {
+   "path": "brody/linguistic/flow_validators.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "68305cb65adaef201bc9311e41713a80a6cca50b4728a0eb5f048c80398f2614",
+   "bytes": 5951
+  },
+  {
+   "path": "brody/linguistic/freedict_phonetics.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1fcb301908b53da054d51fa8bfea6a15676e403a6c92a86f1b872cca1f937799",
+   "bytes": 28673
+  },
+  {
+   "path": "brody/linguistic/grammar_methods.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9dba2d36b8f829d6b6dcb8f4264b1d28adfa1e29906a8ff92811ca73193cc49e",
+   "bytes": 9751
+  },
+  {
+   "path": "brody/linguistic/ir_projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9f564ddfe87626005975b160042bf2efb52fd08a6baa48fd0bc4b69b8bf9441c",
+   "bytes": 4719
+  },
+  {
+   "path": "brody/linguistic/knowledge_event_extraction.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4692a8d68e0965dce6dfe4da8358adce6dac5120f8251e32a14bd2470acec088",
+   "bytes": 11848
+  },
+  {
+   "path": "brody/linguistic/language_flow_projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "672e32d98b0907f513e52848cec3fcaebde6a36e17ba5f28460f9ae8f839b9da",
+   "bytes": 11915
+  },
+  {
+   "path": "brody/linguistic/lexical_calibrator.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "27fabff80d5c7c70af29247c8446f1e122b74742bc140d63da5fc5ebdfff4956",
+   "bytes": 8786
+  },
+  {
+   "path": "brody/linguistic/lexical_corpus.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6f40c331bbd2d97036f5c5d0b62bbcfefd3f0af01fcb71ab9db081bf566fc7d9",
+   "bytes": 15578
+  },
+  {
+   "path": "brody/linguistic/lexicon.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "431507255c296cbdbb5e181ea173c87cf8ad223799fd83913ea733b5663b3f6b",
+   "bytes": 22009
+  },
+  {
+   "path": "brody/linguistic/meta_event_relations.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ec1785649bdc3038abffc83e567e578112d7e025850e3c12c86d9a373d37abe3",
+   "bytes": 17742
+  },
+  {
+   "path": "brody/linguistic/native_grammar_correction.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "da8a5f6bc49028ca6067491e759215c3ef493696cec908ab92518d9bfbc3ec91",
+   "bytes": 18660
+  },
+  {
+   "path": "brody/linguistic/native_phonetics_f9.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d805f44d40c7dfab9cba0d793ab1326aaf512fb9d9a3515949e723103c1f4b03",
+   "bytes": 10212
+  },
+  {
+   "path": "brody/linguistic/native_realization.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "cb9bf7ccba0250ef3ffa05a087a5edbeb58a8969e1e790a3a2293de140ec2cec",
+   "bytes": 16205
+  },
+  {
+   "path": "brody/linguistic/observation_event_extraction.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d06002a2b1eaa87877035b65f642d047c7599cfbe679adc99764ea0cd31507e7",
+   "bytes": 14066
+  },
+  {
+   "path": "brody/linguistic/occurrence_derivation.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c0c31efda9ae2fc9a3a25ce03e93137b8a8229f0b82fd9dba81ed6a84ac7e27c",
+   "bytes": 10556
+  },
+  {
+   "path": "brody/linguistic/occurrence_projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e7e3102b9e5eaf92e7fb0f939f163e2b069b0c9a166596c1861cde96bfa91584",
+   "bytes": 24426
+  },
+  {
+   "path": "brody/linguistic/ordered_meaning_flow.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "0c12dfadf37ccae90c67f2ea4f266d30cf608e9de4e37dfb32a385f28f9d998d",
+   "bytes": 10931
+  },
+  {
+   "path": "brody/linguistic/primitives.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "99e266885010948201ccf981faf88f9f862511d3a5b7b1efad2139acdcae1e35",
+   "bytes": 18064
+  },
+  {
+   "path": "brody/linguistic/projections.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9b9e976d1b8a059cc8ef1bbce9c7b118d09f081f16e91050456135afd5dcc8ab",
+   "bytes": 7075
+  },
+  {
+   "path": "brody/linguistic/review_join.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1ba4b6a2d58d32b1e07c1c16da76383785f0ce73c2b2b11d8083b07c1a2325e4",
+   "bytes": 15317
+  },
+  {
+   "path": "brody/linguistic/review_join_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "de420903d35ffb4bd54a70048775763e9ac15f435ef06844332f8dc779373536",
+   "bytes": 25599
+  },
+  {
+   "path": "brody/linguistic/semantic_closure.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "75febcc79bd61e9a919bf37533f4f39c688701e22fd3635ab00a1dc8cd687022",
+   "bytes": 3470
+  },
+  {
+   "path": "brody/linguistic/structural_deciphering.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "0bb0137ab4b3f47156f80b23d1a017d134a4d518b95fc540c2f4c1b04e11be68",
+   "bytes": 15000
+  },
+  {
+   "path": "brody/math/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "eff14ab0bae0b0b4aef693d832a5dbf8a7f983c68d4292d1587e2c30e7d15ce1",
+   "bytes": 3483
+  },
+  {
+   "path": "brody/math/causal_chain.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9213bc5c34ce6207a243f7f2e60f6525905d417b4458180cc9260360964426af",
+   "bytes": 3165
+  },
+  {
+   "path": "brody/math/decision_ticket.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "00f7a2768fdbdcbbe0d0f1a04d036af649a58a68f824da3c9f51b69746172770",
+   "bytes": 2465
+  },
+  {
+   "path": "brody/math/drift_classifier.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ca3c3e7d548af77ee0a61091bfbde95cd50f3e84a7e0091f665c8ee197ccde9d",
+   "bytes": 2221
+  },
+  {
+   "path": "brody/math/governance_partition.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "da5f17a94eeae9cc836ab7cf0408782b90af84432eb7aee3aa65734cf7db2581",
+   "bytes": 769
+  },
+  {
+   "path": "brody/math/governed_state.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "02ec7cf8290165b4543c9d196431dbc516e18ca87d0de56f40883308f9219540",
+   "bytes": 1605
+  },
+  {
+   "path": "brody/math/ist.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ee8922b773f52f52ae1deaddfc32bc25d9d2cb53e4a1aa4782e39c04f22b1431",
+   "bytes": 2996
+  },
+  {
+   "path": "brody/math/lyapunov.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4d9a90d62923cf0be24082d179bfb4b7e84187062d6140e9405f201788dd92b9",
+   "bytes": 1414
+  },
+  {
+   "path": "brody/math/multi_agent_consensus.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "99c7db06f3061b78a690feff0c802763dbf4bf793ad3b2250007753f3c711f69",
+   "bytes": 1561
+  },
+  {
+   "path": "brody/math/obsidia_system.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "baf026d61a4a210ef3d7b7c8b72f2e3eca1c7cea09483ab34c4a7245805430d8",
+   "bytes": 3399
+  },
+  {
+   "path": "brody/math/omega_space.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "313462a3826db714f7b29d1e0be805d8f61493d0b0b817d96eb19a1cc2e1f2b7",
+   "bytes": 3032
+  },
+  {
+   "path": "brody/math/phi_graph.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "893832d6092130e821075ae34ea602940e4bdcc019a34583c6fcfed6ef7e9006",
+   "bytes": 3257
+  },
+  {
+   "path": "brody/math/proof_of_governance.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "591571be485d92c036060ecc4495b48065c191a8fa66471dc6f615023e426938",
+   "bytes": 2525
+  },
+  {
+   "path": "brody/math/trust_path.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "423aa89180d309cfc8b68d38dc22daa7715cd9ead25eb2f65955264eaa8c8978",
+   "bytes": 2250
+  },
+  {
+   "path": "brody/memory/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6247676fc4c17277744031df223b870884d3ea4416b64f35d18ee68ed4a6a6e5",
+   "bytes": 2666
+  },
+  {
+   "path": "brody/memory/ars_ard.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "49e436bffc579ea30fd3f08702a0dfd5fd87ee3a32bc31c63a0a5c574a2e67a6",
+   "bytes": 4304
+  },
+  {
+   "path": "brody/memory/continuity.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "cf0c54551a76d9284c2a48cb3372566a0db5766b1d24cae8bdf77d1e2808d7ea",
+   "bytes": 3481
+  },
+  {
+   "path": "brody/memory/fractal.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f715e52c51a8ad6609604028c898d02508c2a3ea7210e6b04beb81d596c5ceb8",
+   "bytes": 4157
+  },
+  {
+   "path": "brody/memory/method_contract_registry.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "fd8f2b0f5e6142bafb6e4d02ee791084f35e11c856e1da1b095b9d8e8ceba208",
+   "bytes": 6602
+  },
+  {
+   "path": "brody/memory/native_reader.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "06276aa6cef88b050f502bf56891c3caa8b507f2965b85c816fa4e6564dcc9fc",
+   "bytes": 34026
+  },
+  {
+   "path": "brody/memory/srl.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "22a3b4444f647b7cdd91f96dd7ca94f9a300d34e0066650a340fe3b1878520f0",
+   "bytes": 4064
+  },
+  {
+   "path": "brody/memory/sufficiency.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e16fb5d8bf497fe75e9bd90635d739270bc43028146af771f4d6e380396e6541",
+   "bytes": 4544
+  },
+  {
+   "path": "brody/memory/swarm.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b149fc843b6064de6f3c9e286c812e78540326495a432f4378098a562d90b1ff",
+   "bytes": 5628
+  },
+  {
+   "path": "brody/methods/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1a08bdbbf0dc5929aabf623f92ca20b97ec0b0cd7c8449c1282b4b5470b4955a",
+   "bytes": 1038
+  },
+  {
+   "path": "brody/methods/registry.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "71d32bb115f896bc5b82a3a9f6dde1e5091c5ecd9c5fdb9473dfab08dfdafc5f",
+   "bytes": 17287
+  },
+  {
+   "path": "brody/methods/selector.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "636016c94986c83deec20dd3e16d58f2e6931777f9bc2e18132bb233b123539f",
+   "bytes": 9144
+  },
+  {
+   "path": "brody/monde/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5db545b62e127ea729e35c2208bdfd492e6486a211fc1030ad3b852095e9ba08",
+   "bytes": 525
+  },
+  {
+   "path": "brody/monde/world_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f437ada33e0fd7f6836e5fe7852182e36b19d6bc4244d53ad47247281155ee23",
+   "bytes": 47793
+  },
+  {
+   "path": "brody/orchestration/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "51323475e5b98116e36f56419f5e1aa9bd7f4d10f07968954ec20e5e841b5ed8",
+   "bytes": 2961
+  },
+  {
+   "path": "brody/orchestration/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5a5ecbb794d9a0a60caa2752c81d52985e2be45fc9148a8e93eec9447a225cdf",
+   "bytes": 10014
+  },
+  {
+   "path": "brody/orchestration/qwen_fallback.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "bdb9a514628e8450bddf0f6c46d831118e1bf9814f54985b42e52444e4fed51a",
+   "bytes": 8946
+  },
+  {
+   "path": "brody/orchestration/readonly_intent_guard.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ee2d35a0e3fae6b3709c1b5573f7bacef031c0f9fa353153c62b96d30d346c4b",
+   "bytes": 12136
+  },
+  {
+   "path": "brody/orchestration/router_core.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b57b4ad4b8ddd299fc259f27b5c2f8cb92dfd990cc45e6c0f28e82ed31ff0c81",
+   "bytes": 57345
+  },
+  {
+   "path": "brody/orchestration/semantic_query_router.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b0b66560f8da43cf314842c93ffacb3a7f670383d239595498526e5ad7b86f3b",
+   "bytes": 24783
+  },
+  {
+   "path": "brody/reasoning/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6fe96f3af33933a498bc13b1458f30f5ce043d765e1318e5328db1891fb866f9",
+   "bytes": 2081
+  },
+  {
+   "path": "brody/reasoning/arithmetic_engine.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "fd6c521b4aa74d0155230977f6981795c5050e3e02a409705b3c771daa9436f2",
+   "bytes": 17297
+  },
+  {
+   "path": "brody/reasoning/causal_evaluator.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "179a9d122ae33a097a03c7e16268ca3a44d9732e3b3a3791edabf704b8732dcb",
+   "bytes": 4452
+  },
+  {
+   "path": "brody/reasoning/claim_contradiction_engine.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "532cbad80ce33aac13f144c20d26a16d4128441e4d0ddd4e42249d9d61f8c18d",
+   "bytes": 36622
+  },
+  {
+   "path": "brody/reasoning/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "550aa3cf6bcabdd8df2ab3370579563e7ea16dee1923bf6c71111bfa3685f4c9",
+   "bytes": 7734
+  },
+  {
+   "path": "brody/reasoning/evidence_reasoner.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7378a119ccb51b6304f8b63fdcabf64a0d07ae3815bc4eff96483d137ea024cd",
+   "bytes": 43493
+  },
+  {
+   "path": "brody/reasoning/governance_evaluator.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b8955386de97d186ef0ea172d3c686e96ce1ceae22f75c893feb80263b807413",
+   "bytes": 3974
+  },
+  {
+   "path": "brody/reasoning/pipeline_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2df122f1fce6afd7783b9d95e3f75a401a076c43742bd2fe280047a9c88e4441",
+   "bytes": 8800
+  },
+  {
+   "path": "brody/reasoning/sigma_service_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5ff7aae7c071e4021bb3cf2ed1b07386376037d54745e1b7cdc0fda694fe5577",
+   "bytes": 7787
+  },
+  {
+   "path": "brody/runtime_cli.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7551f419a5e574cf9321ca9e044c57d9ea74fb249a7725c56c60a8b87f691277",
+   "bytes": 15954
+  },
+  {
+   "path": "brody/voice/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b483e5c36a07b4bfa4c1a9a30cd7c809bf408fd9dbd1ad311f703b1acd0ad233",
+   "bytes": 3388
+  },
+  {
+   "path": "brody/voice/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6ec7e88e5a025e930d79158aefa39881de10e3a701809b41c18fbdbd2169d36b",
+   "bytes": 3283
+  },
+  {
+   "path": "brody/voice/governed_audio.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "60b50af95665e15846873cf31adb29bb97b9050126c21a6a3467afacf279002d",
+   "bytes": 1241
+  },
+  {
+   "path": "brody/voice/ingress.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "66baff63cba06e4d1c457d861f466c14d1c5afa478ef66d7ca7ca361fb9716e7",
+   "bytes": 4806
+  },
+  {
+   "path": "brody/voice/microphone.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9e573d12c6345292cf0bb4eeaf69a8975b492f4c9536b55741ca2e5cd2c00f33",
+   "bytes": 4473
+  },
+  {
+   "path": "brody/voice/qwen3_tts_engine.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "26e07288230962b7b8a98359daa815ff6952d96d2657686f94f730dc163dadff",
+   "bytes": 3801
+  },
+  {
+   "path": "brody/voice/runtime.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "bb6d95770ee4bc95c8e4c12c7ad42557dca6932b13960e19d09f54f0cf8833c1",
+   "bytes": 2379
+  },
+  {
+   "path": "brody/voice/stt.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c5842c126aac2d97cae7a43fb1b359415d6c8829570bcbcea801f54b2ddc07d9",
+   "bytes": 5600
+  },
+  {
+   "path": "brody/voice/tts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6915d6e054e2d1fc705f25c54fad85f5fab3bbcc9dd4135da5ac069bea02b659",
+   "bytes": 13235
+  },
+  {
+   "path": "brody/voice/turn_orchestrator.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "554500cdccdab24b380481e372234dee77f1a3db748f9b136da06b23b2bf7291",
+   "bytes": 4758
+  },
+  {
+   "path": "brody/voice/wake.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7742b66ae3fe0b3d8a96a1bc0436ba87395ea388cf2b626867295e57514f68d3",
+   "bytes": 6417
+  },
+  {
+   "path": "periphery/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "cd8e93ef38acf4ad7f170dd2e9825e101adfd7435db366bae570a9c3919bce2d",
+   "bytes": 12
+  },
+  {
+   "path": "periphery/action_sequence_governor.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1d766e808b1169bce6e211a9b0e0313a604d5cf269a887d6087b345e983fbda6",
+   "bytes": 1645
+  },
+  {
+   "path": "periphery/agent_contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "781fe83b6289fc4be8515aa7538ba9ed5fa704f46f4d04d60c0cb5e34d058bfd",
+   "bytes": 1825
+  },
+  {
+   "path": "periphery/agent_registry.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "680a2c464f8af177b1306b1167af6868f1dcd3b63016f60566ba75d46bf50291",
+   "bytes": 1883
+  },
+  {
+   "path": "periphery/agents/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "00749c54256115a841639f1775cb6ba716369597c877f56f536bbd78746be62e",
+   "bytes": 800
+  },
+  {
+   "path": "periphery/agents/action_sequence_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "63770fcd7a769603aec902449aca92c446340e29efdfde1a7fc315894b773dd3",
+   "bytes": 1586
+  },
+  {
+   "path": "periphery/agents/brody_memory_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7acc83067514e34517d811c2b793dffc60cf70e33c3011a2e75eea70930e6ae4",
+   "bytes": 546
+  },
+  {
+   "path": "periphery/agents/data_purity_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b21b522fac3fc906a29ed711ccec5c7cfea18da20651e70baaa704149f86d477",
+   "bytes": 510
+  },
+  {
+   "path": "periphery/agents/eml_symbolic_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c9dba2aaa485af4115f13f6be6e25939d210008d7cb2588052dd225ea86b3a69",
+   "bytes": 546
+  },
+  {
+   "path": "periphery/agents/energy_thermo_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e72663a72239c9e236b68c260e18e6532cbc943344c4952df6634275d65a2a3f",
+   "bytes": 530
+  },
+  {
+   "path": "periphery/agents/feedback_memory_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6edfd90c16b5f41bb521c7e2bc89b990aa2eb196d127dfe6d855e1e442db9277",
+   "bytes": 1414
+  },
+  {
+   "path": "periphery/agents/gencoin_value_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "eb7d004c18d796a462468f887090e629506a51e5da19b76235864c09e10b5fe7",
+   "bytes": 1151
+  },
+  {
+   "path": "periphery/agents/obsidure_native_decomposer.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6e9da1b16e37d9b6c801dfe141670c2785ff90d0be2d78f015766407d87c12ad",
+   "bytes": 6086
+  },
+  {
+   "path": "periphery/agents/obsidure_native_plan.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "53d43112fd9042a72ea663e490d9a0fb9d21902d98cbb3175954738e25aad468",
+   "bytes": 6910
+  },
+  {
+   "path": "periphery/agents/obsidure_native_semantic_compiler.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "88fe2092161ecacd7386758f070e00da4755b93074a8102c92b7add522237325",
+   "bytes": 28115
+  },
+  {
+   "path": "periphery/agents/ocs_generation_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "948be1ed79c935ff1d4858cc67448dc9a41f8ab02db770aaf243cbe936bebe0c",
+   "bytes": 537
+  },
+  {
+   "path": "periphery/agents/operational_constance_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b0bae7eca9c4461af1ff91ad0cd5c2ac6220ff7c610687b14db722874c6ca772",
+   "bytes": 585
+  },
+  {
+   "path": "periphery/agents/os3_proof_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "07a44831811846783ed1457722ef12c36a253d8142885b379638a8cc83a0ab1f",
+   "bytes": 1144
+  },
+  {
+   "path": "periphery/agents/permission_economic_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5cc3c07be02541adf76010e7e6356954212094e10dacef52e06e907abb9d078e",
+   "bytes": 573
+  },
+  {
+   "path": "periphery/agents/provenance_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "55f4f73a17c92aaa2b22357c43938b01df412508edad0fa7a21106d015c2848e",
+   "bytes": 552
+  },
+  {
+   "path": "periphery/agents/timeverse_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c00546880cd0152a03c22ea819d6d514e3c0fe05913ec8dc5d0e014d66298c19",
+   "bytes": 524
+  },
+  {
+   "path": "periphery/agents/world_action_agent.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "79be6942f50915e0c5498abb6e13697fbf5446e6ff6c61e69e3292ef2b74ecf6",
+   "bytes": 1483
+  },
+  {
+   "path": "periphery/common.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "eee9cd55bf698f2c44473e60eec9c20dc1c05faaa9997700c004a62e4fccfed0",
+   "bytes": 2121
+  },
+  {
+   "path": "periphery/constants.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "501610a0736f93f3ae92f611512f921722083ca75c832372639a638d3cb47ec0",
+   "bytes": 174
+  },
+  {
+   "path": "periphery/context/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a3b652fae04153a50ad18377e8ba6d21760b2612b71c68c04aa3b90b9c4751a1",
+   "bytes": 84
+  },
+  {
+   "path": "periphery/context/agent_result_context_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "cd943eaa3a359f4bcdbb6fd9310ed715b56e6e71d9819943421c1c2348ca2378",
+   "bytes": 4849
+  },
+  {
+   "path": "periphery/context/context_packet_validator.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e3487c7108073676b61a0efd3096310ffc8d24309462dea70734c106101dd26f",
+   "bytes": 1401
+  },
+  {
+   "path": "periphery/context/feedback_result_context_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c401c2538e10c41ff05bc5acb1711b7a8b4226328d2492822d8f34e984c896f2",
+   "bytes": 10291
+  },
+  {
+   "path": "periphery/context/governed_model_projection.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "07e566c6970a2a3642353589fcae1f2b372016ed27fa924d76b887d031e0b40a",
+   "bytes": 9705
+  },
+  {
+   "path": "periphery/data_gate.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "8803a36e946687eb16f7f5c6a3ba2b76e9515b48dff466839c2331aff48c1b4c",
+   "bytes": 1454
+  },
+  {
+   "path": "periphery/eml_compression.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "ed46da47b35ed259922108af63d522d01eb8b38d0338fdf4109a76f48bc77a79",
+   "bytes": 534
+  },
+  {
+   "path": "periphery/energy_thermo.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "8d83a2e07ab6b44a6f7a96f9cc25bde825028d3495e84188572987db6bb59565",
+   "bytes": 1316
+  },
+  {
+   "path": "periphery/feedback_memory_bridge_brody_readonly.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "59e46b8c6dd1194efe69be960af4e256a22e80047e8c1c45ece35292b616331c",
+   "bytes": 2543
+  },
+  {
+   "path": "periphery/gencoin.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9c9939ea2e4c1192d00e68446c7e2c2cec005c6662ee86fe2bf2750d5d083f0c",
+   "bytes": 2139
+  },
+  {
+   "path": "periphery/hackathon_failures.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "df95ea82790216749a92f7bae1caefde5755ac8045744e1b48807a528c790dd2",
+   "bytes": 2662
+  },
+  {
+   "path": "periphery/memory_governor.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9788384c8413d80361edb0a1b5a2f1d3b3be6540b879a918463b278eed78c72a",
+   "bytes": 1055
+  },
+  {
+   "path": "periphery/ocs_generation.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b9251eb643d6e267806a000906aadab10b64d86098564aa43dcb14f8cc0e2b20",
+   "bytes": 1010
+  },
+  {
+   "path": "periphery/operational_constance.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "701861161d6966e8f85cb63a195570cd1c298a1710c2941e1e0e5da8b0f4b3f8",
+   "bytes": 1415
+  },
+  {
+   "path": "periphery/os3_replay_manifest.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e2ad8817cd1afb1bef7876206dedd5d71305fc001bc4212e45c4b6c441954963",
+   "bytes": 1615
+  },
+  {
+   "path": "periphery/os3_replay_runner.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "37649dc50c24a8012ba32bff9bd79f684ed6290bd5875c7f6fe2959de2459f91",
+   "bytes": 1617
+  },
+  {
+   "path": "periphery/os3_ticket.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "63d8941ff398cb428eff8c0116c851bacfce9bae4fab44c25d821fa71efe0ae7",
+   "bytes": 1576
+  },
+  {
+   "path": "periphery/permission_economic.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1b08fcab4a1f4bac41d16d3851fb9313dcca006d5221982f43523c6dddb0c62e",
+   "bytes": 1691
+  },
+  {
+   "path": "periphery/provenance_gate.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d5ec94f306e086d7c3c3aa9fe229983a52355f7ddf9a9d8ac067fd6937354b3a",
+   "bytes": 665
+  },
+  {
+   "path": "periphery/sigma_bridge.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "65a09ba40cd68623f6e317a0bdb9d22c2fa5455995e810b52cc5c9488606bf1c",
+   "bytes": 5363
+  },
+  {
+   "path": "periphery/timeverse.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "26bdbd89480cffa5d03ac21a8d492e454a9009256926894a3fda1fa69594eead",
+   "bytes": 1030
+  },
+  {
+   "path": "periphery/x108_ingress/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "71391276b89e9fd87d7bc24b4d70b66d159e36452bdc06d544cf5393d736092c",
+   "bytes": 59
+  },
+  {
+   "path": "periphery/x108_ingress/x108_context_boundary.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d1abef1fe7ec2475f3031a952cbe73a6752d0b501df954000d3f44373767c301",
+   "bytes": 1620
+  },
+  {
+   "path": "runtime_wiring/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "51221c6474e4cb9a372eb472b554739b70ea9f74e4fcb9477c220a20971b2f08",
+   "bytes": 417
+  },
+  {
+   "path": "runtime_wiring/packet_types.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "8b7a3e18a4dfcf1bb2a5631c2651cb2e18abd6cdd49710ac1f253afd583ca045",
+   "bytes": 6512
+  },
+  {
+   "path": "runtime_wiring/x108_admission_stub.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b624ca7cf6584e9da854f14ecc9e467d0a0887abb539f22e8f22c974672e8d50",
+   "bytes": 4368
+  },
+  {
+   "path": "scripts/bounded_execution_policy_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9ef54180d3779ca339eaa5aaaf6a6494aeb01f16e0fefff514e97f849b43b504",
+   "bytes": 16247
+  },
+  {
+   "path": "scripts/jarjar_executor_bridge_v0.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "3977725cf06eb19ece255cddce1bc745797788fdf99f78b4b04305f9da77eb5c",
+   "bytes": 9059
+  },
+  {
+   "path": "scripts/jarjar_governed_contract_v0.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "eac65a6f1e4d8a8b03521e3b4dc04094f4032dd4ab4a0aee424137d80d2f47e2",
+   "bytes": 6238
+  },
+  {
+   "path": "scripts/jarjar_governed_patch_rollback_bridge_v0.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "6aebca4395307d3847c19cd8fd7fe754262d781d8bd065e5996d7985a6dfc2e7",
+   "bytes": 10336
+  },
+  {
+   "path": "scripts/jarjar_governed_rollback_bridge_v0.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "5abde2260e28237aa5901123029347b58e84537fa429acd7ef0389cb1102f9a9",
+   "bytes": 7785
+  },
+  {
+   "path": "scripts/obsidia_agent_pre_execution_context_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b479b879f8681a447fb6b8488abe82d9614365e6f99dfbcd46acb696de882935",
+   "bytes": 12467
+  },
+  {
+   "path": "scripts/obsidia_batch_execution.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2a411863292c4d88f2a79259aa8272f8543050954b157e422b738572faff794c",
+   "bytes": 61002
+  },
+  {
+   "path": "scripts/obsidia_batch_selector.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b6bf29f38c44384867add96cbe465c796ad64c3c5256e6a1ffbb0e0475d62c61",
+   "bytes": 46500
+  },
+  {
+   "path": "scripts/obsidia_bounded_mission_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "baa4fd31668dd4b91dec6dd43e9ff4d3b371ff2b1f0f14a66b3fe6c54c2f6f93",
+   "bytes": 132845
+  },
+  {
+   "path": "scripts/obsidia_branching_ledger.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "36e430c8f33eca03dff9089843ea26ea1ae6f892d3f2d7eeed687ef3f5b8a580",
+   "bytes": 48159
+  },
+  {
+   "path": "scripts/obsidia_build.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e7303c7210993f807362e7b770f226adbfab464947f576e7ce2f87f2f5bdb03c",
+   "bytes": 120681
+  },
+  {
+   "path": "scripts/obsidia_candidate_patch_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "6422ea274a6a3de863edc946c517dac39b79a82f32b64e1417cd22bf384aa841",
+   "bytes": 10633
+  },
+  {
+   "path": "scripts/obsidia_capability_graph_v0.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "f244bfe368853fd98f223214fd856dc89fe35b80aafa84a67d9515860682dede",
+   "bytes": 22857
+  },
+  {
+   "path": "scripts/obsidia_cognitive_capability_lease_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5636656e5d8fa3b13f9cba22e737b3d42224fba3efe994c81ad7612b2c8e90ba",
+   "bytes": 49635
+  },
+  {
+   "path": "scripts/obsidia_cognitive_governed_runtime_handoff_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b14410533f479dceaf924381057f8f2c29a72af5815608466c831e11bc553e1b",
+   "bytes": 10187
+  },
+  {
+   "path": "scripts/obsidia_cognitive_ingress_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5100186a55186baf6fa962061f1e65b3dfaa64b1d89b01888e632c5ae73e9b6b",
+   "bytes": 56784
+  },
+  {
+   "path": "scripts/obsidia_content_apply.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4f233497776bd9bc01944df95553a7d6a687ce2f676a2269ed7f9ed862645a7f",
+   "bytes": 31209
+  },
+  {
+   "path": "scripts/obsidia_gateway_route_decision_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "bcb36609a6bd4ffb13233489cf59f28c118ca4826b88ae1ccbe59f9a3864c755",
+   "bytes": 33465
+  },
+  {
+   "path": "scripts/obsidia_governed_apply_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "46ac2dbdb3712bf702914c75ad2d18df10647fd86f6438bad8634dcd03b9645b",
+   "bytes": 43945
+  },
+  {
+   "path": "scripts/obsidia_governed_execution_driver_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "dc01827782029a16b072b5c4440ce09d167d7541fccde007fe022d7b228ef2e4",
+   "bytes": 28495
+  },
+  {
+   "path": "scripts/obsidia_governed_rollback_v0.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "6496f3ae6fa9a6700a09d6e142de28818378aaa745121d769bbe619004a4b62f",
+   "bytes": 41115
+  },
+  {
+   "path": "scripts/obsidia_governed_runtime_cycle_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a9dd47645c118633871f14d8381a637c27ca5cd163313376966c62b5fe1537d3",
+   "bytes": 31386
+  },
+  {
+   "path": "scripts/obsidia_governed_write_guard_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "5696b69824f928122c776d0146e310b48b3b3676ee2d0fc16cf4a56d5fa9101b",
+   "bytes": 10078
+  },
+  {
+   "path": "scripts/obsidia_isolated_work_unit_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "0c461c25fea301c73ed2a9428405a5c1976537e2573c3eb8004f3a331d6249c3",
+   "bytes": 29378
+  },
+  {
+   "path": "scripts/obsidia_jarvis_governed_mutation_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "dfdad64301641875b8530fa2ccf7bd67710c2f55a4df2b244d83d707b23cb0e8",
+   "bytes": 12717
+  },
+  {
+   "path": "scripts/obsidia_jarvis_workspace_binding_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "47739b23e234e0bb9499e6270e436b2c2d360f26cb6dafe2888d738dbdb27fc1",
+   "bytes": 14748
+  },
+  {
+   "path": "scripts/obsidia_kx108_decision_store.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b61b68c10363b0ed278693c8b6991790504f1a8c887ddc8b598c7154c8dec9af",
+   "bytes": 37154
+  },
+  {
+   "path": "scripts/obsidia_kx108_evidence_adapter.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7dcf7e22ff4c0dd56dafaf196d2afca3fa6d578584b721d98a28ae3292405392",
+   "bytes": 29150
+  },
+  {
+   "path": "scripts/obsidia_kx108_pre_execution_evidence_adapter_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "c146bcf8d894b4956772ba4e8dd7e256fe03f71171bba51c0c4b52baef45e35e",
+   "bytes": 14799
+  },
+  {
+   "path": "scripts/obsidia_mission_authority_freshness_lock_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d97facd685548baf9caf651d498d1681293c8402ad89d4c21c9afed86433bba5",
+   "bytes": 5298
+  },
+  {
+   "path": "scripts/obsidia_mission_authority_integration_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "2d22df40240f6f0525433284060cf8bb597e78ae87aefe23e49c6447a9a1875a",
+   "bytes": 15487
+  },
+  {
+   "path": "scripts/obsidia_mission_authority_pre_adapter_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "98f782e31347ff107d1a8f3847c1cf3e8885524d142ca8cc7368a0aebb92ee79",
+   "bytes": 28431
+  },
+  {
+   "path": "scripts/obsidia_mission_authority_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "0a6cb6ef09cc69e1fead42dacf6c1842e3fc4d3c2051c8e02a6580b63c7e9e06",
+   "bytes": 34026
+  },
+  {
+   "path": "scripts/obsidia_mission_capability_scope_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "813f01085c904506b4a85c01c2ddd0c19ad1831158d703b76ea9fefa7aa38389",
+   "bytes": 66810
+  },
+  {
+   "path": "scripts/obsidia_mission_local_snapshot_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "74cd6aa8987f4a8a2a9b706ae38b7fb1fa569b9f30bca82e3be0c632f57bb84a",
+   "bytes": 44756
+  },
+  {
+   "path": "scripts/obsidia_openjarvis_adapter_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "450a65ec02a5fa7d2802bf915f274ad2f6f7fa1d9c3512328d1fadc99c5cdad7",
+   "bytes": 71806
+  },
+  {
+   "path": "scripts/obsidia_pc_capabilities_v1.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "a6ba20483c69b271c7ded1b1b29404f0b522605931f8c7d08b9ae687c30c4863",
+   "bytes": 12769
+  },
+  {
+   "path": "scripts/obsidia_pc_capabilities_v2.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "4ecf0d79d7aac09d3b58485406750885ceb778f170ea5351bc42073e5dadb00f",
+   "bytes": 44655
+  },
+  {
+   "path": "scripts/obsidia_post_execution_disposition_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4f6d1da0d550d216514d97f690bd06a19bcbcd7f700c129c5016d3a2c72a4415",
+   "bytes": 6176
+  },
+  {
+   "path": "scripts/obsidia_pre_execution_context.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "16a2fc414b8ed28574835beeacee44d9ae1820f15580ce6bf5cf8db34ff6c76c",
+   "bytes": 18334
+  },
+  {
+   "path": "scripts/obsidia_pretool_shadow_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1840191071ef7ea0572875a81ba67664877c2eb0a2d67cc118424952be49316d",
+   "bytes": 34649
+  },
+  {
+   "path": "scripts/obsidia_readonly_pc_context_adapter_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f5deb223ed673d35f3f11c198bbc1c219a2c3d1bb8a924e79c6eb78eefd62354",
+   "bytes": 16532
+  },
+  {
+   "path": "scripts/obsidia_relay_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "67d0d4602475cd4a43b0eff2fe718b6bc61b6107e8a60781940fbb19b1554122",
+   "bytes": 65258
+  },
+  {
+   "path": "scripts/obsidia_sealed_evidence_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4dd349b1d14dd17227b551252442f4f149400e280b592ddf4da0ce49f43095d8",
+   "bytes": 19744
+  },
+  {
+   "path": "scripts/obsidia_stack_native_routes_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "60f38d9b9c16fe11b52f27ac02de394107006bc2c89f315b76fdb0cd413c7bc3",
+   "bytes": 35374
+  },
+  {
+   "path": "scripts/obsidia_test_contract.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "159b95c0ced676abe36957ddbae0fe97676f4965289daf18186d5f1691832e84",
+   "bytes": 17954
+  },
+  {
+   "path": "scripts/obsidure_tooling_candidate_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "7bb2156994aa5261ea2874bbf1965b46085c3974a4b394a07a35304c132b24a4",
+   "bytes": 22526
+  },
+  {
+   "path": "scripts/providers/brody_native_tooling_analysis_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d13f5d8c27c9a8bf405bd587d86b11141f9a0cb79d8589867ed9ca28f48f7370",
+   "bytes": 6112
+  },
+  {
+   "path": "scripts/providers/brody_native_tooling_context_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "4f2be4d16bed466f0651881abcdf36fe0138656788e865fa19ce9db5b8b1b8c8",
+   "bytes": 5621
+  },
+  {
+   "path": "scripts/providers/obsidia_native_solve_stack_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "8db71398301caafda5a28a9b987895a8f16836aec7647136c29a355647df96b8",
+   "bytes": 3564
+  },
+  {
+   "path": "scripts/providers/obsidia_native_tooling_session_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "fb4af2024e883830274c8fffaa4b187af1d50370d005c0308b67a679b2cad8f7",
+   "bytes": 7319
+  },
+  {
+   "path": "scripts/providers/obsidia_qwen_local_evidence_v0.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f6cf478b3d27958e4ac606244d747907f16f20e4130edd6daf26e7e138df2ff1",
+   "bytes": 12066
+  },
+  {
+   "path": "scripts/providers/obsidia_tooling_generator_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b94a691ed48a495f4bc5022b193a54cccc33328a1d1304595ad3edcae8a51ddd",
+   "bytes": 7633
+  },
+  {
+   "path": "scripts/providers/obsidure_native_solve_engine_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1a0c536e499bba5028063c952fa146f32c1f7317d1c9c5ca7a5c96c5752e8b71",
+   "bytes": 19109
+  },
+  {
+   "path": "scripts/providers/tooling_generation_adapter_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f68a4e86a2eb795cfef4daedbd2fdef32528934f2385d649b929aaa4da1ddd28",
+   "bytes": 16862
+  },
+  {
+   "path": "scripts/providers/tooling_generation_contract_v1.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1f765dd5e3dcee9001e42f9b39e3667c297c0c218d455dc82fe5390125953446",
+   "bytes": 1472
+  },
+  {
+   "path": "sigma/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+   "bytes": 5
+  },
+  {
+   "path": "sigma/aggregation.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9be40774f964e1364adeff63f91f4255bae236d477e717bd84bb4f7e5811930b",
+   "bytes": 7690
+  },
+  {
+   "path": "sigma/base.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "88fa85a1a6af92c7c14c241720d219bdde0f0b462cec6e447320c1f3c6f190fd",
+   "bytes": 412
+  },
+  {
+   "path": "sigma/contracts.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a1dab698028c27082e3c201070d65b0a0fed39fca1724a3b98817579f49e22b8",
+   "bytes": 23986
+  },
+  {
+   "path": "sigma/domains/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+   "bytes": 5
+  },
+  {
+   "path": "sigma/domains/bank_agents.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "17b5476aae0f8b99946df65c42f46a8edd8f7f220d781a79bfe2bc7fd9e92b4a",
+   "bytes": 6976
+  },
+  {
+   "path": "sigma/domains/ecom_agents.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "04dafd99eded1ba4b0f146f85ca157ba52535a061957015235fa66b6a2c2ca89",
+   "bytes": 6854
+  },
+  {
+   "path": "sigma/domains/gps_defense_aviation_agents.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "1f23f07138568e1d84a95e065c1e62eea709f3c326217bd56534cc1818f292f4",
+   "bytes": 5206
+  },
+  {
+   "path": "sigma/domains/meta_agents.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "930edfdfcc0f51a85bce906eb3e2efa8e7006ae4c7685ee23e7b5bacbc91c907",
+   "bytes": 16568
+  },
+  {
+   "path": "sigma/domains/tooling_build_agents.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "265bcd1c612e5abf7402f9f7d951d8c55f57a5648d9d77ef71996dd5fc431667",
+   "bytes": 8209
+  },
+  {
+   "path": "sigma/domains/trading_agents.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "9eb90f439eecde825209b76319df6225e81a8e06e25ef100480d1fc91dec7d5d",
+   "bytes": 11160
+  },
+  {
+   "path": "sigma/evaluate.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "a5e78eb84ccc49745e5f88c7867042cf33644dc241d923b0496931035fae4077",
+   "bytes": 8709
+  },
+  {
+   "path": "sigma/guard.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "800abaeca0f770afe61050033343d5abd19632e1cfa66a7faa23b8be1b3cd5dc",
+   "bytes": 13942
+  },
+  {
+   "path": "sigma/packets.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "d12f2f1837d2bb95f2cd33c9d40a7961d1d0f70bd809821a15c79c4b32a0ac38",
+   "bytes": 7230
+  },
+  {
+   "path": "sigma/protocols.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f3a9c6900afb6a520f4631a2838c330807d18506051b3982d39093693df95791",
+   "bytes": 2807
+  },
+  {
+   "path": "sigma/registry.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "fbe193010ec1a73c43313bfb3e8501b778a8303d7c30da664fd1dba098374940",
+   "bytes": 3814
+  },
+  {
+   "path": "sigma/sigma_readonly_signal.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "b12f551febece7f40563581839e66786da4b75001370735b97d50d55d3ce2ca1",
+   "bytes": 1528
+  },
+  {
+   "path": "sigma/utils/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "sigma/utils/indicators.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "24a2cc3014023c656803c61917ba6e3ab6d9af2d3ef338943e4c8c3dd6676c42",
+   "bytes": 2181
+  },
+  {
+   "path": "tests/__init__.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "tests/integration_cognition/two_encounter_support.py",
+   "source": "x138-fixe-unified-runtime-20261208",
+   "source_sha256": "f28d0b55e93690ce4998322a9a44734042d0085071d3a88ab804d1a0541c9c30",
+   "bytes": 16267
+  },
+  {
+   "path": "tests/test_jarjar_bridge_g3.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "8bff97993e7056406216724e00b7ef0fa6bd8126b64c305056e69ec7bd94e54f",
+   "bytes": 6489
+  },
+  {
+   "path": "tests/test_jarjar_bridge_v0.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "ebb7f93076c3a57681eea5694ea36f48d6c2b79afff3888d0dbf52ed1cbd0384",
+   "bytes": 12306
+  },
+  {
+   "path": "tests/test_jarjar_contract_unification_g7.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "6ff5ed568c2ac2c40bdbf9f15dfaef6bd06e42ff5e5e6a7dd5a3f2a20e9e77d1",
+   "bytes": 11772
+  },
+  {
+   "path": "tests/test_jarjar_governed_patch_rollback_g5.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "0d8ac33c9270f41edddd787af6afb6874471ad72b208b3c13a3bbe6d881ee321",
+   "bytes": 8007
+  },
+  {
+   "path": "tests/test_jarjar_governed_rollback_g4.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "ae00c9045c7a227867a3acf26bcb5e9586ac117059d5adcb0cf5a19230fcf2ce",
+   "bytes": 6252
+  },
+  {
+   "path": "tests/test_pc_capabilities_v1_mutation.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "ece58b2c7e6b31657ca209c3c1daef168ead2372ce338721fefebb34cc6b8156",
+   "bytes": 13481
+  },
+  {
+   "path": "tests/test_pc_capabilities_v2_governed_ops.py",
+   "source": "jarjar-governance-g7-20261002",
+   "source_sha256": "d4e663466c6f7ea72e8ad60a436fbaa071ceeca593ae2ee6a7de3e950876f979",
+   "bytes": 27313
+  }
+ ],
+ "modified": []
+}

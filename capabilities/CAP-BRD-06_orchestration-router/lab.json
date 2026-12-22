@@ -12,6 +12,62 @@
   {
    "from": "x138-fixe-native-memory-legacy-graphiti-20261208/data/native_memory/historical_sources/graphiti_readonly_records_v2.jsonl",
    "to": "_graphiti_readonly_indexes/GRAPHITI_READONLY_INDEX_V2_FUSION_20260512_224854/graphiti_readonly_records_v2.jsonl"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/COMPRENDRE_OBSIDIA.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/COMPRENDRE_OBSIDIA.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/ETAT_REEL_2026_09_15.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/ETAT_REEL_2026_09_15.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/EDUCATION.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/EDUCATION.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/TRAJETS.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/TRAJETS.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/SECURITE.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/SECURITE.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/couches/05_MATHEMATICS.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/05_MATHEMATICS.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/couches/10_COGNITIVE_SYSTEM.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/10_COGNITIVE_SYSTEM.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/couches/12_LANGUAGE_OS_TRAD_IR.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/12_LANGUAGE_OS_TRAD_IR.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/couches/13_MCP_TOOLS_CONNECTORS.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/13_MCP_TOOLS_CONNECTORS.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/couches/14_CONTEXT_MEMORY_EDUCATION.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/14_CONTEXT_MEMORY_EDUCATION.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/couches/17_BOUNDARIES_ACTION_INGRESS.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/17_BOUNDARIES_ACTION_INGRESS.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/couches/25_OS3_PROOF_REPLAY_ATTESTATION.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/25_OS3_PROOF_REPLAY_ATTESTATION.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/docs/couches/30_DEV_TOOLING_CI_STAGING.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/30_DEV_TOOLING_CI_STAGING.md"
+  },
+  {
+   "from": "kx108-x108proofs-epine-A-494d8c1c7/README.md",
+   "to": "OBSIDIA_EXPLICATION_COMPLETE_PROJET/README.md"
   }
  ],
  "clear_env_prefix": [
@@ -28,5 +84,6 @@
    "test": "tests/orchestration/test_advanced_multi_turn_dialogue.py::test_mixed_voice_and_text_multi_turn",
    "reason": "Le test passe par brody.composition.engine (moteur Studio E11), cité par session_orchestrator mais absent de tous les instantanés importés : rattaché à CAP-BRD-08, pas encore rapatrié."
   }
- ]
+ ],
+ "local_data_root": true
 }
