@@ -51,6 +51,8 @@ def run(cap_id: str, root: Path = ROOT, timeout: int = 600) -> dict:
         for name, value in cfg.get("env", {}).items():
             env[name] = value.replace("{EMPTY_DIR}", str(empty))
         deselect = [a for d in cfg.get("deselect", []) for a in ("--deselect", d["test"])]
+        if cfg.get("pythonpath"):   # dossiers (relatifs au laboratoire) ajoutés à PYTHONPATH, comme le faisait la CI d'origine
+            env["PYTHONPATH"] = os.pathsep.join(str(lab / p) for p in cfg["pythonpath"])
         if cfg.get("runner") == "node":
             proc = subprocess.run(["node", "--test", *cfg["tests"]], cwd=lab, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=timeout)
         else:
