@@ -11,7 +11,6 @@ l'autorité reste KX108 (HOLD = pas encore libéré, ce n'est pas une panne).
   python obsidia.py lancer CAP-ORCH-01 classify_message message="peux-tu envoyer un mail ?"
   python obsidia.py tester CAP-OBS-03         # rejoue réellement les tests de la capacité
   python obsidia.py chercher sigma consultatif   # cherche dans tout le corpus (capacités + sources)
-  python obsidia.py definir sigma             # définition attestée (avec sources)
   python obsidia.py parler "qui est Brody ?"  # Brody natif (orchestration CAP-BRD-06)
   python obsidia.py intention "phrase"        # que veut dire cette demande (garde d'intention)
   python obsidia.py memoire "KX108"           # mémoire native
@@ -348,41 +347,7 @@ def a_model() -> str:
     return os.environ.get("OBSIDIA_QWEN_MODEL", "qwen2.5:7b-instruct")
 
 
-def definitions(phrase: str) -> list[dict]:
-    """Entrées du glossaire attesté dont un mot apparaît dans la phrase (mots entiers)."""
-    path = ROOT / "knowledge" / "glossaire.json"
-    if not path.is_file():
-        return []
-    low = " " + phrase.lower().replace("’", "'") + " "
-    hits = []
-    for e in json.loads(path.read_text(encoding="utf-8"))["entries"]:
-        if any(re.search(r"(?<![\w-])" + re.escape(m) + r"(?![\w-])", low) for m in e["mots"]):
-            hits.append(e)
-    return hits
-
-
-def print_definitions(hits: list[dict]) -> None:
-    for e in hits:
-        out(f"{e['titre']} — {e['texte']}")
-        out("  Sources : " + " ; ".join(e["sources"]))
-        out()
-
-
-def cmd_definir(a) -> int:
-    hits = definitions(a.mot)
-    if not hits:
-        out("Pas de définition attestée pour ce mot. (obsidia chercher « mot » pour fouiller le corpus)")
-        return 1
-    print_definitions(hits)
-    return 0
-
-
 def cmd_parler(a) -> int:
-    hits = definitions(a.phrase)
-    if hits and not a.json:
-        out("[Brody — définition attestée du projet]")
-        print_definitions(hits)
-        return 0
     if a.qwen:
         out("[Qwen] Je ne réponds pas aux questions sur Obsidia : c'est le rôle de Brody (attesté). Qwen sert à reformuler ou rédiger, pas à définir le projet.") if re.search(r"(qu.est|c.est quoi|à quoi sert|qui est|que fait)", a.phrase.lower()) and not a.libre else None
         if re.search(r"(qu.est|c.est quoi|à quoi sert|qui est|que fait)", a.phrase.lower()) and not a.libre:
@@ -471,7 +436,6 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("memoire"); p.add_argument("requete"); p.set_defaults(fn=_simple("CAP-MEM-01", "search_memory", query="requete"))
     p = sub.add_parser("sigma"); p.add_argument("domaine"); p.add_argument("args", nargs="*"); p.set_defaults(fn=cmd_sigma)
     p = sub.add_parser("sceller"); p.add_argument("textes", nargs="+"); p.set_defaults(fn=cmd_sceller)
-    p = sub.add_parser("definir"); p.add_argument("mot"); p.set_defaults(fn=cmd_definir)
     sub.add_parser("preuves").set_defaults(fn=_simple("CAP-LEAN-01", "proof_status"))
     p = sub.add_parser("compiler"); p.add_argument("classe"); p.add_argument("champs", nargs="*"); p.add_argument("--fichier", default="demo.py"); p.set_defaults(fn=cmd_compiler)
     p = sub.add_parser("noyau"); p.add_argument("operation", nargs="?", help="CREATE_TARGET_FROM_SOURCE | UPDATE_TARGET_FROM_SOURCE | WORLD_ACTION"); p.set_defaults(fn=cmd_noyau)
