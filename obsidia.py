@@ -18,6 +18,9 @@ l'autorité reste KX108 (HOLD = pas encore libéré, ce n'est pas une panne).
   python obsidia.py sceller a b c             # racine Merkle de textes
   python obsidia.py preuves                   # état des preuves du noyau
   python obsidia.py compiler Classe nom:str   # aperçu Obsidure (rien n'est écrit)
+  python obsidia.py noyau [OPERATION]         # demande au noyau (HOLD attendu) ou son état
+  python obsidia.py lire CAP-KX108-CORE       # ce que contient une capacité sans adaptateur
+  python obsidia.py parler "..." --qwen       # secours local Qwen (non attesté)
   python obsidia.py sources [--verifier]      # instantanés importés (+ contrôle d'empreintes)
 """
 from __future__ import annotations
@@ -274,7 +277,85 @@ def cmd_chercher(a) -> int:
     return 0
 
 
+def native(command: str, **kwargs):
+    """Commande du noyau natif (CAP-P1-GOVERNANCE) dans un processus isolé ; les traces de GuardX108 sont écartées."""
+    folder = cap_dir("CAP-P1-GOVERNANCE")
+    if folder is None:
+        return None, "CAP-P1-GOVERNANCE introuvable"
+    home = HOME / "_home"
+    home.mkdir(parents=True, exist_ok=True)
+    code = ("import sys,io,json,contextlib;sys.path.insert(0,sys.argv[1]);from obsidia_governance_cli_v1 import dispatch_command as d;"
+            "k=json.loads(sys.stdin.read());c=k.pop('_c');b=io.StringIO()\nwith contextlib.redirect_stdout(b):\n r=d(c,**k)\nprint(json.dumps(r,ensure_ascii=False,default=str))")
+    env = {"PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1", "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""), "USERPROFILE": str(home), "HOME": str(home),
+           "LOCALAPPDATA": str(home), "APPDATA": str(home)}
+    try:
+        done = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code, str(folder)], input=json.dumps({"_c": command, **kwargs}), capture_output=True,
+                              text=True, encoding="utf-8", timeout=60, cwd=str(folder), env=env)
+        return json.loads(done.stdout.strip().splitlines()[-1]), None
+    except (subprocess.TimeoutExpired, ValueError, IndexError) as exc:
+        return None, f"noyau injoignable : {exc.__class__.__name__}"
+
+
+def cmd_noyau(a) -> int:
+    if a.operation:
+        result, error = native("execute", operation=a.operation.upper())
+    else:
+        result, error = native("status")
+    if error:
+        out(f"✗ {error}")
+        return 1
+    if not a.json and result.get("status") == "HOLD":
+        out("HOLD — le noyau n'a rien exécuté (ce n'est pas une panne ; la levée = votre signature).")
+    return show(result, None, a.json)
+
+
+def cmd_lire(a) -> int:
+    folder = cap_dir(a.id)
+    if folder is None:
+        out(f"✗ capacité introuvable : {a.id}")
+        return 1
+    files = [p for p in folder.rglob("*") if p.is_file() and p.suffix in (".py", ".lean", ".md", ".json") and not (set(p.parts) & SKIP_DIRS)]
+    out(f"{folder.name} : {len(files)} fichiers de code/texte")
+    for p in sorted(files, key=lambda x: -x.stat().st_size)[:a.max]:
+        entry = ""
+        if p.suffix == ".py":
+            try:
+                tree = ast.parse(p.read_text(encoding="utf-8", errors="ignore"))
+                entry = ", ".join(n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and not n.name.startswith("_"))[:90]
+            except SyntaxError:
+                entry = "(illisible)"
+        out(f"  {p.stat().st_size:>8}  {p.relative_to(folder)}  {entry}")
+    return 0
+
+
+def ollama(message: str, context: str = ""):
+    import urllib.request
+    body = json.dumps({"model": a_model(), "stream": False, "messages": [
+        {"role": "system", "content": "Tu es un secours local d'Obsidia. Réponds en français, court. N'invente aucun fait : si le contexte ne le dit pas, dis « je ne sais pas »."
+         + (" Contexte (extraits de mémoire) :\n" + context if context else "")},
+        {"role": "user", "content": message}]}).encode()
+    req = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=body, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.loads(r.read())["message"]["content"], None
+    except Exception as exc:  # noqa: BLE001
+        return None, f"Qwen (Ollama local) injoignable : {exc.__class__.__name__}"
+
+
+def a_model() -> str:
+    return os.environ.get("OBSIDIA_QWEN_MODEL", "qwen2.5:7b-instruct")
+
+
 def cmd_parler(a) -> int:
+    if a.qwen:
+        mem, _ = call("CAP-MEM-01", "search_memory", query=a.phrase, limit=4)
+        ctx = "\n".join(f"- {r.get('title')}" for r in ((mem or {}).get("results") or []))
+        if not ctx and not a.libre:
+            out("[Qwen] Aucun extrait de mémoire ne répond à cette question : je ne laisse pas Qwen improviser (il invente). Option --libre pour passer outre, sans garantie.")
+            return 1
+        text, error = ollama(a.phrase, ctx)
+        out(("[Qwen — secours local, NON ATTESTÉ]\n" + text) if text else f"✗ {error}")
+        return 0 if text else 1
     result, error = call("CAP-BRD-06", "converse", timeout=150, message=a.phrase, history=[])
     if error:
         out(f"✗ {error}")
@@ -346,13 +427,15 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("lancer"); p.add_argument("id"); p.add_argument("fonction"); p.add_argument("args", nargs="*"); p.add_argument("--delai", type=int, default=60); p.set_defaults(fn=cmd_lancer)
     p = sub.add_parser("tester"); p.add_argument("id"); p.set_defaults(fn=cmd_tester)
     p = sub.add_parser("chercher"); p.add_argument("mots", nargs="+"); p.add_argument("--dans", choices=["capacites", "sources", "tout"], default="tout"); p.add_argument("--max", type=int, default=25); p.set_defaults(fn=cmd_chercher)
-    p = sub.add_parser("parler"); p.add_argument("phrase"); p.set_defaults(fn=cmd_parler)
+    p = sub.add_parser("parler"); p.add_argument("phrase"); p.add_argument("--qwen", action="store_true", help="secours local (Ollama), non attesté"); p.add_argument("--libre", action="store_true", help="Qwen sans extrait de mémoire (risque d'invention)"); p.set_defaults(fn=cmd_parler)
     p = sub.add_parser("intention"); p.add_argument("phrase"); p.set_defaults(fn=_simple("CAP-ORCH-01", "classify_message", message="phrase"))
     p = sub.add_parser("memoire"); p.add_argument("requete"); p.set_defaults(fn=_simple("CAP-MEM-01", "search_memory", query="requete"))
     p = sub.add_parser("sigma"); p.add_argument("domaine"); p.add_argument("args", nargs="*"); p.set_defaults(fn=cmd_sigma)
     p = sub.add_parser("sceller"); p.add_argument("textes", nargs="+"); p.set_defaults(fn=cmd_sceller)
     sub.add_parser("preuves").set_defaults(fn=_simple("CAP-LEAN-01", "proof_status"))
     p = sub.add_parser("compiler"); p.add_argument("classe"); p.add_argument("champs", nargs="*"); p.add_argument("--fichier", default="demo.py"); p.set_defaults(fn=cmd_compiler)
+    p = sub.add_parser("noyau"); p.add_argument("operation", nargs="?", help="CREATE_TARGET_FROM_SOURCE | UPDATE_TARGET_FROM_SOURCE | WORLD_ACTION"); p.set_defaults(fn=cmd_noyau)
+    p = sub.add_parser("lire"); p.add_argument("id"); p.add_argument("--max", type=int, default=15); p.set_defaults(fn=cmd_lire)
     p = sub.add_parser("sources"); p.add_argument("--verifier", action="store_true"); p.set_defaults(fn=cmd_sources)
     args = ap.parse_args(argv)
     return args.fn(args)
